@@ -44,15 +44,21 @@ export async function launchBrowser() {
   const candidates = [process.env.BROWSER, 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe', '/usr/bin/google-chrome', '/usr/bin/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].filter(Boolean);
   const exe = candidates.find((p) => existsSync(p));
   if (!exe) throw new Error('No Edge/Chrome found. Set BROWSER=path to a Chromium browser.');
-  const profile = await mkdtemp(join(tmpdir(), 'mca-browser-'));
-  const port = 9300 + Math.floor(Math.random() * 500);
-  const proc = spawn(exe, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
-  let target;
-  for (let i = 0; i < 50 && !target; i++) {
-    await new Promise((r) => setTimeout(r, 200));
-    try { target = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find((t) => t.type === 'page'); } catch {}
+  // A cold CI runner can take well over 10 s to start Chrome, and a random
+  // port can be taken: wait up to 30 s, then retry once on a new port.
+  let proc; let target; let profile; let stderr = '';
+  for (let attempt = 0; attempt < 2 && !target; attempt++) {
+    profile = await mkdtemp(join(tmpdir(), 'mca-browser-'));
+    const port = 9300 + Math.floor(Math.random() * 500);
+    proc = spawn(exe, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+    proc.stderr.on('data', (d) => { stderr = (stderr + d).slice(-2000); });
+    for (let i = 0; i < 150 && !target && proc.exitCode === null; i++) {
+      await new Promise((r) => setTimeout(r, 200));
+      try { target = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find((t) => t.type === 'page'); } catch {}
+    }
+    if (!target) proc.kill();
   }
-  if (!target) { proc.kill(); throw new Error('Could not connect to the browser.'); }
+  if (!target) throw new Error(`Could not connect to the browser.\n${stderr.trim().split('\n').slice(-8).join('\n')}`);
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((r) => ws.addEventListener('open', r, { once: true }));
   let id = 0; const pending = new Map(); const listeners = [];
