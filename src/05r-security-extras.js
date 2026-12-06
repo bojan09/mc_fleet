@@ -162,7 +162,7 @@ SCENARIOS.push(
       { text: 'Update the vendor record since it\'s our regular vendor.', grade: 'poor', fb: 'Attackers imitate or take over real vendors\' email. Never act on payment changes from a message.' },
       { text: 'Call the phone number in the email signature.', grade: 'ok', fb: 'A phone call helps, but the number in the message may belong to the attacker. Use the number on file.' }
     ] },
-  { id: 'sec-seal-mismatch', title: 'Seal number doesn\'t match', cat: 'Security', level: 'Advanced', from: 'Driver · T-315', message: 'Just got back from the fuel stop. Seal on the trailer says 0417321, BOL says 0417382. Want me to open it and check the load?', ctx: ['Loaded', 'TA Ontario CA', '02:40'],
+  { id: 'sec-seal-mismatch', title: 'Seal number doesn\'t match', cat: 'Security', level: 'Advanced', from: 'Driver · T-315', message: 'Just got back from the fuel stop. Seal on the trailer says 0417321, BOL says 0417382. Want me to open it and check the load?', ctx: ['Loaded', 'Inland Truck Plaza, Ontario CA', '02:40'],
     options: [
       { text: 'Don\'t open the doors. Take photos of the seal, door hardware and BOL, stay with the truck if it\'s safe, and I\'ll get security on it now.', grade: 'best', fb: 'Opening the doors destroys evidence. Photograph, stay safe, escalate.' },
       { text: 'Yes, open it and tell me if anything\'s missing.', grade: 'poor', fb: 'That breaks the evidence chain and can complicate the claim and police report.' },

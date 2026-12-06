@@ -11,25 +11,25 @@
    - Visual Library thumbnails: precached; full photos cached once viewed (stale-while-revalidate).
    VERSION is stamped by tools/build.mjs; a new release gets a new cache and
    the old one is cleared on activate. */
-const VERSION = 'mca-0c5b823070';
+const VERSION = 'mca-5cd72f1d90';
 const APP_CACHE = `${VERSION}-app`;
 const APP_SHELL = [
   './',
   'index.html',
   'styles.css?v=74a8c46167',
-  'script.js?v=c1b062d50e',
+  'script.js?v=21abc32312',
   'manifest.webmanifest',
   'theme.js',
   // Lesson text per track (tools/build.mjs fills this list).
   // content:start
-  'content/beginner.json?v=323d4184ed',
+  'content/beginner.json?v=86f000ede5',
   'content/advanced.json?v=727f2c1f20',
   'content/expert.json?v=25a0728d6d',
-  'content/operations.json?v=dd789920f9',
-  'content/opsadvanced.json?v=c69f5a0220',
-  'content/opsexpert.json?v=6ab8d96578',
-  'content/security.json?v=64b862a131',
-  'content/secadvanced.json?v=8efc0014c3',
+  'content/operations.json?v=7224d22910',
+  'content/opsadvanced.json?v=c668652820',
+  'content/opsexpert.json?v=dd708b3e74',
+  'content/security.json?v=538f7e65f2',
+  'content/secadvanced.json?v=55a1f6cefa',
   'content/secexpert.json?v=fd67a01d2b',
   'content/samsara.json?v=3cf425ca6f',
   'content/samadvanced.json?v=77f3d74d9e',

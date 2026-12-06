@@ -130,7 +130,7 @@ SECURITY_ADV.modules.push(
           { text: 'One trailer tracker has had weak signal for a week and the trailer is parked at the terminal', answer: 'Monitor', why: 'Likely a device fault; book a repair.' }
         ] } },
         check: [
-          { t: 'mc', q: 'Several devices on one truck go dark at the same moment. Most likely cause?', o: ['A software update on the devices', 'Jamming', 'A low fuel level', 'The driver going off duty'], a: 1, e: 'Simultaneous loss across devices suggests jamming.' },
+          { t: 'mc', q: 'A loaded truck\'s tractor and trailer devices go dark at the same moment, on a route with good coverage. What should you suspect first?', o: ['A software update on the devices', 'Jamming', 'A low fuel level', 'The driver going off duty'], a: 1, e: 'Separate devices failing together where coverage is normally good points to jamming. In a known dead zone, wait for them to reappear on route.' },
           { t: 'tf', q: 'Using a GPS jammer is legal if it\'s for privacy.', a: false, e: 'Operating jammers is illegal in the U.S.' },
           { t: 'mc', q: 'A loaded unit goes dark and the driver doesn\'t answer. You:', o: ['Wait an hour for the signal to come back', 'Escalate to security now with the last known data', 'Email the driver and wait for a reply', 'Mark the load as delivered in the TMS'], a: 1, e: 'Minutes matter in an active theft.' }
         ],

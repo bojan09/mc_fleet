@@ -38,7 +38,7 @@ const REF = {
     { icon: 'clock', t: 'ETR', d: 'With confidence level' }, { icon: 'route', t: 'Impact', d: 'Load and appointment' }, { icon: 'phone', t: 'Next update', d: 'A specific time' }
   ] },
   intake: { ig: 'card', icon: 'clipboard', title: 'The complaint intake card', form: 'Case intake · T-127', rows: [
-    ['Safe location?', 'Yes — truck stop, off the roadway'], ['Unit / trailer', 'T-127 / TR-532'], ['Location', 'Love\'s, I-40 exit 76, Amarillo TX'], ['Odometer / hours', '412,880 mi'],
+    ['Safe location?', 'Yes — truck stop, off the roadway'], ['Unit / trailer', 'T-127 / TR-532'], ['Location', 'Plains Fuel Center, I-40 exit 76, Amarillo TX'], ['Odometer / hours', '412,880 mi'],
     ['What happened', 'Hissing, low-air warning cycling on/off'], ['When / trend', '~20 min ago · getting worse'], ['Where on vehicle', 'Rear of tractor, drive-axle area'], ['Lamps / codes', 'Low-air warning'],
     ['Performance', 'Air gauge drops fast when braking'], ['Load / deadline', 'Loaded · delivery 13:00']
   ], note: 'Ten fields, about two minutes on the phone. Every field answers a question the vendor, dispatch or the case log will ask later.' },

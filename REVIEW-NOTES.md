@@ -1,0 +1,42 @@
+# Reviewer feedback — Operations and Security (December 2026)
+
+Reviewers reported small mistakes across the Operations and Security
+departments. Every Operations and Security lesson was re-checked:
+
+- all 575 sentences with a number, rule, citation or "must/required",
+- all 281 knowledge-check answer keys,
+- the fictional unit, trailer and seal numbers that recur between lessons,
+- names in sample documents.
+
+Facts were re-verified with public sources where possible (FMCSA, CargoNet /
+Verisk, CDL training material). Regulations already cited by section
+(49 CFR 395.3, 395.1(g), 390.6, 392.9, 392.14, 392.22, 393 Subpart I,
+177.817, 383.93, 387.9, 23 CFR 658.15, 49 U.S.C. 14706, 18 U.S.C. 659),
+the IFTA vehicle definition, the $75,000 broker bond, the National Human
+Trafficking Hotline, NIST CSF 2.0 and the CargoNet 2025 figures
+($725 million, $273,990 average) all checked out.
+
+## Fixed
+
+| # | Where | Problem | Fix |
+|---|---|---|---|
+| 1 | Operations Beginner · Weight Limits and Load Securement Basics · example | Said sliding the fifth wheel **back** takes weight off the drive axles. That is reversed, and the fifth wheel shifts weight between steer and drives, not to the trailer. | Now slides the **trailer tandems forward**, which moves weight from the drives to the trailer axles; adds a note on the fifth wheel and state tandem limits. |
+| 2 | Operations Expert · Pricing Lanes and Fuel Surcharge · exercise | "Target margin 10%" was priced as cost × 1.1, which is a 10% **markup**. | Reworded to markup; explanation shows what a true 10% margin would be ($2,333). |
+| 3 | Operations Beginner · The Freight Market · carrier card | MC number wording out of date. | Notes FMCSA's Motus registration system (2026) and the proposal to use the USDOT number alone; tells learners to check FMCSA. |
+| 4 | Operations Advanced · Drop-and-Hook, Power-Only and Trailer Pools | Defined drop-and-hook as dropping an **empty** and hooking a **loaded** trailer only (true at pickup, not at delivery). | Now: drop one trailer and hook one already loaded or emptied. |
+| 5 | Security Advanced · Tracker Tampering and GPS Jamming · question | "Several devices go dark at once → jamming" ignored the lesson's own dead-zone case. | Question now says the route has good coverage; explanation covers dead zones. |
+| 6 | Security Beginner · Seals and Discrepancies / Security Advanced · Trailers, Yards and Vendor Custody | Seal HS 2219844 was reused on a second trailer (seal numbers are single-use). | Second trailer now has its own seal number. |
+| 7 | Security Advanced · Missing or Stolen Equipment vs. Incident Reporting and Evidence | Two different incidents shared the same truck stop, cargo, value and driver, so they read as one case with two trailer numbers. | The missing-trailer case now has its own location, cargo, value and driver. |
+| 8 | Several lessons and the Maintenance final | Fictional scenarios named real truck-stop chains (Love's, TA, Flying J, Pilot) and one real street address. | Replaced with fictional names (e.g., Plains Fuel Center, Inland Truck Plaza). Software & Platforms pages about real vendors are unchanged on purpose. |
+
+## Not changed (checked and correct)
+
+Hours of Service limits and examples, detention and factoring maths, cost
+per mile, operating ratio, fuel surcharge, empty-mile and revenue-per-mile
+calculations, hazmat papers/endorsement/placard rules, width and weight
+limits, Carmack 9-month claim minimum, coercion rule, warning devices,
+seal checks (View, Verify, Tug, Twist), FCRA disclosure and consent,
+security ROI and expected-loss examples.
+
+If a reviewer had a specific item in mind that is not listed here, send the
+lesson name and the sentence; it will be checked the same way.

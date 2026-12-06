@@ -19,7 +19,7 @@ OPS_ADV.modules.push(
           `How a load is picked up shapes how many hours the driver loses at the dock.`,
           { table: { head: ['Model', 'How it works', 'Trade-off'], rows: [
             ['Live load / live unload', 'The driver waits while the dock loads or unloads', 'Simple, but waiting time eats hours; detention disputes'],
-            ['Drop-and-hook', 'The driver drops an empty trailer and hooks a loaded one', 'Fast for the driver; needs extra trailers at the site'],
+            ['Drop-and-hook', 'The driver drops one trailer and hooks another that is already loaded or unloaded, instead of waiting at the dock', 'Fast for the driver; needs extra trailers at the site'],
             ['Power-only', 'The carrier supplies tractor and driver; the trailer belongs to the shipper, broker or a leasing company', 'No trailer needed; check trailer condition and paperwork'],
             ['Trailer pool', 'A set of trailers kept at a customer site for drop-and-hook', 'Needs tracking and regular audits']
           ] } },
@@ -37,7 +37,7 @@ OPS_ADV.modules.push(
           { text: 'A broker supplies its own trailer and needs a truck and driver', answer: 'Power-only', why: 'Tractor and driver only.' }
         ] } },
         check: [
-          { t: 'mc', q: 'What is drop-and-hook?', o: ['The driver waits while the trailer is loaded at the dock', 'The driver drops an empty trailer and hooks a loaded one', 'The carrier supplies only a trailer, with no tractor', 'Freight is moved from one trailer to another'], a: 1, e: 'It saves the driver waiting time.' },
+          { t: 'mc', q: 'What is drop-and-hook?', o: ['The driver waits while the trailer is loaded at the dock', 'The driver drops one trailer and hooks one that is already loaded or emptied', 'The carrier supplies only a trailer, with no tractor', 'Freight is moved from one trailer to another'], a: 1, e: 'It saves the driver waiting time.' },
           { t: 'mc', q: 'On power-only, who usually owns the trailer?', o: ['The carrier that is hauling it', 'The shipper, broker or a leasing company', 'The driver, who leases it personally', 'The receiver named on the delivery'], a: 1, e: 'The carrier supplies tractor and driver only.' },
           { t: 'tf', q: 'Trailer pools need regular counts against GPS or yard checks.', a: true, e: 'Without audits, trailers go missing or sit forgotten.' }
         ],

@@ -206,7 +206,7 @@ OPERATIONS.modules.push(
             no: { title: 'Escalate, don\'t decide', items: ['Running overweight "just this once" (never)', 'Oversize or overweight permits (permits team, manager)', 'Damage claims from shifted cargo (claims)'] }
           } }
         ],
-        example: { title: 'Under 80,000 but still overweight', text: 'A loaded truck scales at 78,600 lb gross, under the limit, but the drive tandem shows 35,400 lb. The driver slides the fifth wheel back, rescales, and gets 33,900 lb on the drives. No ticket, no shipper rework.' },
+        example: { title: 'Under 80,000 but still overweight', text: 'A loaded truck scales at 78,600 lb gross, under the limit, but the drive tandem shows 35,400 lb. The driver slides the trailer tandems forward, which moves weight from the drives to the trailer axles, rescales, and gets 33,900 lb on the drives with the trailer tandem still under 34,000 lb. No ticket, no shipper rework. (Sliding the fifth wheel moves weight between the steer and drive axles instead, and some states limit how far the tandems can go.)' },
         practical: { title: 'Legal or not?', exercise: { type: 'classify', prompt: 'Federal Interstate limits. Legal or overweight?', categories: ['Legal', 'Overweight'], items: [
           { text: 'Gross 79,500 lb, drives 33,800 lb, trailer tandem 33,900 lb', answer: 'Legal', why: 'All within limits.' },
           { text: 'Gross 81,200 lb', answer: 'Overweight', why: 'Above 80,000 lb gross.' },

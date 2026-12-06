@@ -262,7 +262,7 @@ const BEGINNER = {
             ] },
             { callout: { kind: 'tip', title: 'Facts, not guesses', text: 'Drivers may say "I think it\'s the turbo." Record it as the driver\'s opinion, but describe the symptom factually: "Loud whistling from engine area under acceleration, started 30 min ago, no warning lights."' } }
           ],
-          example: { title: 'Before and after', text: `Before: <em>"Truck making weird noise."</em><br>After: <em>"T-114 — grinding noise from front left wheel area when braking, started this morning, getting louder. No warning lights. Driver reports truck stops normally but noise is constant under braking. Currently parked at Pilot, exit 118, I-20 EB."</em> The second version tells a vendor what to bring and tells you how urgent it is.` },
+          example: { title: 'Before and after', text: `Before: <em>"Truck making weird noise."</em><br>After: <em>"T-114 — grinding noise from front left wheel area when braking, started this morning, getting louder. No warning lights. Driver reports truck stops normally but noise is constant under braking. Currently parked at Lone Star Truck Stop, exit 118, I-20 EB."</em> The second version tells a vendor what to bring and tells you how urgent it is.` },
           practical: { title: 'Watch the interview', blocks: [
             { dialog: [
               ['Driver', 'Truck\'s making a weird noise.'],
@@ -309,10 +309,10 @@ const BEGINNER = {
           example: { title: 'The overlooked detail', text: `A driver reported a "small" oil leak. The coordinator asked how small — the driver said "a few drops." The coordinator then asked whether the oil pressure gauge and warning lights were normal (yes) and scheduled an inspection at the next planned stop. A different coordinator on another call skipped the question and later learned the "small" leak was a steady stream that had already triggered a low oil pressure warning.` },
           practical: { title: 'Extract the case details', exercise: {
             type: 'extract', sourceLabel: 'Call transcript — 09:42',
-            source: 'Driver (J. Patel): Hi, this is Jay in truck 127. I\'m at the Love\'s in Amarillo, exit 76 off I-40.\nMy low air warning has been coming on and off and I can hear a hissing near the back of the tractor.\nIt started maybe 20 minutes ago. Brakes still work but the gauge drops fast when I press the pedal.\nOdometer says 412,880.',
+            source: 'Driver (J. Patel): Hi, this is Jay in truck 127. I\'m at the Plains Fuel Center in Amarillo, exit 76 off I-40.\nMy low air warning has been coming on and off and I can hear a hissing near the back of the tractor.\nIt started maybe 20 minutes ago. Brakes still work but the gauge drops fast when I press the pedal.\nOdometer says 412,880.',
             fields: [
               { label: 'Unit number', accept: ['127', 't-127', 't127'] },
-              { label: 'Location', accept: ['amarillo', 'exit 76', "love's", 'loves'] },
+              { label: 'Location', accept: ['amarillo', 'exit 76', 'plains fuel', 'fuel center'] },
               { label: 'Odometer (miles)', accept: ['412880', '412,880'] },
               { label: 'Primary symptom', accept: ['air', 'leak', 'hiss', 'low air'], full: true, placeholder: 'Describe the complaint factually' }
             ]

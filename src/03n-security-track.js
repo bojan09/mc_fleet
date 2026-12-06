@@ -139,8 +139,8 @@ const SEC_LIB = {
           ],
           example: { title: 'The helpful tow driver', text: `A tow operator asks for the driver's personal cell "to coordinate faster" and what's in the trailer "for insurance." The coordinator sets up a three-way call between the tow operator and the driver instead, and tells the tow operator the load details go through the company's insurer if needed. The job gets done without handing out personal or cargo information.` },
           practical: { title: 'Spot the over-share', blocks: [
-            { msg: { kind: 'bad', title: 'Message to a shop group chat', text: 'T-411 at Love\'s exit 76 Amarillo, driver Dana 555-0142 (home 12 Elm St), loaded with $380k of phones, needs a tire ASAP' } },
-            { msg: { kind: 'good', title: 'Better', text: 'T-411 at Love\'s, I-40 exit 76, Amarillo TX. Left steer tire, sidewall damage, parked safely. Call me at the desk for the driver contact. PO to follow.' } }
+            { msg: { kind: 'bad', title: 'Message to a shop group chat', text: 'T-411 at Plains Fuel Center exit 76 Amarillo, driver Dana 555-0142 (home 12 Elm St), loaded with $380k of phones, needs a tire ASAP' } },
+            { msg: { kind: 'good', title: 'Better', text: 'T-411 at Plains Fuel Center, I-40 exit 76, Amarillo TX. Left steer tire, sidewall damage, parked safely. Call me at the desk for the driver contact. PO to follow.' } }
           ] },
           check: [
             { t: 'mc', q: 'A repair shop asks for details on a unit you sent there. Which set is appropriate?', o: ['Unit, VIN, complaint and a contact number', 'Driver\'s home address and pay rate', 'Cargo value and next pickup address', 'Your login to the maintenance system'], a: 0, e: 'Share the minimum the job needs. The shop needs the unit, the complaint and a contact, not personal or cargo details.' },
@@ -184,7 +184,7 @@ const SEC_LIB = {
           ],
           example: { title: 'The first stop', text: `A loaded trailer of computer memory leaves a Dallas shipper at 18:00. The driver stops for food 45 minutes later at a busy truck stop and is inside for 25 minutes. The trailer is gone when they return. The driver had only 2 hours left on the clock and had to stop. Under a red-zone rule the load would have been planned for a driver with full hours, fueled beforehand, with the first stop 200+ miles away.` },
           practical: { title: 'Plan a pickup for a high-value load', blocks: [
-            { msg: { kind: 'note', title: 'Load plan check', text: 'Load: networking equipment, est. value $410k\nPickup: Fri 16:00, Memphis TN\nDriver hours available at pickup: 4h 30m\nFuel: 30%\nFirst planned stop: TA, 60 mi from pickup' } },
+            { msg: { kind: 'note', title: 'Load plan check', text: 'Load: networking equipment, est. value $410k\nPickup: Fri 16:00, Memphis TN\nDriver hours available at pickup: 4h 30m\nFuel: 30%\nFirst planned stop: truck stop, 60 mi from pickup' } },
             `Three problems: the driver can't get far past the red zone, the truck needs fuel right away, and the first stop is 60 miles out. Raise it with dispatch: fuel before pickup, a driver with full hours or a later pickup, and a first stop beyond 200 miles in a secure lot. Friday evening into the weekend also raises the risk.`
           ] },
           check: [
@@ -261,7 +261,7 @@ const SEC_LIB = {
           ],
           example: { title: 'Saturday, 02:10', text: `T-301 picked up a load of computer memory at 23:30 Friday. At 02:10 it stops in an industrial park 40 miles from the shipper, off its route. The last GPS update is 02:14; then nothing. The driver doesn't answer the phone or an ELD message. That's a red-zone stop, an off-route location, a GPS blackout, a high-value load and no contact. The overnight coordinator calls security at 02:22 with the unit, trailer, load, last location, times and attempts made. Security calls police and the tracking provider. Every action goes into the log with times.` },
           practical: { title: 'Read the board', blocks: [
-            { msg: { kind: 'note', title: 'Telematics alert · 14:05', text: 'T-118 · Stopped 38 min · Pilot, I-65 exit 91, Elizabethtown KY\nLoad: frozen poultry · Driver on duty 7h 10m · Next planned stop: none' } },
+            { msg: { kind: 'note', title: 'Telematics alert · 14:05', text: 'T-118 · Stopped 38 min · Bluegrass Travel Center, I-65 exit 91, Elizabethtown KY\nLoad: frozen poultry · Driver on duty 7h 10m · Next planned stop: none' } },
             `Context: a 38-minute stop at a major truck stop, mid-shift, on route, with a 30-minute break due around this point. That's likely a break or fuel. Message the driver for a quick status and note it. No escalation unless the stop drags on with no contact, the reefer temperature alarms, or the truck moves somewhere unexpected.`
           ] },
           check: [
@@ -349,7 +349,7 @@ const SEC_LIB = {
           ],
           example: { title: 'The early pickup', text: `A man arrives at a tire shop at 06:30 saying he's there for TR-733, loaded and repaired overnight. He knows the unit number and the shipper's name. The coordinator had given the shop a release code and the name "J. Patel." He doesn't know the code and isn't J. Patel. The shop calls the coordinator on the number on file, refuses the release, and notes his vehicle's plate. Security is told; the real driver collects the trailer at 08:00.` },
           practical: { title: 'Write the release instruction', blocks: [
-            { msg: { kind: 'good', title: 'To the shop with the PO', text: 'TR-733 (loaded, sealed HS 2219844). Release only to driver J. Patel with photo ID, who will give release code 4-1-7. Anyone else: call me at the desk number on file before releasing. Please note seal number at release.' } }
+            { msg: { kind: 'good', title: 'To the shop with the PO', text: 'TR-733 (loaded, sealed HS 2241067). Release only to driver J. Patel with photo ID, who will give release code 4-1-7. Anyone else: call me at the desk number on file before releasing. Please note seal number at release.' } }
           ] },
           check: [
             { t: 'mc', q: 'What does a kingpin lock prevent?', o: ['A tractor coupling to the trailer', 'The doors opening', 'The reefer unit shutting off', 'Air leaking from the brakes'], a: 0, e: 'A kingpin lock blocks the kingpin so no tractor can couple to the parked trailer.' },
@@ -390,7 +390,7 @@ const SEC_LIB = {
           ],
           example: { title: 'The trailer that wasn\'t stolen', text: `TR-118 doesn't show up in the Monday yard check. The coordinator checks: last GPS update Friday 16:40 at a customer's drop lot, where the last driver confirms he dropped it. The customer's yard confirms it's there, empty, waiting to be collected. Fifteen minutes of checking avoided a false police report. If the customer had said "not here," the coordinator would have escalated at once with the VIN, plates and last ping.` },
           practical: { title: 'Build the report pack', blocks: [
-            { msg: { kind: 'note', title: 'Stolen unit summary for security', text: 'Unit: TR-604 (53\' dry van, 2022, white, company logo both sides)\nVIN: 1JJV532D8NL______ (from asset record)\nPlate: TX ____ (from registration)\nLast GPS: Sat 23:52, TA Ontario CA, then no update\nLoaded: yes, sealed HS 3318002, BOL 77104, beverages, ~$62k\nLast driver: R. Kim, dropped Sat 22:30\nChecked: yard, customer, other terminals, Kim. Not found.' } }
+            { msg: { kind: 'note', title: 'Stolen unit summary for security', text: 'Unit: TR-604 (53\' dry van, 2022, white, company logo both sides)\nVIN: 1JJV532D8NL______ (from asset record)\nPlate: TX ____ (from registration)\nLast GPS: Sat 23:52, Fontana CA drop yard, then no update\nLoaded: yes, sealed HS 3318002, BOL 77104, auto parts, ~$85k\nLast driver: M. Ortiz, dropped Sat 22:30\nChecked: yard, customer, other terminals, Ortiz. Not found.' } }
           ] },
           check: [
             { t: 'mc', q: 'A trailer is missing from the yard check. What comes first?', o: ['Call the local police and report it stolen', 'Check last GPS, dispatch history and the last customer or vendor', 'Notify the insurer so a claim can be opened', 'Send a driver to search the nearby lots'], a: 1, e: 'Many missing trailers are just misplaced. Confirm quickly, then escalate.' },
@@ -435,7 +435,7 @@ const SEC_LIB = {
               ['Driver', 'There are two guys at the back of the trailer with bolt cutters. I\'m in the cab.'],
               ['Coordinator', 'Stay in the cab with the doors locked. Don\'t get out. Can you call 911 now, or should I?'],
               ['Driver', 'You do it, I\'m watching them.'],
-              ['Coordinator', 'Calling now. You\'re at the Flying J, I-80 exit 300? If you feel unsafe, drive away when you can do it safely. The load doesn\'t matter.'],
+              ['Coordinator', 'Calling now. You\'re at the Summit Travel Plaza, I-80 exit 300? If you feel unsafe, drive away when you can do it safely. The load doesn\'t matter.'],
               ['note', 'Then: 911 with location, unit, trailer and description; security notified; every time logged.']
             ] }
           ] },
@@ -455,9 +455,9 @@ const SEC_LIB = {
             `After an incident, security, police, insurers and sometimes courts will rely on what was recorded. A good report is factual, timed and written soon after. Evidence that isn't saved quickly may be gone.`,
             { h: 'What goes in an incident report' },
             { table: { head: ['Field', 'Example'], rows: [
-              ['What happened', 'Driver reported seal on TR-540 broken at TA Ontario CA'],
+              ['What happened', 'Driver reported seal on TR-540 broken at Inland Truck Plaza, Ontario CA'],
               ['When (with times)', 'Reported 02:41; driver last at the trailer 01:55'],
-              ['Where', 'TA Ontario, 4325 E Guasti Rd, lot row F'],
+              ['Where', 'Inland Truck Plaza, Ontario CA, lot row F'],
               ['Who was involved', 'Driver R. Kim (T-315), coordinator J. Lee'],
               ['How you know', 'Driver phone call and photos received 02:47'],
               ['Actions taken, with times', '02:44 told driver not to open doors; 02:50 security notified'],
@@ -483,7 +483,7 @@ const SEC_LIB = {
           example: { title: 'The overwritten clip', text: `A driver reports someone tried the trailer doors at a rest area on Friday night. Nobody asks to save the camera footage until Wednesday. The camera's storage has already recorded over it. A two-minute request on Friday night would have kept the only image of the people involved. Now the coordinator's checklist has "ask for footage to be saved" as step 2.` },
           practical: { title: 'Rewrite the note', blocks: [
             { msg: { kind: 'bad', title: 'Before', text: 'Driver messed up and let someone into the trailer at the truck stop, probably took a few pallets. Shop fixing the lock tomorrow.' } },
-            { msg: { kind: 'good', title: 'After', text: '03:12 Driver R. Kim (T-315/TR-540) reported rear door lock cut at TA Ontario CA, row F. Driver was in the store 02:30–02:55. Seal 0417382 missing. Driver told not to open doors (03:14). Photos received 03:20 (4). Security notified 03:22. Lock repair on hold until security approves.' } }
+            { msg: { kind: 'good', title: 'After', text: '03:12 Driver R. Kim (T-315/TR-540) reported rear door lock cut at Inland Truck Plaza, Ontario CA, row F. Driver was in the store 02:30–02:55. Seal 0417382 missing. Driver told not to open doors (03:14). Photos received 03:20 (4). Security notified 03:22. Lock repair on hold until security approves.' } }
           ] },
           check: [
             { t: 'mc', q: 'Which statement belongs in an incident report?', o: ['"The driver was probably asleep."', '"GPS shows the trailer stationary from 01:50 to 02:41."', '"This is the same gang as last month."', '"The shop messed up again."'], a: 1, e: 'Reports record facts with times. Opinions and guesses go out.' },
@@ -520,7 +520,7 @@ const SEC_LIB = {
             ] } },
             { callout: { kind: 'info', title: 'Your company decides the details', text: 'Smaller fleets may have no security department; the safety manager or owner takes that role. Learn who it is at your company, and their after-hours number, before you need it.' } },
             { h: 'A clean handoff' },
-            { msg: { kind: 'note', title: 'Handoff to security', text: 'Incident: possible cargo theft, TR-540 (loaded, beverages ~$62k)\nWhat we know: seal missing, rear lock cut, TA Ontario CA row F, reported 03:12\nDriver: R. Kim, safe, in cab, phone 555-0199 (from file)\nDone: driver told not to open doors; 4 photos saved; GPS history saved 00:00–03:30; camera save requested 03:25\nNot done: police, shipper, insurer (yours)\nI\'m staying on until 04:00 and can help with anything.' } }
+            { msg: { kind: 'note', title: 'Handoff to security', text: 'Incident: possible cargo theft, TR-540 (loaded, beverages ~$62k)\nWhat we know: seal missing, rear lock cut, Inland Truck Plaza, Ontario CA row F, reported 03:12\nDriver: R. Kim, safe, in cab, phone 555-0199 (from file)\nDone: driver told not to open doors; 4 photos saved; GPS history saved 00:00–03:30; camera save requested 03:25\nNot done: police, shipper, insurer (yours)\nI\'m staying on until 04:00 and can help with anything.' } }
           ],
           example: { title: 'Two calls to the same shipper', text: `A dispatcher and a coordinator both called the shipper about a suspected theft, with different stories, before security had confirmed anything. The shipper's security team was confused and the broker heard a third version. Afterward the company set one rule: security owns outside notifications in any theft; dispatch only updates ETAs.` },
           practical: { title: 'Sort the actions', blocks: [

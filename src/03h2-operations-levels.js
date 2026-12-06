@@ -369,8 +369,8 @@ const OPS_EXP = {
           ],
           example: { title: 'The one-way lane', text: `A carrier priced a Chicago–Miami contract lane on loaded miles only. Freight out of Miami was weak, so trucks ran 300 empty miles to reload. Re-priced with the empty miles included, the lane needed a higher rate, or a contracted backhaul out of Florida.` },
           practical: { title: 'Price the lane', blocks: [
-            { exercise: { type: 'choose', prompt: '800 loaded miles, about 200 empty miles to reload, cost per mile $2.10, target margin 10%. Roughly what should the load pay (before fuel surcharge)?', options: [
-              { text: 'About $2,310', correct: true, why: '1,000 miles × $2.10 = $2,100; plus 10% = $2,310.' },
+            { exercise: { type: 'choose', prompt: '800 loaded miles, about 200 empty miles to reload, cost per mile $2.10, target markup 10% on cost. Roughly what should the load pay (before fuel surcharge)?', options: [
+              { text: 'About $2,310', correct: true, why: '1,000 miles × $2.10 = $2,100; plus a 10% markup = $2,310. (A true 10% margin would be $2,100 ÷ 0.9 ≈ $2,333.)' },
               { text: 'About $1,850', correct: false, why: 'Loaded miles only: 800 × $2.10 × 1.1. Leaves out the empty miles.' },
               { text: 'About $2,100', correct: false, why: 'Covers cost with no margin.' }
             ] } }
