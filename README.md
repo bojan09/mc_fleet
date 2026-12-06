@@ -34,6 +34,7 @@ node tools/review-test.mjs  # spaced review schedule (1, 3, 7 days) with a simul
 node tools/sims-test.mjs    # DVIR, core charge and warranty simulations grade right and wrong answers
 node tools/items-test.mjs   # question analysis (difficulty, separation, option picks) and before/after scores
 node tools/reviewer-pack.mjs [out.pdf]  # printable pack for a working coordinator to review 7 rebuilt tasks (needs Edge or Chrome)
+node tools/reviewer-pack.mjs --dept operations   # or --dept security / samsara / fleetio, or --track secadvanced: one task per lesson
 node tools/merge-test.mjs   # two-device sync: newest change wins, removals and resets stick
 node tools/split-test.mjs   # on-demand lesson text: every page renders as with one bundle; offline works
 node tools/qr-test.mjs      # certificate QR codes decode correctly (needs Python + opencv-python)

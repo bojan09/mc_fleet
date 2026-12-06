@@ -12,9 +12,13 @@ import { pathToFileURL } from 'node:url';
 import { loadAcademy, root } from './load.mjs';
 import { launchBrowser } from './browser.mjs';
 
-const A = loadAcademy(['renderBlocks', 'docHTML', 'diagramHTML', 'inline', 'esc', 'CONTACT_EMAIL']);
+const A = loadAcademy(['renderBlocks', 'docHTML', 'diagramHTML', 'inline', 'esc', 'CONTACT_EMAIL', 'DEPT_BY_ID']);
 const { esc } = A;
-const outPdf = resolve(process.argv[2] || join(root, 'reviewer-pack.pdf'));
+// Optional: --dept <id> or --track <id> builds a pack from that department's
+// (or level's) lessons instead of the maintenance tasks below.
+const argv = process.argv.slice(2); const opt = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv.splice(i, 2)[1] : null; };
+const DEPT = opt('--dept'); const TRACK = opt('--track');
+const outPdf = resolve(argv[0] || join(root, `reviewer-pack${TRACK ? '-' + TRACK : DEPT ? '-' + DEPT : ''}.pdf`));
 const outHtml = outPdf.replace(/\.pdf$/i, '') + '.html';
 
 const lesson = (key) => { const [t, m, l] = key.split('.'); return A.TRACKS.find((x) => x.id === t).modules.find((x) => x.id === m).lessons.find((x) => x.id === l); };
@@ -40,9 +44,13 @@ const exerciseKey = (ex) => {
   if (ex.type === 'extract') return ex.fields.map((f) => `<li>${esc(f.label)}: <b>${esc(f.accept[0])}</b></li>`).join('');
   return '';
 };
+const ROLE = { operations: 'dispatcher or operations manager', security: 'security or safety lead', samsara: 'Samsara user at your company', fleetio: 'Fleetio user at your company' };
+const SCOPE = TRACK ? (A.TRACKS.find((t) => t.id === TRACK) || {}).dept : DEPT;
+const who = (SCOPE && ROLE[SCOPE]) || 'maintenance coordinator';
 const reviewBox = (n) => `<section class="review"><h3>Task ${n} · your review</h3>
-  <p class="q">1. What would a real maintenance coordinator do differently here? Anything missing, in the wrong order, or that wouldn't happen on a real shift?</p><div class="lines"></div>
+  <p class="q">1. What would a real ${who} do differently here? Anything missing, in the wrong order, or that wouldn't happen on a real shift?</p><div class="lines"></div>
   <p class="q">2. Is anything wrong, outdated or unrealistic: rules, numbers, prices, times, wording?</p><div class="lines short"></div>
+  ${SCOPE ? '<p class="q">Are the "can do" and "escalate" lines right for how your company works? Who really owns each decision?</p><div class="lines short"></div>' : ''}
   <p class="q">3. How realistic is this task? <span class="boxes">☐ 1 not at all &nbsp; ☐ 2 &nbsp; ☐ 3 &nbsp; ☐ 4 &nbsp; ☐ 5 exactly like the job</span></p></section>`;
 
 const pages = [];
@@ -52,6 +60,7 @@ const page = (n, title, objective, scenario, key, rules) => pages.push(`<article
   <section class="key"><h3>Academy answer key</h3><ul>${key}</ul>${rules ? `<p class="rules"><b>Rules relied on:</b> ${esc(rules)}</p>` : ''}</section>
   ${reviewBox(n)}</article>`);
 
+if (!SCOPE) {
 // 1. Out of service at a roadside inspection
 {
   const s = scen('roadside-oos'); const ex = find(lesson('beginner.m9.l2').body, (x) => x && x.exercise && x.exercise.type === 'order').exercise;
@@ -97,16 +106,33 @@ pages.push(`<article class="page"><header><span class="tag">Task 7 of TOTAL</spa
   <section class="review"><h3>Task 7 · your review</h3><p class="q">1. Is any part, connection or label wrong or misleading for a coordinator?</p><div class="lines"></div>
   <p class="q">2. Are the pressures right in practice: governor about 100–125 psi, low-air warning before 60 psi, spring brakes applying around 20–45 psi?</p><div class="lines short"></div></section></article>`);
 
+}
+if (SCOPE) {
+  const tracks = A.TRACKS.filter((t) => (TRACK ? t.id === TRACK : t.dept === DEPT));
+  if (!tracks.length) throw new Error(`no tracks for ${TRACK || DEPT}`);
+  const list = (items) => items.map((i) => `<li>${esc(i)}</li>`).join('');
+  const qKey = (q) => q.t === 'tf' ? `<li>${esc(q.q)} → <b>${q.a ? 'True' : 'False'}</b>. ${esc(q.e || '')}</li>` : `<li>${esc(q.q)} → <b>${esc(q.o[q.a])}</b>. ${esc(q.e || '')}</li>`;
+  let n = 0;
+  tracks.forEach((t) => t.modules.forEach((m) => m.lessons.forEach((l) => {
+    const pr = l.practical || {}; const ex = pr.exercise || ((pr.blocks || []).find((x) => x && x.exercise) || {}).exercise;
+    const cmp = ((l.body || []).find((x) => x && x.compare) || {}).compare;
+    n++;
+    page(n, `${t.level} · ${l.title}`, (l.objectives || []).join('; '),
+      `<p><b>Example from the lesson:</b> ${esc(l.example ? l.example.text : '')}</p>${ex ? exerciseHTML(ex) : ''}`,
+      (ex ? exerciseKey(ex) : '') + (cmp ? `<li><b>${esc(cmp.yes.title)}:</b><ul>${list(cmp.yes.items)}</ul></li><li><b>${esc(cmp.no.title)}:</b><ul>${list(cmp.no.items)}</ul></li>` : '') + (l.check || []).map(qKey).join('') + `<li><b>Key takeaways taught:</b> ${esc((l.takeaways || []).join(' '))}</li>`,
+      null);
+  })));
+}
 const total = pages.length;
 // Printed double-sided, each task's scenario is on the front of a sheet and its
 // review on the back. Notes pages keep that order: one after the cover, and one
 // after task 5, whose invoice runs the scenario onto a second page.
 const notes = '<article class="page notes"><h3>Notes</h3><div class="lines" style="height:600pt"></div></article>';
-pages.splice(5, 0, notes);
-const cover = `<article class="page cover"><span class="tag">MC Academy · reviewer pack</span><h1>Would a real maintenance coordinator do it this way?</h1>
-  <p>MC Academy is a free online course that trains new fleet maintenance coordinators. These ${total} tasks come from the course exactly as learners see them, with the answers the course teaches.</p>
-  <p><b>What we ask:</b> each task has the scenario on the front and a review sheet on the back. Spend 5–10 minutes per task. Tell us what a real coordinator would do differently, and anything wrong, outdated or unrealistic. Short notes are perfect. You don't need to check spelling or layout.</p>
-  <p><b>About you (optional):</b></p><div class="about"><div>Name: ____________________</div><div>Role: ____________________</div><div>Years in fleet maintenance: ______</div><div>Fleet size you work with: ______</div></div>
+if (!SCOPE) pages.splice(5, 0, notes);
+const cover = `<article class="page cover"><span class="tag">MC Academy · reviewer pack</span><h1>Would a real ${who} do it this way?</h1>
+  <p>MC Academy is a free online course for fleet and transportation teams.${SCOPE ? ` This pack covers ${esc(TRACK ? A.TRACKS.find((t) => t.id === TRACK).level : (A.DEPT_BY_ID && A.DEPT_BY_ID[DEPT] ? A.DEPT_BY_ID[DEPT].title : DEPT))}.` : ''} These ${total} tasks come from the course exactly as learners see them, with the answers the course teaches.</p>
+  <p><b>What we ask:</b> each task has the scenario on the front and a review sheet on the back. Spend 5–10 minutes per task. Tell us what a real ${who} would do differently, and anything wrong, outdated or unrealistic. Short notes are perfect. You don't need to check spelling or layout.</p>
+  <p><b>About you (optional):</b></p><div class="about"><div>Name: ____________________</div><div>Role: ____________________</div><div>Years in this kind of work: ______</div><div>Fleet size you work with: ______</div></div>
   <p><b>Return it</b> by photo or scan to <b>${esc(A.CONTACT_EMAIL)}</b>. Thank you.</p>
   <p class="small">All fleets, units, vendors, people and numbers in the examples are fictional. Generated ${new Date().toISOString().slice(0, 10)} from the course content.</p></article>`;
 
