@@ -2564,7 +2564,7 @@ function libLessonStrip(key) {
 function viewLibrary(id) {
   if (id) return viewLibraryItem(id);
   const counts = Object.fromEntries(LIB_CATS.map(([k]) => [k, LIBRARY.filter((x) => x.cat === k).length]));
-  const html = `<div class="page lib-page">${pageHead({ eyebrow: `${icon('search', 'icon--sm')} Reference`, title: 'Vehicles & Parts Visual Library', text: `${LIBRARY.length} vehicles, trailers, equipment and parts from the academy — with real photos or labeled illustrations, what each one does, and the lessons where it comes up.` })}
+  const html = `<div class="page lib-page">${pageHead({ eyebrow: `${icon('search', 'icon--sm')} Reference`, title: 'Visual Library', text: `${LIBRARY.length} vehicles, trailers, equipment, parts and security items from the academy — with real photos or labeled illustrations, what each one does, and the lessons where it comes up.` })}
     <div class="lib-tools">
       <div class="input-group lib-search"><label class="sr-only" for="libQ">Search the Visual Library</label>${icon('search')}<input class="input" id="libQ" type="search" placeholder="Search vehicles, trailers or parts…" autocomplete="off"></div>
       <div class="row row--wrap" role="group" aria-label="Filter by category"><button type="button" class="chip" data-libcat="all" aria-pressed="true">All <span class="muted">${LIBRARY.length}</span></button>${LIB_CATS.map(([k, t]) => `<button type="button" class="chip" data-libcat="${k}" aria-pressed="false">${esc(t)} <span class="muted">${counts[k]}</span></button>`).join('')}</div>
@@ -5325,8 +5325,11 @@ const DEPT_BY_ID = Object.fromEntries(DEPARTMENTS.map((d) => [d.id, d]));
    - Nothing about the image is in this public repo. A trainer uploads it for
      their group (supabase/07-screenshots.sql): a private bucket, visible only
      to that group's trainer and members, through 10-minute signed links.
-   - With no upload yet, the lesson says so plainly ("Awaiting verified
-     screenshot") instead of showing a mock-up.
+   - By default the academy shows no screenshots at all: each slot is a
+     text screen guide (what the screen is for, in plain words, with no
+     invented button or menu names) and a link to the vendor's own help
+     article. A trainer may still add a real, redacted screen for their
+     group if their company allows it; it then replaces the guide.
    - Uploads are re-drawn on a canvas before upload, which drops hidden
      metadata (camera, location), and the trainer must confirm a redaction
      checklist first.
@@ -5344,16 +5347,18 @@ const SHOT_REDACTION = [
 ];
 const SHOT_MAX_MARKERS = 12;
 
-/* The block in a lesson. Starts as the "awaiting" placeholder; hydrateShots
-   swaps in the real picture when the learner's group has one. */
+/* The block in a lesson: a text screen guide with the vendor's help article.
+   hydrateShots swaps in a picture only if the learner's group has one. */
 function shotBlockHTML(slot) {
   const s = SHOT_BY_SLOT.get(slot) || { slot, title: 'Software screen', show: '' };
-  return `<figure class="shot" data-shot="${esc(slot)}">
-    <div class="shot__frame shot__frame--empty">
-      <span class="shot__empty-ic">${icon('image')}</span>
-      <strong>Awaiting verified screenshot</strong>
-      ${s.show ? `<span class="small">Should show: ${esc(s.show)}</span>` : ''}
-      <span class="small muted shot__note">Screenshots come from your company's own ${esc(s.app || 'software')} account. Only your trainer group can see them.</span>
+  const about = s.about || (s.show ? `This screen shows ${s.show}.` : '');
+  const help = Array.isArray(s.help) && /^https:\/\//.test(s.help[1] || '') ? s.help : null;
+  return `<figure class="shot shot--guide" data-shot="${esc(slot)}">
+    <div class="shot__guide">
+      <div class="shot__guide-head">${icon('monitor', 'icon--sm')}<strong>Screen guide</strong><span class="badge badge--outline">No screenshot</span></div>
+      ${about ? `<p>${esc(about)}</p>` : ''}
+      ${help ? `<p class="shot__help"><a href="${esc(help[1])}" target="_blank" rel="noopener noreferrer">${icon('external', 'icon--sm')} ${esc(s.app || 'Vendor')} help: ${esc(help[0])}</a></p>` : ''}
+      <p class="small muted">Names, menus and options differ by account, role and license, and vendors update their software. Your company's own account and your trainer are the source of truth.</p>
     </div>
     <figcaption class="small"><strong>${esc(s.title)}</strong>${s.app ? ` · ${esc(s.app)}` : ''}</figcaption>
   </figure>`;
@@ -5374,8 +5379,7 @@ function shotFilledHTML(s, row, url) {
 async function hydrateShots(root) {
   const figs = $$('[data-shot]', root);
   if (!figs.length) return;
-  const note = (text) => figs.forEach((f) => { const n = $('.shot__note', f); if (n) n.textContent = text; });
-  if (!CLOUD.user && !cloudHasSession()) { note('Sign in and join your trainer group to see your company\'s verified screenshot here.'); return; }
+  if (!CLOUD.user && !cloudHasSession()) return;
   try {
     await cloudInit();
     if (!CLOUD.user) return;
@@ -5400,7 +5404,7 @@ function viewShotManager() {
   const signIn = stateBlock({ ic: 'image', title: 'Sign in to manage screenshots', text: 'Verified screenshots belong to a trainer group. Sign in, then create or open your group.', action: '<button type="button" class="btn btn--primary" data-cloud="in">Sign in</button>' });
   const pending = !!CLOUD.user || cloudHasSession();
   const html = `<div class="page tr">
-    ${pageHead({ eyebrow: `${icon('image', 'icon--sm')} Trainer groups`, title: 'Verified screenshots', text: 'Add real screens from your company\'s own software accounts to the lessons. Only you and your group\'s members can see them. Replace a screenshot whenever the software changes.' })}
+    ${pageHead({ eyebrow: `${icon('image', 'icon--sm')} Trainer groups`, title: 'Verified screenshots', text: 'Optional. Lessons already show a text screen guide and the vendor\'s help article for every screen. Add a real, redacted screen from your company\'s own account only if your company allows it. Only you and your group\'s members can see it.' })}
     <div id="shotRoot">${pending ? '<div class="skeleton" style="height:180px;border-radius:12px"></div>' : signIn}</div>
   </div>`;
   return {
@@ -5431,7 +5435,7 @@ async function shotManagerLoad(root, gid) {
       ${SHOT_SLOTS.length ? apps.map((app) => `<section class="tr-sec"><div class="section-head"><div><h2>${esc(app)}</h2></div></div>
         <ul class="shot-list">${SHOT_SLOTS.filter((s) => s.app === app).map((s) => { const h = have.get(s.slot); return `<li class="card card--pad shot-item">
           <div class="grow"><strong>${esc(s.title)}</strong><p class="small muted mt-1">Should show: ${esc(s.show)}</p>
-            <p class="small mt-1">${h ? `${icon('check-circle', 'icon--sm')} Added · captured ${esc(new Date(h.captured_on + 'T12:00:00').toLocaleDateString())}` : `${icon('clock', 'icon--sm')} Awaiting verified screenshot`}</p></div>
+            <p class="small mt-1">${h ? `${icon('check-circle', 'icon--sm')} Added · captured ${esc(new Date(h.captured_on + 'T12:00:00').toLocaleDateString())}` : `${icon('monitor', 'icon--sm')} Not added: learners see the text screen guide`}</p></div>
           <div class="row" style="gap:8px"><button type="button" class="btn btn--sm ${h ? '' : 'btn--primary'}" data-shot-up="${esc(s.slot)}">${icon('plus', 'icon--sm')} ${h ? 'Replace' : 'Add'}</button>
             ${h ? `<button type="button" class="btn btn--ghost btn--sm" data-shot-del="${esc(s.slot)}">Remove</button>` : ''}</div></li>`; }).join('')}</ul></section>`).join('')
         : stateBlock({ ic: 'image', title: 'No screenshot slots yet', text: 'Screenshot slots appear here once the software lessons that use them are added.' })}`;
@@ -5439,7 +5443,7 @@ async function shotManagerLoad(root, gid) {
     $$('[data-shot-up]', root).forEach((b) => b.addEventListener('click', () => shotUploadDialog(g, SHOT_BY_SLOT.get(b.dataset.shotUp), have.get(b.dataset.shotUp), () => shotManagerLoad(root, g.id))));
     $$('[data-shot-del]', root).forEach((b) => b.addEventListener('click', async () => {
       const h = have.get(b.dataset.shotDel);
-      if (!h || !confirm('Remove this screenshot for your group? Learners will see "Awaiting verified screenshot" again.')) return;
+      if (!h || !confirm('Remove this screenshot for your group? Learners will see the text screen guide again.')) return;
       const del = await db.from('screenshots').delete().eq('group_id', g.id).eq('slot', h.slot);
       if (del.error) { toast({ kind: 'error', title: 'Could not remove', text: del.error.message }); return; }
       await db.storage.from('screenshots').remove([h.path]);
@@ -5535,27 +5539,48 @@ function shotUploadDialog(g, s, existing, done) {
    no buttons or menus: the real screen does that once it is uploaded.
    All units, people, vendors and amounts in the exams are fictional. */
 registerShots([
-  { slot: 'samsara.home', app: 'Samsara', title: 'The Samsara dashboard after sign-in', show: 'the first screen a coordinator sees after signing in, with the main menu visible' },
-  { slot: 'samsara.fleet-map', app: 'Samsara', title: 'Finding a vehicle on the map', show: 'the live map with one vehicle selected and the time of its last update visible' },
-  { slot: 'samsara.vehicle', app: 'Samsara', title: 'A vehicle\'s page', show: 'one vehicle\'s page with its location, status, driver and any active faults' },
-  { slot: 'samsara.dvir-list', app: 'Samsara', title: 'DVIRs with defects', show: 'the list of recent DVIRs, with defects clearly marked' },
-  { slot: 'samsara.dvir-detail', app: 'Samsara', title: 'A DVIR defect and its review', show: 'one DVIR with a reported defect and where the repair review or sign-off is recorded' },
-  { slot: 'samsara.fault', app: 'Samsara', title: 'An engine fault alert', show: 'an engine fault with its description, active status and the vehicle it came from' },
-  { slot: 'samsara.hos', app: 'Samsara', title: 'A driver\'s remaining hours', show: 'where a coordinator reads a driver\'s remaining Hours of Service (read-only view)' },
-  { slot: 'samsara.safety-event', app: 'Samsara', title: 'A safety event (as safety shares it)', show: 'a safety event summary of the kind safety staff share with maintenance, with no driver face or name readable' },
-  { slot: 'samsara.alerts', app: 'Samsara', title: 'Alerts you receive', show: 'the list or notification of alerts that reach the maintenance team' },
-  { slot: 'samsara.users', app: 'Samsara', title: 'Users and roles (administrators)', show: 'the administrator\'s view of users and roles, with names and emails redacted' },
-  { slot: 'samsara.reports', app: 'Samsara', title: 'A fleet report', show: 'one report used by managers, such as offline devices or vehicle usage, with no driver names readable' },
-  { slot: 'fleetio.dashboard', app: 'Fleetio', title: 'The Fleetio dashboard after sign-in', show: 'the first screen a coordinator sees after signing in, with the main menu visible' },
-  { slot: 'fleetio.vehicle', app: 'Fleetio', title: 'A vehicle record', show: 'one vehicle record with its meters, open issues, service reminders and history' },
-  { slot: 'fleetio.inspection', app: 'Fleetio', title: 'A submitted inspection', show: 'a submitted inspection with one failed item and its photo or comment' },
-  { slot: 'fleetio.issue', app: 'Fleetio', title: 'An open issue', show: 'an open issue on a vehicle, with its status and where it links to a work order' },
-  { slot: 'fleetio.fuel-entry', app: 'Fleetio', title: 'A fuel entry', show: 'a fuel entry with date, vehicle, quantity, price and meter' },
-  { slot: 'fleetio.work-order', app: 'Fleetio', title: 'A work order with line items', show: 'a work order with separate line items, parts, labor and notes' },
-  { slot: 'fleetio.reminders', app: 'Fleetio', title: 'Service reminders', show: 'the service reminder list with due-soon and overdue items' },
-  { slot: 'fleetio.service-entry', app: 'Fleetio', title: 'A service entry from a vendor invoice', show: 'a completed service entry with the vendor invoice attached (prices may be redacted)' },
-  { slot: 'fleetio.users', app: 'Fleetio', title: 'Users and roles (administrators)', show: 'the administrator\'s view of users and roles, with names and emails redacted' },
-  { slot: 'fleetio.reports', app: 'Fleetio', title: 'A cost report', show: 'a maintenance cost report by vehicle, with vendor prices redacted if required' }
+  { slot: 'samsara.home', app: 'Samsara', title: 'The Samsara dashboard after sign-in', show: 'the first screen a coordinator sees after signing in, with the main menu visible',
+    about: 'After sign-in you see an overview of your fleet. The menu lists sections such as Safety, Compliance and Maintenance, but which ones you see depends on your company\'s licenses and your role.', help: ['Dashboard Menus', 'https://kb.samsara.com/hc/en-us/articles/48621492984589-Dashboard-Menus'] },
+  { slot: 'samsara.fleet-map', app: 'Samsara', title: 'Finding a vehicle on the map', show: 'the live map with one vehicle selected and the time of its last update visible',
+    about: 'The fleet map shows each vehicle\'s location. Selecting one shows a short preview, such as location, speed and driver, with a way to open its full details. Always check when the location last updated.', help: ['Monitor Your Fleet on the Fleet Overview Map', 'https://kb.samsara.com/hc/en-us/articles/41266933936269-Monitor-Your-Fleet-on-the-Fleet-Overview-Map'] },
+  { slot: 'samsara.vehicle', app: 'Samsara', title: 'A vehicle\'s page', show: 'one vehicle\'s page with its location, status, driver and any active faults',
+    about: 'A vehicle\'s details bring together its location, driver, diagnostics and other data. What appears depends on the vehicle and the hardware installed.', help: ['Current Asset Diagnostic Data', 'https://kb.samsara.com/hc/en-us/articles/4405442076301-Current-Asset-Diagnostic-Data'] },
+  { slot: 'samsara.dvir-list', app: 'Samsara', title: 'DVIRs with defects', show: 'the list of recent DVIRs, with defects clearly marked',
+    about: 'DVIRs record drivers\' inspections. A defect that isn\'t resolved carries over to the next DVIR for that vehicle, so the next driver sees it.', help: ['View or Complete a DVIR', 'https://kb.samsara.com/hc/en-us/articles/12017949275405-View-or-Complete-a-DVIR'] },
+  { slot: 'samsara.dvir-detail', app: 'Samsara', title: 'A DVIR defect and its review', show: 'one DVIR with a reported defect and where the repair review or sign-off is recorded',
+    about: 'Resolving a defect is recorded separately from the DVIR\'s safe or unsafe status, so check both before a unit goes back out.', help: ['Resolve a Defect in a DVIR', 'https://kb.samsara.com/hc/en-us/articles/4406022633741-Resolve-a-Defect-in-a-DVIR'] },
+  { slot: 'samsara.fault', app: 'Samsara', title: 'An engine fault alert', show: 'an engine fault with its description, active status and the vehicle it came from',
+    about: 'Fault codes come from the vehicle\'s own diagnostics. Samsara points to the manufacturer or dealer as the best source for what a specific code means, and marks its AI severity ratings as experimental.', help: ['Diagnostic Trouble Codes (DTCs)', 'https://kb.samsara.com/hc/en-us/articles/216768138-Diagnostic-Trouble-Codes-DTCs'] },
+  { slot: 'samsara.hos', app: 'Samsara', title: 'A driver\'s remaining hours', show: 'where a coordinator reads a driver\'s remaining Hours of Service (read-only view)',
+    about: 'Admins can see each driver\'s time until break, drive time, shift time and cycle time remaining. Coordinators normally read these; changes to logs go through the people authorized to make them.', help: ['Hours of Service Report', 'https://kb.samsara.com/hc/en-us/articles/360043794691-Hours-of-Service-Report'] },
+  { slot: 'samsara.safety-event', app: 'Samsara', title: 'A safety event (as safety shares it)', show: 'a safety event summary of the kind safety staff share with maintenance, with no driver face or name readable',
+    about: 'Safety staff review detected events and set statuses such as needs review or needs coaching. Maintenance usually sees only what safety chooses to share.', help: ['Reviewing Safety Events in the Safety Inbox', 'https://kb.samsara.com/hc/en-us/articles/360052743772-Reviewing-Safety-Events-in-the-Safety-Inbox'] },
+  { slot: 'samsara.alerts', app: 'Samsara', title: 'Alerts you receive', show: 'the list or notification of alerts that reach the maintenance team',
+    about: 'Alerts send an email, push notification or text when a condition is met, such as a fault code or a DVIR defect. Creating or changing alerts needs admin permissions.', help: ['Create or Edit Alerts', 'https://kb.samsara.com/hc/en-us/articles/217296157-Create-or-Edit-Alerts'] },
+  { slot: 'samsara.users', app: 'Samsara', title: 'Users and roles (administrators)', show: 'the administrator\'s view of users and roles, with names and emails redacted',
+    about: 'Built-in roles range from full admin to read-only, plus narrower roles; tags can limit which vehicles and drivers a user sees. Only admins change roles.', help: ['Administrative Roles', 'https://kb.samsara.com/hc/en-us/articles/4411870638733-Administrative-Roles'] },
+  { slot: 'samsara.reports', app: 'Samsara', title: 'A fleet report', show: 'one report used by managers, such as offline devices or vehicle usage, with no driver names readable',
+    about: 'Reports summarize fleet data for managers. Which reports you can open depends on your role.', help: ['Samsara Reports for Fleet Management', 'https://kb.samsara.com/hc/en-us/articles/24481045744909-Samsara-Reports'] },
+  { slot: 'fleetio.dashboard', app: 'Fleetio', title: 'The Fleetio dashboard after sign-in', show: 'the first screen a coordinator sees after signing in, with the main menu visible',
+    about: 'The dashboard summarizes fleet activity after sign-in. What you can open depends on your role and record sets.', help: ['Dashboard Overview', 'https://help.fleetio.com/en_US/dashboard-overview'] },
+  { slot: 'fleetio.vehicle', app: 'Fleetio', title: 'A vehicle record', show: 'one vehicle record with its meters, open issues, service reminders and history',
+    about: 'A vehicle\'s details page has tabs. Its overview shows key fields such as make, model and meter, with open issues and service reminders alongside.', help: ['Vehicle Overview', 'https://help.fleetio.com/vehiculos/vehicle-overview'] },
+  { slot: 'fleetio.inspection', app: 'Fleetio', title: 'A submitted inspection', show: 'a submitted inspection with one failed item and its photo or comment',
+    about: 'When an inspection item fails, an issue can be created (many forms do it automatically) or the failure acknowledged if no action is needed.', help: ['Inspections: Item Failures', 'https://help.fleetio.com/inspections/inspections-item-failures'] },
+  { slot: 'fleetio.issue', app: 'Fleetio', title: 'An open issue', show: 'an open issue on a vehicle, with its status and where it links to a work order',
+    about: 'Issues track a problem on a vehicle until it is resolved, often through a work order.', help: ['Issues Overview', 'https://help.fleetio.com/en_US/maintenance/issues-overview'] },
+  { slot: 'fleetio.fuel-entry', app: 'Fleetio', title: 'A fuel entry', show: 'a fuel entry with date, vehicle, quantity, price and meter',
+    about: 'A fuel entry records the date, meter and volume. Price per unit is needed for cost figures, and fuel economy needs two consecutive entries.', help: ['Fuel Entry Overview', 'https://help.fleetio.com/en_US/using-fleetio/fuel-entry-overview'] },
+  { slot: 'fleetio.work-order', app: 'Fleetio', title: 'A work order with line items', show: 'a work order with separate line items, parts, labor and notes',
+    about: 'Work orders hold line items: service tasks, labor and parts. A work order has to be completed to resolve the service reminders linked to it.', help: ['Work Order Line Items: Service Tasks, Labor, Parts', 'https://help.fleetio.com/en_US/work-order-line-items-service-tasks-labor-parts'] },
+  { slot: 'fleetio.reminders', app: 'Fleetio', title: 'Service reminders', show: 'the service reminder list with due-soon and overdue items',
+    about: 'Service reminders move from OK to due soon to overdue by time or meter, and reset when the task is recorded on a service entry or a completed work order.', help: ['Service Reminders Overview', 'https://help.fleetio.com/en_US/service-reminders-schedules/service-reminders-overview'] },
+  { slot: 'fleetio.service-entry', app: 'Fleetio', title: 'A service entry from a vendor invoice', show: 'a completed service entry with the vendor invoice attached (prices may be redacted)',
+    about: 'A service entry records completed work, often from a vendor invoice, with a cost summary of labor, parts and tax.', help: ['Service Entry Overview', 'https://help.fleetio.com/en_US/service-entry-overview'] },
+  { slot: 'fleetio.users', app: 'Fleetio', title: 'Users and roles (administrators)', show: 'the administrator\'s view of users and roles, with names and emails redacted',
+    about: 'Roles control what a user can do; record sets control which vehicles and other records they can see. Only administrators change them.', help: ['User Roles & Permissions', 'https://help.fleetio.com/en_US/manage-account-settings-permissions/user-roles-permissions'] },
+  { slot: 'fleetio.reports', app: 'Fleetio', title: 'A cost report', show: 'a maintenance cost report by vehicle, with vendor prices redacted if required',
+    about: 'The operating cost summary splits costs into service, fuel and other, with cost per meter, for a chosen period.', help: ['Operating Cost Summary Report', 'https://help.fleetio.com/en_US/operating-cost-summary-report-5'] }
 ]);
 
 EXAMS.samsara = {
@@ -6912,6 +6937,122 @@ function mountSec(el) {
   el.addEventListener('click', (ev) => { const r = ev.target.closest('[data-sec-ev]'); if (r) open(r.dataset.secEv); });
   el.addEventListener('keydown', (ev) => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('tr[data-sec-ev]')) { ev.preventDefault(); open(ev.target.dataset.secEv); } });
 }
+/* ===========================================================================
+   VISUAL LIBRARY — security hardware and hazmat placards.
+   The academy's own schematic drawings (no photos): simplified, not to
+   scale, and not any manufacturer's product. Placard colors follow the
+   class (red Class 3, green Division 2.2, black/white Class 8, striped
+   Class 9); symbols are simplified or left out, so the drawings teach
+   recognition, not the exact specification (49 CFR 172, Subpart F).
+   =========================================================================== */
+const artPlacard = (cx, cls) => {
+  const d = (r) => `M${cx} ${42 - r} L${cx + r} 42 L${cx} ${42 + r} L${cx - r} 42 Z`;
+  const W = '#ffffff', K = '#111111';
+  const P = {
+    '2.2': { bg: '#00843d', fg: W, word: 'NON-FLAMMABLE', word2: 'GAS', n: '2' },
+    3: { bg: '#d2232a', fg: W, word: 'FLAMMABLE', n: '3', flame: true },
+    8: { bg: W, fg: W, word: 'CORROSIVE', n: '8', split: true },
+    9: { bg: W, fg: K, n: '9', stripes: true }
+  }[cls];
+  const clip = nextId('plc');
+  let s = `<defs><clipPath id="${clip}"><path d="${d(34)}"/></clipPath></defs>`;
+  s += `<path d="${d(34)}" style="fill:${P.bg};stroke:${K};stroke-width:0.8"/>`;
+  if (P.split) s += `<rect x="${cx - 34}" y="46" width="68" height="30" clip-path="url(#${clip})" style="fill:${K}"/>`;
+  if (P.stripes) s += `<g clip-path="url(#${clip})">${Array.from({ length: 7 }, (_, i) => `<rect x="${cx - 20 + i * 6}" y="8" width="3" height="34" style="fill:${K}"/>`).join('')}</g>`;
+  if (P.flame) s += `<path d="M${cx - 6} 30 Q${cx - 9} 22 ${cx - 2} 14 Q${cx - 1} 21 ${cx + 2} 19 Q${cx + 8} 24 ${cx + 6} 30 Z" style="fill:${W}"/>`;
+  s += `<path d="${d(30)}" style="fill:none;stroke:${P.split ? K : P.fg};stroke-width:0.9"/>`;
+  if (P.split) s += `<path d="M${cx - 26} 46 L${cx + 26} 46" style="stroke:${W};stroke-width:0.6"/>`;
+  const txt = (y, t, size, fill) => `<text x="${cx}" y="${y}" text-anchor="middle" style="font:700 ${size}px var(--font-sans);fill:${fill}">${t}</text>`;
+  if (P.word) s += txt(P.split ? 53 : 44, P.word, 4.4, P.fg);
+  if (P.word2) s += txt(49, P.word2, 4.4, P.fg);
+  s += txt(70, P.n, 9, P.split ? W : P.fg);
+  if (P.stripes) s += `<path d="M${cx - 4} 72 H${cx + 4}" style="stroke:${K};stroke-width:0.8"/>`;
+  return s + aLabel(cx, 88, cls === '2.2' ? 'Division 2.2' : `Class ${cls}`);
+};
+
+Object.assign(ART, {
+  boltseal: () => ({ vb: '0 0 200 120', svg:
+    `<circle class="art-steel" cx="34" cy="56" r="11"/><rect class="art-steel" x="44" y="52" width="96" height="8" rx="2"/>` +
+    `<rect class="art-hi" x="120" y="40" width="54" height="32" rx="6" style="stroke:var(--text-2);stroke-width:1"/>` +
+    `<text x="147" y="54" text-anchor="middle" style="font:700 9px var(--font-sans);fill:#1b1b1b">H</text><text x="147" y="65" text-anchor="middle" style="font:600 6px var(--font-mono);fill:#1b1b1b">0 0 0 0 0 0</text>` +
+    aLabel(34, 82, 'bolt head') + aLabel(90, 74, 'steel bolt') + aLabel(147, 86, 'locking barrel:') + aLabel(147, 96, 'unique number + "H" mark') +
+    aLabel(100, 116, 'Pushed together it locks; only cutting removes it.', 'middle', 'art-label--sm') }),
+  kingpinlock: () => ({ vb: '0 0 200 120', svg:
+    `<rect class="art-body" x="10" y="18" width="180" height="12"/>` + aLabel(100, 13, 'underside of a parked trailer (side view)') +
+    `<rect class="art-steel" x="94" y="30" width="12" height="30"/><rect class="art-steel" x="90" y="56" width="20" height="6" rx="1"/>` +
+    `<rect class="art-hi" x="70" y="40" width="60" height="30" rx="4" style="stroke:var(--text-2);stroke-width:1"/>` +
+    `<path class="art-line" d="M137 52 a8 8 0 0 1 16 0 v6"/><rect class="art-dark" x="133" y="56" width="24" height="18" rx="2"/>` +
+    aLabel(100, 84, 'lock clamps around the kingpin') + aLabel(161, 70, 'key', 'start') +
+    aLabel(100, 110, 'With it fitted, a fifth wheel can\'t couple to the trailer.', 'middle', 'art-label--sm') }),
+  gladhandlock: () => ({ vb: '0 0 200 120', svg:
+    `<path class="art-line" d="M8 60 H54"/><circle class="art-steel" cx="74" cy="60" r="20"/><circle class="art-inner" cx="74" cy="60" r="8"/>` +
+    `<rect class="art-steel" x="92" y="54" width="16" height="12" rx="2"/>` + aLabel(46, 30, 'trailer glad hand (face)') +
+    `<path class="art-hi" d="M120 34 H174 a8 8 0 0 1 8 8 V78 a8 8 0 0 1 -8 8 H120 Z" style="stroke:var(--text-2);stroke-width:1"/>` +
+    `<circle class="art-dark" cx="160" cy="60" r="5"/><rect class="art-dark" x="158" y="60" width="4" height="10" rx="1"/>` +
+    `<path class="art-arrow" d="M112 60 H118"/>` + aLabel(151, 97, 'lock cover over') + aLabel(151, 106, 'the coupling face') +
+    aLabel(100, 118, 'No air line can connect, so the trailer brakes stay applied.', 'middle', 'art-label--sm') }),
+  doorlock: () => ({ vb: '0 0 200 130', svg:
+    `<rect class="art-body" x="30" y="8" width="140" height="104"/><path class="art-seam art-seam--strong" d="M100 8 V112"/>` +
+    [46, 82, 118, 154].map((x) => `<rect class="art-steel" x="${x - 2}" y="10" width="4" height="100" rx="2"/>`).join('') +
+    [82, 118].map((x) => `<path class="art-line" d="M${x} 60 v-6 h-16 v12 h16"/>`).join('') +
+    `<rect class="art-hi" x="58" y="56" width="84" height="8" rx="3" style="stroke:var(--text-2);stroke-width:0.8"/><rect class="art-dark" x="94" y="64" width="12" height="11" rx="2"/>` +
+    `<circle class="art-steel" cx="122" cy="76" r="3"/><rect class="art-hi" x="119" y="79" width="6" height="12" rx="2" style="stroke:var(--text-2);stroke-width:0.6"/>` +
+    aLabel(30, 124, 'lock rods', 'start') + aLabel(130, 124, 'bar lock on the handles') + aLabel(129, 100, 'seal', 'start') }),
+  tracker: () => ({ vb: '0 12 240 94', svg: aGround(240) + artVanBox(16, 222, { cut: true, cls: 'art-body--cut' }) +
+    `<rect class="art-steel" x="214" y="22" width="10" height="8" rx="2"/>` +
+    [40, 74, 108, 142].map((x) => `<rect class="art-cargo c2" x="${x}" y="58" width="30" height="30"/>`).join('') +
+    `<rect class="art-hi" x="118" y="70" width="10" height="7" rx="1.5" style="stroke:var(--text-2);stroke-width:0.6"/>` +
+    `<path class="art-arrow" d="M120 64 q3 -4 6 0 M117 60 q6 -8 12 0"/>` +
+    aLabel(219, 18, 'visible unit', 'end') + aLabel(123, 48, 'covert tracker, hidden in the load') }),
+  placards: () => ({ vb: '0 0 240 92', svg: artPlacard(30, '2.2') + artPlacard(90, 3) + artPlacard(150, 8) + artPlacard(210, 9) })
+});
+
+LIB_CATS.push(['security', 'Security & hazmat', 'shield']);
+const LIB_SECURITY = [
+  { id: 'boltseal', name: 'Bolt seal (high-security seal)', cat: 'security', art: 'boltseal', alt: 'Illustration of a bolt seal: a steel bolt and a locking barrel with a number and an H mark',
+    short: 'A numbered, single-use seal on the trailer doors.',
+    what: 'A steel bolt and a locking barrel. Once pushed together it can only be removed by cutting. Each seal has its own number. Seals that meet the ISO 17712 high-security standard are marked with an "H".',
+    does: 'Shows whether the doors were opened since loading. It is tamper evidence, not a lock: a thief can cut it, but not without leaving a sign.',
+    where: 'Applied by the shipper after loading; the number goes on the BOL. Checked at pickup, after stops where the trailer was left, and at delivery. CTPAT expects ISO 17712 high-security seals.',
+    keys: ['Check it with View, Verify, Tug, Twist.', 'Seals are single-use: a number never appears on two trailers.', 'A number that doesn\'t match the BOL is reported, not fixed on the spot.'],
+    lessons: ['security.m2.l2', 'secadvanced.m3.l1'], related: ['doorlock', 'dryvan'], terms: ['High-security seal', 'Seal discrepancy'] },
+  { id: 'doorlock', name: 'Trailer door lock', cat: 'security', art: 'doorlock', alt: 'Illustration of trailer rear doors with lock rods, a bar lock across the handles and a seal',
+    short: 'A lock across the rear door handles or lock rods.',
+    what: 'A hardened bar or padlock that holds the door handles or lock rods closed. Many designs exist.',
+    does: 'Slows a thief down. It doesn\'t prove the doors stayed shut: that is the seal\'s job, so loaded trailers usually have both.',
+    where: 'High-value loads, drop yards and trailers left overnight. Parking with the doors against a wall or another trailer adds protection.',
+    keys: ['A padlock slows thieves; a seal shows tampering.', 'Who holds the keys is recorded and limited.', 'Your company decides which loads need a lock.'],
+    lessons: ['security.m2.l2', 'secadvanced.m2.l1', 'secexpert.m1.l2'], related: ['boltseal', 'kingpinlock'], terms: [] },
+  { id: 'kingpinlock', name: 'Kingpin lock', cat: 'security', art: 'kingpinlock', alt: 'Illustration of a lock clamped around the kingpin under a parked trailer',
+    short: 'Stops a tractor from coupling to a parked trailer.',
+    what: 'A hardened lock that fits around or over a parked trailer\'s kingpin.',
+    does: 'With it fitted, a tractor\'s fifth wheel can\'t lock onto the kingpin, so the trailer can\'t be hooked and pulled away.',
+    where: 'Drop yards, customer lots and any loaded trailer left without a tractor.',
+    keys: ['Remove it before a driver arrives to hook, or the pickup is delayed.', 'Keys are controlled like any other access.', 'A missing or damaged kingpin lock is reported to security.'],
+    lessons: ['secadvanced.m2.l1'], related: ['kingpin', 'gladhandlock'], terms: [] },
+  { id: 'gladhandlock', name: 'Glad-hand lock', cat: 'security', art: 'gladhandlock', alt: 'Illustration of a lock cover fitted over a trailer glad hand',
+    short: 'Blocks the trailer\'s air connection.',
+    what: 'A lockable cover that fits over a trailer\'s glad hand so an air line can\'t be connected.',
+    does: 'Without air, the trailer\'s spring brakes stay applied, so the trailer can\'t easily be moved.',
+    where: 'Parked trailers in yards and at customers, often together with a kingpin lock.',
+    keys: ['Cheap and quick to fit.', 'Like any lock, it delays rather than stops a determined thief.', 'Record and control the keys.'],
+    lessons: ['secadvanced.m2.l1', 'secexpert.m1.l2'], related: ['gladhands', 'kingpinlock'], terms: [] },
+  { id: 'covert-tracker', name: 'Covert tracker', cat: 'security', art: 'tracker', alt: 'Illustration of a trailer cutaway with a small hidden tracker among the cargo and a visible telematics unit at the front',
+    short: 'A hidden GPS device, separate from the visible telematics.',
+    what: 'A small battery-powered GPS device hidden in the trailer or inside the freight. Only a few people know where it is.',
+    does: 'If thieves find and disable the visible tracking unit, the covert tracker may still report a location that police can use for recovery.',
+    where: 'High-value loads and high-risk lanes, as the security plan sets.',
+    keys: ['Where trackers are placed is need-to-know.', 'Police handle recovery: nobody from the company chases.', 'Jammers can block GPS signals; several units going dark together is a warning sign.'],
+    lessons: ['secadvanced.m5.l3', 'secexpert.m1.l2', 'secadvanced.m4.l4'], related: ['boltseal'], terms: ['Covert tracker'] },
+  { id: 'placards', name: 'Hazmat placards', cat: 'security', art: 'placards', alt: 'Simplified drawings of four hazmat placards: green Division 2.2, red Class 3, black and white Class 8, striped Class 9',
+    short: 'Diamond signs that show the hazard class of a load.',
+    what: 'Diamond-shaped signs on all four sides of a vehicle carrying certain hazardous materials. The color, symbol and the class number in the bottom corner show the hazard. These drawings are simplified: some symbols are left out.',
+    does: 'Tell emergency responders, inspectors and other drivers what is on board. A load that needs placards also needs a driver with the hazmat endorsement and correct shipping papers.',
+    where: 'Some materials (49 CFR 172.504 Table 1) need placards in any amount; most others (Table 2) need them from 1,001 lb in non-bulk packages. Exceptions apply.',
+    keys: ['Dispatch checks papers, placards and endorsement; safety confirms.', 'Never swap paperwork or skip placards to make a load work.', 'Exact designs are in 49 CFR 172, Subpart F.'],
+    lessons: ['opsadvanced.m1.l3', 'opsadvanced.m4.l3'], related: ['tanker'], terms: ['Placard'] }
+];
+LIB_SECURITY.forEach((x) => { LIBRARY.push(x); LIB_MAP.set(x.id, x); (x.terms || []).forEach((t) => { if (!LIB_TERM.has(t.toLowerCase())) LIB_TERM.set(t.toLowerCase(), x); }); });
 
 /* ===========================================================================
    4. ENGINE

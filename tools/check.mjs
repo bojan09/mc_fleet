@@ -94,6 +94,14 @@ A.LIBRARY.forEach((x) => {
   (x.related || []).forEach((r) => { if (!A.LIB_MAP.has(r)) err(w, `related item ${r} not found`); });
 });
 
+/* Screen guides: every software screen slot has plain text and an official help link. */
+(A.SHOT_SLOTS || []).forEach((s) => {
+  const w = `screen guide ${s.slot}`;
+  if (!s.about) err(w, 'needs "about" text');
+  const host = { Samsara: 'kb.samsara.com', Fleetio: 'help.fleetio.com' }[s.app];
+  if (!Array.isArray(s.help) || !host || !new RegExp(`^https://${host.replace(/\./g, '\\.')}/`).test(s.help[1] || '')) err(w, `needs a help link on ${host || 'the vendor help site'}`);
+});
+
 /* Software & Platforms */
 const swIds = new Set(A.SOFTWARE.map((s) => s.id));
 A.SOFTWARE.forEach((s) => {

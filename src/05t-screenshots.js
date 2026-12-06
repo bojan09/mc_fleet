@@ -6,8 +6,11 @@
    - Nothing about the image is in this public repo. A trainer uploads it for
      their group (supabase/07-screenshots.sql): a private bucket, visible only
      to that group's trainer and members, through 10-minute signed links.
-   - With no upload yet, the lesson says so plainly ("Awaiting verified
-     screenshot") instead of showing a mock-up.
+   - By default the academy shows no screenshots at all: each slot is a
+     text screen guide (what the screen is for, in plain words, with no
+     invented button or menu names) and a link to the vendor's own help
+     article. A trainer may still add a real, redacted screen for their
+     group if their company allows it; it then replaces the guide.
    - Uploads are re-drawn on a canvas before upload, which drops hidden
      metadata (camera, location), and the trainer must confirm a redaction
      checklist first.
@@ -25,16 +28,18 @@ const SHOT_REDACTION = [
 ];
 const SHOT_MAX_MARKERS = 12;
 
-/* The block in a lesson. Starts as the "awaiting" placeholder; hydrateShots
-   swaps in the real picture when the learner's group has one. */
+/* The block in a lesson: a text screen guide with the vendor's help article.
+   hydrateShots swaps in a picture only if the learner's group has one. */
 function shotBlockHTML(slot) {
   const s = SHOT_BY_SLOT.get(slot) || { slot, title: 'Software screen', show: '' };
-  return `<figure class="shot" data-shot="${esc(slot)}">
-    <div class="shot__frame shot__frame--empty">
-      <span class="shot__empty-ic">${icon('image')}</span>
-      <strong>Awaiting verified screenshot</strong>
-      ${s.show ? `<span class="small">Should show: ${esc(s.show)}</span>` : ''}
-      <span class="small muted shot__note">Screenshots come from your company's own ${esc(s.app || 'software')} account. Only your trainer group can see them.</span>
+  const about = s.about || (s.show ? `This screen shows ${s.show}.` : '');
+  const help = Array.isArray(s.help) && /^https:\/\//.test(s.help[1] || '') ? s.help : null;
+  return `<figure class="shot shot--guide" data-shot="${esc(slot)}">
+    <div class="shot__guide">
+      <div class="shot__guide-head">${icon('monitor', 'icon--sm')}<strong>Screen guide</strong><span class="badge badge--outline">No screenshot</span></div>
+      ${about ? `<p>${esc(about)}</p>` : ''}
+      ${help ? `<p class="shot__help"><a href="${esc(help[1])}" target="_blank" rel="noopener noreferrer">${icon('external', 'icon--sm')} ${esc(s.app || 'Vendor')} help: ${esc(help[0])}</a></p>` : ''}
+      <p class="small muted">Names, menus and options differ by account, role and license, and vendors update their software. Your company's own account and your trainer are the source of truth.</p>
     </div>
     <figcaption class="small"><strong>${esc(s.title)}</strong>${s.app ? ` · ${esc(s.app)}` : ''}</figcaption>
   </figure>`;
@@ -55,8 +60,7 @@ function shotFilledHTML(s, row, url) {
 async function hydrateShots(root) {
   const figs = $$('[data-shot]', root);
   if (!figs.length) return;
-  const note = (text) => figs.forEach((f) => { const n = $('.shot__note', f); if (n) n.textContent = text; });
-  if (!CLOUD.user && !cloudHasSession()) { note('Sign in and join your trainer group to see your company\'s verified screenshot here.'); return; }
+  if (!CLOUD.user && !cloudHasSession()) return;
   try {
     await cloudInit();
     if (!CLOUD.user) return;
@@ -81,7 +85,7 @@ function viewShotManager() {
   const signIn = stateBlock({ ic: 'image', title: 'Sign in to manage screenshots', text: 'Verified screenshots belong to a trainer group. Sign in, then create or open your group.', action: '<button type="button" class="btn btn--primary" data-cloud="in">Sign in</button>' });
   const pending = !!CLOUD.user || cloudHasSession();
   const html = `<div class="page tr">
-    ${pageHead({ eyebrow: `${icon('image', 'icon--sm')} Trainer groups`, title: 'Verified screenshots', text: 'Add real screens from your company\'s own software accounts to the lessons. Only you and your group\'s members can see them. Replace a screenshot whenever the software changes.' })}
+    ${pageHead({ eyebrow: `${icon('image', 'icon--sm')} Trainer groups`, title: 'Verified screenshots', text: 'Optional. Lessons already show a text screen guide and the vendor\'s help article for every screen. Add a real, redacted screen from your company\'s own account only if your company allows it. Only you and your group\'s members can see it.' })}
     <div id="shotRoot">${pending ? '<div class="skeleton" style="height:180px;border-radius:12px"></div>' : signIn}</div>
   </div>`;
   return {
@@ -112,7 +116,7 @@ async function shotManagerLoad(root, gid) {
       ${SHOT_SLOTS.length ? apps.map((app) => `<section class="tr-sec"><div class="section-head"><div><h2>${esc(app)}</h2></div></div>
         <ul class="shot-list">${SHOT_SLOTS.filter((s) => s.app === app).map((s) => { const h = have.get(s.slot); return `<li class="card card--pad shot-item">
           <div class="grow"><strong>${esc(s.title)}</strong><p class="small muted mt-1">Should show: ${esc(s.show)}</p>
-            <p class="small mt-1">${h ? `${icon('check-circle', 'icon--sm')} Added · captured ${esc(new Date(h.captured_on + 'T12:00:00').toLocaleDateString())}` : `${icon('clock', 'icon--sm')} Awaiting verified screenshot`}</p></div>
+            <p class="small mt-1">${h ? `${icon('check-circle', 'icon--sm')} Added · captured ${esc(new Date(h.captured_on + 'T12:00:00').toLocaleDateString())}` : `${icon('monitor', 'icon--sm')} Not added: learners see the text screen guide`}</p></div>
           <div class="row" style="gap:8px"><button type="button" class="btn btn--sm ${h ? '' : 'btn--primary'}" data-shot-up="${esc(s.slot)}">${icon('plus', 'icon--sm')} ${h ? 'Replace' : 'Add'}</button>
             ${h ? `<button type="button" class="btn btn--ghost btn--sm" data-shot-del="${esc(s.slot)}">Remove</button>` : ''}</div></li>`; }).join('')}</ul></section>`).join('')
         : stateBlock({ ic: 'image', title: 'No screenshot slots yet', text: 'Screenshot slots appear here once the software lessons that use them are added.' })}`;
@@ -120,7 +124,7 @@ async function shotManagerLoad(root, gid) {
     $$('[data-shot-up]', root).forEach((b) => b.addEventListener('click', () => shotUploadDialog(g, SHOT_BY_SLOT.get(b.dataset.shotUp), have.get(b.dataset.shotUp), () => shotManagerLoad(root, g.id))));
     $$('[data-shot-del]', root).forEach((b) => b.addEventListener('click', async () => {
       const h = have.get(b.dataset.shotDel);
-      if (!h || !confirm('Remove this screenshot for your group? Learners will see "Awaiting verified screenshot" again.')) return;
+      if (!h || !confirm('Remove this screenshot for your group? Learners will see the text screen guide again.')) return;
       const del = await db.from('screenshots').delete().eq('group_id', g.id).eq('slot', h.slot);
       if (del.error) { toast({ kind: 'error', title: 'Could not remove', text: del.error.message }); return; }
       await db.storage.from('screenshots').remove([h.path]);

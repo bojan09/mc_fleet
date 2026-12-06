@@ -98,6 +98,16 @@ const text = `document.querySelector('#view').textContent`;
   check(!m.edit, 'no edit button without a group');
   check(!m.dollars, 'no invented dollar limits');
 
+  await go('#/library');
+  check(await wait(`!!document.querySelector('[data-libcat="security"]')`), 'visual library has a Security & hazmat category');
+  await b.evaluate(`document.querySelector('[data-libcat="security"]').click()`);
+  check(await wait(`document.querySelectorAll('#libResults .lib-card').length === 6`), 'six security and hazmat drawings');
+  await go('#/library/placards');
+  check(await wait(`!!document.querySelector('.lib-art svg') && /simplified/.test(${text}) && /172\.504/.test(${text})`), 'placard page: drawing, simplified note and rule reference');
+
+  await go('#/lesson/samsara/m1/l2');
+  check(await wait(`!!document.querySelector('[data-shot] .shot__help a[target="_blank"][rel~="noopener"]') && !/Awaiting verified screenshot/.test(${text}) && !document.querySelector('[data-shot] img')`), 'lesson shows a screen guide with a help link and no screenshot');
+
   await go('#/lesson/security/m1/l1');
   check(await wait(`!!document.querySelector('#view a[href="#/escalations"]')`), 'lesson that says escalate links to the matrix');
   check(b.exceptions.length === 0, 'no script errors (signed out)' + (b.exceptions.length ? ': ' + b.exceptions[0] : ''));

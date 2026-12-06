@@ -52,8 +52,7 @@ async function session(withFake) {
   await b.cdp('Page.navigate', { url: lesson });
   check(await wait(`document.querySelectorAll('[data-shot]').length === 2`), 'lesson shows both screenshot slots');
   const t = await b.evaluate(`document.querySelector('[data-shot="test.map"]').textContent`);
-  check(/Awaiting verified screenshot/.test(t) && /every vehicle on one map/.test(t), 'placeholder says awaiting and what it should show');
-  check(/Sign in and join your trainer group/.test(t), 'signed-out hint');
+  check(/Screen guide/.test(t) && /every vehicle on one map/.test(t) && !/Awaiting/.test(t), 'slot is a text screen guide, not an awaiting placeholder');
   check(!(await b.evaluate(`!!document.querySelector('[data-shot] img')`)), 'no picture without an account');
   await b.cdp('Page.navigate', { url: server.base + '?x=1#/trainer/screenshots' });
   check(await wait(`/Sign in to manage screenshots/.test(document.querySelector('#view').textContent)`), 'manager asks to sign in');
@@ -71,7 +70,7 @@ async function session(withFake) {
   check(r.last === '100%', 'marker positions clamped to the picture');
   check(/Verified screenshot/.test(r.cap) && /Fleet <b>map<\/b>/.test(r.cap), 'caption and verified note shown');
   check(/signed=/.test(r.src), 'picture uses a signed link');
-  check(/Awaiting verified screenshot/.test(await b.evaluate(`document.querySelector('[data-shot="test.list"]').textContent`)), 'slot without an upload still says awaiting');
+  check(/Screen guide/.test(await b.evaluate(`document.querySelector('[data-shot="test.list"]').textContent`)), 'slot without an upload stays a screen guide');
 
   // Trainer manager and upload.
   await b.cdp('Page.navigate', { url: server.base + '?x=2#/trainer/screenshots' });

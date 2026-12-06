@@ -3,9 +3,9 @@
    Task-based lessons for office staff who use the company's Samsara account.
    Rules for this content:
    - No invented screens, menu names or click paths. Each task shows a
-     screenshot slot ({ shot }) that stays "Awaiting verified screenshot"
-     until a trainer uploads a real, redacted screen from the company's own
-     account (src/05t-screenshots.js). Slots are registered in 05u.
+     screen guide slot ({ shot }): plain-language text plus a link to the
+     vendor's own help article, no screenshot (src/05t-screenshots.js).
+     Slots, texts and links are registered in 05u.
    - Every lesson separates what an employee may do from what to escalate,
      and says that roles differ: not everyone sees the same options.
    - Product facts come from the Samsara sources already listed on the

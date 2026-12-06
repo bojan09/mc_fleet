@@ -43,7 +43,7 @@ async function render(serveFull, routes) {
       // each pass runs on its own local port (it appears in Report a problem links)
       .replace(/127\.0\.0\.1(%3A|:)\d+/g, 'HOST')
       // ids from nextId() (prefix-<counter>) depend on render order
-      .replace(/\b(acc|arr|exacc|ex|flc|flh|modal|mod|ply|rq|tabs|tl)-\d+/g, '$1-N');
+      .replace(/\b(acc|arr|exacc|ex|flc|flh|modal|mod|plc|ply|rq|tabs|tl)-\d+/g, '$1-N');
   }
   // offline: once the service worker has everything, a lesson opens without the network
   let offline = null;
