@@ -47,8 +47,9 @@ const A11Y = `(() => {
    from styles), as is text inside disabled controls. */
 const CONTRAST = `(() => {
   const parse = (c) => {
-    let m = c.match(/^rgba?\\(([\\d.]+),\\s*([\\d.]+),\\s*([\\d.]+)(?:,\\s*([\\d.]+))?\\)/);
-    if (m) return [+m[1], +m[2], +m[3], m[4] == null ? 1 : +m[4]];
+    // rgb()/rgba() with commas (older Chrome) or spaces and "/ alpha" (newer Chrome); alpha may be a percentage
+    let m = c.match(/^rgba?\\(\\s*([\\d.]+)[,\\s]+([\\d.]+)[,\\s]+([\\d.]+)(?:\\s*[,/]\\s*([\\d.]+)(%?))?\\s*\\)/);
+    if (m) return [+m[1], +m[2], +m[3], m[4] == null ? 1 : (m[5] ? +m[4] / 100 : +m[4])];
     m = c.match(/^color\\(srgb ([\\d.e-]+) ([\\d.e-]+) ([\\d.e-]+)(?: \\/ ([\\d.]+))?\\)/);
     if (m) return [m[1] * 255, m[2] * 255, m[3] * 255, m[4] == null ? 1 : +m[4]];
     return null;
@@ -125,15 +126,18 @@ let failed = false;
 /* Self-test: plant one problem of each kind and make sure the checks see it. */
 await cdp('Page.navigate', { url: base + '#/dashboard' });
 await new Promise((r) => setTimeout(r, 1500));
-const planted = await evaluate(`(() => {
+const planted = await evaluate(`(async () => {
+  // Let entrance animations finish first: the contrast check skips text that is still fading in.
+  await Promise.race([Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))), new Promise((r) => setTimeout(r, 4000))]);
   const box = document.createElement('div'); box.id = 'selftest';
   box.innerHTML = '<p style="color:#bbb;background:#fff">faint text</p><button type="button" style="width:20px;height:20px"></button><input name="x"><img src="x.png"><span id="selftest"></span>';
   document.querySelector('#view').appendChild(box);
-  const r = { a11y: ${A11Y}, contrast: ${CONTRAST} }; box.remove(); return r;
+  const faint = box.querySelector('p'); let op = 1; for (let e = faint; e; e = e.parentElement) op *= +getComputedStyle(e).opacity;
+  const r = { a11y: ${A11Y}, contrast: ${CONTRAST}, seen: { color: getComputedStyle(faint).color, background: getComputedStyle(faint).backgroundColor, opacity: op } }; box.remove(); return r;
 })()`);
 const expect = [[planted.a11y, /control without a name/], [planted.a11y, /form field without a label/], [planted.a11y, /image without alt/], [planted.a11y, /duplicate id "selftest"/], [planted.contrast, /faint text/]];
 const missed = expect.filter(([list, re]) => !list.some((p) => re.test(p)));
-if (missed.length) { console.log('Self-test FAILED: checks did not catch ' + missed.map(([, re]) => re).join(', ')); process.exit(1); }
+if (missed.length) { console.log('Self-test FAILED: checks did not catch ' + missed.map(([, re]) => re).join(', ') + ' (planted text seen as ' + JSON.stringify(planted.seen) + ')'); process.exit(1); }
 console.log('Self-test: accessibility and contrast checks catch planted problems.');
 for (const [w, h] of WIDTHS) {
   await cdp('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 768 });
