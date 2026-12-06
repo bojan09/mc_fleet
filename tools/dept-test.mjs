@@ -1,0 +1,107 @@
+// Department filters on Practice Lab and Reference pages, achievements grouped
+// by department, and the Escalation & Approval Matrix: typical owners marked
+// "not confirmed", a trainer confirming rows for their group (escaped), and a
+// member seeing the confirmed version. Uses tools/fake-supabase.js.
+// Usage: node tools/dept-test.mjs
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { root } from './load.mjs';
+import { startServer, launchBrowser } from './browser.mjs';
+
+const override = (path) => (path === 'sw.js' ? 'self.addEventListener("fetch", () => {});' : null);
+const fail = [];
+const check = (ok, label) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${label}`); if (!ok) fail.push(label); };
+const server = await startServer({ override });
+
+async function session(seed) {
+  const b = await launchBrowser();
+  await b.cdp('Page.enable');
+  if (seed) await b.cdp('Page.addScriptToEvaluateOnNewDocument', { source: `window.__FAKE_DB = ${JSON.stringify(seed)};\n${readFileSync(join(root, 'tools/fake-supabase.js'), 'utf8')}` });
+  const wait = async (expr, ms = 8000) => { for (let i = 0; i < ms / 100; i++) { if (await b.evaluate(expr).catch(() => false)) return true; await new Promise((r) => setTimeout(r, 100)); } return false; };
+  const go = async (hash) => { await b.evaluate(`location.hash = ${JSON.stringify(hash)}`); await new Promise((r) => setTimeout(r, 250)); };
+  return { b, wait, go };
+}
+const text = `document.querySelector('#view').textContent`;
+
+// 1. Signed out: filters, achievements, typical matrix.
+{
+  const { b, wait, go } = await session(null);
+  await b.cdp('Page.navigate', { url: server.base + '#/scenarios' });
+  check(await wait(`document.querySelectorAll('[data-dept-pick]').length >= 3`), 'scenarios show department chips');
+  check(await b.evaluate(`document.querySelector('[data-dept-pick="all"]').getAttribute('aria-pressed') === 'true'`), 'first visit starts on All');
+  await b.evaluate(`document.querySelector('[data-dept-pick="security"]').click()`);
+  check(await wait(`document.querySelector('[data-dept-pick="security"]')?.getAttribute('aria-pressed') === 'true'`), 'security chip selected');
+  check(await b.evaluate(`[...document.querySelectorAll('[data-sid]')].every((x) => x.dataset.sid.startsWith('sec-')) && document.querySelectorAll('[data-sid]').length > 0`), 'only security scenarios listed');
+  check(await b.evaluate(`!/Security<span/.test(document.querySelector('[aria-label="Filter by level"]').innerHTML)`), 'level chips no longer mix in a Security chip');
+
+  await go('#/exercises');
+  check(await wait(`!!document.querySelector('[data-dept-pick="operations"]')`), 'exercises show department chips');
+  await b.evaluate(`document.querySelector('[data-dept-pick="operations"]').click()`);
+  await wait(`document.querySelector('[data-dept-pick="operations"]')?.getAttribute('aria-pressed') === 'true'`);
+  const ex = await b.evaluate(`({ items: document.querySelectorAll('[data-exkey]').length, ops: [...document.querySelectorAll('[data-exkey]')].every((x) => /^(operations|opsadvanced|opsexpert)\\./.test(x.dataset.exkey)), chips: [...document.querySelectorAll('[data-f]')].map((x) => x.textContent) })`);
+  check(ex.items > 20 && ex.ops, 'operations filter lists only operations exercises');
+  check(ex.chips.some((c) => /^Beginner/.test(c)) && !ex.chips.some((c) => /Maintenance/.test(c)), 'level chips scoped to the department');
+
+  await go('#/reference');
+  check(await wait(`!!document.querySelector('[data-dept-pick="operations"]')`), 'quick reference has department chips');
+  await b.evaluate(`document.querySelector('[data-dept-pick="operations"]').click()`);
+  check(await wait(`/Hours, routes & fuel/.test(${text}) && !/Triage & urgency/.test(${text})`), 'operations reference sheets only');
+
+  await go('#/glossary');
+  check(await wait(`/^Glossary/.test(document.querySelector('#view h1').textContent)`), 'glossary no longer titled maintenance-only');
+
+  await go('#/achievements');
+  check(await wait(`/Security Academy/.test(${text}) && /Operations Academy/.test(${text}) && /Learning habits/.test(${text})`), 'achievements grouped by department');
+  check(await b.evaluate(`/Maintenance Operations Certified/.test(${text}) && !/Fleet Operations Certified/.test(${text})`), 'maintenance badge titles no longer clash with Operations');
+
+  await go('#/escalations');
+  check(await wait(`/Escalation & Approval Matrix/.test(${text})`), 'matrix page opens');
+  const m = await b.evaluate(`({ typical: (${text}.match(/Typical — not confirmed by your company/g) || []).length, setBy: /Set by your company/.test(${text}), banner: /Not confirmed by your company yet/.test(${text}), edit: !!document.querySelector('[data-esc-edit]'), dollars: /\\$\\d/.test(document.querySelector('#escRoot').textContent) })`);
+  check(m.typical > 20 && m.setBy && m.banner, 'every row marked typical, limits left to the company');
+  check(!m.edit, 'no edit button without a group');
+  check(!m.dollars, 'no invented dollar limits');
+
+  await go('#/lesson/security/m1/l1');
+  check(await wait(`!!document.querySelector('#view a[href="#/escalations"]')`), 'lesson that says escalate links to the matrix');
+  check(b.exceptions.length === 0, 'no script errors (signed out)' + (b.exceptions.length ? ': ' + b.exceptions[0] : ''));
+  await b.close();
+}
+
+// 2. Trainer confirms rows for their group.
+const trainer = {
+  user: { id: 'me', email: 'me@example.test', user_metadata: { full_name: 'Test Trainer' } },
+  tables: { groups: [{ id: 'g1', owner: 'me', name: 'Night shift', join_code: 'NIGHT234', created_at: '2026-01-01', escalations: {} }], group_members: [], progress: [], assignments: [], attempts: [], screenshots: [] }
+};
+{
+  const { b, wait } = await session(trainer);
+  await b.cdp('Page.navigate', { url: server.base + '#/escalations' });
+  check(await wait(`!!document.querySelector('[data-esc-edit]')`), 'trainer sees the confirm button');
+  await b.evaluate(`document.querySelector('[data-esc-edit]').click()`);
+  check(await wait(`!!document.querySelector('[data-esc="s-bank"][data-k="owner"]')`), 'confirm dialog lists rows');
+  check(await b.evaluate(`!document.querySelector('[data-esc="s-bank"][data-k="limit"]') && !!document.querySelector('[data-esc="m-estimate"][data-k="limit"]')`), 'limit field only where a limit applies');
+  await b.evaluate(`(() => { const set = (id, k, v) => { document.querySelector('[data-esc="' + id + '"][data-k="' + k + '"]').value = v; }; set('s-bank', 'owner', 'Controller <img src=x onerror=alert(1)>'); set('m-estimate', 'owner', 'Shop manager'); set('m-estimate', 'limit', 'Up to $2,500'); set('m-estimate', 'note', 'Above that, the fleet director.'); document.querySelector('#escSave').click(); })()`);
+  check(await wait(`!document.querySelector('#escSave') && Object.keys(window.__FAKE_DB.tables.groups[0].escalations).length === 2`), 'saved to the group row');
+  const saved = await b.evaluate(`window.__FAKE_DB.tables.groups[0].escalations`);
+  check(saved['m-estimate'].limit === 'Up to $2,500' && saved['m-estimate'].at > 0, 'limit and timestamp stored');
+  check(await wait(`/2 of \\d+ confirmed for Night shift/.test(${text})`), 'banner counts confirmed rows');
+  check(await b.evaluate(`!document.querySelector('#escRoot img') && /Controller <img/.test(${text}) && /Up to \\$2,500/.test(${text})`), 'confirmed values shown and escaped');
+  check(b.exceptions.length === 0, 'no script errors (trainer)' + (b.exceptions.length ? ': ' + b.exceptions[0] : ''));
+  await b.close();
+}
+
+// 3. A member sees the confirmed version, read-only.
+{
+  const member = JSON.parse(JSON.stringify(trainer));
+  member.tables.groups[0].owner = 'someone-else';
+  member.tables.groups[0].escalations = { 's-bank': { owner: 'Controller', limit: '', note: 'Callback to the number in the vendor file.', at: 1 }, bogus: { owner: 'x' } };
+  member.tables.group_members = [{ group_id: 'g1', user_id: 'me' }];
+  const { b, wait } = await session(member);
+  await b.cdp('Page.navigate', { url: server.base + '#/escalations' });
+  check(await wait(`/1 of \\d+ confirmed/.test(${text})`), 'member sees the group confirmation (unknown rows dropped)');
+  check(await b.evaluate(`!document.querySelector('[data-esc-edit]') && /Callback to the number in the vendor file/.test(${text})`), 'member cannot edit; note shown');
+  check(b.exceptions.length === 0, 'no script errors (member)' + (b.exceptions.length ? ': ' + b.exceptions[0] : ''));
+  await b.close();
+}
+server.close();
+if (fail.length) { console.log(`\n${fail.length} failed.`); process.exit(1); }
+console.log('\nDepartments and escalations passed.');

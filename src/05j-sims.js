@@ -159,11 +159,15 @@ const SIM_LIST = [
   ['sim:reefer', 'Read the reefer display', 'Transport refrigeration', 'thermo-king']
 ];
 
+/* SIM_LIST rows: [id, title, kind, learn, dept?]; no dept means Maintenance. */
 function viewSimulations() {
+  const dp = deptPick('sims', SIM_LIST, (r) => r[4] || 'maintenance');
+  const rows = dp.list;
   const html = `<div class="page page--narrow">
-    ${pageHead({ eyebrow: `${icon('flask', 'icon--sm')} Practice Lab`, title: 'Simulations', text: 'Practice the tasks a Maintenance Coordinator does every day: build a work order, triage alerts, read a dispatch board and a reefer display, close out driver inspection reports, order parts and start a warranty claim. These are simplified training screens with fictional units and numbers, not the vendors\' real interfaces.' })}
-    <div class="sim-index">${SIM_LIST.map(([id, t, k], i) => `<a class="sim-index__item" href="#sim-${i}"><span class="num">${i + 1}</span><span><strong>${esc(t)}</strong><small>${esc(k)}</small></span>${state.exercises[id] ? icon('check-circle', 'icon--sm') : ''}</a>`).join('')}</div>
-    ${SIM_LIST.map(([id, t, k, learn], i) => {
+    ${pageHead({ eyebrow: `${icon('flask', 'icon--sm')} Practice Lab`, title: 'Simulations', text: 'Practice everyday tasks from each department on simplified screens: work orders, alerts, dispatch boards, reefer displays, driver inspection reports, parts and warranty, and more. These are simplified training screens with fictional units and numbers, not the vendors\' real interfaces.' })}
+    ${dp.chips}
+    <div class="sim-index">${rows.map(([id, t, k], i) => `<a class="sim-index__item" href="#sim-${i}"><span class="num">${i + 1}</span><span><strong>${esc(t)}</strong><small>${esc(k)}</small></span>${state.exercises[id] ? icon('check-circle', 'icon--sm') : ''}</a>`).join('')}</div>
+    ${rows.map(([id, t, k, learn], i) => {
       // learn: a Software & Platforms page id, or { href, name } of a lesson
       const l = typeof learn === 'string' ? { href: swHref(SOFTWARE_MAP.get(learn)), name: SOFTWARE_MAP.get(learn).name } : learn;
       return `<section class="sim-sec" id="sim-${i}"><div class="widget" data-widget="${id}"></div><p class="small muted">Learn the concepts first: <a href="${l.href}">${esc(l.name)}</a>.</p></section>`;
@@ -172,6 +176,6 @@ function viewSimulations() {
   return {
     html, title: 'Simulations', nav: 'simulations', bottom: 'practice', crumbs: [['Practice Lab', '#/practice'], ['Simulations']],
     // Standalone, each simulation is a top-level section: promote its title to h2.
-    after: (v) => $$('.sim__head h3', v).forEach((h) => { const h2 = document.createElement('h2'); h2.innerHTML = h.innerHTML; h.replaceWith(h2); })
+    after: (v) => { dp.bind(v); $$('.sim__head h3', v).forEach((h) => { const h2 = document.createElement('h2'); h2.innerHTML = h.innerHTML; h.replaceWith(h2); }); }
   };
 }

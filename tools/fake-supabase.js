@@ -36,6 +36,7 @@
       insert(row) { q.op = 'insert'; q.payload = row; return api; },
       upsert(row, opts) { q.op = 'upsert'; q.payload = row; q.conflict = opts && opts.onConflict ? opts.onConflict.split(',') : ['user_id']; return api; },
       delete() { q.op = 'delete'; return api; },
+      update(row) { q.op = 'update'; q.payload = row; return api; },
       then(res, rej) { return Promise.resolve().then(run).then(res, rej); }
     };
     function run() {
@@ -54,6 +55,7 @@
       }
       let hit = rows.filter((r) => q.filters.every((f) => f(r)));
       if (q.op === 'delete') { db[table] = rows.filter((r) => !hit.includes(r)); return { data: null, error: null }; }
+      if (q.op === 'update') { hit.forEach((r) => Object.assign(r, JSON.parse(JSON.stringify(q.payload)))); return { data: null, error: null }; }
       if (q.order) hit = hit.slice().sort((a, b) => String(a[q.order]).localeCompare(String(b[q.order])));
       if (q.range) hit = hit.slice(q.range[0], q.range[1] + 1);
       const data = hit.map((r) => shape(table, r, q.cols));

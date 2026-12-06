@@ -155,20 +155,20 @@ const ACHIEVEMENTS = [
   { id: 'first-lesson', title: 'First Shift', desc: 'Complete your first lesson.', icon: 'play', test: () => completedCount() >= 1 },
   { id: 'module', title: 'Module Complete', desc: 'Finish every lesson in a module.', icon: 'layers', test: () => TRACKS.some((t) => t.modules.some((m) => moduleStats(t, m).complete)) },
   { id: 'ten', title: 'Steady Progress', desc: 'Complete 10 lessons.', icon: 'trend', test: () => completedCount() >= 10 },
-  { id: 'safety', title: 'Safety First', desc: 'Complete the Safety & Roadside module.', icon: 'shield', test: () => moduleStats(BEGINNER, BEGINNER.modules[4]).complete },
+  { id: 'safety', dept: 'maintenance', title: 'Safety First', desc: 'Complete the Safety & Roadside module.', icon: 'shield', test: () => moduleStats(BEGINNER, BEGINNER.modules[4]).complete },
   { id: 'quiz-ace', title: 'Quiz Ace', desc: 'Score 100% on a module quiz.', icon: 'target', test: () => Object.values(state.quizzes).some((q) => q.best === 1) },
   { id: 'scenario', title: 'Cool Under Pressure', desc: 'Choose the best response in 5 scenarios.', icon: 'message', test: () => Object.values(state.scen).filter((g) => g === 'best').length >= 5 },
   { id: 'trees', title: 'Decision Maker', desc: 'Reach a strong outcome in 3 decision trees.', icon: 'branch', test: () => Object.values(state.trees).filter((g) => g === 'good').length >= 3 },
   { id: 'flash', title: 'Vocabulary Builder', desc: 'Mark 20 flashcards as known.', icon: 'cards', test: () => Object.keys(state.flash.known).length >= 20 },
   { id: 'glossary', title: 'Reference Reader', desc: 'Open 10 glossary terms.', icon: 'book', test: () => Object.keys(state.glossaryViewed).length >= 10 },
   { id: 'calc', title: 'By the Numbers', desc: 'Use 3 different calculators.', icon: 'calc', test: () => Object.keys(state.calcUsed).length >= 3 },
-  { id: 'cert-beginner', title: 'Fundamentals Certified', desc: 'Pass the Beginner final exam.', icon: 'grad', test: () => finalPassed(BEGINNER) },
-  { id: 'cert-advanced', title: 'Fleet Operations Certified', desc: 'Pass the Advanced final project.', icon: 'wrench', test: () => finalPassed(ADVANCED) },
-  { id: 'cert-expert', title: 'Fleet Management Certified', desc: 'Pass the Expert final simulation.', icon: 'award', test: () => finalPassed(EXPERT) },
-  { id: 'cert-operations', title: 'Operations Fundamentals Certified', desc: 'Pass the Operations Beginner final exam.', icon: 'route', test: () => finalPassed(OPERATIONS) },
-  ...TRACKS.filter((t) => t.dept !== 'maintenance' && t.id !== 'operations').map((t) => ({ id: `cert-${t.id}`, title: t.certTitle || `${t.level} Certified`, desc: `Pass the ${t.level} final assessment.`, icon: t.icon, test: () => finalPassed(t) })),
-  { id: 'master', title: 'Master Coordinator', desc: 'Earn the Beginner, Advanced and Expert maintenance certificates.', icon: 'star', test: () => [BEGINNER, ADVANCED, EXPERT].every(finalPassed) },
-  ...DEPARTMENTS.filter((d) => d.id !== 'maintenance' && d.tracks.length === 3).map((d) => ({ id: `master-${d.id}`, title: d.certTitle, desc: `Earn all three ${d.short} certificates.`, icon: 'star', test: () => d.tracks.every(finalPassed) }))
+  { id: 'cert-beginner', dept: 'maintenance', title: 'Maintenance Fundamentals Certified', desc: 'Pass the Maintenance Beginner final exam.', icon: 'grad', test: () => finalPassed(BEGINNER) },
+  { id: 'cert-advanced', dept: 'maintenance', title: 'Maintenance Operations Certified', desc: 'Pass the Maintenance Advanced final project.', icon: 'wrench', test: () => finalPassed(ADVANCED) },
+  { id: 'cert-expert', dept: 'maintenance', title: 'Maintenance Management Certified', desc: 'Pass the Maintenance Expert final simulation.', icon: 'award', test: () => finalPassed(EXPERT) },
+  { id: 'cert-operations', dept: 'operations', title: 'Operations Fundamentals Certified', desc: 'Pass the Operations Beginner final exam.', icon: 'route', test: () => finalPassed(OPERATIONS) },
+  ...TRACKS.filter((t) => t.dept !== 'maintenance' && t.id !== 'operations').map((t) => ({ id: `cert-${t.id}`, dept: t.dept, title: t.certTitle || `${t.level} Certified`, desc: `Pass the ${deptOf(t).short} ${t.level} final assessment.`, icon: t.icon, test: () => finalPassed(t) })),
+  { id: 'master', dept: 'maintenance', title: 'Master Coordinator', desc: 'Earn the Beginner, Advanced and Expert maintenance certificates.', icon: 'star', test: () => [BEGINNER, ADVANCED, EXPERT].every(finalPassed) },
+  ...DEPARTMENTS.filter((d) => d.id !== 'maintenance' && d.tracks.length === 3).map((d) => ({ id: `master-${d.id}`, dept: d.id, title: d.certTitle, desc: `Earn all three ${d.short} certificates.`, icon: 'star', test: () => d.tracks.every(finalPassed) }))
 ];
 function checkAchievements() {
   let changed = false;
@@ -581,6 +581,7 @@ const ROUTES = [
   [/^\/simulations$/, viewSimulations],
   [/^\/trainer$/, viewTrainer],
   [/^\/trainer\/screenshots$/, viewShotManager],
+  [/^\/escalations$/, viewEscalations],
   [/^\/trainer\/items\/([\w-]+)$/, viewItemAnalysis],
   [/^\/(pre|post)test\/(\w+)$/, viewPrePost],
   [/^\/verify(?:\/([\w-]+))?$/, viewVerify],
@@ -1000,6 +1001,7 @@ function viewLesson(tid, mid, lid) {
         <div class="prose">${pr.blocks ? renderBlocks(pr.blocks) : ''}</div>${exBlock}</section>
 
       ${notesHTML}
+      ${escLessonLink(l, t)}
       <section class="lesson-section" id="sec-check"><h2><span class="sec-ico">${icon('target')}</span>Knowledge check</h2>${lessonCheckHTML(x)}</section>
 
       <section class="lesson-section" id="sec-takeaways"><div class="takeaways"><h2>Key takeaways</h2><ul>${l.takeaways.map((k, i) => `<li><span class="num-badge">${i + 1}</span><span>${inline(k)}</span></li>`).join('')}</ul></div></section>
@@ -1325,12 +1327,12 @@ function showCertificate(t) {
 function viewPractice() {
   const tools = [
     ['review', 'rotate', 'Review my mistakes', 'Retry questions you answered wrong, spaced out over 1, 3 and 7 days until they stick.', `${missedCount()} due now`],
-    ['simulations', 'activity', 'Simulations', 'Build a work order, triage alerts, close out DVIRs, order a part with a core charge and start a warranty claim on simplified training screens.', `${SIM_LIST.filter(([id]) => state.exercises[id]).length}/${SIM_LIST.length} completed`],
+    ['simulations', 'activity', 'Simulations', 'Do real tasks on simplified training screens: work orders, alerts, DVIRs, parts, warranty and dispatch, with more added for each department.', `${SIM_LIST.filter(([id]) => state.exercises[id]).length}/${SIM_LIST.length} completed`],
     ['scenarios', 'message', 'Scenario Simulator', 'Respond to realistic messages from drivers, dispatch, shops and management — and see the reasoning.', `${Object.keys(state.scen).length}/${SCENARIOS.length} attempted`],
-    ['trees', 'branch', 'Decision Trees', 'Work step by step through maintenance situations where each choice changes the outcome.', `${Object.keys(state.trees).length}/${Object.keys(TREES).length} explored`],
-    ['exercises', 'clipboard', 'Practical Exercises', 'Extract case data, classify urgency, order workflows and review estimates.', `${Object.keys(state.exercises).length} completed`],
-    ['flashcards', 'cards', 'Flashcards', 'Components, terminology, abbreviations, processes and diagnostics.', `${Object.keys(state.flash.known).length}/${FLASHCARDS.length} known`],
-    ['calculators', 'calc', 'Calculators', 'Cost per mile, downtime cost, repair comparison, PM compliance, availability, MTBF/MTTR.', `${Object.keys(state.calcUsed).length}/6 used`],
+    ['trees', 'branch', 'Decision Trees', 'Work step by step through situations where each choice changes the outcome.', `${Object.keys(state.trees).length}/${Object.keys(TREES).length} explored`],
+    ['exercises', 'clipboard', 'Practical Exercises', 'The hands-on exercise from every lesson, in every department, in one place.', `${Object.keys(state.exercises).length} completed`],
+    ['flashcards', 'cards', 'Flashcards', 'Terms, abbreviations and processes for each department.', `${Object.keys(state.flash.known).length}/${FLASHCARDS.length} known`],
+    ['calculators', 'calc', 'Calculators', 'Quick calculations for costs, downtime, compliance and more.', `${Object.keys(state.calcUsed).length}/${Object.keys(CALCS).length} used`],
     ['fleet', 'truck', 'Fleet Board', 'An interactive fleet status dashboard with PM status, open repairs, downtime and repeat failures.', `${FLEET.length} units`]
   ];
   const html = `<div class="page">${pageHead({ eyebrow: `${icon('flask', 'icon--sm')} Practice Lab`, title: 'Practice like it\'s a real shift', text: 'Hands-on tools to build judgment and speed. Everything here also appears inside the relevant lessons.' })}
@@ -1339,6 +1341,7 @@ function viewPractice() {
 }
 
 /* ---------- Scenario simulator ---------- */
+const scenDept = (s) => s.dept || (s.cat === 'Security' ? 'security' : 'maintenance');
 const GRADE_ORDER = { poor: 0, ok: 1, best: 2 };
 function scenarioHTML(s) {
   return `<div class="scenario" data-scen="${s.id}">
@@ -1368,12 +1371,14 @@ function mountScenario(el, s, onAnswer) {
   }));
 }
 function viewScenarios(sid) {
-  const filter = sessionStorageGet('scenFilter') || 'All';
-  const inFilter = (s, f) => f === 'All' || (f === 'Security' ? s.cat === 'Security' : s.level === f);
-  const list = SCENARIOS.filter((s) => inFilter(s, filter));
-  const cur = SCENARIOS.find((s) => s.id === sid) || list[0] || SCENARIOS[0];
+  const dp = deptPick('scen', SCENARIOS, scenDept);
+  let filter = sessionStorageGet('scenFilter') || 'All';
+  if (!['All', 'Beginner', 'Advanced', 'Expert'].includes(filter)) filter = 'All';
+  const inFilter = (s, f) => f === 'All' || s.level === f;
+  const list = dp.list.filter((s) => inFilter(s, filter));
+  const cur = SCENARIOS.find((s) => s.id === sid) || list[0] || dp.list[0] || SCENARIOS[0];
   const html = `<div class="page">${pageHead({ eyebrow: `${icon('message', 'icon--sm')} Practice Lab`, title: 'Scenario Simulator', text: 'Real messages, real pressure. Choose your response and read the reasoning. There\'s often more than one reasonable answer — but one is best.' })}
-    <div class="row row--wrap mb-6" role="group" aria-label="Filter by level">${['All', 'Beginner', 'Advanced', 'Expert', 'Security'].map((f) => `<button type="button" class="chip" data-filter="${f}" aria-pressed="${f === filter}">${f}<span class="count">${SCENARIOS.filter((s) => inFilter(s, f)).length}</span></button>`).join('')}</div>
+    ${dp.chips}<div class="row row--wrap mb-6" role="group" aria-label="Filter by level">${['All', 'Beginner', 'Advanced', 'Expert'].filter((f) => f === 'All' || dp.list.some((s) => s.level === f)).map((f) => `<button type="button" class="chip" data-filter="${f}" aria-pressed="${f === filter}">${f === 'All' ? 'All levels' : f}<span class="count">${dp.list.filter((s) => inFilter(s, f)).length}</span></button>`).join('')}</div>
     <div class="scen-layout">
       <nav class="scen-list" aria-label="Scenarios">${list.map((s) => `<button type="button" data-sid="${s.id}" aria-current="${s.id === cur.id}"><span class="scen-list__state ${state.scen[s.id] || ''}">${state.scen[s.id] ? icon(state.scen[s.id] === 'poor' ? 'x' : 'check') : ''}</span><span><span class="scen-list__title">${esc(s.title)}</span><span class="scen-list__meta"><span class="badge badge--outline">${esc(s.cat)}</span></span></span></button>`).join('')}</nav>
       <div id="scenStage">${scenarioHTML(cur)}</div>
@@ -1391,6 +1396,7 @@ function viewScenarios(sid) {
         if (window.innerWidth < 1024) stage.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
       }));
       $$('[data-filter]', v).forEach((b) => b.addEventListener('click', () => { sessionStorageSet('scenFilter', b.dataset.filter); router(); }));
+      dp.bind(v);
     }
   };
 }
@@ -1399,6 +1405,25 @@ function refreshScenList(v) {
 }
 function sessionStorageGet(k) { try { return sessionStorage.getItem('mca.' + k); } catch (e) { return null; } }
 function sessionStorageSet(k, v) { try { sessionStorage.setItem('mca.' + k, v); } catch (e) {} }
+
+/* ---------- Department filter (Practice Lab and Reference pages) ----------
+   Items without a dept belong to Maintenance. The choice is kept per page for
+   the session; the first visit opens on the department the learner last
+   worked in, if this page has items for it, otherwise on All. */
+const itemDept = (x) => (x && x.dept) || 'maintenance';
+function deptPick(page, items, deptOf = itemDept) {
+  const have = DEPARTMENTS.filter((d) => items.some((x) => deptOf(x) === d.id));
+  let cur = sessionStorageGet('dept.' + page);
+  if (cur !== 'all' && !have.some((d) => d.id === cur)) {
+    let f = null; try { f = localStorage.getItem('mca-dept'); } catch (e) { /* storage blocked */ }
+    cur = have.length > 1 && have.some((d) => d.id === f) ? f : 'all';
+  }
+  const list = cur === 'all' ? items : items.filter((x) => deptOf(x) === cur);
+  const opts = [['all', 'All departments', items.length], ...have.map((d) => [d.id, d.short, items.filter((x) => deptOf(x) === d.id).length])];
+  const chips = have.length < 2 ? '' : `<div class="row row--wrap mb-4" role="group" aria-label="Filter by department">${opts.map(([id, l, n]) => `<button type="button" class="chip" data-dept-pick="${id}" aria-pressed="${id === cur}">${esc(l)}<span class="count">${n}</span></button>`).join('')}</div>`;
+  const bind = (v) => $$('[data-dept-pick]', v).forEach((b) => b.addEventListener('click', () => { sessionStorageSet('dept.' + page, b.dataset.deptPick); router(); }));
+  return { cur, list, chips, bind, dept: DEPT_BY_ID[cur] || null };
+}
 
 /* ---------- Decision trees ---------- */
 function treeHTML(tree) {
@@ -1430,26 +1455,32 @@ function mountTree(el, tree) {
   show(tree.start);
 }
 function viewTrees(tid) {
-  const list = Object.values(TREES);
+  const dp = deptPick('trees', Object.values(TREES));
+  const list = dp.list;
   const cur = TREES[tid] || list[0];
   const html = `<div class="page">${pageHead({ eyebrow: `${icon('branch', 'icon--sm')} Practice Lab`, title: 'Decision Trees', text: 'Work through a situation one decision at a time. Each path leads to a different outcome — explore them all.' })}
-    <div class="tablist mb-6" role="tablist" aria-label="Decision trees">${list.map((tr) => `<a class="tab" role="tab" href="#/trees/${tr.id}" aria-selected="${tr.id === cur.id}">${esc(tr.title)} ${state.trees[tr.id] === 'good' ? icon('check', 'icon--sm') : ''}</a>`).join('')}</div>
+    ${dp.chips}    <div class="tablist mb-6" role="tablist" aria-label="Decision trees">${list.map((tr) => `<a class="tab" role="tab" href="#/trees/${tr.id}" aria-selected="${tr.id === cur.id}">${esc(tr.title)} ${state.trees[tr.id] === 'good' ? icon('check', 'icon--sm') : ''}</a>`).join('')}</div>
     <p class="mb-4"><span class="badge badge--info">${esc(cur.level)}</span> <span class="muted small">${esc(cur.intro)}</span></p>
     ${treeHTML(cur)}</div>`;
-  return { html, title: 'Decision Trees', nav: 'trees', bottom: 'practice', crumbs: [['Practice Lab', '#/practice'], ['Decision Trees']], after: (v) => mountTree($('[data-tree]', v), cur) };
+  return { html, title: 'Decision Trees', nav: 'trees', bottom: 'practice', crumbs: [['Practice Lab', '#/practice'], ['Decision Trees']], after: (v) => { dp.bind(v); mountTree($('[data-tree]', v), cur); } };
 }
 
 /* ---------- Practical exercises (collected from lessons) ---------- */
 function viewExercises() {
-  const filter = sessionStorageGet('exFilter') || 'all';
-  const items = LESSONS.filter((x) => x.l.practical && x.l.practical.exercise && (filter === 'all' || x.t.id === filter));
-  const html = `<div class="page page--narrow">${pageHead({ eyebrow: `${icon('clipboard', 'icon--sm')} Practice Lab`, title: 'Practical Exercises', text: 'Realistic maintenance information — you perform the coordinator task. These are the same exercises embedded in each lesson, collected in one place.' })}
-    <div class="row row--wrap mb-6" role="group" aria-label="Filter by track">${[['all', 'All tracks'], ...TRACKS.map((t) => [t.id, t.level])].map(([id, l]) => `<button type="button" class="chip" data-f="${id}" aria-pressed="${id === filter}">${l}</button>`).join('')}</div>
+  const all = LESSONS.filter((x) => x.l.practical && x.l.practical.exercise);
+  const dp = deptPick('ex', all, (x) => x.t.dept || 'maintenance');
+  const tracks = TRACKS.filter((t) => dp.list.some((x) => x.t === t));
+  let filter = sessionStorageGet('exFilter') || 'all';
+  if (!tracks.some((t) => t.id === filter)) filter = 'all';
+  const items = dp.list.filter((x) => filter === 'all' || x.t.id === filter);
+  const html = `<div class="page page--narrow">${pageHead({ eyebrow: `${icon('clipboard', 'icon--sm')} Practice Lab`, title: 'Practical Exercises', text: 'Realistic work information from every department — you do the task. These are the same exercises embedded in each lesson, collected in one place.' })}
+    ${dp.chips}    <div class="row row--wrap mb-6" role="group" aria-label="Filter by track">${[['all', dp.cur === 'all' ? 'All tracks' : 'All levels'], ...tracks.map((t) => { const lv = t.level.replace(deptOf(t).short + ' ', ''); return [t.id, dp.cur === 'all' ? `${deptOf(t).short} ${lv}` : lv]; })].map(([id, l]) => `<button type="button" class="chip" data-f="${id}" aria-pressed="${id === filter}">${l}</button>`).join('')}</div>
     <div class="accordion">${items.map((x) => { const pid = nextId('exacc'); const sc = state.exercises['ex:' + x.key]; return `<div class="acc-item" data-exkey="${x.key}"><h2 class="acc-heading"><button type="button" class="acc-trigger" aria-expanded="false" aria-controls="${pid}"><span class="badge badge--track" style="--c:${x.t.color}">${x.t.level.slice(0, 3)}</span><span class="grow">${esc(x.l.practical.title || EX_META[x.l.practical.exercise.type][1])}<br><span class="small muted" style="font-weight:400">M${x.m.id.slice(1)} · ${esc(x.l.title)}</span></span>${sc != null ? scorePill(sc) : ''}${icon('chev-d')}</button></h2><div class="acc-panel" id="${pid}" role="region"><div><div class="acc-panel__inner" data-exslot></div></div></div></div>`; }).join('')}</div></div>`;
   return {
     html, title: 'Practical Exercises', nav: 'exercises', bottom: 'practice', crumbs: [['Practice Lab', '#/practice'], ['Exercises']],
     after: (v) => {
       $$('[data-f]', v).forEach((b) => b.addEventListener('click', () => { sessionStorageSet('exFilter', b.dataset.f); router(); }));
+      dp.bind(v);
       $$('[data-exkey]', v).forEach((item) => {
         $('.acc-trigger', item).addEventListener('click', () => {
           const slot = $('[data-exslot]', item);
@@ -1466,13 +1497,15 @@ function viewExercises() {
 
 /* ---------- Flashcards ---------- */
 function viewFlashcards() {
-  const decks = ['All', ...new Set(FLASHCARDS.map((c) => c.deck))];
-  const deck = sessionStorageGet('fcDeck') || 'All';
-  let cards = FLASHCARDS.filter((c) => deck === 'All' || c.deck === deck);
+  const dp = deptPick('fc', FLASHCARDS);
+  const decks = ['All', ...new Set(dp.list.map((c) => c.deck))];
+  let deck = sessionStorageGet('fcDeck') || 'All';
+  if (!decks.includes(deck)) deck = 'All';
+  let cards = dp.list.filter((c) => deck === 'All' || c.deck === deck);
   let i = 0; let flipped = false;
   const cid = (c) => `${c.deck}:${c.front}`;
   const html = `<div class="page">${pageHead({ eyebrow: `${icon('cards', 'icon--sm')} Practice Lab`, title: 'Flashcards', text: 'Flip to reveal. Mark cards you know — they\'ll be tracked. Keyboard: Space/Enter to flip, ← → to navigate.' })}
-    <div class="row row--wrap mb-6 row--between"><div class="row row--wrap" role="group" aria-label="Choose deck">${decks.map((d) => `<button type="button" class="chip" data-deck="${d}" aria-pressed="${d === deck}">${d}<span class="count">${d === 'All' ? FLASHCARDS.length : FLASHCARDS.filter((c) => c.deck === d).length}</span></button>`).join('')}</div>
+    ${dp.chips}    <div class="row row--wrap mb-6 row--between"><div class="row row--wrap" role="group" aria-label="Choose deck">${decks.map((d) => `<button type="button" class="chip" data-deck="${d}" aria-pressed="${d === deck}">${d}<span class="count">${d === 'All' ? dp.list.length : dp.list.filter((c) => c.deck === d).length}</span></button>`).join('')}</div>
     <div class="row"><button type="button" class="btn btn--sm" data-shuffle>${icon('rotate')} Shuffle</button><button type="button" class="btn btn--sm btn--ghost" data-unknown>Review unknown only</button></div></div>
     <div class="fc-stage"><div class="flashcard" tabindex="0" role="button" aria-label="Flashcard — press to flip" id="fc"><div class="flashcard__inner"><div class="flashcard__face flashcard__front" aria-hidden="false"></div><div class="flashcard__face flashcard__back" aria-hidden="true"></div></div></div>
     <div class="fc-controls"><button type="button" class="btn-icon" data-prev aria-label="Previous card">${icon('chev-l')}</button><span class="fc-counter" aria-live="polite"></span><button type="button" class="btn-icon" data-next aria-label="Next card">${icon('chev-r')}</button></div>
@@ -1506,6 +1539,7 @@ function viewFlashcards() {
       $('[data-shuffle]', v).addEventListener('click', () => { cards = shuffle(cards); i = 0; draw(); toast({ title: 'Deck shuffled', timeout: 1800 }); });
       $('[data-unknown]', v).addEventListener('click', () => { cards = cards.filter((c) => !state.flash.known[cid(c)]); i = 0; draw(); });
       $$('[data-deck]', v).forEach((b) => b.addEventListener('click', () => { sessionStorageSet('fcDeck', b.dataset.deck); router(); }));
+      dp.bind(v);
       const onKey = (e) => {
         if (e.target.matches('input, textarea, select') || modalStack.length) return;
         if (e.key === 'ArrowRight') move(1);
@@ -1596,12 +1630,14 @@ function mountCalc(el) {
   run(false);
 }
 function viewCalculators(cid) {
-  const cur = CALCS[cid] ? cid : 'cpm';
+  const dp = deptPick('calc', Object.keys(CALCS), (k) => CALCS[k].dept || 'maintenance');
+  const cur = CALCS[cid] ? cid : dp.list[0] || 'cpm';
   const html = `<div class="page">${pageHead({ eyebrow: `${icon('calc', 'icon--sm')} Practice Lab`, title: 'Calculators', text: 'Numbers drive fleet decisions. Change any input — results update instantly.' })}
-    <div class="calc-layout"><nav class="calc-nav" aria-label="Calculators">${Object.entries(CALCS).map(([k, c]) => `<button type="button" data-cid="${k}" aria-current="${k === cur}">${icon(c.icon)} ${esc(c.title)}</button>`).join('')}</nav><div id="calcStage">${calcHTML(cur)}</div></div></div>`;
+    ${dp.chips}<div class="calc-layout"><nav class="calc-nav" aria-label="Calculators">${dp.list.map((k) => [k, CALCS[k]]).map(([k, c]) => `<button type="button" data-cid="${k}" aria-current="${k === cur}">${icon(c.icon)} ${esc(c.title)}</button>`).join('')}</nav><div id="calcStage">${calcHTML(cur)}</div></div></div>`;
   return {
     html, title: 'Calculators', nav: 'calculators', bottom: 'practice', crumbs: [['Practice Lab', '#/practice'], ['Calculators']],
     after: (v) => {
+      dp.bind(v);
       mountCalc($('[data-calc]', v));
       $$('[data-cid]', v).forEach((b) => b.addEventListener('click', () => {
         $$('[data-cid]', v).forEach((x) => x.setAttribute('aria-current', x === b));
@@ -1972,7 +2008,7 @@ function viewGlossary(termParam) {
   const sorted = GLOSSARY.slice().sort((a, b) => a.term.localeCompare(b.term, 'en', { sensitivity: 'base' }));
   const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
   const has = new Set(sorted.map((g) => g.term[0].toUpperCase()));
-  const html = `<div class="page page--narrow">${pageHead({ eyebrow: `${icon('book', 'icon--sm')} Reference`, title: 'Maintenance Glossary', text: `${GLOSSARY.length} essential terms with definitions, plain-language explanations, real-world examples and related terms.` })}
+  const html = `<div class="page page--narrow">${pageHead({ eyebrow: `${icon('book', 'icon--sm')} Reference`, title: 'Glossary', text: `${GLOSSARY.length} terms from every department with definitions, plain-language explanations, real-world examples and related terms.` })}
     <div class="gl-toolbar">
       <div class="input-group gl-search"><label class="sr-only" for="glQ">Search glossary</label>${icon('search')}<input class="input" id="glQ" type="search" placeholder="Search terms, abbreviations or definitions…" autocomplete="off"></div>
       <div class="row row--wrap gl-cats" role="group" aria-label="Filter by category">${cats.map((c) => `<button type="button" class="chip" data-cat="${c}" aria-pressed="${c === 'All'}">${c}</button>`).join('')}</div>
@@ -2044,9 +2080,10 @@ function viewBookmarks() {
 function viewAchievements() {
   const earned = ACHIEVEMENTS.filter((a) => state.achievements[a.id]).length;
   const html = `<div class="page">${pageHead({ eyebrow: `${icon('award', 'icon--sm')} Progress`, title: 'Certificates & achievements', text: 'Certificates are awarded for passing each track\'s final assessment (75%+). Achievements mark milestones along the way.', right: ring(earned / ACHIEVEMENTS.length, { size: 96, stroke: 8, label: `${earned}/${ACHIEVEMENTS.length}`, fs: 18 }) })}
-    <div class="grid grid--3 stagger">${TRACKS.map((t) => { const f = state.finals[t.id]; const ok = f && f.passed; return `<div class="card cert-card ${ok ? 'is-earned' : ''}"><span class="cert-card__seal">${icon(ok ? 'award' : 'lock', 'icon--lg')}</span><div class="grow"><span class="eyebrow">${t.level} certificate</span><h2 style="font-size:var(--fs-md);margin:2px 0 4px">${esc(t.title)}</h2><p class="small">${ok ? `Earned · ${pct(f.score)}%` : f ? `Best ${pct(f.score)}% — 75% needed` : 'Not yet attempted'}</p></div>${ok ? `<button type="button" class="btn btn--sm" data-cert="${t.id}">View</button>` : `<a class="btn btn--sm" href="#/final/${t.id}">${f ? 'Retry' : 'Start'}</a>`}</div>`; }).join('')}</div>
+    ${DEPARTMENTS.map((d) => `<h2 class="eyebrow mt-6 mb-4">${icon(d.icon, 'icon--sm')} ${esc(d.title)}</h2><div class="grid grid--3 stagger">${d.tracks.map((t) => { const f = state.finals[t.id]; const ok = f && f.passed; return `<div class="card cert-card ${ok ? 'is-earned' : ''}"><span class="cert-card__seal">${icon(ok ? 'award' : 'lock', 'icon--lg')}</span><div class="grow"><span class="eyebrow">${t.level} certificate</span><h2 style="font-size:var(--fs-md);margin:2px 0 4px">${esc(t.title)}</h2><p class="small">${ok ? `Earned · ${pct(f.score)}%` : f ? `Best ${pct(f.score)}% — 75% needed` : 'Not yet attempted'}</p></div>${ok ? `<button type="button" class="btn btn--sm" data-cert="${t.id}">View</button>` : `<a class="btn btn--sm" href="#/final/${t.id}">${f ? 'Retry' : 'Start'}</a>`}</div>`; }).join('')}</div>`).join('')}
     <div class="section-head"><h2>Achievements</h2><span class="small muted">${earned} of ${ACHIEVEMENTS.length} earned</span></div>
-    <div class="ach-grid stagger">${ACHIEVEMENTS.map(achHTML).join('')}</div>
+    <h3 class="eyebrow mt-6 mb-4">${icon('star', 'icon--sm')} Learning habits</h3><div class="ach-grid stagger">${ACHIEVEMENTS.filter((a) => !a.dept).map(achHTML).join('')}</div>
+    ${DEPARTMENTS.map((d) => { const list = ACHIEVEMENTS.filter((a) => a.dept === d.id); return list.length ? `<h3 class="eyebrow mt-6 mb-4">${icon(d.icon, 'icon--sm')} ${esc(d.title)} <span class="muted">· ${list.filter((a) => state.achievements[a.id]).length} of ${list.length}</span></h3><div class="ach-grid stagger">${list.map(achHTML).join('')}</div>` : ''; }).join('')}
     <div class="section-head"><h2>Data</h2></div>
     <div class="card card--pad row row--between row--wrap"><div>${CLOUD.user ? `<strong>Your progress syncs to ${esc(CLOUD.user.email || 'your account')}.</strong><p class="small">It's saved on this device and in your account, so you can continue on any device where you sign in.</p>` : `<strong>Your progress is stored in this browser.</strong><p class="small">Clearing browser data or switching devices will reset it. <button type="button" class="link-btn" data-cloud="in">Sign in</button> to keep it in sync across devices.${storageOk ? '' : ' Storage is currently unavailable — progress will not persist.'}</p>`}</div><a class="btn" href="#/profile">${icon('user')} Export, reset or delete in your profile</a></div>
   </div>`;
@@ -2077,7 +2114,7 @@ function viewNotFound() {
 }
 
 /* ---------- Command palette search ---------- */
-const SEARCH_PAGES = [['Dashboard', '#/dashboard', 'grid'], ['Software & Platforms', '#/software', 'monitor'], ...SOFTWARE.map((s) => [`${s.name} (${s.kind})`, swHref(s), s.icon]), ['Visual Library', '#/library', 'image'], ['Curriculum', '#/curriculum', 'layers'], ['Scenario Simulator', '#/scenarios', 'message'], ['Decision Trees', '#/trees', 'branch'], ['Practical Exercises', '#/exercises', 'clipboard'], ['Flashcards', '#/flashcards', 'cards'], ['Calculators', '#/calculators', 'calc'], ['Fleet Board', '#/fleet', 'truck'], ['Glossary', '#/glossary', 'book'], ['Quick Reference', '#/reference', 'file'], ['Bookmarks', '#/bookmarks', 'bookmark'], ['Achievements', '#/achievements', 'award'], ['Profile & account settings', '#/profile', 'user'], ['Privacy', '#/privacy', 'shield'], ['Review my mistakes', '#/review', 'rotate'], ['Simulations: DVIR, parts, warranty and software practice', '#/simulations', 'activity'], ['Trainer groups', '#/trainer', 'users'], ['Check a certificate', '#/verify', 'award']];
+const SEARCH_PAGES = [['Dashboard', '#/dashboard', 'grid'], ['Software & Platforms', '#/software', 'monitor'], ...SOFTWARE.map((s) => [`${s.name} (${s.kind})`, swHref(s), s.icon]), ['Visual Library', '#/library', 'image'], ['Curriculum', '#/curriculum', 'layers'], ['Scenario Simulator', '#/scenarios', 'message'], ['Decision Trees', '#/trees', 'branch'], ['Practical Exercises', '#/exercises', 'clipboard'], ['Flashcards', '#/flashcards', 'cards'], ['Calculators', '#/calculators', 'calc'], ['Fleet Board', '#/fleet', 'truck'], ['Glossary', '#/glossary', 'book'], ['Quick Reference', '#/reference', 'file'], ['Escalation & Approval Matrix', '#/escalations', 'users'], ['Bookmarks', '#/bookmarks', 'bookmark'], ['Achievements', '#/achievements', 'award'], ['Profile & account settings', '#/profile', 'user'], ['Privacy', '#/privacy', 'shield'], ['Review my mistakes', '#/review', 'rotate'], ['Simulations: DVIR, parts, warranty and software practice', '#/simulations', 'activity'], ['Trainer groups', '#/trainer', 'users'], ['Check a certificate', '#/verify', 'award']];
 function openSearch() {
   if (modalStack.length) return;
   openModal({

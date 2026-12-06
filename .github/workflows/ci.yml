@@ -53,3 +53,4 @@ jobs:
           node tools/trainer-test.mjs
           node tools/profile-test.mjs
           node tools/shots-test.mjs
+          node tools/dept-test.mjs

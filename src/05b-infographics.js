@@ -293,23 +293,32 @@ function mountExhaust(el) {
 }
 
 /* ---------- Quick Reference page ---------- */
+/* Sections: [title, blocks, dept?]; no dept means Maintenance. Other files
+   add sections with REF_SECTIONS.push(). */
+const REF_SECTIONS = [
+  ['Triage & urgency', ['urgency', 'lamps', 'triage']],
+  ['Calls & communication', ['intake', 'update', 'roadside', 'ladder']],
+  ['Documentation & numbers', ['workorder', 'kpis', 'tireRules']],
+  ['Equipment, tires & loads', ['enclosedTrailers', 'openDeck', 'treadMin', 'tireCode', 'weights', 'securement']],
+  ['Compliance, parts & diagnostics', ['dvir', 'cvsa', 'fmi', 'pinout', 'reorder']],
+  ['Sources & scope', ['scope', 'sources']],
+  ['Carriers, brokers & loads', ['carrierTypes', 'loadLifecycle', 'loadBoard'], 'operations'],
+  ['Hours, routes & fuel', ['hosBasics', 'routeFactors', 'fuelSignals', 'ifta'], 'operations'],
+  ['Equipment & freight', ['powerUnits', 'enclosedTrailers', 'openDeck', 'loadTypes', 'weights', 'securement'], 'operations']
+];
 function viewReference() {
-  const sections = [
-    ['Triage & urgency', [REF.urgency, REF.lamps, REF.triage]],
-    ['Calls & communication', [REF.intake, REF.update, REF.roadside, REF.ladder]],
-    ['Documentation & numbers', [REF.workorder, REF.kpis, REF.tireRules]],
-    ['Equipment, tires & loads', [REF.enclosedTrailers, REF.openDeck, REF.treadMin, REF.tireCode, REF.weights, REF.securement]],
-    ['Compliance, parts & diagnostics', [REF.dvir, REF.cvsa, REF.fmi, REF.pinout, REF.reorder]],
-    ['Sources & scope', [REF.scope, REF.sources]]
-  ];
+  const dp = deptPick('ref', REF_SECTIONS, (x) => x[2] || 'maintenance');
+  const sections = dp.list.map(([t, keys]) => [t, keys.map((k) => REF[k]).filter(Boolean)]);
   const html = `<div class="page page--narrow ref-page">${pageHead({ eyebrow: `${icon('file', 'icon--sm')} Reference`, title: 'Quick Reference', text: 'The academy\'s most-used frameworks on one page — keep it open on your second screen or print it for your desk.', right: `<button type="button" class="btn" data-print>${icon('print')} Print cheat sheet</button>` })}
+    ${dp.chips}
     <nav class="row row--wrap mb-6" aria-label="Jump to section">${sections.map(([t], i) => `<a class="chip" href="#ref-${i}" data-jump="ref-${i}">${esc(t)}</a>`).join('')}</nav>
     ${sections.map(([t, blocks], i) => `<section class="ref-section" id="ref-${i}"><div class="section-head"><h2>${esc(t)}</h2></div><div class="stack">${blocks.map(renderBlock).join('')}</div></section>`).join('')}</div>`;
   return {
     html, title: 'Quick Reference', nav: 'reference', crumbs: [['Quick Reference']],
     after: (v) => {
+      dp.bind(v);
       $$('[data-jump]', v).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth' }); }));
-      $('[data-print]', v).addEventListener('click', () => { $('#printRoot').innerHTML = `<div class="print-sheet"><h1>Maintenance Coordinator — Quick Reference</h1>${sections.map(([t, b]) => `<h2>${esc(t)}</h2>${b.map(renderBlock).join('')}`).join('')}</div>`; window.print(); });
+      $('[data-print]', v).addEventListener('click', () => { $('#printRoot').innerHTML = `<div class="print-sheet"><h1>${dp.dept ? esc(dp.dept.title) : 'MC Academy'} — Quick Reference</h1>${sections.map(([t, b]) => `<h2>${esc(t)}</h2>${b.map(renderBlock).join('')}`).join('')}</div>`; window.print(); });
     }
   };
 }

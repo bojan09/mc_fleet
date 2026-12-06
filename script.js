@@ -2262,23 +2262,32 @@ function mountExhaust(el) {
 }
 
 /* ---------- Quick Reference page ---------- */
+/* Sections: [title, blocks, dept?]; no dept means Maintenance. Other files
+   add sections with REF_SECTIONS.push(). */
+const REF_SECTIONS = [
+  ['Triage & urgency', ['urgency', 'lamps', 'triage']],
+  ['Calls & communication', ['intake', 'update', 'roadside', 'ladder']],
+  ['Documentation & numbers', ['workorder', 'kpis', 'tireRules']],
+  ['Equipment, tires & loads', ['enclosedTrailers', 'openDeck', 'treadMin', 'tireCode', 'weights', 'securement']],
+  ['Compliance, parts & diagnostics', ['dvir', 'cvsa', 'fmi', 'pinout', 'reorder']],
+  ['Sources & scope', ['scope', 'sources']],
+  ['Carriers, brokers & loads', ['carrierTypes', 'loadLifecycle', 'loadBoard'], 'operations'],
+  ['Hours, routes & fuel', ['hosBasics', 'routeFactors', 'fuelSignals', 'ifta'], 'operations'],
+  ['Equipment & freight', ['powerUnits', 'enclosedTrailers', 'openDeck', 'loadTypes', 'weights', 'securement'], 'operations']
+];
 function viewReference() {
-  const sections = [
-    ['Triage & urgency', [REF.urgency, REF.lamps, REF.triage]],
-    ['Calls & communication', [REF.intake, REF.update, REF.roadside, REF.ladder]],
-    ['Documentation & numbers', [REF.workorder, REF.kpis, REF.tireRules]],
-    ['Equipment, tires & loads', [REF.enclosedTrailers, REF.openDeck, REF.treadMin, REF.tireCode, REF.weights, REF.securement]],
-    ['Compliance, parts & diagnostics', [REF.dvir, REF.cvsa, REF.fmi, REF.pinout, REF.reorder]],
-    ['Sources & scope', [REF.scope, REF.sources]]
-  ];
+  const dp = deptPick('ref', REF_SECTIONS, (x) => x[2] || 'maintenance');
+  const sections = dp.list.map(([t, keys]) => [t, keys.map((k) => REF[k]).filter(Boolean)]);
   const html = `<div class="page page--narrow ref-page">${pageHead({ eyebrow: `${icon('file', 'icon--sm')} Reference`, title: 'Quick Reference', text: 'The academy\'s most-used frameworks on one page — keep it open on your second screen or print it for your desk.', right: `<button type="button" class="btn" data-print>${icon('print')} Print cheat sheet</button>` })}
+    ${dp.chips}
     <nav class="row row--wrap mb-6" aria-label="Jump to section">${sections.map(([t], i) => `<a class="chip" href="#ref-${i}" data-jump="ref-${i}">${esc(t)}</a>`).join('')}</nav>
     ${sections.map(([t, blocks], i) => `<section class="ref-section" id="ref-${i}"><div class="section-head"><h2>${esc(t)}</h2></div><div class="stack">${blocks.map(renderBlock).join('')}</div></section>`).join('')}</div>`;
   return {
     html, title: 'Quick Reference', nav: 'reference', crumbs: [['Quick Reference']],
     after: (v) => {
+      dp.bind(v);
       $$('[data-jump]', v).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth' }); }));
-      $('[data-print]', v).addEventListener('click', () => { $('#printRoot').innerHTML = `<div class="print-sheet"><h1>Maintenance Coordinator — Quick Reference</h1>${sections.map(([t, b]) => `<h2>${esc(t)}</h2>${b.map(renderBlock).join('')}`).join('')}</div>`; window.print(); });
+      $('[data-print]', v).addEventListener('click', () => { $('#printRoot').innerHTML = `<div class="print-sheet"><h1>${dp.dept ? esc(dp.dept.title) : 'MC Academy'} — Quick Reference</h1>${sections.map(([t, b]) => `<h2>${esc(t)}</h2>${b.map(renderBlock).join('')}`).join('')}</div>`; window.print(); });
     }
   };
 }
@@ -3569,11 +3578,15 @@ const SIM_LIST = [
   ['sim:reefer', 'Read the reefer display', 'Transport refrigeration', 'thermo-king']
 ];
 
+/* SIM_LIST rows: [id, title, kind, learn, dept?]; no dept means Maintenance. */
 function viewSimulations() {
+  const dp = deptPick('sims', SIM_LIST, (r) => r[4] || 'maintenance');
+  const rows = dp.list;
   const html = `<div class="page page--narrow">
-    ${pageHead({ eyebrow: `${icon('flask', 'icon--sm')} Practice Lab`, title: 'Simulations', text: 'Practice the tasks a Maintenance Coordinator does every day: build a work order, triage alerts, read a dispatch board and a reefer display, close out driver inspection reports, order parts and start a warranty claim. These are simplified training screens with fictional units and numbers, not the vendors\' real interfaces.' })}
-    <div class="sim-index">${SIM_LIST.map(([id, t, k], i) => `<a class="sim-index__item" href="#sim-${i}"><span class="num">${i + 1}</span><span><strong>${esc(t)}</strong><small>${esc(k)}</small></span>${state.exercises[id] ? icon('check-circle', 'icon--sm') : ''}</a>`).join('')}</div>
-    ${SIM_LIST.map(([id, t, k, learn], i) => {
+    ${pageHead({ eyebrow: `${icon('flask', 'icon--sm')} Practice Lab`, title: 'Simulations', text: 'Practice everyday tasks from each department on simplified screens: work orders, alerts, dispatch boards, reefer displays, driver inspection reports, parts and warranty, and more. These are simplified training screens with fictional units and numbers, not the vendors\' real interfaces.' })}
+    ${dp.chips}
+    <div class="sim-index">${rows.map(([id, t, k], i) => `<a class="sim-index__item" href="#sim-${i}"><span class="num">${i + 1}</span><span><strong>${esc(t)}</strong><small>${esc(k)}</small></span>${state.exercises[id] ? icon('check-circle', 'icon--sm') : ''}</a>`).join('')}</div>
+    ${rows.map(([id, t, k, learn], i) => {
       // learn: a Software & Platforms page id, or { href, name } of a lesson
       const l = typeof learn === 'string' ? { href: swHref(SOFTWARE_MAP.get(learn)), name: SOFTWARE_MAP.get(learn).name } : learn;
       return `<section class="sim-sec" id="sim-${i}"><div class="widget" data-widget="${id}"></div><p class="small muted">Learn the concepts first: <a href="${l.href}">${esc(l.name)}</a>.</p></section>`;
@@ -3582,7 +3595,7 @@ function viewSimulations() {
   return {
     html, title: 'Simulations', nav: 'simulations', bottom: 'practice', crumbs: [['Practice Lab', '#/practice'], ['Simulations']],
     // Standalone, each simulation is a top-level section: promote its title to h2.
-    after: (v) => $$('.sim__head h3', v).forEach((h) => { const h2 = document.createElement('h2'); h2.innerHTML = h.innerHTML; h.replaceWith(h2); })
+    after: (v) => { dp.bind(v); $$('.sim__head h3', v).forEach((h) => { const h2 = document.createElement('h2'); h2.innerHTML = h.innerHTML; h.replaceWith(h2); }); }
   };
 }
 /* ===========================================================================
@@ -5895,6 +5908,153 @@ GLOSSARY.push(
   { term: 'DataQs', full: 'DataQs', cat: 'Regulatory', def: 'FMCSA\'s online system for requesting a review of federal and state data, such as inspection or crash records, that a carrier or driver believes is wrong.', simple: 'Where you challenge a wrong inspection or crash record.', example: 'A carrier files a DataQs request when an inspection is recorded on the wrong unit.', related: ['CSA'] },
   { term: 'Cabotage', full: 'Cabotage', cat: 'Regulatory', def: 'Moving freight between two points within one country by a foreign carrier or driver, which is generally restricted.', simple: 'A foreign truck hauling a domestic load, usually not allowed.', example: 'A Canadian driver can deliver into the U.S. but generally can\'t pick up a load between two U.S. cities.', related: ['CTPAT'] }
 );
+/* ===========================================================================
+   ESCALATION & APPROVAL MATRIX — who owns each decision an employee should
+   not make alone, and any approval limit.
+   - The rows below are TYPICAL owners in U.S. trucking, not this company's
+     policy. Every row shows "Typical — not confirmed by your company" until a
+     trainer confirms it for their group (supabase/08-escalations.sql).
+   - Approval limits are never invented: a row that needs one shows "Set by
+     your company" until a trainer enters it.
+   - Learners see their group's confirmed version; it is cached on the device
+     so it still shows offline.
+   =========================================================================== */
+const ESCALATIONS = [
+  // Maintenance
+  { id: 'm-estimate', dept: 'maintenance', limit: true, situation: 'A repair estimate is above your approval limit', owner: 'Maintenance manager', how: 'Send the estimate with the confirmed cause, the ETR and any warranty status. Wait for approval in writing before the shop starts.' },
+  { id: 'm-unsafe', dept: 'maintenance', situation: 'A safety defect means the unit may not be safe to operate', owner: 'Maintenance manager and the safety department', how: 'Keep the unit out of service. Release it only after the repair is done and documented.' },
+  { id: 'm-tow', dept: 'maintenance', limit: true, situation: 'A tow, mobile repair or roadside service is needed', owner: 'Maintenance manager', how: 'Share the location, the symptoms and the quotes. Follow the after-hours on-call list at night.' },
+  { id: 'm-warranty', dept: 'maintenance', situation: 'A repair may be under warranty, or the same failure is back', owner: 'Maintenance manager or warranty administrator', how: 'Stop and check before work starts. Keep the failed part and the repair history.' },
+  { id: 'm-invoice', dept: 'maintenance', situation: 'A shop invoice doesn\'t match the approved estimate', owner: 'Maintenance manager and accounts payable', how: 'Don\'t approve the difference yourself. Send both documents and the approval record.' },
+  { id: 'm-crash', dept: 'maintenance', situation: 'A crash or an injury', owner: 'Safety manager', how: 'Call 911 first if anyone is hurt or in danger. Then notify safety right away, whatever the time.' },
+  // Operations
+  { id: 'o-hours', dept: 'operations', situation: 'A driver can\'t finish the load within their legal driving hours', owner: 'Dispatch supervisor or operations manager', how: 'Never ask a driver to drive past their legal hours. Escalate early with the hours left and the options (relay, reschedule, recovery).' },
+  { id: 'o-late', dept: 'operations', situation: 'A load will miss its pickup or delivery appointment', owner: 'Dispatch supervisor', how: 'Tell the customer or broker as soon as you know, with a new ETA, following the account\'s rules.' },
+  { id: 'o-rate', dept: 'operations', limit: true, situation: 'A rate, accessorial or charge goes beyond the rate confirmation', owner: 'Operations manager', how: 'Get it added to an updated rate confirmation in writing before agreeing to it.' },
+  { id: 'o-osd', dept: 'operations', situation: 'Cargo is damaged, short, over or refused (OS&D)', owner: 'Operations manager or claims', how: 'Have the driver note it on the BOL and take photos. Don\'t admit fault or promise payment.' },
+  { id: 'o-hazmat', dept: 'operations', situation: 'A question about hazmat papers, placards or whether a load is hazmat', owner: 'Safety or compliance department', how: 'Don\'t dispatch until it\'s answered. Hazmat rules are specific and the penalties are high.' },
+  { id: 'o-carrier', dept: 'operations', situation: 'A new carrier or broker needs to be set up', owner: 'Carrier compliance or onboarding', how: 'Don\'t tender loads to a carrier that hasn\'t been vetted and approved.' },
+  { id: 'o-complaint', dept: 'operations', situation: 'A customer complains or threatens to pull freight', owner: 'Account manager or operations manager', how: 'Acknowledge, gather the facts and pass it on the same day. Don\'t offer credits yourself.' },
+  // Security
+  { id: 's-bank', dept: 'security', situation: 'Someone asks to change bank or payment details', owner: 'Accounting manager', how: 'Verify by calling a number already on file, never one in the request. No change until verified.' },
+  { id: 's-release', dept: 'security', situation: 'A pickup or release request you can\'t verify', owner: 'Security lead', how: 'Don\'t release the load, the trailer or the unit. Verify through known contacts.' },
+  { id: 's-theft', dept: 'security', situation: 'Suspected theft in progress, or a unit stops reporting', owner: 'Security lead', how: 'Call 911 if people are in danger. Don\'t tell the driver to confront anyone.' },
+  { id: 's-phish', dept: 'security', situation: 'A suspicious email, link or attachment, or you already clicked one', owner: 'IT or help desk', how: 'Report it right away, even after clicking. Don\'t forward it to coworkers.' },
+  { id: 's-seal', dept: 'security', situation: 'A seal is missing, broken or doesn\'t match the paperwork', owner: 'Security lead', how: 'Don\'t break or replace the seal on your own. Record it, take photos and follow the customer\'s procedure.' },
+  { id: 's-trafficking', dept: 'security', situation: 'Signs of possible human trafficking', owner: 'Security lead', how: 'Call 911 if someone is in immediate danger. The National Human Trafficking Hotline is 1-888-373-7888. Don\'t confront anyone.' },
+  { id: 's-lost', dept: 'security', situation: 'A lost or stolen badge, key, phone or laptop', owner: 'Security lead and IT', how: 'Report it the same day so access can be shut off.' },
+  { id: 's-insider', dept: 'security', situation: 'A concern about a coworker, vendor or insider', owner: 'Security lead or HR', how: 'Report it privately. Don\'t investigate on your own.' },
+  // Samsara
+  { id: 'sam-access', dept: 'samsara', situation: 'You need more access or a different role in Samsara', owner: 'Samsara administrator', how: 'Ask with the task you need to do. Don\'t borrow someone else\'s sign-in.' },
+  { id: 'sam-logs', dept: 'samsara', situation: 'A driver log edit, or unassigned driving time', owner: 'Safety or compliance department', how: 'Only the right people should suggest log edits, and the driver must accept them.' },
+  { id: 'sam-data', dept: 'samsara', situation: 'Someone asks for location history, video or a data export', owner: 'Samsara administrator and your manager', how: 'Don\'t send data outside the company without approval.' },
+  // Fleetio
+  { id: 'flt-access', dept: 'fleetio', situation: 'You need more access, or a new user added in Fleetio', owner: 'Fleetio administrator', how: 'Ask with the task you need to do. Don\'t share sign-ins.' },
+  { id: 'flt-approve', dept: 'fleetio', limit: true, situation: 'A work order or purchase is above your approval limit', owner: 'Maintenance manager', how: 'Leave it for approval with the estimate attached.' },
+  { id: 'flt-records', dept: 'fleetio', situation: 'Records need deleting, merging or bulk changes', owner: 'Fleetio administrator', how: 'Don\'t delete history yourself. Ask with the record numbers and the reason.' }
+];
+const ESC_BY_ID = new Map(ESCALATIONS.map((r) => [r.id, r]));
+const ESC_CACHE = 'mca-esc';
+const ESC = { group: null, data: {}, owned: [] };
+
+const escClean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
+function escSanitize(obj) {
+  const out = {};
+  Object.entries(obj && typeof obj === 'object' ? obj : {}).forEach(([id, r]) => {
+    if (!ESC_BY_ID.has(id) || !r || typeof r !== 'object') return;
+    const row = { owner: escClean(r.owner, 120), limit: escClean(r.limit, 80), note: escClean(r.note, 300), at: Number(r.at) || 0 };
+    if (row.owner || row.limit || row.note) out[id] = row;
+  });
+  return out;
+}
+function escReadCache() { try { const c = JSON.parse(localStorage.getItem(ESC_CACHE) || 'null'); if (c && c.data) { ESC.group = c.group || null; ESC.data = escSanitize(c.data); } } catch (e) { /* storage blocked */ } }
+function escWriteCache() { try { localStorage.setItem(ESC_CACHE, JSON.stringify({ group: ESC.group, data: ESC.data })); } catch (e) { /* storage blocked */ } }
+
+/* Loads the learner's group matrix. A trainer sees the group they own; a
+   member sees the first of their groups that has confirmed anything. */
+async function escLoad() {
+  escReadCache();
+  if (!CLOUD.user && !cloudHasSession()) return;
+  await cloudInit();
+  if (!CLOUD.user) return;
+  const { data, error } = await CLOUD.client.from('groups').select('id,name,owner,escalations').order('created_at');
+  if (error) throw error;
+  const rows = data || [];
+  ESC.owned = rows.filter((g) => g.owner === CLOUD.user.id);
+  const pick = ESC.owned[0] || rows.find((g) => Object.keys(g.escalations || {}).length) || rows[0] || null;
+  ESC.group = pick ? { id: pick.id, name: pick.name, mine: pick.owner === CLOUD.user.id } : null;
+  ESC.data = pick ? escSanitize(pick.escalations) : {};
+  escWriteCache();
+}
+
+function escRowHTML(r) {
+  const c = ESC.data[r.id];
+  const owner = c && c.owner ? `<strong>${esc(c.owner)}</strong> <span class="badge badge--success">${icon('check', 'icon--sm')} Confirmed</span>`
+    : `<strong>${esc(r.owner)}</strong> <span class="badge badge--warning">Typical — not confirmed by your company</span>`;
+  const limit = !r.limit ? '<span class="muted">—</span>' : c && c.limit ? esc(c.limit) : '<span class="muted">Set by your company</span>';
+  return `<tr><td>${esc(r.situation)}</td><td>${owner}</td><td>${limit}</td><td>${esc(r.how)}${c && c.note ? `<p class="small mt-1"><strong>Your company:</strong> ${esc(c.note)}</p>` : ''}</td></tr>`;
+}
+function escTableHTML(rows) {
+  return `<div class="table-wrap"><table class="table"><thead><tr><th scope="col">Situation</th><th scope="col">Who to escalate to</th><th scope="col">Approval limit</th><th scope="col">What to do</th></tr></thead>
+    <tbody>${rows.map(escRowHTML).join('')}</tbody></table></div>`;
+}
+
+function viewEscalations() {
+  escReadCache();
+  const dp = deptPick('esc', ESCALATIONS);
+  const body = () => {
+    const confirmed = ESCALATIONS.filter((r) => ESC.data[r.id] && ESC.data[r.id].owner).length;
+    const banner = confirmed
+      ? `<div class="callout callout--info mb-6" role="note"><span class="callout__icon">${icon('check-circle')}</span><div><strong>${confirmed} of ${ESCALATIONS.length} confirmed${ESC.group ? ` for ${esc(ESC.group.name)}` : ''}.</strong><p>Rows marked "Typical" are not confirmed yet. Ask your supervisor before relying on them.</p></div></div>`
+      : `<div class="callout callout--warning mb-6" role="note"><span class="callout__icon">${icon('alert')}</span><div><strong>Not confirmed by your company yet.</strong><p>These are typical owners in U.S. trucking, not your company's policy. Approval limits are left blank on purpose. Until your trainer confirms them, ask your supervisor who owns a decision.</p></div></div>`;
+    const groups = DEPARTMENTS.map((d) => [d, dp.list.filter((r) => r.dept === d.id)]).filter(([, rows]) => rows.length);
+    return `${banner}${ESC.group && ESC.group.mine ? `<p class="mb-6"><button type="button" class="btn btn--primary" data-esc-edit>${icon('list-check', 'icon--sm')} Confirm for ${esc(ESC.group.name)}</button></p>` : ''}
+      ${groups.map(([d, rows]) => `<section class="ref-section"><div class="section-head"><h2>${icon(d.icon, 'icon--sm')} ${esc(d.short)}</h2></div>${escTableHTML(rows)}</section>`).join('')}`;
+  };
+  const html = `<div class="page">${pageHead({ eyebrow: `${icon('users', 'icon--sm')} Reference`, title: 'Escalation & Approval Matrix', text: 'What you can decide on your own, and what goes to someone else. When a lesson says "escalate", this is who to.' })}
+    ${dp.chips}<div id="escRoot">${body()}</div></div>`;
+  return {
+    html, title: 'Escalation & Approval Matrix', nav: 'escalations', crumbs: [['Escalation Matrix']],
+    after: (v) => {
+      dp.bind(v);
+      const root = $('#escRoot', v);
+      const wire = () => { const b = $('[data-esc-edit]', root); if (b) b.addEventListener('click', () => escEditDialog(() => { root.innerHTML = body(); wire(); })); };
+      wire();
+      escLoad().then(() => { if (root.isConnected) { root.innerHTML = body(); wire(); } }).catch((e) => console.warn('Escalations unavailable:', e));
+    }
+  };
+}
+
+/* Trainer: confirm owners, limits and notes for the group they own. */
+function escEditDialog(done) {
+  const g = ESC.group; if (!g || !g.mine) return;
+  const field = (r, k, label, n, ph) => `<label class="field"><span>${label}</span><input class="input" data-esc="${r.id}" data-k="${k}" maxlength="${n}" value="${esc((ESC.data[r.id] || {})[k] || '')}" placeholder="${esc(ph)}"></label>`;
+  openModal({
+    title: `Confirm escalations for ${g.name}`,
+    body: `<p class="small mb-4">Fill in who really owns each decision at your company. Leave a row blank to keep showing the typical owner as "not confirmed". Don't enter names of people outside your company, phone numbers or passwords: everyone in the group can read this.</p>
+      ${DEPARTMENTS.map((d) => { const rows = ESCALATIONS.filter((r) => r.dept === d.id); return rows.length ? `<h3 class="mt-6 mb-2">${esc(d.short)}</h3>${rows.map((r) => `<fieldset class="card card--pad-sm mb-4"><legend class="small"><strong>${esc(r.situation)}</strong></legend>
+        ${field(r, 'owner', 'Who owns it', 120, `Typical: ${r.owner}`)}${r.limit ? field(r, 'limit', 'Approval limit', 80, 'e.g., up to $X without approval') : ''}${field(r, 'note', 'Note for your team (optional)', 300, '')}</fieldset>`).join('')}` : ''; }).join('')}`,
+    foot: '<button class="btn btn--ghost" data-close>Cancel</button><button class="btn btn--primary" id="escSave">Save for the group</button>',
+    onOpen: (m, close) => $('#escSave', m).addEventListener('click', async () => {
+      const next = {};
+      $$('[data-esc]', m).forEach((i) => { const id = i.dataset.esc; next[id] = next[id] || {}; next[id][i.dataset.k] = i.value; });
+      Object.values(next).forEach((r) => { r.at = Date.now(); });
+      const clean = escSanitize(next);
+      const btn = $('#escSave', m); btn.disabled = true;
+      const { error } = await CLOUD.client.from('groups').update({ escalations: clean }).eq('id', g.id);
+      btn.disabled = false;
+      if (error) { toast({ kind: 'error', title: 'Could not save', text: error.message }); return; }
+      ESC.data = clean; escWriteCache(); close(); toast({ kind: 'success', title: 'Escalations saved', text: 'Your group now sees the confirmed version.' }); done();
+    })
+  });
+}
+
+/* A pointer at the end of lessons that tell the learner to escalate. */
+function escLessonLink(l, t) {
+  if (!/escalat/i.test(JSON.stringify(l))) return '';
+  const n = ESCALATIONS.filter((r) => r.dept === (t.dept || 'maintenance')).length;
+  return `<p class="small muted mt-4">${icon('users', 'icon--sm')} Not sure who to escalate to? <a href="#/escalations">See the Escalation &amp; Approval Matrix</a>${n ? ` (${n} ${esc(deptOf(t).short)} situations)` : ''}.</p>`;
+}
 
 /* ===========================================================================
    4. ENGINE
@@ -6052,20 +6212,20 @@ const ACHIEVEMENTS = [
   { id: 'first-lesson', title: 'First Shift', desc: 'Complete your first lesson.', icon: 'play', test: () => completedCount() >= 1 },
   { id: 'module', title: 'Module Complete', desc: 'Finish every lesson in a module.', icon: 'layers', test: () => TRACKS.some((t) => t.modules.some((m) => moduleStats(t, m).complete)) },
   { id: 'ten', title: 'Steady Progress', desc: 'Complete 10 lessons.', icon: 'trend', test: () => completedCount() >= 10 },
-  { id: 'safety', title: 'Safety First', desc: 'Complete the Safety & Roadside module.', icon: 'shield', test: () => moduleStats(BEGINNER, BEGINNER.modules[4]).complete },
+  { id: 'safety', dept: 'maintenance', title: 'Safety First', desc: 'Complete the Safety & Roadside module.', icon: 'shield', test: () => moduleStats(BEGINNER, BEGINNER.modules[4]).complete },
   { id: 'quiz-ace', title: 'Quiz Ace', desc: 'Score 100% on a module quiz.', icon: 'target', test: () => Object.values(state.quizzes).some((q) => q.best === 1) },
   { id: 'scenario', title: 'Cool Under Pressure', desc: 'Choose the best response in 5 scenarios.', icon: 'message', test: () => Object.values(state.scen).filter((g) => g === 'best').length >= 5 },
   { id: 'trees', title: 'Decision Maker', desc: 'Reach a strong outcome in 3 decision trees.', icon: 'branch', test: () => Object.values(state.trees).filter((g) => g === 'good').length >= 3 },
   { id: 'flash', title: 'Vocabulary Builder', desc: 'Mark 20 flashcards as known.', icon: 'cards', test: () => Object.keys(state.flash.known).length >= 20 },
   { id: 'glossary', title: 'Reference Reader', desc: 'Open 10 glossary terms.', icon: 'book', test: () => Object.keys(state.glossaryViewed).length >= 10 },
   { id: 'calc', title: 'By the Numbers', desc: 'Use 3 different calculators.', icon: 'calc', test: () => Object.keys(state.calcUsed).length >= 3 },
-  { id: 'cert-beginner', title: 'Fundamentals Certified', desc: 'Pass the Beginner final exam.', icon: 'grad', test: () => finalPassed(BEGINNER) },
-  { id: 'cert-advanced', title: 'Fleet Operations Certified', desc: 'Pass the Advanced final project.', icon: 'wrench', test: () => finalPassed(ADVANCED) },
-  { id: 'cert-expert', title: 'Fleet Management Certified', desc: 'Pass the Expert final simulation.', icon: 'award', test: () => finalPassed(EXPERT) },
-  { id: 'cert-operations', title: 'Operations Fundamentals Certified', desc: 'Pass the Operations Beginner final exam.', icon: 'route', test: () => finalPassed(OPERATIONS) },
-  ...TRACKS.filter((t) => t.dept !== 'maintenance' && t.id !== 'operations').map((t) => ({ id: `cert-${t.id}`, title: t.certTitle || `${t.level} Certified`, desc: `Pass the ${t.level} final assessment.`, icon: t.icon, test: () => finalPassed(t) })),
-  { id: 'master', title: 'Master Coordinator', desc: 'Earn the Beginner, Advanced and Expert maintenance certificates.', icon: 'star', test: () => [BEGINNER, ADVANCED, EXPERT].every(finalPassed) },
-  ...DEPARTMENTS.filter((d) => d.id !== 'maintenance' && d.tracks.length === 3).map((d) => ({ id: `master-${d.id}`, title: d.certTitle, desc: `Earn all three ${d.short} certificates.`, icon: 'star', test: () => d.tracks.every(finalPassed) }))
+  { id: 'cert-beginner', dept: 'maintenance', title: 'Maintenance Fundamentals Certified', desc: 'Pass the Maintenance Beginner final exam.', icon: 'grad', test: () => finalPassed(BEGINNER) },
+  { id: 'cert-advanced', dept: 'maintenance', title: 'Maintenance Operations Certified', desc: 'Pass the Maintenance Advanced final project.', icon: 'wrench', test: () => finalPassed(ADVANCED) },
+  { id: 'cert-expert', dept: 'maintenance', title: 'Maintenance Management Certified', desc: 'Pass the Maintenance Expert final simulation.', icon: 'award', test: () => finalPassed(EXPERT) },
+  { id: 'cert-operations', dept: 'operations', title: 'Operations Fundamentals Certified', desc: 'Pass the Operations Beginner final exam.', icon: 'route', test: () => finalPassed(OPERATIONS) },
+  ...TRACKS.filter((t) => t.dept !== 'maintenance' && t.id !== 'operations').map((t) => ({ id: `cert-${t.id}`, dept: t.dept, title: t.certTitle || `${t.level} Certified`, desc: `Pass the ${deptOf(t).short} ${t.level} final assessment.`, icon: t.icon, test: () => finalPassed(t) })),
+  { id: 'master', dept: 'maintenance', title: 'Master Coordinator', desc: 'Earn the Beginner, Advanced and Expert maintenance certificates.', icon: 'star', test: () => [BEGINNER, ADVANCED, EXPERT].every(finalPassed) },
+  ...DEPARTMENTS.filter((d) => d.id !== 'maintenance' && d.tracks.length === 3).map((d) => ({ id: `master-${d.id}`, dept: d.id, title: d.certTitle, desc: `Earn all three ${d.short} certificates.`, icon: 'star', test: () => d.tracks.every(finalPassed) }))
 ];
 function checkAchievements() {
   let changed = false;
@@ -6478,6 +6638,7 @@ const ROUTES = [
   [/^\/simulations$/, viewSimulations],
   [/^\/trainer$/, viewTrainer],
   [/^\/trainer\/screenshots$/, viewShotManager],
+  [/^\/escalations$/, viewEscalations],
   [/^\/trainer\/items\/([\w-]+)$/, viewItemAnalysis],
   [/^\/(pre|post)test\/(\w+)$/, viewPrePost],
   [/^\/verify(?:\/([\w-]+))?$/, viewVerify],
@@ -6897,6 +7058,7 @@ function viewLesson(tid, mid, lid) {
         <div class="prose">${pr.blocks ? renderBlocks(pr.blocks) : ''}</div>${exBlock}</section>
 
       ${notesHTML}
+      ${escLessonLink(l, t)}
       <section class="lesson-section" id="sec-check"><h2><span class="sec-ico">${icon('target')}</span>Knowledge check</h2>${lessonCheckHTML(x)}</section>
 
       <section class="lesson-section" id="sec-takeaways"><div class="takeaways"><h2>Key takeaways</h2><ul>${l.takeaways.map((k, i) => `<li><span class="num-badge">${i + 1}</span><span>${inline(k)}</span></li>`).join('')}</ul></div></section>
@@ -7222,12 +7384,12 @@ function showCertificate(t) {
 function viewPractice() {
   const tools = [
     ['review', 'rotate', 'Review my mistakes', 'Retry questions you answered wrong, spaced out over 1, 3 and 7 days until they stick.', `${missedCount()} due now`],
-    ['simulations', 'activity', 'Simulations', 'Build a work order, triage alerts, close out DVIRs, order a part with a core charge and start a warranty claim on simplified training screens.', `${SIM_LIST.filter(([id]) => state.exercises[id]).length}/${SIM_LIST.length} completed`],
+    ['simulations', 'activity', 'Simulations', 'Do real tasks on simplified training screens: work orders, alerts, DVIRs, parts, warranty and dispatch, with more added for each department.', `${SIM_LIST.filter(([id]) => state.exercises[id]).length}/${SIM_LIST.length} completed`],
     ['scenarios', 'message', 'Scenario Simulator', 'Respond to realistic messages from drivers, dispatch, shops and management — and see the reasoning.', `${Object.keys(state.scen).length}/${SCENARIOS.length} attempted`],
-    ['trees', 'branch', 'Decision Trees', 'Work step by step through maintenance situations where each choice changes the outcome.', `${Object.keys(state.trees).length}/${Object.keys(TREES).length} explored`],
-    ['exercises', 'clipboard', 'Practical Exercises', 'Extract case data, classify urgency, order workflows and review estimates.', `${Object.keys(state.exercises).length} completed`],
-    ['flashcards', 'cards', 'Flashcards', 'Components, terminology, abbreviations, processes and diagnostics.', `${Object.keys(state.flash.known).length}/${FLASHCARDS.length} known`],
-    ['calculators', 'calc', 'Calculators', 'Cost per mile, downtime cost, repair comparison, PM compliance, availability, MTBF/MTTR.', `${Object.keys(state.calcUsed).length}/6 used`],
+    ['trees', 'branch', 'Decision Trees', 'Work step by step through situations where each choice changes the outcome.', `${Object.keys(state.trees).length}/${Object.keys(TREES).length} explored`],
+    ['exercises', 'clipboard', 'Practical Exercises', 'The hands-on exercise from every lesson, in every department, in one place.', `${Object.keys(state.exercises).length} completed`],
+    ['flashcards', 'cards', 'Flashcards', 'Terms, abbreviations and processes for each department.', `${Object.keys(state.flash.known).length}/${FLASHCARDS.length} known`],
+    ['calculators', 'calc', 'Calculators', 'Quick calculations for costs, downtime, compliance and more.', `${Object.keys(state.calcUsed).length}/${Object.keys(CALCS).length} used`],
     ['fleet', 'truck', 'Fleet Board', 'An interactive fleet status dashboard with PM status, open repairs, downtime and repeat failures.', `${FLEET.length} units`]
   ];
   const html = `<div class="page">${pageHead({ eyebrow: `${icon('flask', 'icon--sm')} Practice Lab`, title: 'Practice like it\'s a real shift', text: 'Hands-on tools to build judgment and speed. Everything here also appears inside the relevant lessons.' })}
@@ -7236,6 +7398,7 @@ function viewPractice() {
 }
 
 /* ---------- Scenario simulator ---------- */
+const scenDept = (s) => s.dept || (s.cat === 'Security' ? 'security' : 'maintenance');
 const GRADE_ORDER = { poor: 0, ok: 1, best: 2 };
 function scenarioHTML(s) {
   return `<div class="scenario" data-scen="${s.id}">
@@ -7265,12 +7428,14 @@ function mountScenario(el, s, onAnswer) {
   }));
 }
 function viewScenarios(sid) {
-  const filter = sessionStorageGet('scenFilter') || 'All';
-  const inFilter = (s, f) => f === 'All' || (f === 'Security' ? s.cat === 'Security' : s.level === f);
-  const list = SCENARIOS.filter((s) => inFilter(s, filter));
-  const cur = SCENARIOS.find((s) => s.id === sid) || list[0] || SCENARIOS[0];
+  const dp = deptPick('scen', SCENARIOS, scenDept);
+  let filter = sessionStorageGet('scenFilter') || 'All';
+  if (!['All', 'Beginner', 'Advanced', 'Expert'].includes(filter)) filter = 'All';
+  const inFilter = (s, f) => f === 'All' || s.level === f;
+  const list = dp.list.filter((s) => inFilter(s, filter));
+  const cur = SCENARIOS.find((s) => s.id === sid) || list[0] || dp.list[0] || SCENARIOS[0];
   const html = `<div class="page">${pageHead({ eyebrow: `${icon('message', 'icon--sm')} Practice Lab`, title: 'Scenario Simulator', text: 'Real messages, real pressure. Choose your response and read the reasoning. There\'s often more than one reasonable answer — but one is best.' })}
-    <div class="row row--wrap mb-6" role="group" aria-label="Filter by level">${['All', 'Beginner', 'Advanced', 'Expert', 'Security'].map((f) => `<button type="button" class="chip" data-filter="${f}" aria-pressed="${f === filter}">${f}<span class="count">${SCENARIOS.filter((s) => inFilter(s, f)).length}</span></button>`).join('')}</div>
+    ${dp.chips}<div class="row row--wrap mb-6" role="group" aria-label="Filter by level">${['All', 'Beginner', 'Advanced', 'Expert'].filter((f) => f === 'All' || dp.list.some((s) => s.level === f)).map((f) => `<button type="button" class="chip" data-filter="${f}" aria-pressed="${f === filter}">${f === 'All' ? 'All levels' : f}<span class="count">${dp.list.filter((s) => inFilter(s, f)).length}</span></button>`).join('')}</div>
     <div class="scen-layout">
       <nav class="scen-list" aria-label="Scenarios">${list.map((s) => `<button type="button" data-sid="${s.id}" aria-current="${s.id === cur.id}"><span class="scen-list__state ${state.scen[s.id] || ''}">${state.scen[s.id] ? icon(state.scen[s.id] === 'poor' ? 'x' : 'check') : ''}</span><span><span class="scen-list__title">${esc(s.title)}</span><span class="scen-list__meta"><span class="badge badge--outline">${esc(s.cat)}</span></span></span></button>`).join('')}</nav>
       <div id="scenStage">${scenarioHTML(cur)}</div>
@@ -7288,6 +7453,7 @@ function viewScenarios(sid) {
         if (window.innerWidth < 1024) stage.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
       }));
       $$('[data-filter]', v).forEach((b) => b.addEventListener('click', () => { sessionStorageSet('scenFilter', b.dataset.filter); router(); }));
+      dp.bind(v);
     }
   };
 }
@@ -7296,6 +7462,25 @@ function refreshScenList(v) {
 }
 function sessionStorageGet(k) { try { return sessionStorage.getItem('mca.' + k); } catch (e) { return null; } }
 function sessionStorageSet(k, v) { try { sessionStorage.setItem('mca.' + k, v); } catch (e) {} }
+
+/* ---------- Department filter (Practice Lab and Reference pages) ----------
+   Items without a dept belong to Maintenance. The choice is kept per page for
+   the session; the first visit opens on the department the learner last
+   worked in, if this page has items for it, otherwise on All. */
+const itemDept = (x) => (x && x.dept) || 'maintenance';
+function deptPick(page, items, deptOf = itemDept) {
+  const have = DEPARTMENTS.filter((d) => items.some((x) => deptOf(x) === d.id));
+  let cur = sessionStorageGet('dept.' + page);
+  if (cur !== 'all' && !have.some((d) => d.id === cur)) {
+    let f = null; try { f = localStorage.getItem('mca-dept'); } catch (e) { /* storage blocked */ }
+    cur = have.length > 1 && have.some((d) => d.id === f) ? f : 'all';
+  }
+  const list = cur === 'all' ? items : items.filter((x) => deptOf(x) === cur);
+  const opts = [['all', 'All departments', items.length], ...have.map((d) => [d.id, d.short, items.filter((x) => deptOf(x) === d.id).length])];
+  const chips = have.length < 2 ? '' : `<div class="row row--wrap mb-4" role="group" aria-label="Filter by department">${opts.map(([id, l, n]) => `<button type="button" class="chip" data-dept-pick="${id}" aria-pressed="${id === cur}">${esc(l)}<span class="count">${n}</span></button>`).join('')}</div>`;
+  const bind = (v) => $$('[data-dept-pick]', v).forEach((b) => b.addEventListener('click', () => { sessionStorageSet('dept.' + page, b.dataset.deptPick); router(); }));
+  return { cur, list, chips, bind, dept: DEPT_BY_ID[cur] || null };
+}
 
 /* ---------- Decision trees ---------- */
 function treeHTML(tree) {
@@ -7327,26 +7512,32 @@ function mountTree(el, tree) {
   show(tree.start);
 }
 function viewTrees(tid) {
-  const list = Object.values(TREES);
+  const dp = deptPick('trees', Object.values(TREES));
+  const list = dp.list;
   const cur = TREES[tid] || list[0];
   const html = `<div class="page">${pageHead({ eyebrow: `${icon('branch', 'icon--sm')} Practice Lab`, title: 'Decision Trees', text: 'Work through a situation one decision at a time. Each path leads to a different outcome — explore them all.' })}
-    <div class="tablist mb-6" role="tablist" aria-label="Decision trees">${list.map((tr) => `<a class="tab" role="tab" href="#/trees/${tr.id}" aria-selected="${tr.id === cur.id}">${esc(tr.title)} ${state.trees[tr.id] === 'good' ? icon('check', 'icon--sm') : ''}</a>`).join('')}</div>
+    ${dp.chips}    <div class="tablist mb-6" role="tablist" aria-label="Decision trees">${list.map((tr) => `<a class="tab" role="tab" href="#/trees/${tr.id}" aria-selected="${tr.id === cur.id}">${esc(tr.title)} ${state.trees[tr.id] === 'good' ? icon('check', 'icon--sm') : ''}</a>`).join('')}</div>
     <p class="mb-4"><span class="badge badge--info">${esc(cur.level)}</span> <span class="muted small">${esc(cur.intro)}</span></p>
     ${treeHTML(cur)}</div>`;
-  return { html, title: 'Decision Trees', nav: 'trees', bottom: 'practice', crumbs: [['Practice Lab', '#/practice'], ['Decision Trees']], after: (v) => mountTree($('[data-tree]', v), cur) };
+  return { html, title: 'Decision Trees', nav: 'trees', bottom: 'practice', crumbs: [['Practice Lab', '#/practice'], ['Decision Trees']], after: (v) => { dp.bind(v); mountTree($('[data-tree]', v), cur); } };
 }
 
 /* ---------- Practical exercises (collected from lessons) ---------- */
 function viewExercises() {
-  const filter = sessionStorageGet('exFilter') || 'all';
-  const items = LESSONS.filter((x) => x.l.practical && x.l.practical.exercise && (filter === 'all' || x.t.id === filter));
-  const html = `<div class="page page--narrow">${pageHead({ eyebrow: `${icon('clipboard', 'icon--sm')} Practice Lab`, title: 'Practical Exercises', text: 'Realistic maintenance information — you perform the coordinator task. These are the same exercises embedded in each lesson, collected in one place.' })}
-    <div class="row row--wrap mb-6" role="group" aria-label="Filter by track">${[['all', 'All tracks'], ...TRACKS.map((t) => [t.id, t.level])].map(([id, l]) => `<button type="button" class="chip" data-f="${id}" aria-pressed="${id === filter}">${l}</button>`).join('')}</div>
+  const all = LESSONS.filter((x) => x.l.practical && x.l.practical.exercise);
+  const dp = deptPick('ex', all, (x) => x.t.dept || 'maintenance');
+  const tracks = TRACKS.filter((t) => dp.list.some((x) => x.t === t));
+  let filter = sessionStorageGet('exFilter') || 'all';
+  if (!tracks.some((t) => t.id === filter)) filter = 'all';
+  const items = dp.list.filter((x) => filter === 'all' || x.t.id === filter);
+  const html = `<div class="page page--narrow">${pageHead({ eyebrow: `${icon('clipboard', 'icon--sm')} Practice Lab`, title: 'Practical Exercises', text: 'Realistic work information from every department — you do the task. These are the same exercises embedded in each lesson, collected in one place.' })}
+    ${dp.chips}    <div class="row row--wrap mb-6" role="group" aria-label="Filter by track">${[['all', dp.cur === 'all' ? 'All tracks' : 'All levels'], ...tracks.map((t) => { const lv = t.level.replace(deptOf(t).short + ' ', ''); return [t.id, dp.cur === 'all' ? `${deptOf(t).short} ${lv}` : lv]; })].map(([id, l]) => `<button type="button" class="chip" data-f="${id}" aria-pressed="${id === filter}">${l}</button>`).join('')}</div>
     <div class="accordion">${items.map((x) => { const pid = nextId('exacc'); const sc = state.exercises['ex:' + x.key]; return `<div class="acc-item" data-exkey="${x.key}"><h2 class="acc-heading"><button type="button" class="acc-trigger" aria-expanded="false" aria-controls="${pid}"><span class="badge badge--track" style="--c:${x.t.color}">${x.t.level.slice(0, 3)}</span><span class="grow">${esc(x.l.practical.title || EX_META[x.l.practical.exercise.type][1])}<br><span class="small muted" style="font-weight:400">M${x.m.id.slice(1)} · ${esc(x.l.title)}</span></span>${sc != null ? scorePill(sc) : ''}${icon('chev-d')}</button></h2><div class="acc-panel" id="${pid}" role="region"><div><div class="acc-panel__inner" data-exslot></div></div></div></div>`; }).join('')}</div></div>`;
   return {
     html, title: 'Practical Exercises', nav: 'exercises', bottom: 'practice', crumbs: [['Practice Lab', '#/practice'], ['Exercises']],
     after: (v) => {
       $$('[data-f]', v).forEach((b) => b.addEventListener('click', () => { sessionStorageSet('exFilter', b.dataset.f); router(); }));
+      dp.bind(v);
       $$('[data-exkey]', v).forEach((item) => {
         $('.acc-trigger', item).addEventListener('click', () => {
           const slot = $('[data-exslot]', item);
@@ -7363,13 +7554,15 @@ function viewExercises() {
 
 /* ---------- Flashcards ---------- */
 function viewFlashcards() {
-  const decks = ['All', ...new Set(FLASHCARDS.map((c) => c.deck))];
-  const deck = sessionStorageGet('fcDeck') || 'All';
-  let cards = FLASHCARDS.filter((c) => deck === 'All' || c.deck === deck);
+  const dp = deptPick('fc', FLASHCARDS);
+  const decks = ['All', ...new Set(dp.list.map((c) => c.deck))];
+  let deck = sessionStorageGet('fcDeck') || 'All';
+  if (!decks.includes(deck)) deck = 'All';
+  let cards = dp.list.filter((c) => deck === 'All' || c.deck === deck);
   let i = 0; let flipped = false;
   const cid = (c) => `${c.deck}:${c.front}`;
   const html = `<div class="page">${pageHead({ eyebrow: `${icon('cards', 'icon--sm')} Practice Lab`, title: 'Flashcards', text: 'Flip to reveal. Mark cards you know — they\'ll be tracked. Keyboard: Space/Enter to flip, ← → to navigate.' })}
-    <div class="row row--wrap mb-6 row--between"><div class="row row--wrap" role="group" aria-label="Choose deck">${decks.map((d) => `<button type="button" class="chip" data-deck="${d}" aria-pressed="${d === deck}">${d}<span class="count">${d === 'All' ? FLASHCARDS.length : FLASHCARDS.filter((c) => c.deck === d).length}</span></button>`).join('')}</div>
+    ${dp.chips}    <div class="row row--wrap mb-6 row--between"><div class="row row--wrap" role="group" aria-label="Choose deck">${decks.map((d) => `<button type="button" class="chip" data-deck="${d}" aria-pressed="${d === deck}">${d}<span class="count">${d === 'All' ? dp.list.length : dp.list.filter((c) => c.deck === d).length}</span></button>`).join('')}</div>
     <div class="row"><button type="button" class="btn btn--sm" data-shuffle>${icon('rotate')} Shuffle</button><button type="button" class="btn btn--sm btn--ghost" data-unknown>Review unknown only</button></div></div>
     <div class="fc-stage"><div class="flashcard" tabindex="0" role="button" aria-label="Flashcard — press to flip" id="fc"><div class="flashcard__inner"><div class="flashcard__face flashcard__front" aria-hidden="false"></div><div class="flashcard__face flashcard__back" aria-hidden="true"></div></div></div>
     <div class="fc-controls"><button type="button" class="btn-icon" data-prev aria-label="Previous card">${icon('chev-l')}</button><span class="fc-counter" aria-live="polite"></span><button type="button" class="btn-icon" data-next aria-label="Next card">${icon('chev-r')}</button></div>
@@ -7403,6 +7596,7 @@ function viewFlashcards() {
       $('[data-shuffle]', v).addEventListener('click', () => { cards = shuffle(cards); i = 0; draw(); toast({ title: 'Deck shuffled', timeout: 1800 }); });
       $('[data-unknown]', v).addEventListener('click', () => { cards = cards.filter((c) => !state.flash.known[cid(c)]); i = 0; draw(); });
       $$('[data-deck]', v).forEach((b) => b.addEventListener('click', () => { sessionStorageSet('fcDeck', b.dataset.deck); router(); }));
+      dp.bind(v);
       const onKey = (e) => {
         if (e.target.matches('input, textarea, select') || modalStack.length) return;
         if (e.key === 'ArrowRight') move(1);
@@ -7493,12 +7687,14 @@ function mountCalc(el) {
   run(false);
 }
 function viewCalculators(cid) {
-  const cur = CALCS[cid] ? cid : 'cpm';
+  const dp = deptPick('calc', Object.keys(CALCS), (k) => CALCS[k].dept || 'maintenance');
+  const cur = CALCS[cid] ? cid : dp.list[0] || 'cpm';
   const html = `<div class="page">${pageHead({ eyebrow: `${icon('calc', 'icon--sm')} Practice Lab`, title: 'Calculators', text: 'Numbers drive fleet decisions. Change any input — results update instantly.' })}
-    <div class="calc-layout"><nav class="calc-nav" aria-label="Calculators">${Object.entries(CALCS).map(([k, c]) => `<button type="button" data-cid="${k}" aria-current="${k === cur}">${icon(c.icon)} ${esc(c.title)}</button>`).join('')}</nav><div id="calcStage">${calcHTML(cur)}</div></div></div>`;
+    ${dp.chips}<div class="calc-layout"><nav class="calc-nav" aria-label="Calculators">${dp.list.map((k) => [k, CALCS[k]]).map(([k, c]) => `<button type="button" data-cid="${k}" aria-current="${k === cur}">${icon(c.icon)} ${esc(c.title)}</button>`).join('')}</nav><div id="calcStage">${calcHTML(cur)}</div></div></div>`;
   return {
     html, title: 'Calculators', nav: 'calculators', bottom: 'practice', crumbs: [['Practice Lab', '#/practice'], ['Calculators']],
     after: (v) => {
+      dp.bind(v);
       mountCalc($('[data-calc]', v));
       $$('[data-cid]', v).forEach((b) => b.addEventListener('click', () => {
         $$('[data-cid]', v).forEach((x) => x.setAttribute('aria-current', x === b));
@@ -7869,7 +8065,7 @@ function viewGlossary(termParam) {
   const sorted = GLOSSARY.slice().sort((a, b) => a.term.localeCompare(b.term, 'en', { sensitivity: 'base' }));
   const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
   const has = new Set(sorted.map((g) => g.term[0].toUpperCase()));
-  const html = `<div class="page page--narrow">${pageHead({ eyebrow: `${icon('book', 'icon--sm')} Reference`, title: 'Maintenance Glossary', text: `${GLOSSARY.length} essential terms with definitions, plain-language explanations, real-world examples and related terms.` })}
+  const html = `<div class="page page--narrow">${pageHead({ eyebrow: `${icon('book', 'icon--sm')} Reference`, title: 'Glossary', text: `${GLOSSARY.length} terms from every department with definitions, plain-language explanations, real-world examples and related terms.` })}
     <div class="gl-toolbar">
       <div class="input-group gl-search"><label class="sr-only" for="glQ">Search glossary</label>${icon('search')}<input class="input" id="glQ" type="search" placeholder="Search terms, abbreviations or definitions…" autocomplete="off"></div>
       <div class="row row--wrap gl-cats" role="group" aria-label="Filter by category">${cats.map((c) => `<button type="button" class="chip" data-cat="${c}" aria-pressed="${c === 'All'}">${c}</button>`).join('')}</div>
@@ -7941,9 +8137,10 @@ function viewBookmarks() {
 function viewAchievements() {
   const earned = ACHIEVEMENTS.filter((a) => state.achievements[a.id]).length;
   const html = `<div class="page">${pageHead({ eyebrow: `${icon('award', 'icon--sm')} Progress`, title: 'Certificates & achievements', text: 'Certificates are awarded for passing each track\'s final assessment (75%+). Achievements mark milestones along the way.', right: ring(earned / ACHIEVEMENTS.length, { size: 96, stroke: 8, label: `${earned}/${ACHIEVEMENTS.length}`, fs: 18 }) })}
-    <div class="grid grid--3 stagger">${TRACKS.map((t) => { const f = state.finals[t.id]; const ok = f && f.passed; return `<div class="card cert-card ${ok ? 'is-earned' : ''}"><span class="cert-card__seal">${icon(ok ? 'award' : 'lock', 'icon--lg')}</span><div class="grow"><span class="eyebrow">${t.level} certificate</span><h2 style="font-size:var(--fs-md);margin:2px 0 4px">${esc(t.title)}</h2><p class="small">${ok ? `Earned · ${pct(f.score)}%` : f ? `Best ${pct(f.score)}% — 75% needed` : 'Not yet attempted'}</p></div>${ok ? `<button type="button" class="btn btn--sm" data-cert="${t.id}">View</button>` : `<a class="btn btn--sm" href="#/final/${t.id}">${f ? 'Retry' : 'Start'}</a>`}</div>`; }).join('')}</div>
+    ${DEPARTMENTS.map((d) => `<h2 class="eyebrow mt-6 mb-4">${icon(d.icon, 'icon--sm')} ${esc(d.title)}</h2><div class="grid grid--3 stagger">${d.tracks.map((t) => { const f = state.finals[t.id]; const ok = f && f.passed; return `<div class="card cert-card ${ok ? 'is-earned' : ''}"><span class="cert-card__seal">${icon(ok ? 'award' : 'lock', 'icon--lg')}</span><div class="grow"><span class="eyebrow">${t.level} certificate</span><h2 style="font-size:var(--fs-md);margin:2px 0 4px">${esc(t.title)}</h2><p class="small">${ok ? `Earned · ${pct(f.score)}%` : f ? `Best ${pct(f.score)}% — 75% needed` : 'Not yet attempted'}</p></div>${ok ? `<button type="button" class="btn btn--sm" data-cert="${t.id}">View</button>` : `<a class="btn btn--sm" href="#/final/${t.id}">${f ? 'Retry' : 'Start'}</a>`}</div>`; }).join('')}</div>`).join('')}
     <div class="section-head"><h2>Achievements</h2><span class="small muted">${earned} of ${ACHIEVEMENTS.length} earned</span></div>
-    <div class="ach-grid stagger">${ACHIEVEMENTS.map(achHTML).join('')}</div>
+    <h3 class="eyebrow mt-6 mb-4">${icon('star', 'icon--sm')} Learning habits</h3><div class="ach-grid stagger">${ACHIEVEMENTS.filter((a) => !a.dept).map(achHTML).join('')}</div>
+    ${DEPARTMENTS.map((d) => { const list = ACHIEVEMENTS.filter((a) => a.dept === d.id); return list.length ? `<h3 class="eyebrow mt-6 mb-4">${icon(d.icon, 'icon--sm')} ${esc(d.title)} <span class="muted">· ${list.filter((a) => state.achievements[a.id]).length} of ${list.length}</span></h3><div class="ach-grid stagger">${list.map(achHTML).join('')}</div>` : ''; }).join('')}
     <div class="section-head"><h2>Data</h2></div>
     <div class="card card--pad row row--between row--wrap"><div>${CLOUD.user ? `<strong>Your progress syncs to ${esc(CLOUD.user.email || 'your account')}.</strong><p class="small">It's saved on this device and in your account, so you can continue on any device where you sign in.</p>` : `<strong>Your progress is stored in this browser.</strong><p class="small">Clearing browser data or switching devices will reset it. <button type="button" class="link-btn" data-cloud="in">Sign in</button> to keep it in sync across devices.${storageOk ? '' : ' Storage is currently unavailable — progress will not persist.'}</p>`}</div><a class="btn" href="#/profile">${icon('user')} Export, reset or delete in your profile</a></div>
   </div>`;
@@ -7974,7 +8171,7 @@ function viewNotFound() {
 }
 
 /* ---------- Command palette search ---------- */
-const SEARCH_PAGES = [['Dashboard', '#/dashboard', 'grid'], ['Software & Platforms', '#/software', 'monitor'], ...SOFTWARE.map((s) => [`${s.name} (${s.kind})`, swHref(s), s.icon]), ['Visual Library', '#/library', 'image'], ['Curriculum', '#/curriculum', 'layers'], ['Scenario Simulator', '#/scenarios', 'message'], ['Decision Trees', '#/trees', 'branch'], ['Practical Exercises', '#/exercises', 'clipboard'], ['Flashcards', '#/flashcards', 'cards'], ['Calculators', '#/calculators', 'calc'], ['Fleet Board', '#/fleet', 'truck'], ['Glossary', '#/glossary', 'book'], ['Quick Reference', '#/reference', 'file'], ['Bookmarks', '#/bookmarks', 'bookmark'], ['Achievements', '#/achievements', 'award'], ['Profile & account settings', '#/profile', 'user'], ['Privacy', '#/privacy', 'shield'], ['Review my mistakes', '#/review', 'rotate'], ['Simulations: DVIR, parts, warranty and software practice', '#/simulations', 'activity'], ['Trainer groups', '#/trainer', 'users'], ['Check a certificate', '#/verify', 'award']];
+const SEARCH_PAGES = [['Dashboard', '#/dashboard', 'grid'], ['Software & Platforms', '#/software', 'monitor'], ...SOFTWARE.map((s) => [`${s.name} (${s.kind})`, swHref(s), s.icon]), ['Visual Library', '#/library', 'image'], ['Curriculum', '#/curriculum', 'layers'], ['Scenario Simulator', '#/scenarios', 'message'], ['Decision Trees', '#/trees', 'branch'], ['Practical Exercises', '#/exercises', 'clipboard'], ['Flashcards', '#/flashcards', 'cards'], ['Calculators', '#/calculators', 'calc'], ['Fleet Board', '#/fleet', 'truck'], ['Glossary', '#/glossary', 'book'], ['Quick Reference', '#/reference', 'file'], ['Escalation & Approval Matrix', '#/escalations', 'users'], ['Bookmarks', '#/bookmarks', 'bookmark'], ['Achievements', '#/achievements', 'award'], ['Profile & account settings', '#/profile', 'user'], ['Privacy', '#/privacy', 'shield'], ['Review my mistakes', '#/review', 'rotate'], ['Simulations: DVIR, parts, warranty and software practice', '#/simulations', 'activity'], ['Trainer groups', '#/trainer', 'users'], ['Check a certificate', '#/verify', 'award']];
 function openSearch() {
   if (modalStack.length) return;
   openModal({

@@ -1,5 +1,5 @@
 -- MC Academy — access-rule test for groups, progress, certificates,
--- assignments, question attempts and private screenshots. Creates a pretend trainer (T), trainee (M) and outsider (O),
+-- assignments, question attempts, private screenshots and the escalation matrix. Creates a pretend trainer (T), trainee (M) and outsider (O),
 -- acts as each through row-level security, then ALWAYS rolls back: the last
 -- line raises an error on purpose, so nothing it created is kept.
 --
@@ -36,6 +36,9 @@ begin
   exception when check_violation then null; end; checks := checks + 1;
   begin insert into public.screenshots (group_id, slot, path, redaction_confirmed) values (gid, 'test-three', gid::text || '/test-three/1700000000000.webp', false); fails := fails || ' | screenshot without redaction check accepted';
   exception when check_violation then null; end; checks := checks + 1;
+  update public.groups set escalations = '{"s-bank":{"owner":"Controller","limit":"","note":"","at":1}}' where id = gid; get diagnostics n = row_count; checks := checks + 1; if n <> 1 then fails := fails || ' | T could not confirm escalations'; end if;
+  begin update public.groups set escalations = '[]' where id = gid; fails := fails || ' | escalations as an array accepted';
+  exception when check_violation then null; end; checks := checks + 1;
   execute 'reset role';
 
   -- M: join, read, try to change things
@@ -48,6 +51,8 @@ begin
   select count(*) into n from public.group_members; checks := checks + 1; if n <> 1 then fails := fails || ' | M sees ' || n || ' memberships'; end if;
   select count(*) into n from public.assignments;  checks := checks + 1; if n <> 1 then fails := fails || ' | M sees ' || n || ' assignments'; end if;
   update public.groups set name = 'x' where id = gid; get diagnostics n = row_count; checks := checks + 1; if n <> 0 then fails := fails || ' | M renamed the group'; end if;
+  select count(*) into n from public.groups where escalations ? 's-bank'; checks := checks + 1; if n <> 1 then fails := fails || ' | M cannot read confirmed escalations'; end if;
+  update public.groups set escalations = '{}' where id = gid; get diagnostics n = row_count; checks := checks + 1; if n <> 0 then fails := fails || ' | M changed escalations'; end if;
   delete from public.assignments; get diagnostics n = row_count; checks := checks + 1; if n <> 0 then fails := fails || ' | M deleted assignments'; end if;
   begin insert into public.assignments (group_id, module) values (gid, 'beginner.m2'); fails := fails || ' | M added an assignment';
   exception when insufficient_privilege then null; end; checks := checks + 1;
