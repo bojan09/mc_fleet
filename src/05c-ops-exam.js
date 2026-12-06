@@ -62,3 +62,95 @@ EXAMS.operations = {
       reveal: [['Resubmitted', 'With signed in/out times'], ['Status', 'Approved for payment']] }
   ]
 };
+
+/* Operations Advanced final — a week on the dispatch board (fictional). */
+EXAMS.opsadvanced = {
+  passing: 0.75,
+  intro: 'Monday, 06:30. You run the dispatch board this week. Plan a load around the driver\'s hours, protect detention, handle a short delivery, update the broker and read the week\'s numbers. Each step is scored; 75% is required to pass.',
+  caseFile: [['Truck', 'T-127, driver L. Ortiz'], ['Load', 'NFB-460115 (fictional)'], ['Lane', 'Memphis, TN → Columbus, OH']],
+  steps: [
+    { label: 'Plan', title: 'Does the plan fit?',
+      blocks: [{ msg: { kind: 'note', title: 'Load plan', text: 'Ortiz on duty 05:00. Pickup 06:00, loading 2 h. Run 560 mi at ~50 mph ≈ 11.2 h driving + 30-min break + fuel. Delivery appointment 21:00 today.' } }],
+      exercise: { type: 'choose', prompt: 'What do you do?', options: [
+        { text: 'Accept as planned; Ortiz can push a bit.', correct: false, why: '11.2 hours of driving is over the 11-hour limit, and the 14-hour window ends at 19:00.' },
+        { text: 'Ask the broker for a next-morning appointment, or a relay, before pickup.', correct: true, why: 'The run doesn\'t fit the 11-hour limit or the 14-hour window. Fix it now.' },
+        { text: 'Have Ortiz log loading time as off duty.', correct: false, why: 'Falsifying logs is illegal.' }
+      ] },
+      reveal: [['Appointment', 'Moved to Tue 07:00']] },
+    { label: 'Detention', title: 'Protect the detention',
+      blocks: [{ msg: { kind: 'note', title: 'Rate con terms', text: 'Detention $55/hr after 2 h free, 15-minute increments. Written notice before free time ends. In/out times signed on BOL.' } }],
+      exercise: { type: 'multi', prompt: 'Ortiz checked in at 07:00 and is still waiting at 08:40. Select all that apply.', options: [
+        { text: 'Email the broker now that free time ends at 09:00', correct: true, why: 'Notice before free time ends is required.' },
+        { text: 'Remind Ortiz to get in/out times signed on the BOL', correct: true, why: 'Proof required by the rate con.' },
+        { text: 'Wait until the truck leaves, then mention it', correct: false, why: 'Too late: notice must come before free time ends.' },
+        { text: 'Note the geofence arrival time from telematics as backup', correct: true, why: 'Supports the claim if paperwork is thin.' }
+      ] },
+      reveal: [['Notice sent', '08:42'], ['Out', '11:15 (signed)']] },
+    { label: 'Bill', title: 'Calculate detention',
+      exercise: { type: 'choose', prompt: 'In 07:00, out 11:15, 2 h free, $55/hr in 15-minute increments. How much detention?', options: [
+        { text: '$123.75', correct: true, why: '4 h 15 min − 2 h = 2.25 h × $55 = $123.75.' },
+        { text: '$233.75', correct: false, why: 'Bills all 4.25 hours, ignoring free time.' },
+        { text: '$110.00', correct: false, why: 'Rounds down to 2 hours instead of billing in 15-minute increments.' }
+      ] } },
+    { label: 'OS&D', title: 'Short at delivery',
+      blocks: [{ msg: { kind: 'note', title: 'Driver call', text: 'Receiver counts 22 of 24 pallets. Seal was intact at arrival. They want me to sign.' } }],
+      exercise: { type: 'order', prompt: 'Put the steps in order.', items: [
+        'Ortiz stays at the dock and doesn\'t sign a clean BOL',
+        'Shortage written on the BOL: "Short 2 pallets, 22 of 24 received, seal intact"',
+        'Photos of the BOL, seal and load',
+        'Notify the broker with the facts and photos',
+        'Send pickup BOL, seal record and photos to claims'
+      ] } },
+    { label: 'Numbers', title: 'Read the week',
+      exercise: { type: 'extract', sourceLabel: 'Week summary, T-127', source: 'Loaded miles: 2,400\nEmpty miles: 600\nRevenue: $7,800\nOn-time deliveries: 4 of 5',
+        fields: [
+          { label: 'Empty mile % (number only)', accept: ['20', '20%', '20.0'] },
+          { label: 'Revenue per total mile ($)', accept: ['2.60', '2.6', '$2.60'] }
+        ] },
+      reveal: [['Empty miles', '20%'], ['Revenue per mile', '$2.60']] }
+  ]
+};
+
+/* Operations Expert final — a quarterly review (fictional). */
+EXAMS.opsexpert = {
+  passing: 0.75,
+  intro: 'End of Q3. The owner wants a review: what a mile costs, whether a key lane pays, how the network looks, how to get through peak, and what the numbers say. Each step is scored; 75% is required to pass.',
+  caseFile: [['Fleet', '40 trucks (fictional)'], ['Quarter', 'Q3'], ['Peak', 'Retail peak ahead']],
+  steps: [
+    { label: 'Cost', title: 'Cost per mile',
+      blocks: [{ msg: { kind: 'note', title: 'Fleet, one month', text: 'Fixed costs: $240,000 · Variable: $1.45/mi · Total miles: 400,000' } }],
+      exercise: { type: 'choose', prompt: 'What is the cost per mile?', options: [
+        { text: '$2.05', correct: true, why: '$240,000 / 400,000 = $0.60 + $1.45 = $2.05.' },
+        { text: '$1.45', correct: false, why: 'Variable costs only.' },
+        { text: '$0.60', correct: false, why: 'Fixed costs only.' }
+      ] } },
+    { label: 'Lane', title: 'Does the lane pay?',
+      blocks: [{ msg: { kind: 'note', title: 'Contract lane', text: 'Pays $1,900 per load (before FSC). 800 loaded miles, about 250 empty miles to reload. Cost per mile $2.05.' } }],
+      exercise: { type: 'choose', prompt: 'What is the right conclusion?', options: [
+        { text: 'It loses money: 1,050 miles × $2.05 = $2,152.50 cost against $1,900 revenue. Re-price or find a backhaul.', correct: true, why: 'Total miles, including empty, set the cost.' },
+        { text: 'It pays well: $1,900 / 800 = $2.38 per mile, above cost.', correct: false, why: 'Leaves out the 250 empty miles.' },
+        { text: 'It breaks even, so keep it as is.', correct: false, why: 'The numbers show a loss of about $250 a load.' }
+      ] } },
+    { label: 'Network', title: 'Fix the network',
+      exercise: { type: 'multi', prompt: 'Phoenix → Dallas returns empty 31 times a quarter. Which actions help? Select all that apply.', options: [
+        { text: 'Target customers shipping out of Phoenix', correct: true, why: 'Fills the weak direction.' },
+        { text: 'Build a triangle through another market', correct: true, why: 'Brings trucks home loaded.' },
+        { text: 'Price the empty miles into the Dallas → Phoenix rate', correct: true, why: 'Makes the lane pay for its empty return.' },
+        { text: 'Add more Dallas → Phoenix headhaul volume only', correct: false, why: 'Makes the imbalance worse.' }
+      ] } },
+    { label: 'Peak', title: 'Prepare for peak',
+      exercise: { type: 'multi', prompt: 'It\'s September. Select the steps for retail peak.', options: [
+        { text: 'Move PMs and planned repairs into September and October with maintenance', correct: true, why: 'Keeps trucks available in peak.' },
+        { text: 'Agree driver time off now', correct: true, why: 'Peak coverage is known early.' },
+        { text: 'Line up partner carriers, checked and approved', correct: true, why: 'Overflow capacity without fraud risk.' },
+        { text: 'Accept every spot load in November without checking brokers', correct: false, why: 'Fraud risk rises in tight markets.' }
+      ] } },
+    { label: 'Report', title: 'Operating ratio',
+      exercise: { type: 'extract', sourceLabel: 'Q3 summary', source: 'Operating revenue: $3,000,000\nOperating expenses: $2,850,000',
+        fields: [
+          { label: 'Operating ratio (%)', accept: ['95', '95%', '95.0'] },
+          { label: 'Operating profit ($)', accept: ['150000', '150,000', '$150,000'] }
+        ] },
+      reveal: [['Operating ratio', '95%'], ['Operating profit', '$150,000']] }
+  ]
+};
