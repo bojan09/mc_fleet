@@ -52,6 +52,8 @@ function walk(v, where) {
 A.TRACKS.forEach((t) => t.modules.forEach((m) => m.lessons.forEach((l) => {
   const key = `${t.id}.${m.id}.${l.id}`;
   if (!l.title || !l.minutes) err(key, 'lesson needs a title and minutes');
+  // Every learning objective needs at least one knowledge-check question.
+  if ((l.check || []).length < (l.objectives || []).length) err(key, `${(l.check || []).length} questions for ${l.objectives.length} objectives: add one per objective`);
   walk(l, key);
 })));
 ['SCENARIOS', 'TREES', 'EXERCISES', 'FLASHCARDS', 'EXAMS', 'REF', 'GLOSSARY', 'PREPOST'].forEach((n) => A[n] && walk(A[n], n));
