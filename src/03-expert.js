@@ -3,7 +3,7 @@
    CONTENT — EXPERT: Maintenance Coordination & Fleet Management
    --------------------------------------------------------------------------- */
 const EXPERT = {
-  id: 'expert',
+  id: 'expert', dept: 'maintenance', tier: 'Expert',
   level: 'Expert',
   title: 'Maintenance Coordination & Fleet Management',
   short: 'Management',

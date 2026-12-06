@@ -26,12 +26,12 @@ function staggerChildren(el) { if (!el) return; Array.from(el.children).forEach(
 
 /* ---------- Indexes ---------- */
 const TRACK_BY_ID = Object.fromEntries(TRACKS.map((t) => [t.id, t]));
-/* Maintenance tracks vs departments (Security, Samsara, Fleetio...). A track
-   with `dept` is a separate department: its own landing page, progress and
-   certificate, but it doesn't count toward the maintenance "overall" number
-   or the recommended next step. */
-const MAIN_TRACKS = TRACKS.filter((t) => !t.dept);
-const DEPT_TRACKS = TRACKS.filter((t) => t.dept);
+/* Departments (05s) group the tracks: Maintenance, Operations, Security...
+   The "current" department is the one the learner last opened on this
+   device; the progress ring and the recommended next step follow it. */
+const focusDept = () => { let id = null; try { id = localStorage.getItem('mca-dept'); } catch (e) { /* storage blocked */ } return DEPT_BY_ID[id] || DEPARTMENTS[0]; };
+const setFocusDept = (id) => { try { if (DEPT_BY_ID[id]) localStorage.setItem('mca-dept', id); } catch (e) { /* storage blocked */ } };
+const deptOf = (t) => DEPT_BY_ID[t.dept] || DEPARTMENTS[0];
 const LESSONS = [];
 TRACKS.forEach((t) => t.modules.forEach((m, mi) => m.lessons.forEach((l, li) => {
   LESSONS.push({ t, m, l, mi, li, key: `${t.id}.${m.id}.${l.id}` });
@@ -108,9 +108,9 @@ function trackStats(t) {
   const got = done + quizzes + (finalPassed(t) ? 1 : 0);
   return { lessons, done, quizzes, modules: t.modules.length, p: got / units, final: finalPassed(t) };
 }
-function overallProgress() {
+function overallProgress(d = focusDept()) {
   let units = 0, got = 0;
-  MAIN_TRACKS.forEach((t) => { const s = trackStats(t); const u = s.lessons + s.modules + 1; units += u; got += s.p * u; });
+  d.tracks.forEach((t) => { const s = trackStats(t); const u = s.lessons + s.modules + 1; units += u; got += s.p * u; });
   return units ? got / units : 0;
 }
 const completedCount = () => LESSONS.filter((x) => isDone(x.key)).length;
@@ -131,7 +131,7 @@ function streak() {
   return n;
 }
 function recommended() {
-  for (const t of MAIN_TRACKS) {
+  for (const t of focusDept().tracks) {
     for (const m of t.modules) {
       for (const l of m.lessons) {
         const x = LESSON_MAP.get(`${t.id}.${m.id}.${l.id}`);
@@ -165,9 +165,10 @@ const ACHIEVEMENTS = [
   { id: 'cert-beginner', title: 'Fundamentals Certified', desc: 'Pass the Beginner final exam.', icon: 'grad', test: () => finalPassed(BEGINNER) },
   { id: 'cert-advanced', title: 'Fleet Operations Certified', desc: 'Pass the Advanced final project.', icon: 'wrench', test: () => finalPassed(ADVANCED) },
   { id: 'cert-expert', title: 'Fleet Management Certified', desc: 'Pass the Expert final simulation.', icon: 'award', test: () => finalPassed(EXPERT) },
-  { id: 'cert-operations', title: 'Transportation Operations Certified', desc: 'Pass the Operations final exam.', icon: 'route', test: () => finalPassed(OPERATIONS) },
-  ...DEPT_TRACKS.map((t) => ({ id: `cert-${t.id}`, title: t.certTitle || `${t.level} Certified`, desc: `Pass the ${t.level} final assessment.`, icon: t.icon, test: () => finalPassed(t) })),
-  { id: 'master', title: 'Master Coordinator', desc: 'Earn the Beginner, Advanced and Expert certificates.', icon: 'star', test: () => [BEGINNER, ADVANCED, EXPERT].every(finalPassed) }
+  { id: 'cert-operations', title: 'Operations Fundamentals Certified', desc: 'Pass the Operations Beginner final exam.', icon: 'route', test: () => finalPassed(OPERATIONS) },
+  ...TRACKS.filter((t) => t.dept !== 'maintenance' && t.id !== 'operations').map((t) => ({ id: `cert-${t.id}`, title: t.certTitle || `${t.level} Certified`, desc: `Pass the ${t.level} final assessment.`, icon: t.icon, test: () => finalPassed(t) })),
+  { id: 'master', title: 'Master Coordinator', desc: 'Earn the Beginner, Advanced and Expert maintenance certificates.', icon: 'star', test: () => [BEGINNER, ADVANCED, EXPERT].every(finalPassed) },
+  ...DEPARTMENTS.filter((d) => d.id !== 'maintenance' && d.tracks.length === 3).map((d) => ({ id: `master-${d.id}`, title: d.certTitle, desc: `Earn all three ${d.short} certificates.`, icon: 'star', test: () => d.tracks.every(finalPassed) }))
 ];
 function checkAchievements() {
   let changed = false;
@@ -557,6 +558,7 @@ let viewCleanup = null;
 const ROUTES = [
   [/^\/(?:dashboard)?$/, viewDashboard],
   [/^\/curriculum$/, viewCurriculum],
+  [/^\/dept\/(\w+)$/, viewDept],
   [/^\/track\/(\w+)$/, viewTrack],
   [/^\/lesson\/(\w+)\/(\w+)\/(\w+)$/, viewLesson],
   [/^\/quiz\/(\w+)\/(\w+)$/, viewQuiz],
@@ -646,16 +648,16 @@ function setNav(navId, bottomId) {
 function refreshChrome() {
   const navLink = (t) => {
     const s = trackStats(t);
-    return `<a class="nav-item nav-track" href="#/track/${t.id}" data-nav="track-${t.id}"><span class="nav-dot" style="--c:${t.color}" aria-hidden="true"></span><span>${t.level}</span><span class="nav-track__meta">${s.done}/${s.lessons}</span><span class="nav-track__bar" aria-hidden="true"><span style="--p:${s.p};--c:${t.color}"></span></span></a>`;
+    return `<a class="nav-item nav-track" href="#/track/${t.id}" data-nav="track-${t.id}"><span class="nav-dot" style="--c:${t.color}" aria-hidden="true"></span><span>${esc(t.tier || t.level)}</span><span class="nav-track__meta">${s.done}/${s.lessons}</span><span class="nav-track__bar" aria-hidden="true"><span style="--p:${s.p};--c:${t.color}"></span></span></a>`;
   };
-  $('#navTracks').innerHTML = MAIN_TRACKS.map(navLink).join('');
-  const nd = $('#navDepts'); if (nd) { nd.innerHTML = DEPT_TRACKS.map(navLink).join(''); nd.hidden = nd.previousElementSibling.hidden = !DEPT_TRACKS.length; }
+  const deptLink = (d) => `<a class="nav-item nav-dept" href="#/dept/${d.id}" data-nav="dept-${d.id}"><span class="nav-dept__icon" style="--c:${d.color}">${icon(d.icon, 'icon--sm')}</span><span>${esc(d.short)}</span><span class="nav-track__meta">${pct(overallProgress(d))}%</span></a>`;
+  $('#navTracks').innerHTML = DEPARTMENTS.map((d) => `<div class="nav-deptgroup">${deptLink(d)}${d.tracks.map(navLink).join('')}</div>`).join('');
   const navId = document.body.dataset.nav;
-  if (navId) $$('#navTracks [data-nav], #navDepts [data-nav]').forEach((a) => { if (a.dataset.nav === navId) a.setAttribute('aria-current', 'page'); });
+  if (navId) $$('#navTracks [data-nav]').forEach((a) => { if (a.dataset.nav === navId) a.setAttribute('aria-current', 'page'); });
   updateMissedBadge();
   const p = overallProgress();
   $('#topProgress').innerHTML = ring(p, { size: 38, stroke: 3.5, fs: 10.5, cls: 'topbar__ring' });
-  $('#topProgress').setAttribute('aria-label', `Overall progress ${pct(p)}% — open dashboard`);
+  $('#topProgress').setAttribute('aria-label', `${focusDept().short} progress ${pct(p)}% — open dashboard`);
   const name = state.name || 'Coordinator';
   const ctx = currentContext();
   $('#sidebarFoot').innerHTML = `<a class="side-profile" id="profileBtn" href="#/profile" data-nav="profile" aria-label="Your profile: ${esc(name)}">${avatarHTML(34, 'side-avatar')}<span class="grow"><strong>${esc(name)}</strong><small>${ctx.t.level} track · ${pct(p)}%</small></span>${icon('chev-r', 'icon--sm')}</a>`;
@@ -827,12 +829,10 @@ function achHTML(a) {
 /* ---------- Curriculum ---------- */
 function viewCurriculum() {
   const html = `<div class="page">
-    ${pageHead({ eyebrow: `${icon('layers', 'icon--sm')} Curriculum`, title: 'Your learning path', text: 'Three progressive maintenance tracks take you from zero knowledge to expert fleet maintenance coordination, and an optional Operations track covers the freight side: brokers, dispatch, Hours of Service and invoicing. Start with the guided path below. It shows what to learn first, what to learn together, and what can wait.' })}
+    ${pageHead({ eyebrow: `${icon('layers', 'icon--sm')} Curriculum`, title: 'Your learning path', text: `${DEPARTMENTS.length} departments, each with Beginner, Advanced and Expert levels. Every level has its own lessons, final assessment and certificate. Pick your department, or follow the guided maintenance path below.` })}
+    ${DEPARTMENTS.map((d) => `<div class="section-head"><div><span class="eyebrow">${icon(d.icon, 'icon--sm')} ${esc(d.short)} department</span><h2>${esc(d.title)}</h2><p class="muted mt-2">${esc(d.summary)}</p></div><a class="btn btn--ghost btn--sm" href="#/dept/${d.id}">Overview ${icon('chev-r', 'icon--sm')}</a></div>
+    <div class="grid grid--3 stagger">${d.tracks.map(trackCard).join('')}</div>`).join('')}
     ${learningGuideHTML()}
-    <div class="section-head"><div><span class="eyebrow">All tracks</span><h2>Beginner, Advanced, Expert and Operations</h2></div></div>
-    <div class="grid grid--3 stagger">${MAIN_TRACKS.map(trackCard).join('')}</div>
-    ${DEPT_TRACKS.length ? `<div class="section-head"><div><span class="eyebrow">Departments</span><h2>Training for other operational roles</h2><p class="muted mt-2">Separate academies with their own lessons, assessments and certificates. They don't change your maintenance progress.</p></div></div>
-    <div class="grid grid--3 stagger">${DEPT_TRACKS.map(trackCard).join('')}</div>` : ''}
     <div class="section-head"><div><span class="eyebrow">How it works</span><h2>Built around the real job</h2></div></div>
     <div class="info-grid stagger">
       ${[['book', 'Structured lessons', 'Objectives, explanation, real-world examples, visuals, practical examples and key takeaways.'], ['target', 'Knowledge checks', 'Multiple choice, true/false, scenario and what-would-you-do questions with explanations.'], ['message', 'Scenario practice', 'Respond to realistic driver, dispatch, shop and management messages.'], ['clipboard', 'Practical exercises', 'Extract case data, prioritize, classify urgency and review estimates.'], ['award', 'Final assessments', 'A realistic call, a multi-case operations board and a full-day fleet simulation.']].map(([i, t, d]) => `<div class="info-tile"><div class="info-tile__icon">${icon(i)}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}
@@ -840,13 +840,32 @@ function viewCurriculum() {
   </div>`;
   return { html, title: 'Curriculum', nav: 'curriculum', crumbs: [['Curriculum']] };
 }
-/* Role paths: which modules each job role should take first in a department. */
-function rolePathsHTML(t) {
-  if (!t.roles) return '';
-  const title = (id) => { const i = t.modules.findIndex((m) => m.id === id); return i < 0 ? id : `Module ${i + 1} · ${t.modules[i].title}`; };
+/* Role paths: which levels each job role should take in a department. */
+function rolePathsHTML(d) {
+  if (!d.roles) return '';
+  const byTier = Object.fromEntries(d.tracks.map((t) => [t.tier, t]));
   return `<section class="card card--pad mb-6"><span class="eyebrow">${icon('route', 'icon--sm')} Learning paths by role</span>
-    <div class="grid grid--2 mt-3">${t.roles.map((r) => `<div class="role-path"><h3 class="row" style="gap:8px;font-size:var(--fs-base)">${icon(r.icon || 'users', 'icon--sm')}${esc(r.role)}</h3>
-      <p class="small muted mt-1">${esc(r.why)}</p><ol class="small mt-2" style="padding-left:18px">${r.modules.map((id) => `<li>${esc(title(id))}</li>`).join('')}</ol></div>`).join('')}</div></section>`;
+    <div class="grid grid--2 mt-3">${d.roles.map((r) => `<div class="role-path"><h3 class="row" style="gap:8px;font-size:var(--fs-base)">${icon(r.icon || 'users', 'icon--sm')}${esc(r.role)}</h3>
+      <p class="small muted mt-1">${esc(r.why)}</p><p class="row row--wrap mt-2" style="gap:6px">${r.levels.map((lv) => byTier[lv] ? `<a class="chip" href="#/track/${byTier[lv].id}">${esc(lv)}</a>` : `<span class="chip">${esc(lv)} · in preparation</span>`).join('')}</p></div>`).join('')}</div></section>`;
+}
+/* ---------- Department landing page ---------- */
+function viewDept(id) {
+  const d = DEPT_BY_ID[id]; if (!d) return viewNotFound();
+  setFocusDept(d.id);
+  const p = overallProgress(d);
+  const certs = d.tracks.filter(finalPassed).length;
+  const missing = ['Beginner', 'Advanced', 'Expert'].filter((lv) => !d.tracks.some((t) => t.tier === lv));
+  const html = `<div class="page">
+    <header class="page-head page-head--ring">
+      <div><span class="badge badge--track" style="--c:${d.color}">${icon(d.icon)} Department</span><h1>${esc(d.title)}</h1><p>${esc(d.summary)}</p></div>
+      ${ring(p, { size: 112, stroke: 9, color: d.color, sub: 'Complete', fs: 24 })}
+    </header>
+    <p class="small muted mb-6">${certs}/${d.tracks.length} level certificates earned. Levels are recommended in order, but you can open any of them.</p>
+    <div class="grid grid--3 stagger mb-6">${d.tracks.map(trackCard).join('')}</div>
+    ${missing.length ? `<p class="small muted mb-6">${esc(missing.join(' and '))} ${missing.length > 1 ? 'levels are' : 'level is'} in preparation.</p>` : ''}
+    ${rolePathsHTML(d)}
+  </div>`;
+  return { html, title: d.title, nav: `dept-${d.id}`, bottom: 'curriculum', crumbs: [['Curriculum', '#/curriculum'], [d.short]] };
 }
 function trackCard(t) {
   const s = trackStats(t);
@@ -854,7 +873,7 @@ function trackCard(t) {
   const started = s.done > 0;
   return `<article class="card card--hover track-card" style="--c:${t.color}">
     <div class="track-card__top">
-      <div class="track-card__level"><span class="track-icon">${icon(t.icon)}</span><span class="badge badge--track" style="--c:${t.color}">${t.level}</span></div>
+      <div class="track-card__level"><span class="track-icon">${icon(t.icon)}</span><span class="badge badge--track" style="--c:${t.color}">${esc(t.tier || t.level)}</span></div>
       <h2>${esc(t.title)}</h2><p>${esc(t.summary)}</p>
       <div class="track-card__meta"><span>${icon('layers')} ${t.modules.length} modules</span><span>${icon('book')} ${s.lessons} lessons</span><span>${icon('clock')} ~${Math.round(mins / 60)} h</span></div>
     </div>
@@ -869,6 +888,7 @@ function trackCard(t) {
 /* ---------- Track ---------- */
 function viewTrack(tid) {
   const t = TRACK_BY_ID[tid]; if (!t) return viewNotFound();
+  setFocusDept(t.dept);
   const s = trackStats(t);
   const rec = recommended();
   const openMod = (rec && rec.t === t && rec.m) ? rec.m.id : t.modules[0].id;
@@ -876,7 +896,7 @@ function viewTrack(tid) {
   const html = `<div class="page page--narrow">
     <header class="page-head page-head--ring">
       <div>
-        <span class="badge badge--track" style="--c:${t.color}">${icon(t.icon)} ${t.dept ? `${t.level} department` : `${t.level} track`}</span>
+        <span class="badge badge--track" style="--c:${t.color}">${icon(t.icon)} ${esc(deptOf(t).short)} · ${esc(t.tier || t.level)}</span>
         <h1>${esc(t.title)}</h1>
         <p>${esc(t.summary)}</p>
       </div>
@@ -885,7 +905,6 @@ function viewTrack(tid) {
     <section class="card card--pad mb-6"><span class="eyebrow">What you'll be able to do</span>
       <ul class="grid grid--2 mt-3" style="list-style:none;padding:0;gap:10px">${t.outcomes.map((o) => `<li class="row" style="align-items:flex-start;gap:10px">${icon('check-circle', 'icon--sm')}<span class="small" style="color:var(--text-2)">${esc(o)}</span></li>`).join('')}</ul>
     </section>
-    ${rolePathsHTML(t)}
     ${prePostCardHTML(t)}
     <div class="module-list stagger">${t.modules.map((m, i) => moduleHTML(t, m, i, m.id === openMod)).join('')}</div>
     <div class="final-card mt-6 ${fin && fin.passed ? 'is-passed' : ''}">
@@ -896,7 +915,7 @@ function viewTrack(tid) {
     </div>
   </div>`;
   return {
-    html, title: `${t.level} track`, nav: `track-${t.id}`, bottom: 'curriculum', crumbs: [['Curriculum', '#/curriculum'], [t.level]],
+    html, title: `${t.level} track`, nav: `track-${t.id}`, bottom: 'curriculum', crumbs: [['Curriculum', '#/curriculum'], [deptOf(t).short, `#/dept/${t.dept}`], [t.tier || t.level]],
     after: (v) => {
       $$('.module__head', v).forEach((b) => b.addEventListener('click', () => {
         const mod = b.closest('.module'); const open = !mod.classList.contains('is-open');

@@ -15,7 +15,7 @@
    1. CONTENT — BEGINNER: Maintenance Coordinator Fundamentals
    --------------------------------------------------------------------------- */
 const BEGINNER = {
-  id: 'beginner',
+  id: 'beginner', dept: 'maintenance', tier: 'Beginner',
   level: 'Beginner',
   title: 'Maintenance Coordinator Fundamentals',
   short: 'Fundamentals',

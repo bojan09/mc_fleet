@@ -1,6 +1,6 @@
 /* Security Operations Academy: final exam, scenarios and glossary terms.
    All companies, people, units and numbers are fictional. */
-EXAMS.security = {
+EXAMS.secadvanced = {
   passing: 0.75,
   intro: 'Friday, 21:30. You\'re covering the overnight desk. A high-value load left the shipper an hour ago, and the phone starts ringing. Handle the night from the first suspicious call to the handoff report. Each step is scored; 75% is required to pass.',
   caseFile: [['Load', 'Networking equipment, est. $410k (fictional)'], ['Units', 'T-318 / TR-722, sealed HS 5510347'], ['Driver', 'D. Moreno'], ['Lane', 'Memphis, TN → Atlanta, GA']],
@@ -58,6 +58,92 @@ EXAMS.security = {
         { text: '"21:34 unverified caller asked for TR-722 seal and address (number logged); 23:52 T-318 stopped off route, GPS dark 23:55; 00:01 duress signs on call; 00:03 911; 00:04 security; 00:31 police on scene, driver safe, seal HS 5510347 intact; driver reports tracker unplugged. Footage and GPS save requested 00:20. Not done: insurer, broker (security)."', correct: true, why: 'Facts, times, actions, evidence, and what is left for the owner.' }
       ] },
       reveal: [['Status', 'Handed to security 00:45']] }
+  ]
+};
+
+EXAMS.security = {
+  passing: 0.75,
+  intro: 'Tuesday, 14:00. You\'re on the maintenance desk and the messages keep coming. Decide what to share, what to refuse and what to escalate. Each step is scored; 75% is required to pass.',
+  caseFile: [['Desk', 'Maintenance coordination'], ['Units', 'T-127, T-305, TR-540 (fictional)'], ['Security on-call', 'In the contact list']],
+  steps: [
+    { label: 'Sensitivity', title: 'What can you share?',
+      exercise: { type: 'classify', prompt: 'Sort each item by who it may go to.', categories: ['Anyone', 'Verified person who needs it', 'Never share'], items: [
+        { text: 'The company\'s main office number', answer: 'Anyone', why: 'Public information.' },
+        { text: 'TR-540\'s live location and seal number', answer: 'Verified person who needs it', why: 'Sensitive: thieves use it to find and open loads.' },
+        { text: 'The one-time code your login app just sent you', answer: 'Never share', why: 'Nobody legitimate asks for login codes.' },
+        { text: 'A driver\'s phone number for a shop on a repair', answer: 'Verified person who needs it', why: 'Only when the job needs it; a three-way call is better.' }
+      ] } },
+    { label: 'WhatsApp', title: 'A message from a "driver"',
+      blocks: [{ msg: { kind: 'message', title: 'WhatsApp · unknown number', text: 'Hi it\'s Carlos (T-305). New phone. Dispatch said ask you for the gate code at the drop yard, I\'m outside now' } }],
+      exercise: { type: 'choose', prompt: 'What do you do?', options: [
+        { text: 'Send the code, since he\'s waiting outside.', correct: false, why: 'Unknown number, new channel, and a request for access. Verify first.' },
+        { text: 'Call Carlos on the number in his driver file, and report the message to security if he didn\'t send it.', correct: true, why: 'Verify through a channel you already trust, and report attempts.' },
+        { text: 'Reply asking him to prove who he is.', correct: false, why: 'An impostor can answer questions. Use the number on file.' }
+      ] } },
+    { label: 'Invoice', title: 'A vendor\'s new bank account',
+      blocks: [{ msg: { kind: 'note', title: 'Email · tire vendor', text: 'Our bank has changed. Please pay invoice 4471 to the new account below. Urgent, the old account closes Friday.' } }],
+      exercise: { type: 'choose', prompt: 'What do you do?', options: [
+        { text: 'Forward it to accounts payable, flagged to verify by phone on the number in the vendor file.', correct: true, why: 'Changed payment details plus urgency is the business email compromise pattern.' },
+        { text: 'Update the vendor record; it\'s a vendor you know.', correct: false, why: 'Attackers imitate or take over real vendors\' email.' },
+        { text: 'Call the number in the email to check.', correct: false, why: 'That number may belong to the attacker.' }
+      ] } },
+    { label: 'Seal', title: 'A seal that doesn\'t match',
+      blocks: [{ msg: { kind: 'note', title: 'Driver · T-127', text: 'Back from the fuel stop. Seal on TR-540 says 0417321, BOL says 0417382. Want me to open it?' } }],
+      exercise: { type: 'order', prompt: 'Put your steps in order.', items: [
+        'Tell the driver not to open the doors and to stay safe',
+        'Get photos of the seal, door hardware and BOL',
+        'Log the time, location and both numbers in the case',
+        'Notify security and dispatch'
+      ] } },
+    { label: 'Emergency', title: 'A driver in danger',
+      blocks: [{ dialog: [['Driver', 'Two guys are at the back of my trailer with bolt cutters. I\'m in the cab.']] }],
+      exercise: { type: 'choose', prompt: 'What do you say first?', options: [
+        { text: '"What\'s in the trailer? Let me check the value."', correct: false, why: 'Cargo comes last. Life safety first.' },
+        { text: '"Stay in the cab with the doors locked. Can you call 911, or should I?"', correct: true, why: 'Keep the driver safe and get emergency help.' },
+        { text: '"Get out and take photos of them for the police."', correct: false, why: 'Never ask a driver to confront or approach.' }
+      ] } }
+  ]
+};
+
+EXAMS.secexpert = {
+  passing: 0.75,
+  intro: 'Monday, 09:00. Last month a loaded electronics trailer was stolen from a drop yard. Management wants a review and a plan. Work through the risk, the controls, a new carrier, the root cause and the report. Each step is scored; 75% is required to pass.',
+  caseFile: [['Incident', 'TR-604 stolen, drop yard, Sat 23:52 (fictional)'], ['Loss', 'Electronics, est. $480k'], ['Customer', 'Requires TAPA-aligned controls']],
+  steps: [
+    { label: 'Risk', title: 'Rate the risk factors',
+      blocks: [{ msg: { kind: 'note', title: 'Incident timeline', text: 'Fri 18:00 picked up, Dallas · Fri 20:10 dropped at unfenced drop yard 60 mi from shipper (driver out of hours) · Sat 23:52 last GPS · Mon 07:00 found missing in yard check' } }],
+      exercise: { type: 'classify', prompt: 'Which facts raised the risk?', categories: ['Raised the risk', 'Not a factor'], items: [
+        { text: 'Electronics worth $480k', answer: 'Raised the risk', why: 'High value, easy to resell.' },
+        { text: 'Dropped at an unfenced yard over the weekend', answer: 'Raised the risk', why: 'Poor location and long unattended time.' },
+        { text: 'Driver ran out of hours 60 miles from the shipper', answer: 'Raised the risk', why: 'Forced a stop inside the red zone.' },
+        { text: 'Trailer was a 2022 model', answer: 'Not a factor', why: 'Trailer age doesn\'t drive theft risk here.' }
+      ] } },
+    { label: 'Controls', title: 'Choose the protocol controls',
+      exercise: { type: 'multi', prompt: 'Which controls should the high-value protocol require? Select all that apply.', options: [
+        { text: 'Driver with enough hours to clear the red zone, checked at booking', correct: true, why: 'Fixes the cause of the forced stop.' },
+        { text: 'Approved secure parking only; no unfenced drop yards', correct: true, why: 'Removes the location risk.' },
+        { text: 'Trailer tracking with alerts to the overnight desk and a time limit to escalate', correct: true, why: 'Theft would have been seen Saturday night, not Monday.' },
+        { text: 'Post load details in the drivers\' group so everyone can keep an eye out', correct: false, why: 'Spreads load details; need-to-know instead.' },
+        { text: 'Kingpin or glad-hand lock whenever the trailer is parked', correct: true, why: 'Slows hook-and-go theft.' }
+      ] } },
+    { label: 'Carrier', title: 'Vet a new carrier',
+      exercise: { type: 'extract', sourceLabel: 'Carrier vetting notes', source: 'Carrier: Ridgeline Haulers LLC (fictional)\nUSDOT 0000000  MC 0000000\nFMCSA record phone: (555) 010-2280\nPhone in booking email: (555) 010-4471\nRecord contact email changed: 2 days ago\nAuthority active since: 2017\nInsurance: certificate PDF received, not yet confirmed',
+        fields: [
+          { label: 'Phone number to call for verification', accept: ['(555) 010-2280', '555-010-2280', '5550102280', '555 010 2280', '010-2280'] },
+          { label: 'Days since the contact email changed', accept: ['2', 'two'] }
+        ] } },
+    { label: 'Cause', title: 'Find the root cause',
+      exercise: { type: 'choose', prompt: 'Which root cause should the review fix first?', options: [
+        { text: 'The driver should not have run out of hours.', correct: false, why: 'A symptom. The driver was given a load they couldn\'t run safely.' },
+        { text: 'High-value loads were booked without checking the driver could clear the red zone, and no rule banned unfenced drop yards.', correct: true, why: 'System gaps the company can close for every load.' },
+        { text: 'The thieves were professionals.', correct: false, why: 'True but outside your control.' }
+      ] } },
+    { label: 'Report', title: 'Report to management',
+      exercise: { type: 'choose', prompt: 'Which monthly report helps management decide best?', options: [
+        { text: 'Losses only: "One theft, $480k."', correct: false, why: 'Shows the outcome but not whether controls are working.' },
+        { text: 'Losses and attempts, leading indicators (protocol compliance, yard checks, alert-to-escalation time), open review actions, and a costed request.', correct: true, why: 'Shows outcomes, control health and the decision needed.' },
+        { text: '"No further incidents this month, all good."', correct: false, why: 'A quiet month may be luck; leading indicators show the truth.' }
+      ] } }
   ]
 };
 

@@ -21,13 +21,13 @@ const OPS_INVOICING = takeModule('beginner', 'm10');
 OPS_MARKET.forEach((l, i) => { l.id = `l${i + 1}`; });
 
 const OPERATIONS = {
-  id: 'operations',
-  level: 'Operations',
-  title: 'Transportation Operations',
-  short: 'Operations',
+  id: 'operations', dept: 'operations', tier: 'Beginner',
+  level: 'Operations Beginner',
+  title: 'Transportation Operations Fundamentals',
+  short: 'Ops. Beginner',
   icon: 'route',
   color: 'var(--track-operations)',
-  summary: 'An optional track on the freight side of trucking: carriers and brokers, load boards and dispatch, Hours of Service, route planning and fuel, and how carriers invoice and get paid. Take it any time — it doesn\'t depend on the maintenance tracks.',
+  summary: 'The freight side of trucking from the ground up: carriers and brokers, load boards and dispatch, Hours of Service, route planning and fuel, and how carriers invoice and get paid.',
   outcomes: ['Explain who is who on a load: shipper, broker, carrier, driver and receiver', 'Follow a load from booking to payment', 'Judge whether a delay still fits a driver\'s hours and the delivery appointment', 'Prepare an accurate invoice with the right supporting documents'],
   modules: [
     { id: 'm1', title: 'Freight Market, Dispatch and Driver Hours', summary: 'Carriers, brokers, load boards and dispatch — plus the Hours of Service, route and fuel limits dispatch plans around.', lessons: OPS_MARKET },

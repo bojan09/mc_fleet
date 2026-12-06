@@ -29,13 +29,13 @@ async function render(serveFull, routes) {
     routes = await b.evaluate(`(async () => {
       const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       const out = ['#/dashboard', '#/curriculum', '#/practice', '#/exercises', '#/review', '#/flashcards', '#/glossary', '#/reference', '#/library', '#/software', '#/simulations', '#/achievements', '#/bookmarks', '#/scenarios', '#/trees', '#/calculators', '#/fleet'];
-      for (const a of document.querySelectorAll('#navTracks a')) { const t = a.getAttribute('href'); out.push(t, t.replace('track', 'final')); location.hash = t; await wait(60); document.querySelectorAll('#view a[href^="#/lesson"], #view a[href^="#/quiz"], #view a[href^="#/cheatsheet"]').forEach((x) => out.push(x.getAttribute('href'))); }
+      for (const a of document.querySelectorAll('#navTracks a.nav-track')) { const t = a.getAttribute('href'); out.push(t, t.replace('track', 'final')); location.hash = t; await wait(60); document.querySelectorAll('#view a[href^="#/lesson"], #view a[href^="#/quiz"], #view a[href^="#/cheatsheet"]').forEach((x) => out.push(x.getAttribute('href'))); }
       return [...new Set(out)];
     })()`);
   }
   const pages = {};
   for (const r of routes) {
-    await b.evaluate(`location.hash = ${JSON.stringify(r)}, true`);
+    await b.evaluate(`localStorage.removeItem("mca-dept"), location.hash = ${JSON.stringify(r)}, true`);
     for (let i = 0; i < 50; i++) { await new Promise((res) => setTimeout(res, 40)); if (await b.evaluate(`!document.querySelector('#view[aria-busy]') && document.title.includes(' · ')`)) break; }
     await new Promise((res) => setTimeout(res, 40));
     const html = await b.evaluate(`document.title + '\\n' + document.querySelector('#view').innerHTML`);

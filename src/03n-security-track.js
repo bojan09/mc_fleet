@@ -10,23 +10,7 @@
    17712 high-security seals); FMCSA broker and carrier fraud alert; FBI IC3
    business email compromise guidance; NICB cargo theft reporting guidance.
    --------------------------------------------------------------------------- */
-const SECURITY = {
-  id: 'security',
-  dept: 'security',
-  level: 'Security',
-  title: 'Security Operations Academy',
-  short: 'Security',
-  icon: 'shield',
-  color: 'var(--track-security)',
-  certTitle: 'Security Operations Certified',
-  summary: 'Protect drivers, cargo, vehicles and company information in daily trucking work: verify callers before you share anything, spot impersonation and fraud, handle seals, stops and route deviations, respond to missing equipment, and run an incident from first call to report.',
-  outcomes: ['Verify who you are talking to before sharing sensitive information', 'Recognize impersonation, fraud and social engineering by phone, text, WhatsApp and email', 'Respond to seal problems, suspicious stops and route deviations', 'Handle unauthorized vehicle use and missing equipment', 'Put life safety first and escalate an incident to the right people', 'Preserve evidence and write a factual incident report'],
-  roles: [
-    { role: 'Maintenance coordinator', icon: 'wrench', why: 'You know where units are, which shop has them and who may release them. That makes you a target for impersonators.', modules: ['m1', 'm3', 'm4'] },
-    { role: 'Dispatcher', icon: 'route', why: 'You hold live load, route and driver details, and you are often the first to see a stop or deviation.', modules: ['m1', 'm2', 'm4'] },
-    { role: 'Security or safety staff', icon: 'shield', why: 'You own the response. Take every module, and use the case studies to set your company\'s procedure.', modules: ['m1', 'm2', 'm3', 'm4'] },
-    { role: 'Terminal or fleet manager', icon: 'users', why: 'Yards, trailers, vendor custody and internal risks land on your desk.', modules: ['m3', 'm4', 'm2'] }
-  ],
+const SEC_LIB = {
   modules: [
     /* ---------------- M1 ---------------- */
     {
@@ -590,6 +574,4 @@ const SECURITY = {
       ]
     }
   ],
-  final: { id: 'security-final', kind: 'exam', title: 'Security Final: The Friday Night Load', minutes: 30 }
 };
-TRACKS.push(SECURITY);

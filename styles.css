@@ -409,6 +409,10 @@ hr { border: 0; border-top: 1px solid var(--border); margin: var(--sp-6) 0; }
 .nav-track__meta { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--side-muted); }
 .nav-track__bar { grid-column: 2 / -1; height: 3px; margin-top: 6px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
 .nav-track__bar span { display: block; height: 100%; background: var(--c, var(--steel-400)); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform var(--dur-5) var(--ease-out); }
+.nav-deptgroup + .nav-deptgroup { margin-top: 6px; }
+.nav-dept { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; font-weight: 600; }
+.nav-dept__icon { display: inline-flex; color: var(--c); }
+.nav-deptgroup > .nav-track { padding-left: 22px; }
 .nav-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin-left: 5px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 25%, transparent); }
 
 .sidebar__foot { padding: 14px 16px 18px; border-top: 1px solid var(--side-border); }

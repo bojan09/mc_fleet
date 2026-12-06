@@ -3,7 +3,7 @@
    CONTENT — ADVANCED: Fleet Maintenance Operations
    --------------------------------------------------------------------------- */
 const ADVANCED = {
-  id: 'advanced',
+  id: 'advanced', dept: 'maintenance', tier: 'Advanced',
   level: 'Advanced',
   title: 'Fleet Maintenance Operations',
   short: 'Operations',
