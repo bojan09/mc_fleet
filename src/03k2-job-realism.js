@@ -18,11 +18,11 @@ enrich('beginner.m9.l2', { add: [
     { icon: 'wrench', t: 'Repair', d: 'Out-of-service items before the unit moves' },
     { icon: 'check-circle', t: 'Certify', d: 'Carrier official signs within 15 days' },
     { icon: 'clipboard', t: 'Keep a copy', d: '12 months' }
-  ], note: 'Based on 49 CFR 396.9. The form says where to send it. Your safety department signs it or tells you who does.' },
+  ], note: 'Based on 49 CFR 396.9. Since a 2026 FMCSA rule, the signed report goes back to the issuing State only if that State asks; some States still do. Your safety department signs it or tells you who does.' },
   { table: { head: ['When', 'What the coordinator does'], rows: [
     ['Same day', 'Get a clear photo of the whole report. Open a case for every vehicle violation, including ones that are not out of service.'],
     ['Before the unit moves', 'Repair every out-of-service item. Send a mobile repair to the unit, or a tow. Keep the work order.'],
-    ['Within 15 days', 'A carrier official signs the report to certify that every violation was fixed, then returns it as the form directs. Attach or file the repair orders.'],
+    ['Within 15 days', 'A carrier official signs the report to certify that every violation was fixed, then sends it back to the issuing State if that State asks for it. Attach or file the repair orders.'],
     ['For 12 months', 'Keep a copy of the certified report.'],
     ['If a violation looks wrong', 'The safety team can ask FMCSA to review inspection data through its free DataQs system. Give them the repair records, photos and times.']
   ] } },
@@ -31,7 +31,7 @@ enrich('beginner.m9.l2', { add: [
     'Confirm the unit is parked safely and stays parked',
     'Send a brake-qualified mobile technician to the unit',
     'Get the repair order showing the brake was fixed and adjusted',
-    'Have a carrier official sign the report within 15 days and return it as the form directs',
+    'Have a carrier official sign the report within 15 days, and return it if the State asks',
     'File a copy of the certified report for 12 months'
   ] } }
 ], tips: ['Review roadside inspection reports weekly and open cases for every vehicle violation.', 'Track violations by unit and by category.', 'Ask drivers for a photo of every inspection report, clean ones too. A clean inspection is good news to share.'] });
