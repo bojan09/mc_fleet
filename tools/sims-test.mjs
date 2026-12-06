@@ -6,7 +6,11 @@ import { startServer, launchBrowser } from './browser.mjs';
 const RIGHT = {
   'sim:dvir': [['d0', '0'], ['d1', '1'], ['d2', '0'], ['d3', '0'], ['d4', '1'], ['cert', '1'], ['keep', '1']],
   'sim:core': [['paid', '375'], ['credit', '90'], ['net', '285'], ['old', '2'], ['track', '1']],
-  'sim:warranty': [['miles', '29,600'], ['inside', 'yes'], ['first', '1'], ['pack', ['0', '1', '2', '3', '4']]]
+  'sim:warranty': [['miles', '29,600'], ['inside', 'yes'], ['first', '1'], ['pack', ['0', '1', '2', '3', '4']]],
+  'sim:ratecon': [['bad', ['0', '1', '3', '4']], ['act', '1']],
+  'sim:tripplan': [['drive', '10.4'], ['arr', '20:44'], ['win', '20:00'], ['fit', '1'], ['act', '1']],
+  'sim:scale': [['gross', '79,300'], ['over', '1'], ['fix', '0'], ['after', '0']],
+  'sim:repower': [['who', '1'], ['rec', ['0', '1', '2', '3', '4']], ['tell', '0']]
 };
 const server = await startServer();
 const b = await launchBrowser();

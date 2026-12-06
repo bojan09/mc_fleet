@@ -47,6 +47,28 @@ const text = `document.querySelector('#view').textContent`;
   await b.evaluate(`document.querySelector('[data-dept-pick="operations"]').click()`);
   check(await wait(`/Hours, routes & fuel/.test(${text}) && !/Triage & urgency/.test(${text})`), 'operations reference sheets only');
 
+  check(await wait(`/Dispatch desk/.test(${text}) && /Check calls: what to confirm/.test(${text})`), 'operations dispatch reference sheets listed');
+
+  await go('#/calculators/hos');
+  check(await wait(`/Driving hours left/.test(${text}) && /not|ELD/.test(${text})`), 'hours calculator opens and points to the ELD');
+  check(await b.evaluate(`/6\\.50/.test(${text}) && /The 11-hour driving limit runs out first/.test(${text})`), 'hours calculator: 11-hour limit binds first (6.50 h)');
+
+  await go('#/fleet/loads');
+  check(await wait(`document.querySelectorAll('tr[data-load]').length === 10`), 'loads board lists 10 loads');
+  await b.evaluate(`document.querySelector('tr[data-load="NFB-448213"]').click()`);
+  check(await wait(`/Plan the 10-hour break now/.test(document.querySelector('.modal')?.textContent || '')`), 'load with time for a break gets a warning, not a critical');
+  await b.evaluate(`document.querySelector('[data-close]').click()`);
+  await b.evaluate(`document.querySelector('tr[data-load="LRK-7702"]').click()`);
+  check(await wait(`/Breakdown: driver safety first/.test(document.querySelector('.modal')?.textContent || '')`), 'breakdown load recommends safety first');
+  await b.evaluate(`document.querySelector('[data-close]').click()`);
+  await go('#/fleet');
+  check(await wait(`!!document.querySelector('[data-widget="fleet"] .fleet-board, [data-widget="fleet"] table')`), 'units board still renders');
+
+  await go('#/flashcards');
+  await wait(`!!document.querySelector('[data-dept-pick="operations"]')`);
+  await b.evaluate(`document.querySelector('[data-dept-pick="operations"]').click()`);
+  check(await wait(`/Hours & safety/.test(${text}) && /Billing & money/.test(${text})`), 'operations flashcard decks listed');
+
   await go('#/glossary');
   check(await wait(`/^Glossary/.test(document.querySelector('#view h1').textContent)`), 'glossary no longer titled maintenance-only');
 
