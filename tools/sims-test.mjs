@@ -10,7 +10,11 @@ const RIGHT = {
   'sim:ratecon': [['bad', ['0', '1', '3', '4']], ['act', '1']],
   'sim:tripplan': [['drive', '10.4'], ['arr', '20:44'], ['win', '20:00'], ['fit', '1'], ['act', '1']],
   'sim:scale': [['gross', '79,300'], ['over', '1'], ['fix', '0'], ['after', '0']],
-  'sim:repower': [['who', '1'], ['rec', ['0', '1', '2', '3', '4']], ['tell', '0']]
+  'sim:repower': [['who', '1'], ['rec', ['0', '1', '2', '3', '4']], ['tell', '0']],
+  'sim:seal': [['match', '1'], ['step', '1'], ['act', '1'], ['rec', ['0', '1', '2', '3', '4']]],
+  'sim:bankchange': [['flag', ['0', '1', '2', '4']], ['verify', '2'], ['who', '1'], ['paid', '1']],
+  'sim:incident': [['fact', ['0', '1', '2', '3']], ['first', '1'], ['ev', '1']],
+  'sim:phish': [['m0', '0'], ['m1', '1'], ['m2', '0'], ['m3', '1'], ['m4', '0'], ['m5', '0'], ['clicked', '1']]
 };
 const server = await startServer();
 const b = await launchBrowser();

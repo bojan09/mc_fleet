@@ -64,6 +64,21 @@ const text = `document.querySelector('#view').textContent`;
   await go('#/fleet');
   check(await wait(`!!document.querySelector('[data-widget="fleet"] .fleet-board, [data-widget="fleet"] table')`), 'units board still renders');
 
+  await go('#/fleet/security');
+  check(await wait(`document.querySelectorAll('tr[data-sec-ev]').length === 7`), 'security alerts board lists 7 alerts');
+  check(await b.evaluate(`document.querySelector('tr[data-sec-ev] .badge').textContent === 'Critical'`), 'alerts sorted with critical first');
+  await b.evaluate(`document.querySelector('tr[data-sec-ev="SE-1047"]').click()`);
+  check(await wait(`/You can do/.test(document.querySelector('.modal')?.textContent || '') && /Accounts payable/.test(document.querySelector('.modal').textContent) && !!document.querySelector('.modal a[href="#/escalations"]')`), 'alert separates own actions from escalation and links the matrix');
+  await b.evaluate(`document.querySelector('.modal [data-close]').click()`);
+
+  await go('#/calculators/secloss');
+  check(await wait(`/Expected loss & control value/.test(${text}) && /180,000/.test(${text})`), 'security loss calculator matches the lesson example ($180,000 net)');
+
+  await go('#/reference');
+  await wait(`!!document.querySelector('[data-dept-pick="security"]')`);
+  await b.evaluate(`document.querySelector('[data-dept-pick="security"]').click()`);
+  check(await wait(`/Seal check: View, Verify, Tug, Twist/.test(${text}) && /Incident report fields/.test(${text}) && !/Dispatch desk/.test(${text})`), 'security reference sheets only');
+
   await go('#/flashcards');
   await wait(`!!document.querySelector('[data-dept-pick="operations"]')`);
   await b.evaluate(`document.querySelector('[data-dept-pick="operations"]').click()`);

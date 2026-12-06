@@ -570,7 +570,7 @@ const ROUTES = [
   [/^\/exercises$/, viewExercises],
   [/^\/flashcards$/, viewFlashcards],
   [/^\/calculators(?:\/(\w+))?$/, viewCalculators],
-  [/^\/fleet(?:\/(loads))?$/, viewFleetPage],
+  [/^\/fleet(?:\/(loads|security))?$/, viewFleetPage],
   [/^\/glossary(?:\/(.+))?$/, viewGlossary],
   [/^\/bookmarks$/, viewBookmarks],
   [/^\/reference$/, viewReference],
@@ -1333,7 +1333,7 @@ function viewPractice() {
     ['exercises', 'clipboard', 'Practical Exercises', 'The hands-on exercise from every lesson, in every department, in one place.', `${Object.keys(state.exercises).length} completed`],
     ['flashcards', 'cards', 'Flashcards', 'Terms, abbreviations and processes for each department.', `${Object.keys(state.flash.known).length}/${FLASHCARDS.length} known`],
     ['calculators', 'calc', 'Calculators', 'Quick calculations for costs, downtime, compliance and more.', `${Object.keys(state.calcUsed).length}/${Object.keys(CALCS).length} used`],
-    ['fleet', 'truck', 'Fleet Board', 'Two practice boards: truck status for maintenance (PM, repairs, downtime) and a loads board for dispatch (hours, ETAs, detention).', `${FLEET.length} units · ${LOADS.length} loads`]
+    ['fleet', 'truck', 'Fleet Board', 'Three practice boards: truck status for maintenance, a loads board for dispatch, and security alerts with who owns each step.', `${FLEET.length} units · ${LOADS.length} loads · ${SEC_EVENTS.length} alerts`]
   ];
   const html = `<div class="page">${pageHead({ eyebrow: `${icon('flask', 'icon--sm')} Practice Lab`, title: 'Practice like it\'s a real shift', text: 'Hands-on tools to build judgment and speed. Everything here also appears inside the relevant lessons.' })}
     <div class="grid grid--3 lab-grid stagger">${tools.map(([id, ic, t, d, meta]) => `<a class="card card--hover" href="#/${id}"><div class="lab-card"><span class="lab-card__icon">${icon(ic)}</span><h2>${t}</h2><p>${d}</p><div class="row row--between lab-card__foot"><span class="lab-card__go">Open ${icon('arrow-r')}</span><span class="small muted lab-card__meta">${meta}</span></div></div></a>`).join('')}</div></div>`;
@@ -1556,6 +1556,7 @@ function viewFlashcards() {
 /* ---------- Calculators ---------- */
 const CALCS = {
   ...OPS_CALCS,
+  ...SEC_CALCS,
   cpm: { title: 'Cost per mile', icon: 'dollar', desc: 'Maintenance cost divided by miles driven for the same period.', formula: 'CPM = (parts + labor + tires + other) ÷ miles',
     inputs: [['parts', 'Parts', 6200, '$'], ['labor', 'Labor', 4900, '$'], ['tires', 'Tires', 2400, '$'], ['other', 'Other (tows, fees)', 500, '$'], ['miles', 'Miles driven', 125000, '', 'mi'], ['target', 'Your CPM target', 0.12, '$', '/mi', 0.01]],
     calc: (v) => {
@@ -1770,10 +1771,12 @@ function mountFleet(el) {
   draw();
 }
 function viewFleetPage(view) {
-  const loads = view === 'loads';
-  const tabs = `<div class="tablist mb-6" role="tablist" aria-label="Fleet board view"><a class="tab" role="tab" href="#/fleet" aria-selected="${!loads}">${icon('wrench', 'icon--sm')} Units (Maintenance)</a><a class="tab" role="tab" href="#/fleet/loads" aria-selected="${loads}">${icon('route', 'icon--sm')} Loads (Operations)</a></div>`;
-  const html = `<div class="page">${pageHead({ eyebrow: `${icon('truck', 'icon--sm')} Practice Lab`, title: 'Fleet Board', text: loads ? 'Fictional loads on a dispatch board. Open a load to see what needs action and why.' : 'A live-style view of a fictional fleet. Filter, sort and open units to decide what needs attention first.', right: `<span class="badge badge--success badge--dot badge--live">Practice data</span>` })}${tabs}<div data-widget="${loads ? 'loads' : 'fleet'}"></div></div>`;
-  return { html, title: loads ? 'Fleet Board · Loads' : 'Fleet Board', nav: 'fleet', bottom: 'practice', crumbs: loads ? [['Practice Lab', '#/practice'], ['Fleet Board', '#/fleet'], ['Loads']] : [['Practice Lab', '#/practice'], ['Fleet Board']] };
+  const V = { '': ['fleet', 'Units', 'A live-style view of a fictional fleet. Filter, sort and open units to decide what needs attention first.'], loads: ['loads', 'Loads', 'Fictional loads on a dispatch board. Open a load to see what needs action and why.'], security: ['secboard', 'Security', 'Fictional security alerts. Open one to see what you may do yourself and what goes to its owner.'] };
+  const k = V[view] ? view : ''; const [widget, name, text] = V[k];
+  const tab = (key, ic, label) => `<a class="tab" role="tab" href="#/fleet${key ? '/' + key : ''}" aria-selected="${k === key}">${icon(ic, 'icon--sm')} ${label}</a>`;
+  const tabs = `<div class="tablist mb-6" role="tablist" aria-label="Fleet board view">${tab('', 'wrench', 'Units (Maintenance)')}${tab('loads', 'route', 'Loads (Operations)')}${tab('security', 'shield', 'Alerts (Security)')}</div>`;
+  const html = `<div class="page">${pageHead({ eyebrow: `${icon('truck', 'icon--sm')} Practice Lab`, title: 'Fleet Board', text, right: `<span class="badge badge--success badge--dot badge--live">Practice data</span>` })}${tabs}<div data-widget="${widget}"></div></div>`;
+  return { html, title: k ? `Fleet Board · ${name}` : 'Fleet Board', nav: 'fleet', bottom: 'practice', crumbs: k ? [['Practice Lab', '#/practice'], ['Fleet Board', '#/fleet'], [name]] : [['Practice Lab', '#/practice'], ['Fleet Board']] };
 }
 
 /* ---------- Widgets (embeddable in lessons) ---------- */
@@ -1985,6 +1988,7 @@ function mountWidgets(root) {
       if (w === 'truck') { el.innerHTML = truckWidgetHTML(); mountTruck(el); }
       else if (w === 'workflow') { el.innerHTML = workflowHTML(); mountWorkflow(el); }
       else if (w === 'fleet') { el.innerHTML = fleetBoardHTML(); staggerChildren($('.stagger', el)); mountFleet(el); }
+      else if (w === 'secboard') { el.innerHTML = secBoardHTML(); staggerChildren($('.stagger', el)); mountSec(el); }
       else if (w === 'loads') { el.innerHTML = loadsBoardHTML(); staggerChildren($('.stagger', el)); mountLoads(el); }
       else if (w === 'downtimeStack') { el.innerHTML = downtimeStackHTML(); mountDowntimeStack(el); }
       else if (w === 'lifecycle') { el.innerHTML = lifecycleHTML(); mountLifecycle(el); }
