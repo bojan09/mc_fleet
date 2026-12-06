@@ -34,7 +34,7 @@
       range(a, b) { q.range = [a, b]; return api; },
       maybeSingle() { q.single = true; return api; },
       insert(row) { q.op = 'insert'; q.payload = row; return api; },
-      upsert(row) { q.op = 'upsert'; q.payload = row; return api; },
+      upsert(row, opts) { q.op = 'upsert'; q.payload = row; q.conflict = opts && opts.onConflict ? opts.onConflict.split(',') : ['user_id']; return api; },
       delete() { q.op = 'delete'; return api; },
       then(res, rej) { return Promise.resolve().then(run).then(res, rej); }
     };
@@ -48,7 +48,7 @@
         rows.push(r); return { data: null, error: null };
       }
       if (q.op === 'upsert') {
-        const i = rows.findIndex((x) => x.user_id === q.payload.user_id);
+        const i = rows.findIndex((x) => q.conflict.every((k) => x[k] === q.payload[k]));
         if (i >= 0) rows[i] = Object.assign({}, rows[i], q.payload); else rows.push(Object.assign({}, q.payload));
         return { data: null, error: null };
       }
@@ -105,6 +105,7 @@
               async upload(path, blob, opts) { files[path] = { type: blob.type, size: blob.size, opts }; window.__FAKE_LOG.push({ storage: 'upload', bucket, path }); return { data: { path }, error: null }; },
               async list(dir) { return { data: Object.keys(files).filter((p) => p.startsWith(dir + '/')).map((p) => ({ name: p.slice(dir.length + 1) })), error: null }; },
               async remove(paths) { paths.forEach((p) => delete files[p]); window.__FAKE_LOG.push({ storage: 'remove', bucket, paths }); return { data: null, error: null }; },
+              async createSignedUrls(paths) { return { data: paths.map((p) => ({ path: p, signedUrl: location.origin + '/icons/apple-touch-icon.png?signed=' + encodeURIComponent(p) })), error: null }; },
               getPublicUrl() { return { data: { publicUrl: location.origin + '/icons/apple-touch-icon.png' } }; }
             };
           }

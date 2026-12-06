@@ -3074,3 +3074,20 @@ a, button, input, select, textarea, label, summary, [role="button"] { touch-acti
 .ia-flag { display: inline-block; padding: 2px 8px; border-radius: var(--r-full); font-size: var(--fs-xs); border: 1px solid var(--border-strong); color: var(--text-2); }
 .ia-flag--2 { border-color: var(--warning); color: var(--warning-strong); background: var(--warning-soft); }
 .ia-flag--3 { border-color: var(--critical); color: var(--critical-strong); background: var(--critical-soft); }
+
+/* ---------- Verified screenshots ---------- */
+.shot { margin: var(--sp-5) 0; }
+.shot__frame { position: relative; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface-2, var(--surface)); }
+.shot__frame img { display: block; width: 100%; height: auto; }
+.shot__frame--empty { display: grid; gap: 6px; justify-items: center; text-align: center; padding: 28px 20px; border-style: dashed; color: var(--text-2); }
+.shot__empty-ic { color: var(--text-3, var(--text-2)); }
+.shot__frame--edit img { cursor: crosshair; }
+.shot__mark { position: absolute; transform: translate(-50%, -50%); width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 700 12px/1 var(--font-mono); color: #fff; background: #c2410c; box-shadow: 0 0 0 2px #fff, 0 2px 6px rgba(0, 0, 0, 0.35); pointer-events: none; }
+.shot__legend { margin: 10px 0 0; padding-left: 22px; }
+.shot figcaption { margin-top: 8px; display: grid; gap: 2px; }
+.shot__verified { display: inline-flex; align-items: center; gap: 6px; color: var(--success, #15803d); }
+.shot-list { list-style: none; padding: 0; display: grid; gap: var(--sp-3); }
+.shot-item { display: flex; gap: var(--sp-4); align-items: flex-start; flex-wrap: wrap; }
+.shot-redact { border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: grid; gap: 8px; }
+.shot-edit__list { padding-left: 22px; display: grid; gap: 6px; margin-top: 8px; }
+.shot-form__err { color: var(--danger, #b91c1c); min-height: 1em; }

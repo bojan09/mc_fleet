@@ -180,7 +180,7 @@ async function trainerLoad(root) {
     const forGroup = (id) => assigns.filter((a) => a.group_id === id);
     root._tr = { groups, members, prog, forGroup };
     root.innerHTML = `
-      <section class="tr-sec"><div class="section-head"><div><span class="eyebrow">Your groups</span><h2>Groups you run</h2></div></div>
+      <section class="tr-sec"><div class="section-head"><div><span class="eyebrow">Your groups</span><h2>Groups you run</h2></div>${groups.length ? `<a class="btn btn--ghost btn--sm" href="#/trainer/screenshots">${icon('image', 'icon--sm')} Verified screenshots</a>` : ''}</div>
         <form class="tr-create card card--pad" novalidate><label class="field grow"><span>New group name</span><input class="input" name="name" maxlength="80" placeholder="e.g. Night shift coordinators" required></label><button type="submit" class="btn btn--primary">${icon('plus')} Create group</button></form>
         ${groups.length ? groups.map((g) => trainerGroupHTML(g, members.filter((m) => m.group_id === g.id), prog, me, forGroup(g.id))).join('') : '<p class="muted small mt-3">You don\'t run any groups yet.</p>'}
       </section>

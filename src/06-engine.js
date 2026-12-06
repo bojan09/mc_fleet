@@ -296,6 +296,7 @@ function renderBlocks(blocks) {
 }
 function renderBlock(b) {
   if (typeof b === 'string') return `<p>${inline(b)}</p>`;
+  if (b.shot) return shotBlockHTML(b.shot);
   if (b.h) return `<h3>${inline(b.h)}</h3>`;
   if (b.ul) return `<ul>${b.ul.map((i) => `<li>${inline(i)}</li>`).join('')}</ul>`;
   if (b.ol) return `<ol>${b.ol.map((i) => `<li>${inline(i)}</li>`).join('')}</ol>`;
@@ -579,6 +580,7 @@ const ROUTES = [
   [/^\/review$/, viewReview],
   [/^\/simulations$/, viewSimulations],
   [/^\/trainer$/, viewTrainer],
+  [/^\/trainer\/screenshots$/, viewShotManager],
   [/^\/trainer\/items\/([\w-]+)$/, viewItemAnalysis],
   [/^\/(pre|post)test\/(\w+)$/, viewPrePost],
   [/^\/verify(?:\/([\w-]+))?$/, viewVerify],
@@ -622,6 +624,7 @@ function router() {
   mountWidgets(view);
   mountExercises(view);
   if (out.after) out.after(view);
+  hydrateShots(view);
   Q_CLOCK = Date.now(); // question timing starts when the page is shown
   closeSidebar();
   if (!out.keepScroll) window.scrollTo({ top: 0, behavior: 'auto' });

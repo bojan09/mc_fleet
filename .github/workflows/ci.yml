@@ -52,3 +52,4 @@ jobs:
           node tools/merge-test.mjs
           node tools/trainer-test.mjs
           node tools/profile-test.mjs
+          node tools/shots-test.mjs

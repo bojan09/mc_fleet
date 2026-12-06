@@ -1,5 +1,5 @@
 -- MC Academy — access-rule test for groups, progress, certificates,
--- assignments and question attempts. Creates a pretend trainer (T), trainee (M) and outsider (O),
+-- assignments, question attempts and private screenshots. Creates a pretend trainer (T), trainee (M) and outsider (O),
 -- acts as each through row-level security, then ALWAYS rolls back: the last
 -- line raises an error on purpose, so nothing it created is kept.
 --
@@ -10,7 +10,7 @@
 do $$
 declare
   t uuid := gen_random_uuid(); m uuid := gen_random_uuid(); o uuid := gen_random_uuid();
-  gid uuid; code text; cid text; n int;
+  gid uuid; code text; cid text; n int; shot text;
   checks int := 0; fails text := '';
 begin
   insert into auth.users (id, aud, role, email, raw_user_meta_data) values
@@ -28,6 +28,13 @@ begin
   insert into public.groups (name) values ('Access test') returning id, join_code into gid, code;
   insert into public.assignments (group_id, module, due) values (gid, 'beginner.m1', current_date + 7);
   begin insert into public.assignments (group_id, module) values (gid, 'not a module'); fails := fails || ' | invalid module accepted';
+  exception when check_violation then null; end; checks := checks + 1;
+  shot := gid::text || '/test-slot/1700000000000.webp';
+  insert into storage.objects (bucket_id, name) values ('screenshots', shot); checks := checks + 1;
+  insert into public.screenshots (group_id, slot, path, caption, redaction_confirmed) values (gid, 'test-slot', shot, 'Test', true); checks := checks + 1;
+  begin insert into public.screenshots (group_id, slot, path, redaction_confirmed) values (gid, 'test-two', gen_random_uuid()::text || '/test-two/1700000000000.webp', true); fails := fails || ' | screenshot path outside its group accepted';
+  exception when check_violation then null; end; checks := checks + 1;
+  begin insert into public.screenshots (group_id, slot, path, redaction_confirmed) values (gid, 'test-three', gid::text || '/test-three/1700000000000.webp', false); fails := fails || ' | screenshot without redaction check accepted';
   exception when check_violation then null; end; checks := checks + 1;
   execute 'reset role';
 
@@ -53,6 +60,15 @@ begin
   exception when insufficient_privilege then null; end; checks := checks + 1;
   begin insert into public.attempts (item_id, chosen, correct, context) values ('bad id with spaces', 0, true, 'lesson'); fails := fails || ' | invalid item_id accepted';
   exception when check_violation then null; end; checks := checks + 1;
+  select count(*) into n from public.screenshots; checks := checks + 1; if n <> 1 then fails := fails || ' | M sees ' || n || ' screenshots'; end if;
+  select count(*) into n from storage.objects where bucket_id = 'screenshots'; checks := checks + 1; if n <> 1 then fails := fails || ' | M sees ' || n || ' screenshot files'; end if;
+  update public.screenshots set caption = 'x'; get diagnostics n = row_count; checks := checks + 1; if n <> 0 then fails := fails || ' | M edited a screenshot'; end if;
+  delete from public.screenshots; get diagnostics n = row_count; checks := checks + 1; if n <> 0 then fails := fails || ' | M deleted a screenshot'; end if;
+  -- (Supabase blocks direct SQL deletes on storage tables, so file deletion is checked through the Storage API, not here.)
+  begin insert into storage.objects (bucket_id, name) values ('screenshots', gid::text || '/m-slot/1700000000001.webp'); fails := fails || ' | M uploaded a screenshot file';
+  exception when insufficient_privilege then null; end; checks := checks + 1;
+  begin insert into public.screenshots (group_id, slot, path, redaction_confirmed) values (gid, 'm-slot', gid::text || '/m-slot/1700000000001.webp', true); fails := fails || ' | M added a screenshot';
+  exception when insufficient_privilege then null; end; checks := checks + 1;
   execute 'reset role';
 
   -- T: sees the member's progress, cannot change it or see certificates
@@ -90,6 +106,10 @@ begin
   exception when insufficient_privilege then null; end; checks := checks + 1;
   begin insert into public.assignments (group_id, module) values (gid, 'beginner.m3'); fails := fails || ' | O added an assignment';
   exception when insufficient_privilege then null; end; checks := checks + 1;
+  select count(*) into n from public.screenshots; checks := checks + 1; if n <> 0 then fails := fails || ' | O sees screenshots'; end if;
+  select count(*) into n from storage.objects where bucket_id = 'screenshots'; checks := checks + 1; if n <> 0 then fails := fails || ' | O sees screenshot files'; end if;
+  begin insert into storage.objects (bucket_id, name) values ('screenshots', gid::text || '/o-slot/1700000000002.webp'); fails := fails || ' | O uploaded into the group folder';
+  exception when insufficient_privilege then null; end; checks := checks + 1;
   execute 'reset role';
 
   -- anon: can verify a certificate code, nothing else
@@ -100,12 +120,16 @@ begin
   select count(*) into n from public.assignments;  checks := checks + 1; if n <> 0 then fails := fails || ' | anon sees assignments'; end if;
   begin select count(*) into n from public.attempts; if n <> 0 then fails := fails || ' | anon sees attempts'; end if;
   exception when insufficient_privilege then null; end; checks := checks + 1;
+  begin select count(*) into n from public.screenshots; if n <> 0 then fails := fails || ' | anon sees screenshots'; end if;
+  exception when insufficient_privilege then null; end; checks := checks + 1;
+  select count(*) into n from storage.objects where bucket_id = 'screenshots'; checks := checks + 1; if n <> 0 then fails := fails || ' | anon sees screenshot files'; end if;
   execute 'reset role';
 
   -- M leaves: T loses access to M's progress
   perform set_config('request.jwt.claims', json_build_object('sub', m, 'role', 'authenticated')::text, true);
   execute 'set local role authenticated';
   delete from public.group_members where group_id = gid and user_id = m; get diagnostics n = row_count; checks := checks + 1; if n <> 1 then fails := fails || ' | M could not leave'; end if;
+  select count(*) into n from public.screenshots; checks := checks + 1; if n <> 0 then fails := fails || ' | M still sees screenshots after leaving'; end if;
   execute 'reset role';
   perform set_config('request.jwt.claims', json_build_object('sub', t, 'role', 'authenticated')::text, true);
   execute 'set local role authenticated';
