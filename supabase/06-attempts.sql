@@ -16,6 +16,16 @@
 -- prune_attempts() below removes rows older than 18 months; call it from the
 -- SQL editor (or a scheduled job, if you add one) when space matters.
 
+-- Stop early if a different attempts table already exists (an older draft
+-- used columns client_id/item_v/source/choice/at). Inspect it before dropping.
+do $$ begin
+  if to_regclass('public.attempts') is not null and not exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'attempts' and column_name = 'answered_at') then
+    raise exception 'public.attempts exists with a different layout. If it is empty and unused, run: drop function if exists public.group_item_responses(uuid); drop table public.attempts; then run this file again.';
+  end if;
+end $$;
+
 create table if not exists public.attempts (
   id          bigint generated always as identity primary key,
   user_id     uuid not null default auth.uid() references auth.users (id) on delete cascade,

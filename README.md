@@ -2,7 +2,7 @@
 
 Maintenance Coordinator training academy: a static, framework-free web app
 (HTML, CSS and vanilla JavaScript) with optional sign-in (Google, or email and password) through
-Supabase to sync progress and keep a profile. Hosted on Vercel: https://mcfleet-three.vercel.app
+Supabase to sync progress and keep a profile. Hosted on Vercel: https://mcfleet-mu.vercel.app
 
 ## Project layout
 

@@ -11,7 +11,7 @@
      account's synced progress shows the final as passed; #/verify/<code>
      lets anyone confirm it through verify_certificate(code).
    =========================================================================== */
-const VERIFY_BASE = 'https://mcfleet-three.vercel.app/#/verify/';
+const VERIFY_BASE = 'https://mcfleet-mu.vercel.app/#/verify/';
 
 /* Summarize someone's synced progress state for the trainer table. */
 function progressSummary(st) {
