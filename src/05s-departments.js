@@ -26,6 +26,23 @@ const DEPARTMENTS = [
       { role: 'Dispatcher', icon: 'route', levels: ['Beginner', 'Advanced'], why: 'You hold live load details and often see a stop or deviation first.' },
       { role: 'Security or safety staff', icon: 'shield', levels: ['Beginner', 'Advanced', 'Expert'], why: 'You own the response and the program.' },
       { role: 'Terminal or fleet manager', icon: 'users', levels: ['Advanced', 'Expert'], why: 'Yards, vendor custody, insider risk and reporting land on your desk.' }
+    ] },
+  { id: 'samsara', title: 'Samsara Academy', short: 'Samsara', icon: 'activity', color: 'var(--track-samsara)',
+    summary: 'Task-based training on the company\'s Samsara account: finding vehicles, DVIR defects, fault alerts, Hours of Service data, safety events and alerts, through to administration and data quality. Every task says what you may do and what to escalate.',
+    certTitle: 'Samsara Master',
+    roles: [
+      { role: 'Maintenance coordinator', icon: 'wrench', levels: ['Beginner', 'Advanced'], why: 'Faults, DVIRs, location and the compliance edges of your work.' },
+      { role: 'Dispatcher', icon: 'route', levels: ['Beginner'], why: 'Location, status and what to hand to maintenance or safety.' },
+      { role: 'Safety or compliance staff', icon: 'shield', levels: ['Advanced', 'Expert'], why: 'Logs, events, alerts and access.' },
+      { role: 'Samsara administrator or fleet manager', icon: 'users', levels: ['Expert'], why: 'Roles, alerts, integrations and reports.' }
+    ] },
+  { id: 'fleetio', title: 'Fleetio Academy', short: 'Fleetio', icon: 'wrench', color: 'var(--track-fleetio)',
+    summary: 'Task-based training on the company\'s Fleetio account: vehicle records, inspections and issues, meters and fuel, work orders, PM reminders and vendor repairs, through to administration and cost reporting. Every task says what you may do and what to escalate.',
+    certTitle: 'Fleetio Master',
+    roles: [
+      { role: 'Maintenance coordinator', icon: 'wrench', levels: ['Beginner', 'Advanced'], why: 'The daily records, repairs and PM work.' },
+      { role: 'Technician or parts staff', icon: 'wrench', levels: ['Beginner'], why: 'Issues, work orders and accurate records.' },
+      { role: 'Maintenance manager or Fleetio administrator', icon: 'users', levels: ['Advanced', 'Expert'], why: 'Approvals, schedules, access and reporting.' }
     ] }
 ].map((d) => Object.assign(d, { tracks: TRACKS.filter((t) => t.dept === d.id) })).filter((d) => d.tracks.length);
 const DEPT_BY_ID = Object.fromEntries(DEPARTMENTS.map((d) => [d.id, d]));

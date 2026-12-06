@@ -75,8 +75,9 @@ async function session(withFake) {
 
   // Trainer manager and upload.
   await b.cdp('Page.navigate', { url: server.base + '?x=2#/trainer/screenshots' });
-  check(await wait(`document.querySelectorAll('.shot-item').length === 2`), 'manager lists every slot');
-  check(/1\/2 screenshots added/.test(await b.evaluate(`document.querySelector('#shotRoot').textContent`)), 'manager counts added screenshots');
+  check(await wait(`document.querySelectorAll('.shot-item').length > 2 && !!document.querySelector('[data-shot-up="test.list"]') && !!document.querySelector('[data-shot-up="samsara.fleet-map"]')`), 'manager lists every slot, including academy slots');
+  const total = await b.evaluate(`document.querySelectorAll('.shot-item').length`);
+  check(new RegExp(`1/${total} screenshots added`).test(await b.evaluate(`document.querySelector('#shotRoot').textContent`)), 'manager counts added screenshots');
   await b.evaluate(`document.querySelector('[data-shot-up="test.list"]').click()`);
   check(await wait(`!!document.querySelector('.shot-form')`), 'upload dialog opens');
   const doc = (await b.cdp('DOM.getDocument', { depth: -1 })).result.root;
@@ -95,7 +96,7 @@ async function session(withFake) {
   check(saved.up && /^g1\/test\.list\/\d{13}\.webp$/.test(saved.up.path) && saved.up.bucket === 'screenshots', 'file uploaded to the group folder as WebP');
   check(saved.file && saved.file.type === 'image/webp' && saved.file.size < 2 * 1024 * 1024, 'image re-encoded under 2 MB');
   check(saved.row && saved.row.path === saved.up.path && saved.row.redaction_confirmed === true && saved.row.markers.length === 1 && saved.row.markers[0].label === 'Status column', 'row stores path, markers and redaction confirmation');
-  check(await wait(`/2\\/2 screenshots added/.test(document.querySelector('#shotRoot').textContent)`), 'manager refreshes after saving');
+  check(await wait(`/2\\/${total} screenshots added/.test(document.querySelector('#shotRoot').textContent)`), 'manager refreshes after saving');
   check(b.exceptions.length === 0, 'no script errors (signed in)' + (b.exceptions.length ? ': ' + b.exceptions[0] : ''));
   await b.close();
 }
