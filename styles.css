@@ -83,6 +83,7 @@
   --track-advanced: #166b60;
   --track-expert: #80570c;
   --track-operations: #4a6484;
+  --track-security: #8a3a3a;
 
   /* Sidebar is always dark "operations" chrome */
   --side-bg: #0b1a2e;
@@ -215,6 +216,7 @@
   --track-advanced: #3fb8a6;
   --track-expert: #d8a64a;
   --track-operations: #93a9c6;
+  --track-security: #e0908a;
 
   --side-bg: #060e19;
   --side-bg-2: #0c1828;

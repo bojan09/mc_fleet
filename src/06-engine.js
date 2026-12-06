@@ -26,6 +26,12 @@ function staggerChildren(el) { if (!el) return; Array.from(el.children).forEach(
 
 /* ---------- Indexes ---------- */
 const TRACK_BY_ID = Object.fromEntries(TRACKS.map((t) => [t.id, t]));
+/* Maintenance tracks vs departments (Security, Samsara, Fleetio...). A track
+   with `dept` is a separate department: its own landing page, progress and
+   certificate, but it doesn't count toward the maintenance "overall" number
+   or the recommended next step. */
+const MAIN_TRACKS = TRACKS.filter((t) => !t.dept);
+const DEPT_TRACKS = TRACKS.filter((t) => t.dept);
 const LESSONS = [];
 TRACKS.forEach((t) => t.modules.forEach((m, mi) => m.lessons.forEach((l, li) => {
   LESSONS.push({ t, m, l, mi, li, key: `${t.id}.${m.id}.${l.id}` });
@@ -104,7 +110,7 @@ function trackStats(t) {
 }
 function overallProgress() {
   let units = 0, got = 0;
-  TRACKS.forEach((t) => { const s = trackStats(t); const u = s.lessons + s.modules + 1; units += u; got += s.p * u; });
+  MAIN_TRACKS.forEach((t) => { const s = trackStats(t); const u = s.lessons + s.modules + 1; units += u; got += s.p * u; });
   return units ? got / units : 0;
 }
 const completedCount = () => LESSONS.filter((x) => isDone(x.key)).length;
@@ -125,7 +131,7 @@ function streak() {
   return n;
 }
 function recommended() {
-  for (const t of TRACKS) {
+  for (const t of MAIN_TRACKS) {
     for (const m of t.modules) {
       for (const l of m.lessons) {
         const x = LESSON_MAP.get(`${t.id}.${m.id}.${l.id}`);
@@ -160,6 +166,7 @@ const ACHIEVEMENTS = [
   { id: 'cert-advanced', title: 'Fleet Operations Certified', desc: 'Pass the Advanced final project.', icon: 'wrench', test: () => finalPassed(ADVANCED) },
   { id: 'cert-expert', title: 'Fleet Management Certified', desc: 'Pass the Expert final simulation.', icon: 'award', test: () => finalPassed(EXPERT) },
   { id: 'cert-operations', title: 'Transportation Operations Certified', desc: 'Pass the Operations final exam.', icon: 'route', test: () => finalPassed(OPERATIONS) },
+  ...DEPT_TRACKS.map((t) => ({ id: `cert-${t.id}`, title: t.certTitle || `${t.level} Certified`, desc: `Pass the ${t.level} final assessment.`, icon: t.icon, test: () => finalPassed(t) })),
   { id: 'master', title: 'Master Coordinator', desc: 'Earn the Beginner, Advanced and Expert certificates.', icon: 'star', test: () => [BEGINNER, ADVANCED, EXPERT].every(finalPassed) }
 ];
 function checkAchievements() {
@@ -637,12 +644,14 @@ function setNav(navId, bottomId) {
   $$('.bottom-nav [data-nav]').forEach((a) => { if (a.dataset.nav === (bottomId || navId)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
 }
 function refreshChrome() {
-  $('#navTracks').innerHTML = TRACKS.map((t) => {
+  const navLink = (t) => {
     const s = trackStats(t);
     return `<a class="nav-item nav-track" href="#/track/${t.id}" data-nav="track-${t.id}"><span class="nav-dot" style="--c:${t.color}" aria-hidden="true"></span><span>${t.level}</span><span class="nav-track__meta">${s.done}/${s.lessons}</span><span class="nav-track__bar" aria-hidden="true"><span style="--p:${s.p};--c:${t.color}"></span></span></a>`;
-  }).join('');
+  };
+  $('#navTracks').innerHTML = MAIN_TRACKS.map(navLink).join('');
+  const nd = $('#navDepts'); if (nd) { nd.innerHTML = DEPT_TRACKS.map(navLink).join(''); nd.hidden = nd.previousElementSibling.hidden = !DEPT_TRACKS.length; }
   const navId = document.body.dataset.nav;
-  if (navId) $$('#navTracks [data-nav]').forEach((a) => { if (a.dataset.nav === navId) a.setAttribute('aria-current', 'page'); });
+  if (navId) $$('#navTracks [data-nav], #navDepts [data-nav]').forEach((a) => { if (a.dataset.nav === navId) a.setAttribute('aria-current', 'page'); });
   updateMissedBadge();
   const p = overallProgress();
   $('#topProgress').innerHTML = ring(p, { size: 38, stroke: 3.5, fs: 10.5, cls: 'topbar__ring' });
@@ -821,13 +830,23 @@ function viewCurriculum() {
     ${pageHead({ eyebrow: `${icon('layers', 'icon--sm')} Curriculum`, title: 'Your learning path', text: 'Three progressive maintenance tracks take you from zero knowledge to expert fleet maintenance coordination, and an optional Operations track covers the freight side: brokers, dispatch, Hours of Service and invoicing. Start with the guided path below. It shows what to learn first, what to learn together, and what can wait.' })}
     ${learningGuideHTML()}
     <div class="section-head"><div><span class="eyebrow">All tracks</span><h2>Beginner, Advanced, Expert and Operations</h2></div></div>
-    <div class="grid grid--3 stagger">${TRACKS.map(trackCard).join('')}</div>
+    <div class="grid grid--3 stagger">${MAIN_TRACKS.map(trackCard).join('')}</div>
+    ${DEPT_TRACKS.length ? `<div class="section-head"><div><span class="eyebrow">Departments</span><h2>Training for other operational roles</h2><p class="muted mt-2">Separate academies with their own lessons, assessments and certificates. They don't change your maintenance progress.</p></div></div>
+    <div class="grid grid--3 stagger">${DEPT_TRACKS.map(trackCard).join('')}</div>` : ''}
     <div class="section-head"><div><span class="eyebrow">How it works</span><h2>Built around the real job</h2></div></div>
     <div class="info-grid stagger">
       ${[['book', 'Structured lessons', 'Objectives, explanation, real-world examples, visuals, practical examples and key takeaways.'], ['target', 'Knowledge checks', 'Multiple choice, true/false, scenario and what-would-you-do questions with explanations.'], ['message', 'Scenario practice', 'Respond to realistic driver, dispatch, shop and management messages.'], ['clipboard', 'Practical exercises', 'Extract case data, prioritize, classify urgency and review estimates.'], ['award', 'Final assessments', 'A realistic call, a multi-case operations board and a full-day fleet simulation.']].map(([i, t, d]) => `<div class="info-tile"><div class="info-tile__icon">${icon(i)}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}
     </div>
   </div>`;
   return { html, title: 'Curriculum', nav: 'curriculum', crumbs: [['Curriculum']] };
+}
+/* Role paths: which modules each job role should take first in a department. */
+function rolePathsHTML(t) {
+  if (!t.roles) return '';
+  const title = (id) => { const i = t.modules.findIndex((m) => m.id === id); return i < 0 ? id : `Module ${i + 1} · ${t.modules[i].title}`; };
+  return `<section class="card card--pad mb-6"><span class="eyebrow">${icon('route', 'icon--sm')} Learning paths by role</span>
+    <div class="grid grid--2 mt-3">${t.roles.map((r) => `<div class="role-path"><h3 class="row" style="gap:8px;font-size:var(--fs-base)">${icon(r.icon || 'users', 'icon--sm')}${esc(r.role)}</h3>
+      <p class="small muted mt-1">${esc(r.why)}</p><ol class="small mt-2" style="padding-left:18px">${r.modules.map((id) => `<li>${esc(title(id))}</li>`).join('')}</ol></div>`).join('')}</div></section>`;
 }
 function trackCard(t) {
   const s = trackStats(t);
@@ -857,7 +876,7 @@ function viewTrack(tid) {
   const html = `<div class="page page--narrow">
     <header class="page-head page-head--ring">
       <div>
-        <span class="badge badge--track" style="--c:${t.color}">${icon(t.icon)} ${t.level} track</span>
+        <span class="badge badge--track" style="--c:${t.color}">${icon(t.icon)} ${t.dept ? `${t.level} department` : `${t.level} track`}</span>
         <h1>${esc(t.title)}</h1>
         <p>${esc(t.summary)}</p>
       </div>
@@ -866,6 +885,7 @@ function viewTrack(tid) {
     <section class="card card--pad mb-6"><span class="eyebrow">What you'll be able to do</span>
       <ul class="grid grid--2 mt-3" style="list-style:none;padding:0;gap:10px">${t.outcomes.map((o) => `<li class="row" style="align-items:flex-start;gap:10px">${icon('check-circle', 'icon--sm')}<span class="small" style="color:var(--text-2)">${esc(o)}</span></li>`).join('')}</ul>
     </section>
+    ${rolePathsHTML(t)}
     ${prePostCardHTML(t)}
     <div class="module-list stagger">${t.modules.map((m, i) => moduleHTML(t, m, i, m.id === openMod)).join('')}</div>
     <div class="final-card mt-6 ${fin && fin.passed ? 'is-passed' : ''}">
@@ -1327,10 +1347,11 @@ function mountScenario(el, s, onAnswer) {
 }
 function viewScenarios(sid) {
   const filter = sessionStorageGet('scenFilter') || 'All';
-  const list = SCENARIOS.filter((s) => filter === 'All' || s.level === filter);
+  const inFilter = (s, f) => f === 'All' || (f === 'Security' ? s.cat === 'Security' : s.level === f);
+  const list = SCENARIOS.filter((s) => inFilter(s, filter));
   const cur = SCENARIOS.find((s) => s.id === sid) || list[0] || SCENARIOS[0];
   const html = `<div class="page">${pageHead({ eyebrow: `${icon('message', 'icon--sm')} Practice Lab`, title: 'Scenario Simulator', text: 'Real messages, real pressure. Choose your response and read the reasoning. There\'s often more than one reasonable answer — but one is best.' })}
-    <div class="row row--wrap mb-6" role="group" aria-label="Filter by level">${['All', 'Beginner', 'Advanced', 'Expert'].map((f) => `<button type="button" class="chip" data-filter="${f}" aria-pressed="${f === filter}">${f}<span class="count">${f === 'All' ? SCENARIOS.length : SCENARIOS.filter((s) => s.level === f).length}</span></button>`).join('')}</div>
+    <div class="row row--wrap mb-6" role="group" aria-label="Filter by level">${['All', 'Beginner', 'Advanced', 'Expert', 'Security'].map((f) => `<button type="button" class="chip" data-filter="${f}" aria-pressed="${f === filter}">${f}<span class="count">${SCENARIOS.filter((s) => inFilter(s, f)).length}</span></button>`).join('')}</div>
     <div class="scen-layout">
       <nav class="scen-list" aria-label="Scenarios">${list.map((s) => `<button type="button" data-sid="${s.id}" aria-current="${s.id === cur.id}"><span class="scen-list__state ${state.scen[s.id] || ''}">${state.scen[s.id] ? icon(state.scen[s.id] === 'poor' ? 'x' : 'check') : ''}</span><span><span class="scen-list__title">${esc(s.title)}</span><span class="scen-list__meta"><span class="badge badge--outline">${esc(s.cat)}</span></span></span></button>`).join('')}</nav>
       <div id="scenStage">${scenarioHTML(cur)}</div>
