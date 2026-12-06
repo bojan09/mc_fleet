@@ -1292,7 +1292,7 @@ function certificateHTML(t) {
   const date = f && f.at ? new Date(f.at).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
   return `<div class="certificate">
     <div class="cert-seal">${icon('award', 'icon--lg')}</div>
-    <p class="cert-eyebrow mt-4">Maintenance Coordinator Academy · Certificate of Completion</p>
+    <p class="cert-eyebrow mt-4">MC Academy · Fleet &amp; Transportation Training · Certificate of Completion</p>
     <h2>${esc(t.title)}</h2>
     <p>This certifies that</p>
     <div class="cert-name">${esc(state.name || 'Your Name')}</div>

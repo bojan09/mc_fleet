@@ -1,4 +1,4 @@
-/* Maintenance Coordinator Academy — service worker
+/* MC Academy — service worker
    - App shell precached so the academy works offline.
    - Page navigations: network-first (fresh HTML when online), cached copy offline.
    - script.js, styles.css and content/<track>.json (lesson text) are
@@ -11,13 +11,13 @@
    - Visual Library thumbnails: precached; full photos cached once viewed (stale-while-revalidate).
    VERSION is stamped by tools/build.mjs; a new release gets a new cache and
    the old one is cleared on activate. */
-const VERSION = 'mca-f191773a3d';
+const VERSION = 'mca-3f8c02c290';
 const APP_CACHE = `${VERSION}-app`;
 const APP_SHELL = [
   './',
   'index.html',
   'styles.css?v=74a8c46167',
-  'script.js?v=6f5eefe531',
+  'script.js?v=0d12c22d95',
   'manifest.webmanifest',
   'theme.js',
   // Lesson text per track (tools/build.mjs fills this list).
@@ -25,10 +25,10 @@ const APP_SHELL = [
   'content/beginner.json?v=323d4184ed',
   'content/advanced.json?v=727f2c1f20',
   'content/expert.json?v=25a0728d6d',
-  'content/operations.json?v=70333be92f',
+  'content/operations.json?v=dd789920f9',
   'content/opsadvanced.json?v=7ab5e34822',
   'content/opsexpert.json?v=8ae3023340',
-  'content/security.json?v=c04fc81e3f',
+  'content/security.json?v=64b862a131',
   'content/secadvanced.json?v=ca560e22e8',
   'content/secexpert.json?v=02025b1a15',
   'content/samsara.json?v=3cf425ca6f',

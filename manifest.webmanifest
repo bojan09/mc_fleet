@@ -1,7 +1,7 @@
 {
-  "name": "Maintenance Coordinator Academy",
+  "name": "MC Academy · Fleet & Transportation Training",
   "short_name": "MC Academy",
-  "description": "Professional training academy for fleet Maintenance Coordinators — from fundamentals to expert fleet management.",
+  "description": "Training for fleet and transportation teams: maintenance, operations, security, Samsara and Fleetio, from fundamentals to expert.",
   "id": "./",
   "start_url": "./#/dashboard",
   "scope": "./",
