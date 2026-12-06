@@ -1,0 +1,13 @@
+/* Black-and-white print layer over styles.css, for printed tools output
+   (reviewer pack). Every colour token maps to black, white or a grey. */
+:root {
+  --bg:#fff; --bg-elevated:#fff; --surface:#fff; --surface-2:#f4f4f4; --surface-3:#ececec; --surface-sunken:#ececec;
+  --border:#bdbdbd; --border-strong:#8a8a8a; --text:#000; --text-2:#222; --muted:#444; --subtle:#555;
+  --primary:#000; --primary-soft:#efefef; --on-primary:#fff; --success:#000; --success-soft:#f1f1f1;
+  --warning:#333; --warning-strong:#333; --warning-soft:#e9e9e9; --critical:#000; --critical-strong:#000; --critical-soft:#dcdcdc;
+  --info:#000; --info-soft:#f1f1f1; color-scheme: light;
+}
+html, body { background: #fff !important; color: #000; }
+body > *:not(.page) { display: none !important; }
+body > .page { display: block !important; }
+* { animation: none !important; transition: none !important; box-shadow: none !important; }
