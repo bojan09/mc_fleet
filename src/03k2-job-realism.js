@@ -81,7 +81,7 @@ enrich('advanced.m4.l3', { add: [
   { table: { head: ['What the driver reports', 'What it means', 'What you do'], rows: [
     ['Flat, or a hiss you can hear', 'Out of service (49 CFR 393.75(a)(3))', 'Unit stays parked. Send mobile tire service with axle, side and position.'],
     ['Gauge reading under half of the pressure on the sidewall', 'Recorded as out of service at roadside', 'Same as a flat: send service to the unit.'],
-    ['A few psi low, no hiss', 'Too low for the load is still a violation (49 CFR 393.75(h))', 'Have it aired up and checked for a slow leak at the next safe stop or shop.'],
+    ['A few psi low, no hiss', 'Too low for the load is still a violation (49 CFR 393.75(i)(1))', 'Have it aired up and checked for a slow leak at the next safe stop or shop.'],
     ['TPMS alert, one position', 'A real leak until proven otherwise', 'Ask for a gauge reading on that tire and its dual partner.']
   ] } },
   { callout: { kind: 'tip', title: 'Ask for the number', text: 'Ask the driver for the pressure reading and the pressure molded on the sidewall. "It looks a little low" is not enough to decide whether the truck can move.' } }
@@ -177,7 +177,7 @@ enrich('beginner.m8.l1', { add: [
   { callout: { kind: 'tip', title: 'Four headings', text: 'Open, waiting, due soon, call me if. If a case is not in the note, the next shift does not know it exists.' } }
 ] });
 lessonAt('beginner.m8.l1').check.push(
-  { t: 'mc', q: 'What does the next shift most need from your handover note?', o: ['A copy of every message and call log from today, in time order', 'Open cases with status and ETR, what\'s waiting, what\'s due soon, and when to call you', 'Only the cases closed today, so the next shift knows what is done', 'A short note saying everything is in the case system, with no details'], a: 1, e: 'A short note with open cases, waiting items, upcoming due dates and escalation triggers keeps cases from falling through the gap between shifts.' }
+  { t: 'mc', q: 'What does the next shift most need from your handover note?', o: ['A copy of today\'s messages and call logs, in time order', 'Open cases with status and ETR, what\'s waiting, what\'s due soon, and when to call you', 'The cases closed today, so the next shift knows what is done', 'A short note pointing to the case system, where the details are'], a: 1, e: 'A short note with open cases, waiting items, upcoming due dates and escalation triggers keeps cases from falling through the gap between shifts.' }
 );
 
 /* ===========================================================================

@@ -508,7 +508,7 @@ const EXPERT = {
             ]
           } },
           check: [
-            { t: 'mc', q: 'A leadership update during a disruption should include:', o: ['Only the good news, so leadership stays calm and confident', 'Units down, safety issues, loads at risk, actions, asks, next update', 'Every driver\'s full call log and message history from today', 'Vendor names and phone numbers for every unit that is down'], a: 1, e: 'Decision-ready summaries.' },
+            { t: 'mc', q: 'A leadership update during a disruption should include:', o: ['Repairs completed so far, so leadership sees the progress', 'Units down, safety issues, loads at risk, actions, asks, next update', 'The driver call logs and messages from today, in time order', 'Vendor names and phone numbers for each unit that is down'], a: 1, e: 'Decision-ready summaries.' },
             { t: 'tf', q: 'Empty trailers with minor issues should be prioritized over drivers in unsafe locations.', a: false, e: 'Life safety always comes first.' }
           ],
           takeaways: ['Life safety first, always.', 'Consolidate information for leadership.', 'Use numbers, actions and asks.', 'Keep a fixed update cadence.']

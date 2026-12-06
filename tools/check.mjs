@@ -13,6 +13,7 @@ const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 /* Walk every data structure and validate anything that looks like a
    question, exercise, illustrated infographic or term link. */
 const seen = new WeakSet();
+const STEMS = new Map();
 const count = { questions: 0, exercises: 0, links: 0 };
 function walk(v, where) {
   if (typeof v === 'string') {
@@ -33,6 +34,17 @@ function walk(v, where) {
       const len = v.o.map((x) => String(x).length); const other = Math.max(...len.filter((_, i) => i !== v.a));
       if (len[v.a] > other * 1.5) warn(where, `correct option is ${(len[v.a] / other).toFixed(1)}x longer than any wrong one (answer cue): "${v.q.slice(0, 50)}"`);
     }
+    // Absolute words ("only", "never", "every"...) in two or more wrong options but not the right one let test-wise learners eliminate them.
+    if (v.t !== 'tf' && Array.isArray(v.o) && Number.isInteger(v.a)) {
+      const abs = /\b(always|never|only|all|none|every|guaranteed)\b/i;
+      if (v.o.filter((o, i) => i !== v.a && abs.test(o)).length >= 2 && !abs.test(v.o[v.a])) warn(where, `absolute words only in wrong options (answer cue): "${v.q.slice(0, 50)}"`);
+    }
+    // A negative stem must say so loudly.
+    if (/\b(not|except)\b/.test(v.q) && !/\b(NOT|EXCEPT)\b/.test(v.q) && v.t !== 'tf') warn(where, `negative stem: write NOT/EXCEPT in capitals: "${v.q.slice(0, 50)}"`);
+    // Before/after items must not repeat a lesson question word for word.
+    const stem = v.q.toLowerCase().replace(/\W+/g, ' ').trim();
+    if (STEMS.has(stem) && STEMS.get(stem) !== where && (where === 'PREPOST' || STEMS.get(stem) === 'PREPOST')) warn(where, `same question as ${STEMS.get(stem)}: "${v.q.slice(0, 50)}"`);
+    if (!STEMS.has(stem)) STEMS.set(stem, where);
   }
   if (typeof v.type === 'string' && (v.options || v.items || v.fields)) {
     const t = v.type; count.exercises++;

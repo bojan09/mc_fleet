@@ -141,7 +141,7 @@ const SIMS = {
         <div class="reefer-lcd__row"><span><b>RA</b> 35°F</span><span><b>DA</b> 30°F</span></div>
         <div class="reefer-lcd__row"><span>CYCLE-SENTRY</span><span>COOL</span><span class="reefer-lcd__alarm">${icon('alert', 'icon--sm')} 03</span></div>
       </div>
-      <div class="sim-qs">${QS.map((q, i) => `<div class="q" data-qi="${i}">${questionHTML(q, nextId('rq'))}<div class="q__actions"><button type="button" class="btn btn--primary btn--sm" data-q-check>Check answer</button></div><div data-q-fb aria-live="polite"></div></div>`).join('')}</div>
+      <div class="sim-qs">${QS.map((q, i) => `<div class="q" data-qi="${i}">${questionHTML(q, nextId('rq'), q.t === 'tf' ? null : shuffle(qOptions(q).map((_, n) => n)))}<div class="q__actions"><button type="button" class="btn btn--primary btn--sm" data-q-check>Check answer</button></div><div data-q-fb aria-live="polite"></div></div>`).join('')}</div>
       <p class="small muted mt-3">SP = setpoint · RA = return air · DA = discharge air.</p></div>`;
     let right = 0;
     $$('.q', el).forEach((qel) => $('[data-q-check]', qel).addEventListener('click', (e) => {

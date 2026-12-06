@@ -50,7 +50,7 @@ const ADVANCED = {
             ]
           } },
           check: [
-            { t: 'mc', q: 'What does "whichever comes first" mean in a PM schedule?', o: ['The PM is done at the mileage limit only; time and hours are ignored', 'The PM is due at the first of the mileage, time or hours limits reached', 'The PM is due only when all three limits have been reached', 'The driver chooses which limit to use for each service'], a: 1, e: 'Multiple triggers protect units that run few miles but still age or idle.' },
+            { t: 'mc', q: 'What does "whichever comes first" mean in a PM schedule?', o: ['The PM is due at the mileage limit, and time and hours are for records', 'The PM is due at the first of the mileage, time or hours limits reached', 'The PM is due once the mileage, time and hours limits have all passed', 'The driver chooses which limit to use for each service'], a: 1, e: 'Multiple triggers protect units that run few miles but still age or idle.' },
             { t: 'tf', q: 'PM intervals are identical for every fleet.', a: false, e: 'Intervals depend on manufacturer guidance, duty cycle, and fleet policy.' }
           ],
           takeaways: ['PM prevents failures; reactive repairs cost more and happen at bad times.', 'Triggers: mileage, time, engine hours — often whichever comes first.', 'PM levels (A/B/C) vary by fleet.', 'Schedule PMs around freight and home time.']
@@ -143,7 +143,7 @@ const ADVANCED = {
             ]
           } },
           check: [
-            { t: 'mc', q: 'The shop gives an ETR that depends on a test result. The best update to dispatch is:', o: ['Give only the best-case time', 'Give the best case, the likely alternative, and when you\'ll confirm', 'Wait until everything is certain before saying anything', 'Give the worst case only'], a: 1, e: 'Conditional ETRs let dispatch plan for both outcomes.' },
+            { t: 'mc', q: 'The shop gives an ETR that depends on a test result. The best update to dispatch is:', o: ['Give the best-case time so dispatch keeps the load', 'Give the best case, the likely alternative, and when you\'ll confirm', 'Wait for the test result, then give one firm time', 'Give the worst-case time so nobody is surprised'], a: 1, e: 'Conditional ETRs let dispatch plan for both outcomes.' },
             { t: 'mc', q: 'Which question is appropriate for a coordinator to ask a technician?', o: ['"Why don\'t you just replace the turbo and see if that fixes it?"', '"What\'s confirmed versus still being tested, and what\'s plan B?"', '"Can you skip the diagnosis and start with the usual repair?"', '"Can you give me a rough cost before you look at the truck?"'], a: 1, e: 'Understanding the plan and contingencies is the coordinator\'s job.' }
           ],
           takeaways: ['Symptoms are observed; causes are found.', 'Diagnostic reports: complaint, codes, tests, findings, recommendation, estimate/ETR.', 'Ask what\'s confirmed, what\'s plan B, and what drives the ETR.', 'Communicate conditional ETRs honestly.']
@@ -543,7 +543,7 @@ const ADVANCED = {
             ]
           } },
           check: [
-            { t: 'mc', q: 'Which is part of the true cost of a repeat repair?', o: ['Only the second invoice, since the first repair was already paid', 'Second invoice, additional downtime, possible tow and lost confidence', 'Nothing extra, because warranty covers every repeat repair', 'Only the driver\'s extra pay while the truck is down'], a: 1, e: 'Repeats multiply cost beyond the invoice.' },
+            { t: 'mc', q: 'Which is part of the true cost of a repeat repair?', o: ['The second invoice, since the first repair was already paid', 'Second invoice, additional downtime, possible tow and lost confidence', 'The parts cost, because labor on a repeat is usually free', 'The driver\'s extra pay while the truck is down'], a: 1, e: 'Repeats multiply cost beyond the invoice.' },
             { t: 'tf', q: 'The vendor with the lowest labor rate always produces the lowest total cost.', a: false, e: 'Hours, speed, comebacks, tow distance and downtime matter.' }
           ],
           takeaways: ['Downtime has a real daily cost — use it in decisions.', 'Compare vendors on total cost, not rate alone.', 'Repeat repairs multiply costs.', 'Ask for and track repair warranties and comebacks.']

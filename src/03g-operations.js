@@ -77,7 +77,7 @@ addLesson('beginner', 'm1', {
     ]
   } },
   check: [
-    { t: 'mc', q: 'What is a load board?', o: ['A whiteboard in the terminal where dispatch tracks every truck', 'An online marketplace where loads and available trucks are posted', 'A government registry that lists every licensed carrier', 'The floor panel inside a dry van trailer'], a: 1, e: 'Brokers and shippers post loads; carriers post trucks and book loads.' },
+    { t: 'mc', q: 'What is a load board?', o: ['A whiteboard in the terminal where dispatch tracks its trucks', 'An online marketplace where loads and available trucks are posted', 'A government registry of licensed carriers and their authority', 'The schedule a shipper uses to book dock appointments'], a: 1, e: 'Brokers and shippers post loads; carriers post trucks and book loads.' },
     { t: 'tf', q: 'A freight broker usually owns the trucks that haul its loads.', a: false, e: 'Brokers arrange transportation; carriers haul the freight.' },
     { t: 'mc', q: 'Before arranging a repair on an unfamiliar tractor, what should you confirm first?', o: ['The driver\'s favorite shop in the area', 'Who owns the unit and who pays for repairs', 'The commodity code of the load on board', 'The tractor\'s model year and paint color'], a: 1, e: 'Ownership decides who authorizes and pays for the repair.' }
   ],

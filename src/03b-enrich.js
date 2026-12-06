@@ -419,7 +419,7 @@ addLesson('beginner', 'm5', {
     items: ['Pull as far off the roadway as possible', 'Turn on hazard flashers', 'Place warning devices', 'Call the coordinator with location and facts', 'Wait for help in a safe position']
   } },
   check: [
-    { t: 'mc', q: 'Under U.S. rules, how soon must warning devices be placed after a truck stops on the shoulder?', o: ['Within 1 hour', 'Within 10 minutes', 'Only at night', 'Only if the truck is loaded'], a: 1, e: '49 CFR 392.22 requires placement as soon as possible but within 10 minutes.' },
+    { t: 'mc', q: 'Under U.S. rules, how soon must warning devices be placed after a truck stops on the shoulder?', o: ['Within 1 hour', 'Within 10 minutes', 'Within 30 minutes', 'Before the driver calls for help'], a: 1, e: '49 CFR 392.22 requires placement as soon as possible but within 10 minutes.' },
     { t: 'wwyd', q: 'A driver calls from the shoulder but hasn\'t turned on flashers yet. You:', o: ['Start by taking the odometer reading and unit number for the case', 'Ask them to turn on flashers and place warning devices first, then call back', 'Tell them to keep rolling slowly to the next exit before stopping', 'Put them on hold and call dispatch to warn them about the delay'], a: 1, e: 'Safety steps first; information second.' }
   ],
   takeaways: ['Flashers immediately; warning devices within 10 minutes (U.S.).', 'Help the driver in the right order: safe, visible, then informed.', 'Emergency services come first when anyone is at risk.', 'Remind — don\'t direct — trained safety procedures.'],
@@ -498,7 +498,7 @@ addLesson('advanced', 'm4', {
   } },
   check: [
     { t: 'mc', q: 'Wear on both shoulders of a tire most often suggests:', o: ['Over-inflation', 'Under-inflation', 'A new tire', 'Too much tread'], a: 1, e: 'Under-inflated tires carry load on the shoulders.' },
-    { t: 'mc', q: 'Why ask "inside or outside dual?"', o: ['It changes the price, because inside tires take longer to mount', 'The vendor needs exact position, and an inside flat can overload the outside tire', 'It only matters for steer tires, which are mounted as duals', 'It doesn\'t matter; the vendor checks every tire on the axle anyway'], a: 1, e: 'Position precision saves time and prevents a second failure.' }
+    { t: 'mc', q: 'Why ask "inside or outside dual?"', o: ['It changes the price, because inside tires take longer to mount', 'The vendor needs exact position, and an inside flat can overload the outside tire', 'It tells the vendor whether to bring a steer tire or a drive tire', 'It decides whether the vendor sends a tire truck or a tow truck'], a: 1, e: 'Position precision saves time and prevents a second failure.' }
   ],
   takeaways: ['A standard tractor-trailer has 18 tires: 2 steer, 8 drive, 8 trailer.', 'Steer tires need at least 4/32″ tread; other positions 2/32″ (U.S.).', 'Wear patterns point to other problems to fix.', 'Give vendors axle, side, dual position, size and location.'],
   tips: ['Ask drivers to photograph the sidewall size when safe.', 'Track tire failures by position — patterns point to alignment or inflation issues.'],
@@ -529,7 +529,7 @@ addLesson('expert', 'm1', {
     ]
   } },
   check: [
-    { t: 'mc', q: 'A forecast differs from a budget because it:', o: ['It is set at the start of the year and never changes', 'Updates the plan with actual results and known upcoming events', 'It looks only at last year\'s spend and ignores planned miles', 'It covers only tires and parts, while the budget covers labor'], a: 1, e: 'Forecasts are living estimates; budgets are the plan.' },
+    { t: 'mc', q: 'What makes a forecast different from a budget?', o: ['A forecast is set at the start of the year and then locked', 'A forecast updates the plan with actual results and known events', 'A forecast is based on last year\'s spend instead of planned miles', 'A forecast covers tires and parts, and the budget covers labor'], a: 1, e: 'Forecasts are living estimates; budgets are the plan.' },
     { t: 'mc', q: 'Budget $56,000, actual $63,900. Variance %?', o: ['7.9%', '14.1%', '12.4%', '-14.1%'], a: 1, e: '(63,900 − 56,000) ÷ 56,000 = 14.1% over.' }
   ],
   takeaways: ['Know your budget categories and their shares.', 'Forecast = planned miles × CPM + known major repairs.', 'Always explain variances with causes, not just numbers.', 'Separate one-off events from trend changes.'],

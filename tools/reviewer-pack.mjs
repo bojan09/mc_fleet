@@ -75,7 +75,7 @@ const page = (n, title, objective, scenario, key, rules) => pages.push(`<article
 {
   const s = scen('tpms-alert');
   page(4, 'Falling tire pressure on a loaded trailer', 'Given a tire-pressure alert, decide whether the unit may keep moving, and what the tire vendor needs.',
-    scenarioHTML(s), scenarioKey(s), '49 CFR 393.75(a)(3) flat or audible leak is out of service; 393.75(h) pressure too low for the load; FMCSA records under 50% of maximum pressure as out of service.');
+    scenarioHTML(s), scenarioKey(s), '49 CFR 393.75(a)(3) flat or audible leak is out of service; 393.75(i)(1) pressure too low for the load; FMCSA records under 50% of maximum pressure as out of service.');
 }
 // 5. Invoice review (practice invoice with planted errors)
 {

@@ -14,7 +14,7 @@ const OBJECTIVE_CHECKS = {
     { t: 'mc', q: 'What does the parts department most need from you to source a part?', o: ['The driver\'s own guess at what failed', 'The repair shop\'s posted hourly labor rate', 'VIN or part number, quantity and where it\'s needed', 'The customer\'s delivery appointment time'], a: 2, e: 'Parts needs the VIN or part number, the quantity, the location and the timing. Each department needs different facts from maintenance.' }
   ],
   'beginner.m1.l3': [
-    { t: 'mc', q: 'What makes a load LTL rather than FTL?', o: ['It always weighs more than 40,000 lb', 'It moves only inside a single state', 'The trailer is a refrigerated reefer', 'Freight from many shippers shares the trailer'], a: 3, e: 'FTL is one shipper\'s freight. LTL combines freight from many shippers and moves through terminals. Weight, state lines and trailer type don\'t decide it.' },
+    { t: 'mc', q: 'What makes a load LTL rather than FTL?', o: ['It weighs less than 10,000 lb', 'It moves inside a single state', 'The trailer is a refrigerated reefer', 'Freight from many shippers shares the trailer'], a: 3, e: 'FTL is one shipper\'s freight. LTL combines freight from many shippers and moves through terminals. Weight, state lines and trailer type don\'t decide it.' },
     { t: 'scenario', q: 'Two units break down at the same time with similar repairs. Which load usually raises the urgency most?', o: ['An empty dry van going back to the yard', 'A loaded reefer of temperature-sensitive food', 'A flatbed of lumber due next week', 'A drop trailer waiting at a customer'], a: 1, e: 'Cargo type changes urgency. A loaded reefer can lose the whole load if the temperature isn\'t held, so it moves up the list and narrows which vendors can help.' }
   ],
   'beginner.m2.l1': [
@@ -56,7 +56,7 @@ const OBJECTIVE_CHECKS = {
     { t: 'mc', q: 'At the "obtain diagnosis" step, who provides the diagnosis?', o: ['The driver', 'The dispatcher', 'The coordinator', 'The technician'], a: 3, e: 'Technicians diagnose. The coordinator gets the diagnosis, the estimate and the ETR, and passes the impact on.' }
   ],
   'beginner.m6.l2': [
-    { t: 'mc', q: 'In the TR-518 case, why could the repair be approved in five minutes?', o: ['The driver approved it at the customer', 'It was within the coordinator\'s limit', 'Dispatch pre-approved every repair that day', 'Mobile vendors never need an approval'], a: 1, e: 'The estimate was within the coordinator\'s approval limit, so it was approved at once and a PO issued. Above the limit, the case would wait for the approver.' }
+    { t: 'mc', q: 'In the TR-518 case, why could the repair be approved in five minutes?', o: ['The driver approved it at the customer', 'It was within the coordinator\'s limit', 'Dispatch pre-approved the repair that morning', 'Mobile vendors bill without a PO'], a: 1, e: 'The estimate was within the coordinator\'s approval limit, so it was approved at once and a PO issued. Above the limit, the case would wait for the approver.' }
   ],
   'beginner.m7.l1': [
     { t: 'mc', q: 'What should every call with a stranded driver end with?', o: ['A reminder that the delivery must still be on time', 'A clear next step and a check-back time', 'The estimated repair cost from the shop', 'The name of the shop\'s service manager'], a: 1, e: 'Drivers need to know what happens next and when you\'ll call back. It keeps them calm and stops repeat calls.' }
@@ -76,7 +76,7 @@ const OBJECTIVE_CHECKS = {
     { t: 'mc', q: 'Besides what is due, what can a unit\'s service history show you?', o: ['Fuel prices along the unit\'s usual route', 'Repeat repairs and parts still under warranty', 'The driver\'s remaining hours of service', 'The customer\'s freight rate for the load'], a: 1, e: 'Service history shows what is due, what keeps failing, and what is still under warranty. All three change how you plan the next visit.' }
   ],
   'advanced.m2.l1': [
-    { t: 'mc', q: 'Besides the code itself, what should you collect from the driver or telematics?', o: ['Only the code number, since that is the diagnosis', 'The driver\'s guess at which part has failed', 'Active or inactive, lamps on, any derate, and when', 'Nothing; the shop will read every code anyway'], a: 2, e: 'Active or inactive status, which lamps are on, any derate and the timing tell you how urgent it is and help the shop.' }
+    { t: 'mc', q: 'Besides the code itself, what should you collect from the driver or telematics?', o: ['The code number, since that is the diagnosis', 'The driver\'s guess at which part has failed', 'Active or inactive, lamps on, any derate, and when', 'The engine serial number and build date'], a: 2, e: 'Active or inactive status, which lamps are on, any derate and the timing tell you how urgent it is and help the shop.' }
   ],
   'advanced.m2.l2': [
     { t: 'mc', q: 'The T-120 report says "If pressure remains high, remove DPF for cleaning." What does that tell you?', o: ['The DPF has already been taken off for cleaning', 'The ETR depends on whether the regen works', 'The sensor was tested and is working correctly', 'The whole repair is covered under warranty'], a: 1, e: 'It is plan B. The 17:00 ETR holds only if the regen succeeds, so tell dispatch the ETR is conditional.' }
@@ -154,7 +154,7 @@ const OBJECTIVE_CHECKS = {
     { t: 'mc', q: 'In a complex breakdown, which question keeps decisions in order?', o: ['Who is to blame for this breakdown happening?', 'What will the final invoice total come to?', 'What is the next decision, and who makes it?', 'When is this unit\'s next scheduled PM due?'], a: 2, e: 'Always ask what the next decision is. It keeps six workstreams moving without losing track.' }
   ],
   'expert.m4.l2': [
-    { t: 'mc', q: 'A tractor breaks down mid-load and ETR confidence is low. When should recovery options go to dispatch?', o: ['Once the diagnosis is final', 'Now, alongside the repair plan', 'Only after the delivery is missed', 'Only if dispatch asks for them'], a: 1, e: 'Low confidence means start recovery planning early. Waiting for a final diagnosis can use up the time dispatch needed.' }
+    { t: 'mc', q: 'A tractor breaks down mid-load and ETR confidence is low. When should recovery options go to dispatch?', o: ['Once the diagnosis is final', 'Now, alongside the repair plan', 'After the delivery time has passed', 'When dispatch asks for them'], a: 1, e: 'Low confidence means start recovery planning early. Waiting for a final diagnosis can use up the time dispatch needed.' }
   ],
   'expert.m5.l1': [
     { t: 'mc', q: 'Vendor A did 40 jobs with 4 comebacks. Vendor B did 5 jobs with 1. What is a fair comparison?', o: ['B is better because it had fewer comebacks', 'Rates: A 10%, B 20%, but B has few jobs', 'A is worse because it had more comebacks', 'They are equal since both had comebacks'], a: 1, e: 'Compare rates, not counts: 4 ÷ 40 = 10%, 1 ÷ 5 = 20%. Five jobs is a small sample, so watch B before judging.' }
@@ -166,10 +166,10 @@ const OBJECTIVE_CHECKS = {
     { t: 'mc', q: 'A warranty claim is approved for $1,340. What should the case record?', o: ['Nothing; the vendor keeps the warranty record', 'Claim number, amount recovered and the date', 'Just a note that says "warranty handled"', 'The name of the driver who first reported it'], a: 1, e: 'Record the claim number, the amount recovered and the date. That record feeds the warranty recovery KPI.' }
   ],
   'expert.m7.l1': [
-    { t: 'mc', q: 'In a difficult conversation with an upset dispatcher, which order works best?', o: ['Limits, then who is to blame, then facts', 'Facts, empathy, limits, then options', 'Agree to every request to calm things down', 'Options first, facts only if they ask'], a: 1, e: 'Facts, empathy, limits, options. Safety limits stay firm; options give the other person a way forward.' }
+    { t: 'mc', q: 'In a difficult conversation with an upset dispatcher, which order works best?', o: ['Limits, then who is to blame, then facts', 'Facts, empathy, limits, then options', 'Agree to their request to calm things down', 'Options first, then facts if they ask'], a: 1, e: 'Facts, empathy, limits, options. Safety limits stay firm; options give the other person a way forward.' }
   ],
   'expert.m7.l2': [
-    { t: 'mc', q: 'A unit-down update matters to dispatch now; a cost trend matters to the fleet manager this month. This shows you should:', o: ['Copy everyone on every message to be safe', 'Send everything by email so there is a record', 'Pick the right audience and channel for each', 'Save all updates for the monthly meeting'], a: 2, e: 'Communicate with impact: the right audience, through the right channel, at the right time.' }
+    { t: 'mc', q: 'A unit-down update matters to dispatch now; a cost trend matters to the fleet manager this month. This shows you should:', o: ['Copy both on each message so nobody is missed', 'Send both by email so there is a record', 'Pick the right audience and channel for each', 'Save both for the monthly review meeting'], a: 2, e: 'Communicate with impact: the right audience, through the right channel, at the right time.' }
   ],
   'expert.m8.l1': [
     { t: 'mc', q: 'Three calls: a driver stranded on a narrow shoulder at night, a loaded reefer losing temperature, an empty trailer with a lamp out. What comes first?', o: ['The reefer losing temperature', 'The driver on the shoulder', 'The empty trailer with a lamp out', 'Whichever called in first'], a: 1, e: 'Triage: life safety, then safety-critical, then time-critical cargo, then revenue, then routine.' }

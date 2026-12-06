@@ -667,7 +667,7 @@ SOFTWARE.push(
   /* ----------------------------------------------------------- FLEETNET AMERICA */
   {
     id: 'fleetnet', name: 'FleetNet America', maker: 'Cox Automotive', kind: 'Roadside & repair network', icon: 'phone', tone: 'warning', group: 'Roadside, parts & service',
-    url: 'https://fleetnetamerica.com', checked: 'November 2026',
+    url: 'https://fleetnetamerica.com', checked: 'December 2026',
     tagline: 'A 24/7 call center and network of tens of thousands of towing, mobile repair and shop providers that handles breakdowns for medium and heavy fleets.',
     card: {
       what: 'A roadside assistance and repair management service with a 24/7/365 call center and a large network of service providers.',
@@ -676,7 +676,7 @@ SOFTWARE.push(
     },
     sections: {
       what: [
-        "FleetNet America, a Cox Automotive company, is a **roadside and repair network**. A fleet reports a breakdown; a FleetNet expert triages it and dispatches a provider from its network of tens of thousands of towing companies, mobile repair trucks and shops (Cox cites 65,000+).",
+        "FleetNet America, a Cox Automotive company, is a **roadside and repair network**. From January 2026 Cox runs it together with its Cox Fleet Services mobile technicians as one fleet organization, with a new brand name still to be announced, so the name on calls and invoices may change. A fleet reports a breakdown; a FleetNet expert triages it and dispatches a provider from its network of tens of thousands of towing companies, mobile repair trucks and shops (Cox cites 65,000+).",
         { callout: { kind: 'info', title: 'Outsourcing the search, not the responsibility', text: 'FleetNet finds and manages the vendor. You still decide what the fleet authorizes, keep dispatch informed and own the record.' } }
       ],
       why: [ "At 02:00 in an unfamiliar state, finding a reliable heavy-duty vendor yourself can take an hour of calls. A network with a 24/7 call center and vetted providers can do it faster, and many fleets use one after hours." ],
@@ -735,6 +735,7 @@ SOFTWARE.push(
       ['FleetNet America — Emergency roadside assistance', 'https://fleetnetamerica.com/?p=32'],
       ['FleetNet America — Fleet services', 'https://fleetnetamerica.com/?p=31'],
       ['Cox Automotive — FleetNet America TMC 2024 release', 'https://www.coxautoinc.com/wp-content/uploads/2024/02/FleetNet-America_TMC-2024_Press-Release_FINAL.pdf'],
+      ['Cox Automotive — Fleet Services and FleetNet America unite (Sept 2025)', 'https://www.coxautoinc.com/press-releases/cox-automotive-unites-fleet-services-and-fleetnet-america-into-one-fleet-team-organization/'],
       ['Geotab Marketplace — FleetNet America Roadside', 'https://marketplace.geotab.com/solutions/fleetnet-america-roadside/']
     ]
   },
@@ -815,16 +816,17 @@ SOFTWARE.push(
   /* ----------------------------------------------------------------- FLEETPRIDE */
   {
     id: 'fleetpride', name: 'FleetPride', maker: 'FleetPride', kind: 'Heavy-duty parts distributor', icon: 'layers', tone: 'info', group: 'Roadside, parts & service',
-    url: 'https://www.fleetpride.com', checked: 'November 2026',
+    url: 'https://www.fleetpride.com', checked: 'December 2026',
     tagline: 'A national distributor of heavy-duty truck and trailer parts with branches across the U.S., an online catalog and service at some locations.',
     card: {
-      what: 'A heavy-duty truck and trailer parts distributor with 300+ locations in 46 states, according to FleetPride.',
+      what: 'A heavy-duty truck and trailer parts distributor. Since merging with TruckPro in 2025, it reports 450+ locations in the U.S. and Canada.',
       use: 'Sourcing parts for Class 6–8 trucks and trailers: brakes, wheel-end, driveline, filters, lighting and more, in person or online.',
       who: 'Parts staff, maintenance coordinators, shops and technicians.'
     },
     sections: {
       what: [
-        "FleetPride sells parts for heavy-duty trucks and trailers, mainly Class 6–8. It describes 300+ branches in 46 states and an online catalog of more than a million parts. Some locations also do repairs under the **FleetCare** name.",
+        "FleetPride sells parts for heavy-duty trucks and trailers, mainly Class 6–8, with an online catalog of more than a million parts. Some locations also do repairs under the **FleetCare** name.",
+        { callout: { kind: 'info', title: 'FleetPride and TruckPro are now one company', text: 'The two distributors merged in October 2025 under the FleetPride name: more than 450 locations and about 110 service centers in the U.S. and Canada, as reported at the merger. TruckPro stores may still carry the TruckPro sign while the companies combine, so a TruckPro branch near a breakdown is worth a call too.' } },
         { callout: { kind: 'info', title: 'Where parts come from', text: 'Your fleet may buy from a dealer (OEM parts), a distributor like FleetPride (aftermarket and OEM-equivalent brands) or both. See the Parts Sourcing lesson for [[OEM]], aftermarket and [[Remanufactured|reman]] trade-offs.' } }
       ],
       why: [ "When a part is the only thing holding a truck in the shop, a branch nearby with it on the shelf decides the downtime." ],
@@ -840,7 +842,7 @@ SOFTWARE.push(
         ['FleetCare', 'FleetPride\'s repair service at some locations.']
       ] } } ],
       features: [ { ig: 'versus', icon: 'grid', title: 'What FleetPride describes', items: [
-        { t: 'Branch network', sub: '300+ locations in 46 states.' }, { t: 'Online catalog', sub: '1M+ truck and trailer parts.' },
+        { t: 'Branch network', sub: '450+ locations in the U.S. and Canada, with TruckPro.' }, { t: 'Online catalog', sub: '1M+ truck and trailer parts.' },
         { t: 'Quick order', sub: 'Online ordering for known part numbers.' }, { t: 'Branch services', sub: 'Some branches list brake, wheel-end, driveline and diagnostics services.' }
       ] } ],
       how: [ { ig: 'process', icon: 'route', title: 'Getting a part to a down truck', items: [
@@ -877,7 +879,8 @@ SOFTWARE.push(
     ],
     sources: [
       ['FleetPride — About', 'https://www.fleetpride.com/About'],
-      ['FleetPride — Branch page example (Fargo, ND)', 'https://branches.fleetpride.com/nd/fargo/truckparts-far.html']
+      ['FleetPride — Branch page example (Fargo, ND)', 'https://branches.fleetpride.com/nd/fargo/truckparts-far.html'],
+      ['Distribution Strategy — FleetPride and TruckPro complete merger (Oct 2025)', 'https://distributionstrategy.com/2025/10/fleetpride-and-truckpro-complete-merger-forming-heavy-duty-aftermarket-leader/']
     ]
   },
 
