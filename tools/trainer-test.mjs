@@ -25,8 +25,10 @@ const seed = {
       { user_id: 'ben', state: { avatar: { src: 'upload', url: 'https://tracker.example/pixel.gif', color: 'red;background:url(x)' }, name: 'Benjamin "Ben" Ortiz', completed: {}, missed: { 'beginner.m3.l2#1': { n: 2 }, 'beginner.m3.l1#0': { n: 1 } }, quizzes: { 'beginner.m3': { best: 0.6 } }, days: [] } }
     ],
     attempts: [
-      { user_id: 'ana', item_id: 'beginner.m1.l1#0', chosen: 1, correct: true, context: 'lesson', answered_at: '2026-02-02T10:00:00Z' },
-      { user_id: 'ben', item_id: 'beginner.m1.l1#0', chosen: 0, correct: false, context: 'lesson', answered_at: '2026-02-04T10:00:00Z' },
+      { user_id: 'ana', item_id: 'beginner.m1.l1#0', chosen: 1, correct: false, context: 'lesson', answered_at: '2027-02-02T10:00:00Z' },
+      { user_id: 'ben', item_id: 'beginner.m1.l1#0', chosen: 0, correct: true, context: 'lesson', answered_at: '2027-02-04T10:00:00Z' },
+      // answered before the question was rewritten: question analysis must leave it out
+      { user_id: 'ben', item_id: 'beginner.m1.l1#0', chosen: 1, correct: true, context: 'lesson', answered_at: '2026-02-01T10:00:00Z' },
       { user_id: 'ana', item_id: 'pp.beginner#0', chosen: 0, correct: false, context: 'pre', answered_at: '2026-02-01T09:00:00Z' },
       { user_id: 'ana', item_id: 'pp.beginner#0', chosen: 1, correct: true, context: 'post', answered_at: '2026-03-01T09:00:00Z' }
     ],
@@ -105,6 +107,7 @@ for (const width of [375, 1366]) {
     const ia = await text('#view');
     check(/Before and after/.test(ia) && /\+100 pts/.test(ia), 'before/after summary shows the change');
     check(/Why does downtime matter|downtime/i.test(ia) && /Too few answers yet/.test(ia), 'question text and "too few answers" flag shown');
+    check(/4 answers recorded/.test(ia), 'answers given before a question was rewritten are left out');
     // Answering a lesson question while signed in uploads an attempt
     await b.evaluate(`location.hash = '#/lesson/beginner/m1/l1', true`);
     check(await wait(`!!document.querySelector('[data-check] .q input')`), 'lesson check renders');

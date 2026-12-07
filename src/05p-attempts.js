@@ -125,6 +125,8 @@ async function itemAnalysisLoad(root, gid) {
       if (r.error) throw r.error; rows = rows.concat(r.data || []); if (!r.data || r.data.length < 1000) break;
     }
     if (!CONTENT_LOADED.has('beginner')) await loadContent().catch(() => {});
+    // A rewritten question keeps its id; answers given before the rewrite went live picked the old options.
+    rows = rows.filter((r) => { const b = qById(r.item_id); return !(b && b.q.since && r.answered_at < b.q.since); });
     root.innerHTML = itemAnalysisHTML(g.data, ids.length, rows);
   } catch (e) {
     console.warn('Question analysis failed:', e && e.message);

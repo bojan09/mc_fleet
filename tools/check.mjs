@@ -15,6 +15,7 @@ const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 const seen = new WeakSet();
 const STEMS = new Map();
 const count = { questions: 0, exercises: 0, links: 0 };
+const rewritten = { n: 0, longest: 0 }; // rewritten questions where the right answer is the longest option
 function walk(v, where) {
   if (typeof v === 'string') {
     count.links += (v.match(/\[\[/g) || []).length;
@@ -38,6 +39,21 @@ function walk(v, where) {
     if (v.t !== 'tf' && Array.isArray(v.o) && Number.isInteger(v.a)) {
       const abs = /\b(always|never|only|all|none|every|guaranteed)\b/i;
       if (v.o.filter((o, i) => i !== v.a && abs.test(o)).length >= 2 && !abs.test(v.o[v.a])) warn(where, `absolute words only in wrong options (answer cue): "${v.q.slice(0, 50)}"`);
+    }
+    // Rewritten questions (marked "since") are held to a stricter standard: no length cue at all,
+    // no careless-behaviour options anyone can rule out, and a valid go-live date.
+    if (v.since) {
+      if (Number.isNaN(Date.parse(v.since))) err(where, `question "since" is not a date: "${v.q.slice(0, 50)}"`);
+      if (v.t === 'tf') err(where, `rewritten question is true/false; use four options: "${v.q.slice(0, 50)}"`);
+      else if (Array.isArray(v.o) && Number.isInteger(v.a)) {
+        const len = v.o.map((x) => String(x).length); const other = Math.max(...len.filter((_, i) => i !== v.a));
+        if (len[v.a] > other * 1.1) err(where, `rewritten question: correct option is ${(len[v.a] / other).toFixed(2)}x the longest wrong one (keep it within 1.1x): "${v.q.slice(0, 50)}"`);
+        const careless = /\b(ignore|do nothing|wait and see|pretend|hope it|whatever)\b/i;
+        v.o.forEach((o, i) => { if (i !== v.a && careless.test(o)) err(where, `rewritten question: wrong option "${o.slice(0, 40)}" is careless behaviour anyone can rule out; use a real mistake`); });
+        const abs = /\b(always|never|only|all|none|every|guaranteed)\b/i;
+        if (v.o.filter((o, i) => i !== v.a && abs.test(o)).length >= 2 && !abs.test(v.o[v.a])) err(where, `rewritten question: absolute words only in wrong options (answer cue): "${v.q.slice(0, 50)}"`);
+        rewritten.n++; if (len[v.a] > other) rewritten.longest++;
+      }
     }
     // A negative stem must say so loudly.
     if (/\b(not|except)\b/.test(v.q) && !/\b(NOT|EXCEPT)\b/.test(v.q) && v.t !== 'tf') warn(where, `negative stem: write NOT/EXCEPT in capitals: "${v.q.slice(0, 50)}"`);
@@ -139,6 +155,8 @@ A.SOFTWARE.forEach((s) => {
 
 const lessons = A.TRACKS.reduce((n, t) => n + t.modules.reduce((a, m) => a + m.lessons.length, 0), 0);
 console.log(`Checked ${A.TRACKS.length} tracks, ${lessons} lessons, ${A.GLOSSARY.length} glossary terms, ${A.LIBRARY.length} library items, ${A.SOFTWARE.length} platforms.`);
+// Across rewritten questions the right answer may be the longest no more often than chance plus a margin.
+if (rewritten.n && rewritten.longest / rewritten.n > 0.3) err('rewritten questions', `the right answer is the longest option in ${Math.round(100 * rewritten.longest / rewritten.n)}% of them (keep it at 30% or less)`);
 console.log(`Validated ${count.questions} questions, ${count.exercises} exercises, ${count.links} glossary links.`);
 if (warnings.length) console.log(`\n${warnings.length} warning(s):\n  ` + [...new Set(warnings)].join('\n  '));
 if (errors.length) { console.log(`\n${errors.length} error(s):\n  ` + errors.join('\n  ')); process.exit(1); }
