@@ -15,7 +15,7 @@ const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 const seen = new WeakSet();
 const STEMS = new Map();
 const count = { questions: 0, exercises: 0, links: 0 };
-const rewritten = { n: 0, longest: 0 }; // rewritten questions where the right answer is the longest option
+const rewritten = {}; // per track: rewritten questions, and how many have the right answer as the longest option
 function walk(v, where) {
   if (typeof v === 'string') {
     count.links += (v.match(/\[\[/g) || []).length;
@@ -52,7 +52,7 @@ function walk(v, where) {
         v.o.forEach((o, i) => { if (i !== v.a && careless.test(o)) err(where, `rewritten question: wrong option "${o.slice(0, 40)}" is careless behaviour anyone can rule out; use a real mistake`); });
         const abs = /\b(always|never|only|all|none|every|guaranteed)\b/i;
         if (v.o.filter((o, i) => i !== v.a && abs.test(o)).length >= 2 && !abs.test(v.o[v.a])) err(where, `rewritten question: absolute words only in wrong options (answer cue): "${v.q.slice(0, 50)}"`);
-        rewritten.n++; if (len[v.a] > other) rewritten.longest++;
+        const r = rewritten[String(where).split('.')[0]] ||= { n: 0, longest: 0 }; r.n++; if (len[v.a] > other) r.longest++;
       }
     }
     // A negative stem must say so loudly.
@@ -155,8 +155,8 @@ A.SOFTWARE.forEach((s) => {
 
 const lessons = A.TRACKS.reduce((n, t) => n + t.modules.reduce((a, m) => a + m.lessons.length, 0), 0);
 console.log(`Checked ${A.TRACKS.length} tracks, ${lessons} lessons, ${A.GLOSSARY.length} glossary terms, ${A.LIBRARY.length} library items, ${A.SOFTWARE.length} platforms.`);
-// Across rewritten questions the right answer may be the longest no more often than chance plus a margin.
-if (rewritten.n && rewritten.longest / rewritten.n > 0.3) err('rewritten questions', `the right answer is the longest option in ${Math.round(100 * rewritten.longest / rewritten.n)}% of them (keep it at 30% or less)`);
+// In each track's rewritten questions the right answer may be the longest no more often than chance plus a margin.
+Object.entries(rewritten).forEach(([t, r]) => { if (r.longest / r.n > 0.3) err(`${t} rewritten questions`, `the right answer is the longest option in ${Math.round(100 * r.longest / r.n)}% of them (keep it at 30% or less)`); });
 console.log(`Validated ${count.questions} questions, ${count.exercises} exercises, ${count.links} glossary links.`);
 if (warnings.length) console.log(`\n${warnings.length} warning(s):\n  ` + [...new Set(warnings)].join('\n  '));
 if (errors.length) { console.log(`\n${errors.length} error(s):\n  ` + errors.join('\n  ')); process.exit(1); }

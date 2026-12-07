@@ -75,8 +75,8 @@ Lesson checks are rewritten to test judgment, not recall, in `src/03w-question-r
 The standard, enforced for rewritten questions by `tools/check.mjs`:
 - Start from a situation with concrete details (unit, time, numbers, who is asking) where possible.
 - Every wrong option is a mistake a new coordinator really makes: wrong order, wrong number, wrong owner, half an answer. No careless behaviour anyone can rule out ("ignore it", "wait and see").
-- Four options, no true/false. The right answer is at most 1.1x the length of the longest wrong one, and the longest option overall in no more than 30% of rewritten questions.
+- Four options, no true/false. The right answer is at most 1.1x the length of the longest wrong one, and the longest option in no more than 30% of each course's rewritten questions.
 - No absolute words ("only", "all", "never") that appear only in wrong options.
 - Only facts the lesson teaches. Options are shuffled on screen, so the right answer can be listed first.
 
-Done so far: Maintenance Beginner (75 questions).
+Done so far: Maintenance Beginner (75 questions), Operations Beginner (47), Security Beginner (42).
