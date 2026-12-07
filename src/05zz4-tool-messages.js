@@ -114,8 +114,8 @@ function msgHTML() {
   const radio = (name, opts) => `<div class="seg" role="radiogroup">${opts.map(([val, label]) => `<label class="seg__opt"><input type="radio" name="${name}" value="${val}"><span>${label}</span></label>`).join('')}</div>`;
   const text = (name, label, ph = '', hint = '', max = 120, show = '') => `<div class="field"${show ? ` data-show="${show}"` : ''}><label for="ms-${name}">${label}</label><input class="input" id="ms-${name}" name="${name}" maxlength="${max}" autocomplete="off" placeholder="${esc(ph)}">${hint ? `<span class="hint">${hint}</span>` : ''}</div>`;
   const area = (name, label, ph = '', show = '') => `<div class="field"${show ? ` data-show="${show}"` : ''}><label for="ms-${name}">${label}</label><textarea class="textarea" id="ms-${name}" name="${name}" maxlength="400" rows="2" placeholder="${esc(ph)}"></textarea></div>`;
-  const q = (label, inner, show = '', hint = '') => `<div class="field"${show ? ` data-show="${show}"` : ''}><span class="label">${label}</span>${inner}${hint ? `<span class="hint">${hint}</span>` : ''}</div>`;
-  return `<div class="desk-split">
+  const q = (label, inner, show = '', hint = '') => deskQ(label, inner, show ? ` data-show="${show}"` : '', hint);
+  return `${deskSrHTML()}<div class="desk-split">
     <form class="desk-form" autocomplete="off" onsubmit="return false">
       <fieldset class="desk-fs"><legend>1. Message</legend>
         ${q('What are you sending?', radio('kind', MSG_KINDS.map(([k, l]) => [k, l])))}
@@ -169,7 +169,7 @@ function msgHTML() {
         <p class="desk-msg__subject" data-subject></p>
         <div class="row row--between mt-2"><h2 class="desk-note__h">Message</h2><button type="button" class="btn btn--primary btn--sm" data-copy>${icon('clipboard', 'icon--sm')} Copy message</button></div>
         <pre class="desk-note__text" data-note tabindex="0" aria-label="Message text"></pre>
-        <div class="desk-missing" data-missing aria-live="polite"></div>
+        <div class="desk-missing" data-missing></div>
       </div>
     </aside>
   </div>`;
@@ -190,6 +190,7 @@ function msgMount(root, api) {
     $('[data-missing]', root).innerHTML = out.missing.length
       ? `<p class="small"><strong>Still to fill (${out.missing.length}):</strong></p><ul class="small">${out.missing.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>`
       : `<p class="small desk-missing--done">${icon('check-circle', 'icon--sm')} Ready to send.</p>`;
+    deskSay($('[data-say]', root), out.missing.length ? '' : 'Message ready to send.');
     const intake = deskDraft('intake');
     $('[data-intake-row]', root).hidden = !MSG_FROM_INTAKE.some((k) => intake[k] != null && intake[k] !== '' && intake[k] !== false);
   };

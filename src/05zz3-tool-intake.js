@@ -85,8 +85,8 @@ function intakeHTML() {
   const yn = (name) => radio(name, [['yes', 'Yes'], ['no', 'No'], ['unsure', 'Not sure']]);
   const box = (name, label) => `<label class="desk-check"><input type="checkbox" name="${name}"><span>${label}</span></label>`;
   const text = (name, label, ph = '', hint = '', max = 120) => `<div class="field"><label for="in-${name}">${label}</label><input class="input" id="in-${name}" name="${name}" maxlength="${max}" autocomplete="off" placeholder="${esc(ph)}">${hint ? `<span class="hint">${hint}</span>` : ''}</div>`;
-  const q = (label, inner, hint = '') => `<div class="field"><span class="label">${label}</span>${inner}${hint ? `<span class="hint">${hint}</span>` : ''}</div>`;
-  return `<div class="desk-alerts-top" data-alerts-top></div>
+  const q = (label, inner, hint = '') => deskQ(label, inner, '', hint);
+  return `${deskSrHTML()}<div class="desk-alerts-top" data-alerts-top></div>
   <div class="desk-split">
     <form class="desk-form" autocomplete="off" onsubmit="return false">
       <fieldset class="desk-fs desk-fs--safety"><legend>${icon('alert', 'icon--sm')} 1. Safety first</legend>
@@ -152,13 +152,14 @@ function intakeHTML() {
       <div class="card card--pad-sm desk-note">
         <div class="row row--between"><h2 class="desk-note__h">Case note</h2><button type="button" class="btn btn--primary btn--sm" data-copy>${icon('clipboard', 'icon--sm')} Copy note</button></div>
         <pre class="desk-note__text" data-note tabindex="0" aria-label="Case note text"></pre>
-        <div class="desk-missing" data-missing aria-live="polite"></div>
+        <div class="desk-missing" data-missing></div>
       </div>
     </aside>
   </div>`;
 }
 
 function intakeMount(root, api) {
+  let spoken = new Set(intakeBuild(deskFields(root)).alerts.map(([, t]) => t));
   const render = () => {
     const f = deskFields(root);
     const out = intakeBuild(f);
@@ -167,9 +168,17 @@ function intakeMount(root, api) {
     $('[data-missing]', root).innerHTML = out.missing.length
       ? `<p class="small"><strong>Still to ask (${out.missing.length}):</strong></p><ul class="small">${out.missing.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>`
       : `<p class="small desk-missing--done">${icon('check-circle', 'icon--sm')} All key details collected.</p>`;
-    const alerts = out.alerts.map(([kind, title, text]) => `<div class="callout callout--${kind === 'critical' ? 'safety' : kind} desk-alert" role="${kind === 'critical' ? 'alert' : 'note'}"><span class="callout__icon">${icon(kind === 'info' ? 'info' : 'alert')}</span><div><h4>${esc(title)}</h4><p>${esc(text)}</p></div></div>`).join('');
-    // Phones: the note sits below the form, so safety prompts also show above it.
-    $('[data-alerts]', root).innerHTML = alerts; $('[data-alerts-top]', root).innerHTML = alerts;
+    const card = ([kind, title, text]) => `<div class="callout callout--${kind === 'critical' ? 'safety' : kind} desk-alert"><span class="callout__icon">${icon(kind === 'info' ? 'info' : 'alert')}</span><div><h4>${esc(title)}</h4><p>${esc(text)}</p></div></div>`;
+    // Phones: the note sits below the form, so safety and warning prompts also
+    // show above it (info prompts stay beside the note, to keep the form close).
+    $('[data-alerts]', root).innerHTML = out.alerts.map(card).join('');
+    $('[data-alerts-top]', root).innerHTML = out.alerts.filter(([k]) => k !== 'info').map(card).join('');
+    // Screen readers hear a prompt once, when it first appears; safety ones at once.
+    const fresh = out.alerts.filter(([, title]) => !spoken.has(title));
+    spoken = new Set(out.alerts.map(([, title]) => title));
+    const now = fresh.filter(([k]) => k === 'critical'); const later = fresh.filter(([k]) => k !== 'critical');
+    if (now.length) deskSay($('[data-say-now]', root), now.map(([, t, x]) => `${t}. ${x}`).join(' '));
+    if (later.length) deskSay($('[data-say]', root), later.map(([, t]) => `Prompt: ${t}.`).join(' '));
   };
   root.addEventListener('input', render);
   root.addEventListener('change', render);

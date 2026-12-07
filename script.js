@@ -7113,6 +7113,17 @@ async function deskCopy(text) {
   return ok;
 }
 
+/* Screen readers: speak a short line only when it changes (not on every
+   keystroke). The regions are visually hidden; the page shows the full text. */
+function deskSay(el, text) { if (el && el.textContent !== text) el.textContent = text; }
+const deskSrHTML = () => '<div class="sr-only" role="status" aria-live="polite" data-say></div><div class="sr-only" aria-live="assertive" data-say-now></div>';
+let deskLabelSeq = 0;
+/* Field with a visible question; radio groups inside get it as their name. */
+function deskQ(label, inner, attrs = '', hint = '') {
+  const id = `dq-${++deskLabelSeq}`;
+  return `<div class="field"${attrs}><span class="label" id="${id}">${label}</span>${inner.replace('role="radiogroup"', `role="radiogroup" aria-labelledby="${id}"`)}${hint ? `<span class="hint">${hint}</span>` : ''}</div>`;
+}
+
 /* Form fields with a name attribute are saved as you type and restored. */
 function deskFields(root) {
   const out = {};
@@ -7261,8 +7272,8 @@ function intakeHTML() {
   const yn = (name) => radio(name, [['yes', 'Yes'], ['no', 'No'], ['unsure', 'Not sure']]);
   const box = (name, label) => `<label class="desk-check"><input type="checkbox" name="${name}"><span>${label}</span></label>`;
   const text = (name, label, ph = '', hint = '', max = 120) => `<div class="field"><label for="in-${name}">${label}</label><input class="input" id="in-${name}" name="${name}" maxlength="${max}" autocomplete="off" placeholder="${esc(ph)}">${hint ? `<span class="hint">${hint}</span>` : ''}</div>`;
-  const q = (label, inner, hint = '') => `<div class="field"><span class="label">${label}</span>${inner}${hint ? `<span class="hint">${hint}</span>` : ''}</div>`;
-  return `<div class="desk-alerts-top" data-alerts-top></div>
+  const q = (label, inner, hint = '') => deskQ(label, inner, '', hint);
+  return `${deskSrHTML()}<div class="desk-alerts-top" data-alerts-top></div>
   <div class="desk-split">
     <form class="desk-form" autocomplete="off" onsubmit="return false">
       <fieldset class="desk-fs desk-fs--safety"><legend>${icon('alert', 'icon--sm')} 1. Safety first</legend>
@@ -7328,13 +7339,14 @@ function intakeHTML() {
       <div class="card card--pad-sm desk-note">
         <div class="row row--between"><h2 class="desk-note__h">Case note</h2><button type="button" class="btn btn--primary btn--sm" data-copy>${icon('clipboard', 'icon--sm')} Copy note</button></div>
         <pre class="desk-note__text" data-note tabindex="0" aria-label="Case note text"></pre>
-        <div class="desk-missing" data-missing aria-live="polite"></div>
+        <div class="desk-missing" data-missing></div>
       </div>
     </aside>
   </div>`;
 }
 
 function intakeMount(root, api) {
+  let spoken = new Set(intakeBuild(deskFields(root)).alerts.map(([, t]) => t));
   const render = () => {
     const f = deskFields(root);
     const out = intakeBuild(f);
@@ -7343,9 +7355,17 @@ function intakeMount(root, api) {
     $('[data-missing]', root).innerHTML = out.missing.length
       ? `<p class="small"><strong>Still to ask (${out.missing.length}):</strong></p><ul class="small">${out.missing.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>`
       : `<p class="small desk-missing--done">${icon('check-circle', 'icon--sm')} All key details collected.</p>`;
-    const alerts = out.alerts.map(([kind, title, text]) => `<div class="callout callout--${kind === 'critical' ? 'safety' : kind} desk-alert" role="${kind === 'critical' ? 'alert' : 'note'}"><span class="callout__icon">${icon(kind === 'info' ? 'info' : 'alert')}</span><div><h4>${esc(title)}</h4><p>${esc(text)}</p></div></div>`).join('');
-    // Phones: the note sits below the form, so safety prompts also show above it.
-    $('[data-alerts]', root).innerHTML = alerts; $('[data-alerts-top]', root).innerHTML = alerts;
+    const card = ([kind, title, text]) => `<div class="callout callout--${kind === 'critical' ? 'safety' : kind} desk-alert"><span class="callout__icon">${icon(kind === 'info' ? 'info' : 'alert')}</span><div><h4>${esc(title)}</h4><p>${esc(text)}</p></div></div>`;
+    // Phones: the note sits below the form, so safety and warning prompts also
+    // show above it (info prompts stay beside the note, to keep the form close).
+    $('[data-alerts]', root).innerHTML = out.alerts.map(card).join('');
+    $('[data-alerts-top]', root).innerHTML = out.alerts.filter(([k]) => k !== 'info').map(card).join('');
+    // Screen readers hear a prompt once, when it first appears; safety ones at once.
+    const fresh = out.alerts.filter(([, title]) => !spoken.has(title));
+    spoken = new Set(out.alerts.map(([, title]) => title));
+    const now = fresh.filter(([k]) => k === 'critical'); const later = fresh.filter(([k]) => k !== 'critical');
+    if (now.length) deskSay($('[data-say-now]', root), now.map(([, t, x]) => `${t}. ${x}`).join(' '));
+    if (later.length) deskSay($('[data-say]', root), later.map(([, t]) => `Prompt: ${t}.`).join(' '));
   };
   root.addEventListener('input', render);
   root.addEventListener('change', render);
@@ -7476,8 +7496,8 @@ function msgHTML() {
   const radio = (name, opts) => `<div class="seg" role="radiogroup">${opts.map(([val, label]) => `<label class="seg__opt"><input type="radio" name="${name}" value="${val}"><span>${label}</span></label>`).join('')}</div>`;
   const text = (name, label, ph = '', hint = '', max = 120, show = '') => `<div class="field"${show ? ` data-show="${show}"` : ''}><label for="ms-${name}">${label}</label><input class="input" id="ms-${name}" name="${name}" maxlength="${max}" autocomplete="off" placeholder="${esc(ph)}">${hint ? `<span class="hint">${hint}</span>` : ''}</div>`;
   const area = (name, label, ph = '', show = '') => `<div class="field"${show ? ` data-show="${show}"` : ''}><label for="ms-${name}">${label}</label><textarea class="textarea" id="ms-${name}" name="${name}" maxlength="400" rows="2" placeholder="${esc(ph)}"></textarea></div>`;
-  const q = (label, inner, show = '', hint = '') => `<div class="field"${show ? ` data-show="${show}"` : ''}><span class="label">${label}</span>${inner}${hint ? `<span class="hint">${hint}</span>` : ''}</div>`;
-  return `<div class="desk-split">
+  const q = (label, inner, show = '', hint = '') => deskQ(label, inner, show ? ` data-show="${show}"` : '', hint);
+  return `${deskSrHTML()}<div class="desk-split">
     <form class="desk-form" autocomplete="off" onsubmit="return false">
       <fieldset class="desk-fs"><legend>1. Message</legend>
         ${q('What are you sending?', radio('kind', MSG_KINDS.map(([k, l]) => [k, l])))}
@@ -7531,7 +7551,7 @@ function msgHTML() {
         <p class="desk-msg__subject" data-subject></p>
         <div class="row row--between mt-2"><h2 class="desk-note__h">Message</h2><button type="button" class="btn btn--primary btn--sm" data-copy>${icon('clipboard', 'icon--sm')} Copy message</button></div>
         <pre class="desk-note__text" data-note tabindex="0" aria-label="Message text"></pre>
-        <div class="desk-missing" data-missing aria-live="polite"></div>
+        <div class="desk-missing" data-missing></div>
       </div>
     </aside>
   </div>`;
@@ -7552,6 +7572,7 @@ function msgMount(root, api) {
     $('[data-missing]', root).innerHTML = out.missing.length
       ? `<p class="small"><strong>Still to fill (${out.missing.length}):</strong></p><ul class="small">${out.missing.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>`
       : `<p class="small desk-missing--done">${icon('check-circle', 'icon--sm')} Ready to send.</p>`;
+    deskSay($('[data-say]', root), out.missing.length ? '' : 'Message ready to send.');
     const intake = deskDraft('intake');
     $('[data-intake-row]', root).hidden = !MSG_FROM_INTAKE.some((k) => intake[k] != null && intake[k] !== '' && intake[k] !== false);
   };
@@ -7684,9 +7705,10 @@ function convMount(root, api) {
   const renderTz = () => {
     const t = tzTable($('#tz-date', root).value, $('#tz-time', root).value, $('#tz-from', root).value);
     const warn = $('[data-tz-warn]', root);
-    warn.innerHTML = !t ? '' : t.gap
+    const html = !t ? '' : t.gap
       ? `<div class="callout callout--warning desk-alert"><span class="callout__icon">${icon('alert')}</span><div><p>That time doesn't exist in this zone: clocks jump forward an hour that night. Shown as one hour later.</p></div></div>`
       : t.twice ? `<div class="callout callout--info desk-alert"><span class="callout__icon">${icon('info')}</span><div><p>That time happens twice in this zone: clocks fall back an hour that night. Shown for the first time; say which one you mean.</p></div></div>` : '';
+    if (warn.innerHTML !== html) warn.innerHTML = html;
     $('[data-tz-out]', root).innerHTML = !t ? '<tr><td class="small muted">Pick a date and time.</td></tr>'
       : t.rows.map((r) => `<tr${r.from ? ' class="is-from"' : ''}><th scope="row">${esc(r.label)}</th><td class="num">${esc(r.text)}${r.rel ? ` <span class="badge">${r.rel}</span>` : ''}</td></tr>`).join('');
   };
@@ -7773,18 +7795,18 @@ function usdotCheck(text) {
 }
 
 function vinHTML() {
-  return `<div class="desk-two">
+  return `${deskSrHTML()}<div class="desk-two">
     <section class="card card--pad-sm" aria-labelledby="vin-h">
       <h2 class="desk-note__h" id="vin-h">${icon('truck', 'icon--sm')} VIN check</h2>
       <p class="small muted">Catches a wrong character while the caller is still on the phone. Spaces and dashes are ignored.</p>
       <div class="field"><label for="vin-in">VIN (17 characters)</label><input class="input num vin-in" id="vin-in" name="vin" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g., 1M8GDM9AXKP042788"></div>
-      <div data-vin-out aria-live="polite"></div>
+      <div data-vin-out></div>
     </section>
     <section class="card card--pad-sm" aria-labelledby="dot-h">
       <h2 class="desk-note__h" id="dot-h">${icon('shield', 'icon--sm')} Carrier lookup (FMCSA SAFER)</h2>
       <p class="small muted">SAFER is FMCSA's free public company snapshot: legal name, operating status, authority and inspection summary.</p>
       <div class="field"><label for="dot-in">USDOT number</label><input class="input num" id="dot-in" name="usdot" maxlength="20" inputmode="numeric" autocomplete="off" placeholder="e.g., 1234567"></div>
-      <div data-dot-out aria-live="polite"></div>
+      <div data-dot-out></div>
       <p class="small muted">Opens the SAFER search page in a new tab. Choose USDOT Number, paste the number and search. Nothing is sent from this app.</p>
     </section>
   </div>`;
@@ -7810,6 +7832,7 @@ function vinMount(root, api) {
         </dl>
         <p class="small"><strong>Read it back:</strong> <span class="num">${esc(spellPhonetic(r.vin))}</span></p>`;
     }
+    deskSay($('[data-say]', root), !r.length ? '' : r.length === 17 && !r.problems.length ? 'Valid VIN.' : r.length === 17 || r.bad.length ? r.problems[0] : '');
     const d = usdotCheck($('#dot-in', root).value);
     $('[data-dot-out]', root).innerHTML = d.problem
       ? `<div class="callout callout--warning desk-alert"><span class="callout__icon">${icon('alert')}</span><div><p>${esc(d.problem)}</p></div></div>`

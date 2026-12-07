@@ -608,7 +608,7 @@ a.card:hover { text-decoration: none; }
 }
 .input::placeholder, .textarea::placeholder { color: var(--subtle); }
 .input:hover, .select:hover, .textarea:hover { border-color: var(--slate-400); }
-.input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--focus); box-shadow: var(--ring); }
+.input:focus, .input:focus-within, .select:focus, .textarea:focus { outline: none; border-color: var(--focus); box-shadow: var(--ring); }
 .textarea { min-height: 110px; resize: vertical; }
 .select {
   appearance: none; -webkit-appearance: none; padding-right: 36px; cursor: pointer;

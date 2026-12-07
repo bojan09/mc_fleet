@@ -150,9 +150,13 @@ if (process.argv.includes('--no-browser')) { finish(); } else {
     check(await wait(`!!document.querySelector('[data-note]') && /CASE NOTE/.test(document.querySelector('[data-note]').textContent)`), 'tool page renders an empty note');
     check(await b.evaluate(`/EFS codes/.test(document.querySelector('.desk-privacy').textContent)`), 'privacy notice names payment codes');
     await pick('input[name="place"][value="lane"]');
+    check(await wait(`/In or near traffic/.test(document.querySelector('[data-say-now]').textContent)`) && await b.evaluate(`!document.querySelector('.desk-tool [role=alert]')`), 'screen readers hear the safety prompt once, from one place');
+    check(await b.evaluate(`[...document.querySelectorAll('.desk-tool [role=radiogroup]')].every((g) => { const l = document.getElementById(g.getAttribute('aria-labelledby') || ''); return l && l.textContent.trim(); })`), 'every radio group is named by its question');
     const vis = await b.evaluate(`(() => { const top = document.querySelector('[data-alerts-top]'); const side = document.querySelector('.desk-out [data-alerts]'); const shown = (e) => !!e && e.offsetParent !== null && /traffic/.test(e.textContent); return { top: shown(top), side: shown(side) }; })()`);
     check(width < 768 ? vis.top && !vis.side : vis.side && !vis.top, 'safety prompt visible where the user is looking');
+    await b.evaluate(`document.querySelector('[data-say-now]').textContent = 'x', true`);
     await type('#in-unit', 'T-114'); await type('#in-location', 'I-40 EB mile 142');
+    check(await b.evaluate(`document.querySelector('[data-say-now]').textContent === 'x'`), 'typing does not repeat the prompt');
     check(await wait(`/Truck T-114/.test(document.querySelector('[data-note]').textContent) && /IN A TRAVEL LANE/.test(document.querySelector('[data-note]').textContent)`), 'note updates as you type');
     await b.evaluate(`document.querySelector('.desk-spell').open = true, true`);
     await type('#in-spell', 'T-114');
@@ -162,6 +166,10 @@ if (process.argv.includes('--no-browser')) { finish(); } else {
     check(await b.evaluate(`!JSON.stringify(JSON.parse(localStorage.getItem('mca.v1') || '{}')).includes('T-114')`), 'draft not in progress data');
     const over = await b.evaluate(`(() => { const w = document.documentElement.clientWidth; return [...document.querySelectorAll('#view *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.right > w + 1; }).map((e) => e.className || e.tagName).slice(0, 4); })()`);
     check(over.length === 0, `nothing wider than the screen (${over.join(', ')})`);
+    if (width === 375) {
+      await b.evaluate(`Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.reject(new Error('denied')) } }), document.execCommand = () => false, document.querySelector('[data-copy]').click(), true`);
+      check(await wait(`/Couldn't copy/.test(document.querySelector('#toasts').textContent)`), 'copy failure tells the user to copy by hand');
+    }
     await b.evaluate(`document.querySelector('[data-desk-clear]').click(), true`);
     check(await wait(`document.querySelector('#in-unit') && document.querySelector('#in-unit').value === '' && !localStorage.getItem('mca.tools')`), 'Clear empties the form and the device');
   }

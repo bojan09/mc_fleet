@@ -108,9 +108,10 @@ function convMount(root, api) {
   const renderTz = () => {
     const t = tzTable($('#tz-date', root).value, $('#tz-time', root).value, $('#tz-from', root).value);
     const warn = $('[data-tz-warn]', root);
-    warn.innerHTML = !t ? '' : t.gap
+    const html = !t ? '' : t.gap
       ? `<div class="callout callout--warning desk-alert"><span class="callout__icon">${icon('alert')}</span><div><p>That time doesn't exist in this zone: clocks jump forward an hour that night. Shown as one hour later.</p></div></div>`
       : t.twice ? `<div class="callout callout--info desk-alert"><span class="callout__icon">${icon('info')}</span><div><p>That time happens twice in this zone: clocks fall back an hour that night. Shown for the first time; say which one you mean.</p></div></div>` : '';
+    if (warn.innerHTML !== html) warn.innerHTML = html;
     $('[data-tz-out]', root).innerHTML = !t ? '<tr><td class="small muted">Pick a date and time.</td></tr>'
       : t.rows.map((r) => `<tr${r.from ? ' class="is-from"' : ''}><th scope="row">${esc(r.label)}</th><td class="num">${esc(r.text)}${r.rel ? ` <span class="badge">${r.rel}</span>` : ''}</td></tr>`).join('');
   };

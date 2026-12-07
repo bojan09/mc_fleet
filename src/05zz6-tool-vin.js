@@ -53,18 +53,18 @@ function usdotCheck(text) {
 }
 
 function vinHTML() {
-  return `<div class="desk-two">
+  return `${deskSrHTML()}<div class="desk-two">
     <section class="card card--pad-sm" aria-labelledby="vin-h">
       <h2 class="desk-note__h" id="vin-h">${icon('truck', 'icon--sm')} VIN check</h2>
       <p class="small muted">Catches a wrong character while the caller is still on the phone. Spaces and dashes are ignored.</p>
       <div class="field"><label for="vin-in">VIN (17 characters)</label><input class="input num vin-in" id="vin-in" name="vin" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g., 1M8GDM9AXKP042788"></div>
-      <div data-vin-out aria-live="polite"></div>
+      <div data-vin-out></div>
     </section>
     <section class="card card--pad-sm" aria-labelledby="dot-h">
       <h2 class="desk-note__h" id="dot-h">${icon('shield', 'icon--sm')} Carrier lookup (FMCSA SAFER)</h2>
       <p class="small muted">SAFER is FMCSA's free public company snapshot: legal name, operating status, authority and inspection summary.</p>
       <div class="field"><label for="dot-in">USDOT number</label><input class="input num" id="dot-in" name="usdot" maxlength="20" inputmode="numeric" autocomplete="off" placeholder="e.g., 1234567"></div>
-      <div data-dot-out aria-live="polite"></div>
+      <div data-dot-out></div>
       <p class="small muted">Opens the SAFER search page in a new tab. Choose USDOT Number, paste the number and search. Nothing is sent from this app.</p>
     </section>
   </div>`;
@@ -90,6 +90,7 @@ function vinMount(root, api) {
         </dl>
         <p class="small"><strong>Read it back:</strong> <span class="num">${esc(spellPhonetic(r.vin))}</span></p>`;
     }
+    deskSay($('[data-say]', root), !r.length ? '' : r.length === 17 && !r.problems.length ? 'Valid VIN.' : r.length === 17 || r.bad.length ? r.problems[0] : '');
     const d = usdotCheck($('#dot-in', root).value);
     $('[data-dot-out]', root).innerHTML = d.problem
       ? `<div class="callout callout--warning desk-alert"><span class="callout__icon">${icon('alert')}</span><div><p>${esc(d.problem)}</p></div></div>`

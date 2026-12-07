@@ -64,6 +64,17 @@ async function deskCopy(text) {
   return ok;
 }
 
+/* Screen readers: speak a short line only when it changes (not on every
+   keystroke). The regions are visually hidden; the page shows the full text. */
+function deskSay(el, text) { if (el && el.textContent !== text) el.textContent = text; }
+const deskSrHTML = () => '<div class="sr-only" role="status" aria-live="polite" data-say></div><div class="sr-only" aria-live="assertive" data-say-now></div>';
+let deskLabelSeq = 0;
+/* Field with a visible question; radio groups inside get it as their name. */
+function deskQ(label, inner, attrs = '', hint = '') {
+  const id = `dq-${++deskLabelSeq}`;
+  return `<div class="field"${attrs}><span class="label" id="${id}">${label}</span>${inner.replace('role="radiogroup"', `role="radiogroup" aria-labelledby="${id}"`)}${hint ? `<span class="hint">${hint}</span>` : ''}</div>`;
+}
+
 /* Form fields with a name attribute are saved as you type and restored. */
 function deskFields(root) {
   const out = {};
