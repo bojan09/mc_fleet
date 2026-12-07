@@ -2719,8 +2719,6 @@ details[open] > summary .fold__chev { transform: rotate(90deg); }
 .prose .compare-cols h3 { margin-top: 0; }
 
 /* PWA */
-#installBtn { white-space: nowrap; }
-@media (max-width: 760px) { #installBtn { width: 40px; height: 40px; padding: 0; justify-content: center; background: transparent; border-color: transparent; box-shadow: none; color: var(--text-2); } #installBtn .install-label { display: none; } }
 @media (display-mode: standalone) {
   .topbar { padding-top: env(safe-area-inset-top); height: calc(var(--topbar-h) + env(safe-area-inset-top)); }
   .sidebar { padding-top: env(safe-area-inset-top); }
@@ -3101,3 +3099,6 @@ a, button, input, select, textarea, label, summary, [role="button"] { touch-acti
 .shot-redact { border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: grid; gap: 8px; }
 .shot-edit__list { padding-left: 22px; display: grid; gap: 6px; margin-top: 8px; }
 .shot-form__err { color: var(--danger, #b91c1c); min-height: 1em; }
+
+.toast__actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.toast__actions .toast__action { margin-top: 0; }

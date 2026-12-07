@@ -4571,6 +4571,20 @@ function openSetPassword() {
 }
 
 /* ---------- Profile page ---------- */
+/* Preferences → App on this device: where installing lives (no top-bar button). */
+function installRowHTML() {
+  const how = isAppleMobile() ? 'In Safari, tap Share, then Add to Home Screen.' : 'Open your browser\'s menu and choose its install or "Add to Home screen" option.';
+  const status = isStandalone() ? 'You\'re using the installed app.'
+    : deferredInstall ? 'Install the academy as an app: it opens in its own window and works offline.'
+    : installAnswer() === 'installed' ? `Installed on this device. To install it again: ${how}`
+    : `Not installed. ${how}`;
+  return `<div><h3>App on this device</h3><p class="small">${esc(status)}</p></div>${deferredInstall && !isStandalone() ? `<button type="button" class="btn btn--sm" data-install>${icon('download', 'icon--sm')} Install app</button>` : ''}`;
+}
+function refreshInstallRow() {
+  const row = $('#prInstall'); if (!row) return;
+  row.innerHTML = installRowHTML();
+  const b = $('[data-install]', row); if (b) b.addEventListener('click', async () => { await promptInstall(); refreshInstallRow(); });
+}
 function viewProfile() {
   const u = CLOUD.user;
   const prof = state.profile || {};
@@ -4656,6 +4670,7 @@ function viewProfile() {
           <div><h3><label for="prMotion">Reduce animations</label></h3><p class="small">Turns off movement and transitions on this device.</p></div>
           <label class="switch"><input type="checkbox" role="switch" id="prMotion" ${state.motion === 'reduce' ? 'checked' : ''}><span aria-hidden="true"></span></label>
         </div>
+        <div class="prof-row" id="prInstall">${installRowHTML()}</div>
       </div>
     </section>
 
@@ -4732,6 +4747,7 @@ function viewProfile() {
         applyTheme(state.theme || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
       }));
       $('#prGoal', v).addEventListener('change', (e) => { state.goal = Number(e.target.value) || 1; touch('goal'); save(); toast({ kind: 'success', title: `Daily goal: ${state.goal} lesson${state.goal === 1 ? '' : 's'}`, timeout: 2000 }); });
+      refreshInstallRow();
       $('#prMotion', v).addEventListener('change', (e) => { state.motion = e.target.checked ? 'reduce' : null; applyMotion(); save(); });
 
       $('#dtExport', v).addEventListener('click', exportProgress);
@@ -7214,12 +7230,14 @@ function checkAchievements() {
 }
 
 /* ---------- Toasts ---------- */
-function toast({ title, text = '', kind = 'info', icon: ic, timeout = 4500, action }) {
+/* action: one button. actions: several ({ label, onClick, quiet }); any of them closes the toast. */
+function toast({ title, text = '', kind = 'info', icon: ic, timeout = 4500, action, actions }) {
+  if (action && !actions) actions = [action];
   const region = $('#toasts');
   const ico = ic || { success: 'check-circle', warning: 'alert', award: 'award', info: 'info' }[kind] || 'info';
   const el = document.createElement('div');
   el.className = `toast toast--${kind}`;
-  el.innerHTML = `<span class="toast__icon">${icon(ico)}</span><div class="grow"><strong>${esc(title)}</strong>${text ? `<p>${esc(text)}</p>` : ''}${action ? `<button type="button" class="btn btn--sm btn--primary toast__action">${esc(action.label)}</button>` : ''}</div><button class="btn-icon" aria-label="Dismiss notification">${icon('x', 'icon--sm')}</button>`;
+  el.innerHTML = `<span class="toast__icon">${icon(ico)}</span><div class="grow"><strong>${esc(title)}</strong>${text ? `<p>${esc(text)}</p>` : ''}${actions ? `<div class="toast__actions">${actions.map((x, i) => `<button type="button" class="btn btn--sm ${x.quiet ? 'btn--ghost' : 'btn--primary'} toast__action" data-i="${i}">${esc(x.label)}</button>`).join('')}</div>` : ''}</div><button class="btn-icon" aria-label="Dismiss notification">${icon('x', 'icon--sm')}</button>`;
   region.appendChild(el);
   while (region.children.length > 4) region.firstElementChild.remove();
   const close = () => {
@@ -7229,7 +7247,7 @@ function toast({ title, text = '', kind = 'info', icon: ic, timeout = 4500, acti
     if (reduceMotion()) done(); else { el.addEventListener('animationend', done, { once: true }); setTimeout(done, 400); }
   };
   el.querySelector('.btn-icon').addEventListener('click', close);
-  if (action) el.querySelector('.toast__action').addEventListener('click', () => { close(); action.onClick(); });
+  if (actions) el.querySelectorAll('.toast__action').forEach((x) => x.addEventListener('click', () => { close(); actions[+x.dataset.i].onClick(); }));
   if (timeout) setTimeout(close, timeout);
 }
 
@@ -9258,7 +9276,39 @@ function onDocKey(e) {
 }
 
 /* ---------- PWA: service worker, install prompt, connectivity ---------- */
+/* Installing the app: no button in the top bar. When the browser says the
+   academy can be installed (or on an iPhone/iPad in Safari), ask once per
+   device whether it is installed; after that, never again. Installing lives
+   in Profile → Preferences ("App on this device"). The answer is kept in
+   localStorage "mca-install": installed | no | asked. */
 let deferredInstall = null;
+const INSTALL_KEY = 'mca-install';
+const INSTALL_WHERE = 'Profile → Preferences → App on this device';
+const isStandalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+const isAppleMobile = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function installAnswer() { try { return localStorage.getItem(INSTALL_KEY); } catch (e) { return 'blocked'; } } // storage blocked: don't ask every visit
+function setInstallAnswer(v) { try { localStorage.setItem(INSTALL_KEY, v); } catch (e) { /* storage blocked */ } }
+let installAskTimer = null;
+function askInstallOnce() {
+  if (installAskTimer || installAnswer() || isStandalone()) return;
+  installAskTimer = setTimeout(() => {
+    if (installAnswer() || isStandalone()) return;
+    setInstallAnswer('asked'); // shown once, even if it is closed without an answer
+    toast({ kind: 'info', icon: 'download', title: 'Is MC Academy installed on this device?', text: 'We\'ll only ask once.', timeout: 0, actions: [
+      { label: 'Yes', onClick: () => { setInstallAnswer('installed'); toast({ kind: 'success', title: 'Got it, we won\'t ask again', text: `If you need it later, it\'s in ${INSTALL_WHERE}.`, timeout: 8000 }); } },
+      { label: 'No', quiet: true, onClick: () => { setInstallAnswer('no'); toast({ title: 'No problem', text: `You can install it any time from ${INSTALL_WHERE}.`, timeout: 8000 }); } }
+    ] });
+  }, 20000);
+}
+/* Shows the browser's install dialog. Returns false when the browser hasn't offered one. */
+async function promptInstall() {
+  if (!deferredInstall) return false;
+  const ev = deferredInstall; deferredInstall = null;
+  ev.prompt();
+  const { outcome } = await ev.userChoice;
+  if (outcome === 'accepted') { setInstallAnswer('installed'); toast({ kind: 'success', title: 'Installing MC Academy', text: 'Open it from your home screen or app list.', icon: 'download' }); }
+  return true;
+}
 function setupPWA() {
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch((err) => console.warn('Service worker registration failed:', err)); });
@@ -9278,16 +9328,10 @@ function setupPWA() {
       if (document.visibilityState === 'visible') navigator.serviceWorker.getRegistration().then((r) => r && r.update()).catch(() => {});
     });
   }
-  const btn = $('#installBtn');
-  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e; btn.hidden = false; });
-  btn.addEventListener('click', async () => {
-    if (!deferredInstall) return;
-    deferredInstall.prompt();
-    const { outcome } = await deferredInstall.userChoice;
-    deferredInstall = null; btn.hidden = true;
-    if (outcome === 'accepted') toast({ kind: 'success', title: 'Installing MC Academy', text: 'Open it from your home screen or app list.', icon: 'download' });
-  });
-  window.addEventListener('appinstalled', () => { btn.hidden = true; deferredInstall = null; });
+  if (isStandalone()) setInstallAnswer('installed'); // opened as the installed app
+  else if (isAppleMobile()) askInstallOnce(); // Safari never offers an install event
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e; askInstallOnce(); refreshInstallRow(); });
+  window.addEventListener('appinstalled', () => { deferredInstall = null; setInstallAnswer('installed'); refreshInstallRow(); });
   window.addEventListener('offline', () => toast({ kind: 'warning', title: 'You\'re offline', text: 'Lessons you\'ve opened keep working. Progress still saves on this device.' }));
   window.addEventListener('online', () => toast({ kind: 'success', title: 'Back online', timeout: 2500 }));
 }

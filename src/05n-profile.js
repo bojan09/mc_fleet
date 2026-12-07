@@ -298,6 +298,20 @@ function openSetPassword() {
 }
 
 /* ---------- Profile page ---------- */
+/* Preferences → App on this device: where installing lives (no top-bar button). */
+function installRowHTML() {
+  const how = isAppleMobile() ? 'In Safari, tap Share, then Add to Home Screen.' : 'Open your browser\'s menu and choose its install or "Add to Home screen" option.';
+  const status = isStandalone() ? 'You\'re using the installed app.'
+    : deferredInstall ? 'Install the academy as an app: it opens in its own window and works offline.'
+    : installAnswer() === 'installed' ? `Installed on this device. To install it again: ${how}`
+    : `Not installed. ${how}`;
+  return `<div><h3>App on this device</h3><p class="small">${esc(status)}</p></div>${deferredInstall && !isStandalone() ? `<button type="button" class="btn btn--sm" data-install>${icon('download', 'icon--sm')} Install app</button>` : ''}`;
+}
+function refreshInstallRow() {
+  const row = $('#prInstall'); if (!row) return;
+  row.innerHTML = installRowHTML();
+  const b = $('[data-install]', row); if (b) b.addEventListener('click', async () => { await promptInstall(); refreshInstallRow(); });
+}
 function viewProfile() {
   const u = CLOUD.user;
   const prof = state.profile || {};
@@ -383,6 +397,7 @@ function viewProfile() {
           <div><h3><label for="prMotion">Reduce animations</label></h3><p class="small">Turns off movement and transitions on this device.</p></div>
           <label class="switch"><input type="checkbox" role="switch" id="prMotion" ${state.motion === 'reduce' ? 'checked' : ''}><span aria-hidden="true"></span></label>
         </div>
+        <div class="prof-row" id="prInstall">${installRowHTML()}</div>
       </div>
     </section>
 
@@ -459,6 +474,7 @@ function viewProfile() {
         applyTheme(state.theme || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
       }));
       $('#prGoal', v).addEventListener('change', (e) => { state.goal = Number(e.target.value) || 1; touch('goal'); save(); toast({ kind: 'success', title: `Daily goal: ${state.goal} lesson${state.goal === 1 ? '' : 's'}`, timeout: 2000 }); });
+      refreshInstallRow();
       $('#prMotion', v).addEventListener('change', (e) => { state.motion = e.target.checked ? 'reduce' : null; applyMotion(); save(); });
 
       $('#dtExport', v).addEventListener('click', exportProgress);

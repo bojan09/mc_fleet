@@ -118,6 +118,27 @@ for (const width of [375, 1366]) {
   check(/0\/3/.test(await text('.dash-week')) && /Goal: 3 lessons a day/.test(await text('.dash-week')), 'dashboard uses the new daily goal');
   check(/Vardar Fleet/.test(await text('.dash-top__role')), 'dashboard shows role and company');
 }
+// Install: no top-bar button; asked once per device; installing lives in Preferences.
+{
+  console.log('\n— install prompt');
+  const fireInstallable = `(() => { const e = new Event('beforeinstallprompt'); e.prompt = () => { window.__prompted = true; }; e.userChoice = Promise.resolve({ outcome: 'accepted' }); window.dispatchEvent(e); return true; })()`;
+  await b.evaluate(`localStorage.removeItem('mca-install'), location.hash = '#/dashboard', true`);
+  await b.cdp('Page.reload'); await wait(`!!document.querySelector('#view .page')`);
+  check(await b.evaluate(`!document.querySelector('#installBtn')`), 'no install button in the top bar');
+  await b.evaluate(fireInstallable);
+  check(await wait(`/installed on this device\?/.test(document.querySelector('#toasts').textContent)`, 25000), 'asks once whether the app is installed');
+  await b.evaluate(`[...document.querySelectorAll('#toasts .toast__action')].find((x) => x.textContent === 'Yes').click(), true`);
+  check(await wait(`/Profile → Preferences → App on this device/.test(document.querySelector('#toasts').textContent)`), 'tells where to find install later');
+  check(await b.evaluate(`localStorage.getItem('mca-install') === 'installed'`), 'answer stored on this device');
+  await b.cdp('Page.reload'); await wait(`!!document.querySelector('#view .page')`);
+  await b.evaluate(fireInstallable);
+  await sleep(21000);
+  check(await b.evaluate(`!/installed on this device\?/.test(document.querySelector('#toasts').textContent)`), 'not asked again');
+  await b.evaluate(`location.hash = '#/profile', true`);
+  check(await wait(`!!document.querySelector('#prInstall [data-install]')`), 'Preferences offers Install app');
+  await b.evaluate(`document.querySelector('#prInstall [data-install]').click(), true`);
+  check(await wait(`window.__prompted === true`), 'Install app opens the browser install dialog');
+}
 check(b.exceptions.length === 0, `no script errors${b.exceptions.length ? ': ' + b.exceptions.join(' | ') : ''}`);
 
 await b.close(); server.close();
