@@ -36,8 +36,10 @@ jobs:
       - name: Item analysis and before/after logic
         run: node tools/items-test.mjs
 
-      - name: Desk Tools drafts (stay on the device, expire, clear)
+      - name: Desk Tools (drafts stay on the device; call intake note and safety prompts)
         run: node tools/desk-test.mjs
+        env:
+          BROWSER: /usr/bin/google-chrome
 
       - name: Browser sweep (375/768/1366 px, accessibility, contrast)
         run: node tools/sweep.mjs

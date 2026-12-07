@@ -34,7 +34,7 @@ node tools/review-test.mjs  # spaced review schedule (1, 3, 7 days) with a simul
 node tools/sims-test.mjs    # every simulation (maintenance, operations, security) grades right and wrong answers
 node tools/dept-test.mjs    # department filters, achievements, escalation matrix, loads and security boards, ops/security calculators and reference, library security items, screen guides
 node tools/items-test.mjs   # question analysis (difficulty, separation, option picks) and before/after scores
-node tools/desk-test.mjs    # Desk Tools drafts: kept on this device only, expire after 7 days, Clear removes them
+node tools/desk-test.mjs    # Desk Tools: drafts on this device only (7-day expiry, Clear), call intake note and safety prompts, phone layout
 node tools/reviewer-pack.mjs [out.pdf]  # printable pack for a working coordinator to review 7 rebuilt tasks (needs Edge or Chrome)
 node tools/reviewer-pack.mjs --dept operations   # or --dept security, or --track secadvanced: one task per lesson
 node tools/merge-test.mjs   # two-device sync: newest change wins, removals and resets stick
