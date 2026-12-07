@@ -1412,17 +1412,24 @@ function sessionStorageSet(k, v) { try { sessionStorage.setItem('mca.' + k, v); 
    worked in, if this page has items for it, otherwise on All. */
 const itemDept = (x) => (x && x.dept) || 'maintenance';
 function deptPick(page, items, deptOf = itemDept) {
-  const have = DEPARTMENTS.filter((d) => items.some((x) => deptOf(x) === d.id));
+  const inD = (x, id) => [].concat(deptOf(x)).includes(id);
+  const have = DEPARTMENTS.filter((d) => items.some((x) => inD(x, d.id)));
   let cur = sessionStorageGet('dept.' + page);
   if (cur !== 'all' && !have.some((d) => d.id === cur)) {
     let f = null; try { f = localStorage.getItem('mca-dept'); } catch (e) { /* storage blocked */ }
     cur = have.length > 1 && have.some((d) => d.id === f) ? f : 'all';
   }
-  const list = cur === 'all' ? items : items.filter((x) => deptOf(x) === cur);
-  const opts = [['all', 'All departments', items.length], ...have.map((d) => [d.id, d.short, items.filter((x) => deptOf(x) === d.id).length])];
+  const list = cur === 'all' ? items : items.filter((x) => inD(x, cur));
+  const opts = [['all', 'All departments', items.length], ...have.map((d) => [d.id, d.short, items.filter((x) => inD(x, d.id)).length])];
   const chips = have.length < 2 ? '' : `<div class="row row--wrap mb-4" role="group" aria-label="Filter by department">${opts.map(([id, l, n]) => `<button type="button" class="chip" data-dept-pick="${id}" aria-pressed="${id === cur}">${esc(l)}<span class="count">${n}</span></button>`).join('')}</div>`;
   const bind = (v) => $$('[data-dept-pick]', v).forEach((b) => b.addEventListener('click', () => { sessionStorageSet('dept.' + page, b.dataset.deptPick); router(); }));
-  return { cur, list, chips, bind, dept: DEPT_BY_ID[cur] || null };
+  // Pages that filter in place (no re-render) pass onPick instead of using bind.
+  const bindLocal = (v, onPick) => $$('[data-dept-pick]', v).forEach((b) => b.addEventListener('click', () => {
+    sessionStorageSet('dept.' + page, b.dataset.deptPick);
+    $$('[data-dept-pick]', v).forEach((c) => c.setAttribute('aria-pressed', c === b));
+    onPick(b.dataset.deptPick);
+  }));
+  return { cur, list, chips, bind, bindLocal, inD, dept: DEPT_BY_ID[cur] || null };
 }
 
 /* ---------- Decision trees ---------- */
@@ -1773,8 +1780,8 @@ function mountFleet(el) {
 function viewFleetPage(view) {
   const V = { '': ['fleet', 'Units', 'A live-style view of a fictional fleet. Filter, sort and open units to decide what needs attention first.'], loads: ['loads', 'Loads', 'Fictional loads on a dispatch board. Open a load to see what needs action and why.'], security: ['secboard', 'Security', 'Fictional security alerts. Open one to see what you may do yourself and what goes to its owner.'] };
   const k = V[view] ? view : ''; const [widget, name, text] = V[k];
-  const tab = (key, ic, label) => `<a class="tab" role="tab" href="#/fleet${key ? '/' + key : ''}" aria-selected="${k === key}">${icon(ic, 'icon--sm')} ${label}</a>`;
-  const tabs = `<div class="tablist mb-6" role="tablist" aria-label="Fleet board view">${tab('', 'wrench', 'Units (Maintenance)')}${tab('loads', 'route', 'Loads (Operations)')}${tab('security', 'shield', 'Alerts (Security)')}</div>`;
+  const tab = (key, ic, label, dept) => `<a class="tab" role="tab" href="#/fleet${key ? '/' + key : ''}" aria-selected="${k === key}">${icon(ic, 'icon--sm')} ${label}<span class="tab__sub"> (${dept})</span></a>`;
+  const tabs = `<div class="tablist mb-6" role="tablist" aria-label="Fleet board view">${tab('', 'wrench', 'Units', 'Maintenance')}${tab('loads', 'route', 'Loads', 'Operations')}${tab('security', 'shield', 'Alerts', 'Security')}</div>`;
   const html = `<div class="page">${pageHead({ eyebrow: `${icon('truck', 'icon--sm')} Practice Lab`, title: 'Fleet Board', text, right: `<span class="badge badge--success badge--dot badge--live">Practice data</span>` })}${tabs}<div data-widget="${widget}"></div></div>`;
   return { html, title: k ? `Fleet Board · ${name}` : 'Fleet Board', nav: 'fleet', bottom: 'practice', crumbs: k ? [['Practice Lab', '#/practice'], ['Fleet Board', '#/fleet'], [name]] : [['Practice Lab', '#/practice'], ['Fleet Board']] };
 }
@@ -2016,7 +2023,9 @@ function viewGlossary(termParam) {
   const sorted = GLOSSARY.slice().sort((a, b) => a.term.localeCompare(b.term, 'en', { sensitivity: 'base' }));
   const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
   const has = new Set(sorted.map((g) => g.term[0].toUpperCase()));
+  const dp = deptPick('glossary', GLOSSARY, glossaryDepts);
   const html = `<div class="page page--narrow">${pageHead({ eyebrow: `${icon('book', 'icon--sm')} Reference`, title: 'Glossary', text: `${GLOSSARY.length} terms from every department with definitions, plain-language explanations, real-world examples and related terms.` })}
+    ${dp.chips}
     <div class="gl-toolbar">
       <div class="input-group gl-search"><label class="sr-only" for="glQ">Search glossary</label>${icon('search')}<input class="input" id="glQ" type="search" placeholder="Search terms, abbreviations or definitions…" autocomplete="off"></div>
       <div class="row row--wrap gl-cats" role="group" aria-label="Filter by category">${cats.map((c) => `<button type="button" class="chip" data-cat="${c}" aria-pressed="${c === 'All'}">${c}</button>`).join('')}</div>
@@ -2027,7 +2036,16 @@ function viewGlossary(termParam) {
   return {
     html, title: 'Glossary', nav: 'glossary', crumbs: [['Glossary']],
     after: (v) => {
-      const gs = { q: '', cat: 'All', letter: '' };
+      const gs = { q: '', cat: 'All', letter: '', dept: dp.cur };
+      const inDept = (g) => gs.dept === 'all' || dp.inD(g, gs.dept);
+      // Hide category and letter buttons that have no terms in the chosen department.
+      const scope = () => {
+        $$('[data-cat]', v).forEach((b) => { b.hidden = b.dataset.cat !== 'All' && !sorted.some((g) => inDept(g) && g.cat === b.dataset.cat); });
+        $$('[data-letter]', v).forEach((b) => { b.disabled = !sorted.some((g) => inDept(g) && g.term[0].toUpperCase() === b.dataset.letter); });
+        if (gs.cat !== 'All' && !sorted.some((g) => inDept(g) && g.cat === gs.cat)) gs.cat = 'All';
+        if (gs.letter && !sorted.some((g) => inDept(g) && g.term[0].toUpperCase() === gs.letter)) gs.letter = '';
+      };
+      dp.bindLocal(v, (d) => { gs.dept = d; scope(); syncChips(); draw(); });
       const list = $('[data-gl-list]', v);
       const hl = (s) => { const q = gs.q.trim(); if (!q) return esc(s); const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'ig'); return esc(s).replace(re, '<mark>$1</mark>'); };
       const itemHTML = (g) => {
@@ -2042,7 +2060,7 @@ function viewGlossary(termParam) {
       };
       const draw = () => {
         const q = gs.q.trim().toLowerCase();
-        const res = sorted.filter((g) => (gs.cat === 'All' || g.cat === gs.cat) && (!gs.letter || g.term[0].toUpperCase() === gs.letter) && (!q || `${g.term} ${g.full} ${g.def} ${g.simple}`.toLowerCase().includes(q)));
+        const res = sorted.filter((g) => inDept(g) && (gs.cat === 'All' || g.cat === gs.cat) && (!gs.letter || g.term[0].toUpperCase() === gs.letter) && (!q || `${g.term} ${g.full} ${g.def} ${g.simple}`.toLowerCase().includes(q)));
         $('[data-gl-count]', v).textContent = `${res.length} term${res.length === 1 ? '' : 's'}`;
         list.innerHTML = res.length ? res.map(itemHTML).join('') : stateBlock({ ic: 'search', title: 'No matching terms', text: `Nothing matches "${gs.q}". Try an abbreviation like DPF or a word like "brake".`, action: '<button type="button" class="btn btn--sm" data-gl-clear>Clear search</button>' });
         const c = $('[data-gl-clear]', list); if (c) c.addEventListener('click', () => { gs.q = ''; gs.letter = ''; gs.cat = 'All'; $('#glQ', v).value = ''; syncChips(); draw(); });
@@ -2050,7 +2068,12 @@ function viewGlossary(termParam) {
       const syncChips = () => { $$('[data-cat]', v).forEach((b) => b.setAttribute('aria-pressed', b.dataset.cat === gs.cat)); $$('[data-letter]', v).forEach((b) => b.setAttribute('aria-pressed', b.dataset.letter === gs.letter)); };
       const openTerm = (term, scroll) => {
         let item = $$('.gl-item', list).find((x) => x.dataset.term === term);
-        if (!item) { gs.q = ''; gs.cat = 'All'; gs.letter = ''; $('#glQ', v).value = ''; syncChips(); draw(); item = $$('.gl-item', list).find((x) => x.dataset.term === term); }
+        if (!item) {
+          gs.q = ''; gs.cat = 'All'; gs.letter = ''; $('#glQ', v).value = '';
+          const g = findTerm(term);
+          if (g && !inDept(g)) { gs.dept = 'all'; sessionStorageSet('dept.glossary', 'all'); $$('[data-dept-pick]', v).forEach((c) => c.setAttribute('aria-pressed', c.dataset.deptPick === 'all')); scope(); }
+          syncChips(); draw(); item = $$('.gl-item', list).find((x) => x.dataset.term === term);
+        }
         if (!item) return;
         setOpen(item, true);
         if (scroll) { item.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' }); item.classList.remove('is-flash'); void item.offsetWidth; item.classList.add('is-flash'); }
@@ -2066,7 +2089,7 @@ function viewGlossary(termParam) {
         const g = e.target.closest('[data-goto]'); if (g) { openTerm(g.dataset.goto, true); history.replaceState(null, '', `#/glossary/${encodeURIComponent(g.dataset.goto)}`); return; }
         const h = e.target.closest('.gl-item__head'); if (h) { const it = h.closest('.gl-item'); setOpen(it, !it.classList.contains('is-open')); }
       });
-      draw();
+      scope(); syncChips(); draw();
       if (termParam) { const t = findTerm(termParam); if (t) setTimeout(() => openTerm(t.term, true), 60); }
     }
   };

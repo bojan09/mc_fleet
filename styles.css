@@ -665,6 +665,7 @@ a.card:hover { text-decoration: none; }
   transition: color var(--dur-2) var(--ease-out), background-color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
 }
 .tab:hover { color: var(--text); }
+@media (max-width: 640px) { .tab__sub { display: none; } }
 .tab[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
 .tabpanel { padding-top: var(--sp-4); }
 .tabpanel:not([hidden]) { animation: fade-in var(--dur-3) var(--ease-out); }

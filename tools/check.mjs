@@ -94,6 +94,12 @@ A.LIBRARY.forEach((x) => {
   (x.related || []).forEach((r) => { if (!A.LIB_MAP.has(r)) err(w, `related item ${r} not found`); });
 });
 
+Object.values(A.LIB_EXTRA_DEPTS || {}).flat().forEach((id) => { if (!A.LIB_MAP.has(id)) err('library departments', `unknown item "${id}"`); });
+
+/* Glossary departments: every term is tagged, with known department codes only. */
+A.GLOSSARY.forEach((g) => { const c = (A.GLOSSARY_DEPTS || {})[g.term]; if (!c || !/^[MOS]+$/.test(c)) err(`glossary/${g.term}`, 'needs a department in src/05zz-glossary-depts.js (M, O, S)'); });
+Object.keys(A.GLOSSARY_DEPTS || {}).forEach((t) => { if (!A.GLOSSARY.some((g) => g.term === t)) err(`glossary departments`, `"${t}" is not a glossary term`); });
+
 /* Screen guides: every software screen slot has plain text and an official help link. */
 (A.SHOT_SLOTS || []).forEach((s) => {
   const w = `screen guide ${s.slot}`;

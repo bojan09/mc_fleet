@@ -113,4 +113,11 @@ const LIB_SECURITY = [
     keys: ['Dispatch checks papers, placards and endorsement; safety confirms.', 'Never swap paperwork or skip placards to make a load work.', 'Exact designs are in 49 CFR 172, Subpart F.'],
     lessons: ['opsadvanced.m1.l3', 'opsadvanced.m4.l3'], related: ['tanker'], terms: ['Placard'] }
 ];
+/* Items that other departments work with too, beyond the lessons each item
+   links to (most items were first written for Maintenance lessons). Used by
+   the Visual Library's department filter. */
+const LIB_EXTRA_DEPTS = {
+  operations: ['tractor', 'daycab', 'sleeper', 'straight', 'tow', 'dryvan', 'reefer', 'flatbed', 'stepdeck', 'rgn', 'tanker', 'chassis', 'container', 'doubles', 'dolly', 'reeferunit', 'liftgate', 'dock', 'eld', 'triangle', 'tandem', 'fifthwheel', 'kingpin', 'landinggear'],
+  security: ['dryvan', 'reefer', 'eld', 'kingpin', 'gladhands', 'yard']
+};
 LIB_SECURITY.forEach((x) => { LIBRARY.push(x); LIB_MAP.set(x.id, x); (x.terms || []).forEach((t) => { if (!LIB_TERM.has(t.toLowerCase())) LIB_TERM.set(t.toLowerCase(), x); }); });

@@ -35,10 +35,22 @@ function libLessonStrip(key) {
     <div class="lib-strip__row">${items.map((x) => `<a class="lib-chip" href="#/library/${x.id}"><span class="lib-chip__img">${libThumb(x)}</span><span>${esc(x.name)}</span></a>`).join('')}</div></aside>`;
 }
 
+/* Departments an item belongs to: those of the lessons it links to
+   (security items always include Security; LIB_EXTRA_DEPTS adds the
+   vehicles and equipment other departments work with; no lessons → Maintenance). */
+function libDepts(x) {
+  const d = new Set(x.lessons.map((k) => (TRACK_BY_ID[k.split('.')[0]] || {}).dept).filter((id) => ['maintenance', 'operations', 'security'].includes(id)));
+  if (x.cat === 'security') d.add('security');
+  Object.entries(LIB_EXTRA_DEPTS).forEach(([dep, ids]) => { if (ids.includes(x.id)) d.add(dep); });
+  if (!d.size) d.add('maintenance');
+  return [...d];
+}
 function viewLibrary(id) {
   if (id) return viewLibraryItem(id);
+  const dp = deptPick('library', LIBRARY, libDepts);
   const counts = Object.fromEntries(LIB_CATS.map(([k]) => [k, LIBRARY.filter((x) => x.cat === k).length]));
   const html = `<div class="page lib-page">${pageHead({ eyebrow: `${icon('search', 'icon--sm')} Reference`, title: 'Visual Library', text: `${LIBRARY.length} vehicles, trailers, equipment, parts and security items from the academy — with real photos or labeled illustrations, what each one does, and the lessons where it comes up.` })}
+    ${dp.chips}
     <div class="lib-tools">
       <div class="input-group lib-search"><label class="sr-only" for="libQ">Search the Visual Library</label>${icon('search')}<input class="input" id="libQ" type="search" placeholder="Search vehicles, trailers or parts…" autocomplete="off"></div>
       <div class="row row--wrap" role="group" aria-label="Filter by category"><button type="button" class="chip" data-libcat="all" aria-pressed="true">All <span class="muted">${LIBRARY.length}</span></button>${LIB_CATS.map(([k, t]) => `<button type="button" class="chip" data-libcat="${k}" aria-pressed="false">${esc(t)} <span class="muted">${counts[k]}</span></button>`).join('')}</div>
@@ -49,13 +61,18 @@ function viewLibrary(id) {
   return {
     html, title: 'Visual Library', nav: 'library', crumbs: [['Visual Library']],
     after: (v) => {
-      let cat = 'all';
+      let cat = 'all'; let dept = dp.cur;
+      const scope = () => {
+        $$('[data-libcat]', v).forEach((b) => { b.hidden = b.dataset.libcat !== 'all' && !LIBRARY.some((x) => x.cat === b.dataset.libcat && (dept === 'all' || dp.inD(x, dept))); });
+        if (cat !== 'all' && !LIBRARY.some((x) => x.cat === cat && (dept === 'all' || dp.inD(x, dept)))) { cat = 'all'; $$('[data-libcat]', v).forEach((c) => c.setAttribute('aria-pressed', c.dataset.libcat === 'all')); }
+      };
+      dp.bindLocal(v, (d) => { dept = d; scope(); draw(); });
       const q = $('#libQ', v); const out = $('#libResults', v);
       const section = (title, list) => (list.length ? `<section class="lib-section"><h2>${esc(title)}</h2><div class="lib-grid">${list.map(libCard).join('')}</div></section>` : '');
       const draw = () => {
         const s = q.value.trim().toLowerCase();
         const hit = (x) => !s || `${x.name} ${x.short} ${x.what} ${(x.terms || []).join(' ')} ${x.group || ''}`.toLowerCase().includes(s);
-        const list = LIBRARY.filter((x) => (cat === 'all' || x.cat === cat) && hit(x));
+        const list = LIBRARY.filter((x) => (dept === 'all' || dp.inD(x, dept)) && (cat === 'all' || x.cat === cat) && hit(x));
         let html2 = '';
         LIB_CATS.forEach(([k, t]) => {
           if (k !== 'parts') { html2 += section(t, list.filter((x) => x.cat === k)); return; }
@@ -66,7 +83,7 @@ function viewLibrary(id) {
       };
       q.addEventListener('input', draw);
       $$('[data-libcat]', v).forEach((b) => b.addEventListener('click', () => { cat = b.dataset.libcat; $$('[data-libcat]', v).forEach((c) => c.setAttribute('aria-pressed', c === b)); draw(); }));
-      draw();
+      scope(); draw();
     }
   };
 }

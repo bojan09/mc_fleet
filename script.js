@@ -2561,10 +2561,22 @@ function libLessonStrip(key) {
     <div class="lib-strip__row">${items.map((x) => `<a class="lib-chip" href="#/library/${x.id}"><span class="lib-chip__img">${libThumb(x)}</span><span>${esc(x.name)}</span></a>`).join('')}</div></aside>`;
 }
 
+/* Departments an item belongs to: those of the lessons it links to
+   (security items always include Security; LIB_EXTRA_DEPTS adds the
+   vehicles and equipment other departments work with; no lessons → Maintenance). */
+function libDepts(x) {
+  const d = new Set(x.lessons.map((k) => (TRACK_BY_ID[k.split('.')[0]] || {}).dept).filter((id) => ['maintenance', 'operations', 'security'].includes(id)));
+  if (x.cat === 'security') d.add('security');
+  Object.entries(LIB_EXTRA_DEPTS).forEach(([dep, ids]) => { if (ids.includes(x.id)) d.add(dep); });
+  if (!d.size) d.add('maintenance');
+  return [...d];
+}
 function viewLibrary(id) {
   if (id) return viewLibraryItem(id);
+  const dp = deptPick('library', LIBRARY, libDepts);
   const counts = Object.fromEntries(LIB_CATS.map(([k]) => [k, LIBRARY.filter((x) => x.cat === k).length]));
   const html = `<div class="page lib-page">${pageHead({ eyebrow: `${icon('search', 'icon--sm')} Reference`, title: 'Visual Library', text: `${LIBRARY.length} vehicles, trailers, equipment, parts and security items from the academy — with real photos or labeled illustrations, what each one does, and the lessons where it comes up.` })}
+    ${dp.chips}
     <div class="lib-tools">
       <div class="input-group lib-search"><label class="sr-only" for="libQ">Search the Visual Library</label>${icon('search')}<input class="input" id="libQ" type="search" placeholder="Search vehicles, trailers or parts…" autocomplete="off"></div>
       <div class="row row--wrap" role="group" aria-label="Filter by category"><button type="button" class="chip" data-libcat="all" aria-pressed="true">All <span class="muted">${LIBRARY.length}</span></button>${LIB_CATS.map(([k, t]) => `<button type="button" class="chip" data-libcat="${k}" aria-pressed="false">${esc(t)} <span class="muted">${counts[k]}</span></button>`).join('')}</div>
@@ -2575,13 +2587,18 @@ function viewLibrary(id) {
   return {
     html, title: 'Visual Library', nav: 'library', crumbs: [['Visual Library']],
     after: (v) => {
-      let cat = 'all';
+      let cat = 'all'; let dept = dp.cur;
+      const scope = () => {
+        $$('[data-libcat]', v).forEach((b) => { b.hidden = b.dataset.libcat !== 'all' && !LIBRARY.some((x) => x.cat === b.dataset.libcat && (dept === 'all' || dp.inD(x, dept))); });
+        if (cat !== 'all' && !LIBRARY.some((x) => x.cat === cat && (dept === 'all' || dp.inD(x, dept)))) { cat = 'all'; $$('[data-libcat]', v).forEach((c) => c.setAttribute('aria-pressed', c.dataset.libcat === 'all')); }
+      };
+      dp.bindLocal(v, (d) => { dept = d; scope(); draw(); });
       const q = $('#libQ', v); const out = $('#libResults', v);
       const section = (title, list) => (list.length ? `<section class="lib-section"><h2>${esc(title)}</h2><div class="lib-grid">${list.map(libCard).join('')}</div></section>` : '');
       const draw = () => {
         const s = q.value.trim().toLowerCase();
         const hit = (x) => !s || `${x.name} ${x.short} ${x.what} ${(x.terms || []).join(' ')} ${x.group || ''}`.toLowerCase().includes(s);
-        const list = LIBRARY.filter((x) => (cat === 'all' || x.cat === cat) && hit(x));
+        const list = LIBRARY.filter((x) => (dept === 'all' || dp.inD(x, dept)) && (cat === 'all' || x.cat === cat) && hit(x));
         let html2 = '';
         LIB_CATS.forEach(([k, t]) => {
           if (k !== 'parts') { html2 += section(t, list.filter((x) => x.cat === k)); return; }
@@ -2592,7 +2609,7 @@ function viewLibrary(id) {
       };
       q.addEventListener('input', draw);
       $$('[data-libcat]', v).forEach((b) => b.addEventListener('click', () => { cat = b.dataset.libcat; $$('[data-libcat]', v).forEach((c) => c.setAttribute('aria-pressed', c === b)); draw(); }));
-      draw();
+      scope(); draw();
     }
   };
 }
@@ -7052,7 +7069,199 @@ const LIB_SECURITY = [
     keys: ['Dispatch checks papers, placards and endorsement; safety confirms.', 'Never swap paperwork or skip placards to make a load work.', 'Exact designs are in 49 CFR 172, Subpart F.'],
     lessons: ['opsadvanced.m1.l3', 'opsadvanced.m4.l3'], related: ['tanker'], terms: ['Placard'] }
 ];
+/* Items that other departments work with too, beyond the lessons each item
+   links to (most items were first written for Maintenance lessons). Used by
+   the Visual Library's department filter. */
+const LIB_EXTRA_DEPTS = {
+  operations: ['tractor', 'daycab', 'sleeper', 'straight', 'tow', 'dryvan', 'reefer', 'flatbed', 'stepdeck', 'rgn', 'tanker', 'chassis', 'container', 'doubles', 'dolly', 'reeferunit', 'liftgate', 'dock', 'eld', 'triangle', 'tandem', 'fifthwheel', 'kingpin', 'landinggear'],
+  security: ['dryvan', 'reefer', 'eld', 'kingpin', 'gladhands', 'yard']
+};
 LIB_SECURITY.forEach((x) => { LIBRARY.push(x); LIB_MAP.set(x.id, x); (x.terms || []).forEach((t) => { if (!LIB_TERM.has(t.toLowerCase())) LIB_TERM.set(t.toLowerCase(), x); }); });
+/* ===========================================================================
+   GLOSSARY BY DEPARTMENT — which departments each term belongs to, so the
+   Glossary can be filtered by department. Worked out from the lessons: a
+   term belongs to its category's home department, to the department whose
+   lessons use it most, and to any other department that uses it in at least
+   two lessons. A term can belong to several departments. tools/check.mjs
+   fails if a glossary term has no entry here.
+   =========================================================================== */
+const GLOSSARY_DEPTS = {
+  'ABS': 'M',
+  'CMMS': 'M',
+  'CSA': 'MO',
+  'CVSA': 'M',
+  'OEM': 'M',
+  'Remanufactured': 'M',
+  'Reorder point': 'M',
+  'Pareto analysis': 'M',
+  'Accessorial': 'O',
+  'BOL': 'OS',
+  'Consignee': 'MOS',
+  'Detention': 'O',
+  'Freight broker': 'O',
+  'Freight factoring': 'O',
+  'Fuel surcharge': 'O',
+  'Layover': 'O',
+  'Lumper': 'O',
+  'Net terms': 'O',
+  'OS&D': 'O',
+  'POD': 'O',
+  'Rate confirmation': 'OS',
+  'Shipper': 'OS',
+  'TMS': 'OS',
+  'TONU': 'O',
+  'After-action review': 'MO',
+  'ASC': 'M',
+  'Budget variance': 'M',
+  'Duals': 'M',
+  'Tread depth': 'M',
+  'Warning devices': 'M',
+  'Aftertreatment': 'M',
+  'Air brakes': 'M',
+  'Book time': 'M',
+  'Comeback': 'M',
+  'Core': 'MO',
+  'Corrective maintenance': 'M',
+  'CPM': 'M',
+  'Deadhead': 'MO',
+  'DEF': 'M',
+  'Derate': 'M',
+  'Diagnostic': 'M',
+  'DOC': 'M',
+  'DOT': 'M',
+  'Downtime': 'MO',
+  'DPF': 'M',
+  'DTC': 'M',
+  'DVIR': 'M',
+  'ECM': 'M',
+  'EGR': 'M',
+  'ELD': 'OS',
+  'Engine hours': 'M',
+  'Estimate': 'M',
+  'ETA': 'MO',
+  'ETR': 'MO',
+  'Fifth wheel': 'M',
+  'Fleet availability': 'M',
+  'FMCSA': 'MOS',
+  'Glad hands': 'M',
+  'HOS': 'MO',
+  'Kingpin': 'MS',
+  'Labor': 'M',
+  'MTBF': 'M',
+  'MTTR': 'M',
+  'Odometer': 'M',
+  'OOS': 'M',
+  'Parts': 'M',
+  'PM': 'M',
+  'PO': 'M',
+  'Power swap': 'MO',
+  'Preventive maintenance': 'M',
+  'Reefer': 'MOS',
+  'Regeneration': 'M',
+  'Roadside': 'MO',
+  'RO': 'M',
+  'Root cause': 'M',
+  'SCR': 'M',
+  'Slack adjuster': 'M',
+  'SPN / FMI': 'M',
+  'Telematics': 'MOS',
+  'Towing': 'MO',
+  'VIN': 'MS',
+  'Warranty': 'M',
+  'Work order': 'MS',
+  'Day cab': 'M',
+  'Sleeper cab': 'M',
+  'Straight truck': 'M',
+  'Axle configuration': 'M',
+  'Dry van': 'MOS',
+  'Flatbed': 'MO',
+  'Step deck': 'M',
+  'RGN': 'M',
+  'Intermodal chassis': 'M',
+  'Converter dolly': 'M',
+  'FTL': 'MO',
+  'LTL': 'MO',
+  'Drop and hook': 'MO',
+  'Wide-base single': 'M',
+  'Retread': 'M',
+  'Load index': 'M',
+  'Air disc brake': 'M',
+  'Bridge formula': 'MO',
+  'Oversize load': 'O',
+  'TRU': 'M',
+  'Setpoint': 'MO',
+  'Return air': 'M',
+  'Discharge air': 'M',
+  'Defrost': 'M',
+  'Social engineering': 'S',
+  'Spoofing': 'S',
+  'Fictitious pickup': 'OS',
+  'Double brokering': 'OS',
+  'Red zone': 'S',
+  'Duress code': 'S',
+  'High-security seal': 'S',
+  'Chain of custody': 'S',
+  'Geofence': 'OS',
+  'Phishing': 'S',
+  'Business email compromise': 'S',
+  'Multi-factor authentication': 'S',
+  'Skimmer': 'S',
+  'Strategic theft': 'S',
+  'GPS jammer': 'S',
+  'CTPAT': 'S',
+  'TAPA': 'S',
+  'Power-only': 'O',
+  'Repower': 'O',
+  'Hazmat': 'MO',
+  'Placard': 'O',
+  'RFP': 'O',
+  'DataQs': 'MO',
+  'Cabotage': 'O',
+  'Appointment': 'MO',
+  'FCFS': 'O',
+  'Check call': 'O',
+  'Lane': 'MO',
+  'Backhaul': 'O',
+  'Spot rate': 'O',
+  'Contract rate': 'O',
+  'Linehaul': 'O',
+  'All-in rate': 'O',
+  'Operating ratio': 'O',
+  'Relay': 'MO',
+  'Team drivers': 'OS',
+  'Sleeper berth split': 'O',
+  'Personal conveyance': 'OS',
+  'Coercion': 'O',
+  '14-hour window': 'O',
+  'Carmack Amendment': 'O',
+  'Scale ticket': 'O',
+  'Tandem slide': 'M',
+  'Disposition': 'O',
+  'Dwell time': 'O',
+  'Seated truck': 'O',
+  'Customs broker': 'O',
+  'Tender': 'O',
+  'Triangle routing': 'O',
+  'Callback verification': 'S',
+  'Lookalike domain': 'S',
+  'Account takeover': 'S',
+  'Pretexting': 'S',
+  'Tailgating': 'S',
+  'Smishing': 'S',
+  'Vishing': 'S',
+  'Seal discrepancy': 'S',
+  'Covert tracker': 'S',
+  'Insider risk': 'S',
+  'Least privilege': 'S',
+  'Dual approval': 'S',
+  'Expected annual loss': 'S',
+  'Security ROI': 'S',
+  'Incident report': 'S',
+  'Evidence preservation': 'S',
+  'IC3': 'S'
+};
+const GL_DEPT_CODE = { M: 'maintenance', O: 'operations', S: 'security' };
+const glossaryDepts = (g) => (GLOSSARY_DEPTS[g.term] || 'M').split('').map((c) => GL_DEPT_CODE[c]);
 
 /* ===========================================================================
    4. ENGINE
@@ -8467,17 +8676,24 @@ function sessionStorageSet(k, v) { try { sessionStorage.setItem('mca.' + k, v); 
    worked in, if this page has items for it, otherwise on All. */
 const itemDept = (x) => (x && x.dept) || 'maintenance';
 function deptPick(page, items, deptOf = itemDept) {
-  const have = DEPARTMENTS.filter((d) => items.some((x) => deptOf(x) === d.id));
+  const inD = (x, id) => [].concat(deptOf(x)).includes(id);
+  const have = DEPARTMENTS.filter((d) => items.some((x) => inD(x, d.id)));
   let cur = sessionStorageGet('dept.' + page);
   if (cur !== 'all' && !have.some((d) => d.id === cur)) {
     let f = null; try { f = localStorage.getItem('mca-dept'); } catch (e) { /* storage blocked */ }
     cur = have.length > 1 && have.some((d) => d.id === f) ? f : 'all';
   }
-  const list = cur === 'all' ? items : items.filter((x) => deptOf(x) === cur);
-  const opts = [['all', 'All departments', items.length], ...have.map((d) => [d.id, d.short, items.filter((x) => deptOf(x) === d.id).length])];
+  const list = cur === 'all' ? items : items.filter((x) => inD(x, cur));
+  const opts = [['all', 'All departments', items.length], ...have.map((d) => [d.id, d.short, items.filter((x) => inD(x, d.id)).length])];
   const chips = have.length < 2 ? '' : `<div class="row row--wrap mb-4" role="group" aria-label="Filter by department">${opts.map(([id, l, n]) => `<button type="button" class="chip" data-dept-pick="${id}" aria-pressed="${id === cur}">${esc(l)}<span class="count">${n}</span></button>`).join('')}</div>`;
   const bind = (v) => $$('[data-dept-pick]', v).forEach((b) => b.addEventListener('click', () => { sessionStorageSet('dept.' + page, b.dataset.deptPick); router(); }));
-  return { cur, list, chips, bind, dept: DEPT_BY_ID[cur] || null };
+  // Pages that filter in place (no re-render) pass onPick instead of using bind.
+  const bindLocal = (v, onPick) => $$('[data-dept-pick]', v).forEach((b) => b.addEventListener('click', () => {
+    sessionStorageSet('dept.' + page, b.dataset.deptPick);
+    $$('[data-dept-pick]', v).forEach((c) => c.setAttribute('aria-pressed', c === b));
+    onPick(b.dataset.deptPick);
+  }));
+  return { cur, list, chips, bind, bindLocal, inD, dept: DEPT_BY_ID[cur] || null };
 }
 
 /* ---------- Decision trees ---------- */
@@ -8828,8 +9044,8 @@ function mountFleet(el) {
 function viewFleetPage(view) {
   const V = { '': ['fleet', 'Units', 'A live-style view of a fictional fleet. Filter, sort and open units to decide what needs attention first.'], loads: ['loads', 'Loads', 'Fictional loads on a dispatch board. Open a load to see what needs action and why.'], security: ['secboard', 'Security', 'Fictional security alerts. Open one to see what you may do yourself and what goes to its owner.'] };
   const k = V[view] ? view : ''; const [widget, name, text] = V[k];
-  const tab = (key, ic, label) => `<a class="tab" role="tab" href="#/fleet${key ? '/' + key : ''}" aria-selected="${k === key}">${icon(ic, 'icon--sm')} ${label}</a>`;
-  const tabs = `<div class="tablist mb-6" role="tablist" aria-label="Fleet board view">${tab('', 'wrench', 'Units (Maintenance)')}${tab('loads', 'route', 'Loads (Operations)')}${tab('security', 'shield', 'Alerts (Security)')}</div>`;
+  const tab = (key, ic, label, dept) => `<a class="tab" role="tab" href="#/fleet${key ? '/' + key : ''}" aria-selected="${k === key}">${icon(ic, 'icon--sm')} ${label}<span class="tab__sub"> (${dept})</span></a>`;
+  const tabs = `<div class="tablist mb-6" role="tablist" aria-label="Fleet board view">${tab('', 'wrench', 'Units', 'Maintenance')}${tab('loads', 'route', 'Loads', 'Operations')}${tab('security', 'shield', 'Alerts', 'Security')}</div>`;
   const html = `<div class="page">${pageHead({ eyebrow: `${icon('truck', 'icon--sm')} Practice Lab`, title: 'Fleet Board', text, right: `<span class="badge badge--success badge--dot badge--live">Practice data</span>` })}${tabs}<div data-widget="${widget}"></div></div>`;
   return { html, title: k ? `Fleet Board · ${name}` : 'Fleet Board', nav: 'fleet', bottom: 'practice', crumbs: k ? [['Practice Lab', '#/practice'], ['Fleet Board', '#/fleet'], [name]] : [['Practice Lab', '#/practice'], ['Fleet Board']] };
 }
@@ -9071,7 +9287,9 @@ function viewGlossary(termParam) {
   const sorted = GLOSSARY.slice().sort((a, b) => a.term.localeCompare(b.term, 'en', { sensitivity: 'base' }));
   const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
   const has = new Set(sorted.map((g) => g.term[0].toUpperCase()));
+  const dp = deptPick('glossary', GLOSSARY, glossaryDepts);
   const html = `<div class="page page--narrow">${pageHead({ eyebrow: `${icon('book', 'icon--sm')} Reference`, title: 'Glossary', text: `${GLOSSARY.length} terms from every department with definitions, plain-language explanations, real-world examples and related terms.` })}
+    ${dp.chips}
     <div class="gl-toolbar">
       <div class="input-group gl-search"><label class="sr-only" for="glQ">Search glossary</label>${icon('search')}<input class="input" id="glQ" type="search" placeholder="Search terms, abbreviations or definitions…" autocomplete="off"></div>
       <div class="row row--wrap gl-cats" role="group" aria-label="Filter by category">${cats.map((c) => `<button type="button" class="chip" data-cat="${c}" aria-pressed="${c === 'All'}">${c}</button>`).join('')}</div>
@@ -9082,7 +9300,16 @@ function viewGlossary(termParam) {
   return {
     html, title: 'Glossary', nav: 'glossary', crumbs: [['Glossary']],
     after: (v) => {
-      const gs = { q: '', cat: 'All', letter: '' };
+      const gs = { q: '', cat: 'All', letter: '', dept: dp.cur };
+      const inDept = (g) => gs.dept === 'all' || dp.inD(g, gs.dept);
+      // Hide category and letter buttons that have no terms in the chosen department.
+      const scope = () => {
+        $$('[data-cat]', v).forEach((b) => { b.hidden = b.dataset.cat !== 'All' && !sorted.some((g) => inDept(g) && g.cat === b.dataset.cat); });
+        $$('[data-letter]', v).forEach((b) => { b.disabled = !sorted.some((g) => inDept(g) && g.term[0].toUpperCase() === b.dataset.letter); });
+        if (gs.cat !== 'All' && !sorted.some((g) => inDept(g) && g.cat === gs.cat)) gs.cat = 'All';
+        if (gs.letter && !sorted.some((g) => inDept(g) && g.term[0].toUpperCase() === gs.letter)) gs.letter = '';
+      };
+      dp.bindLocal(v, (d) => { gs.dept = d; scope(); syncChips(); draw(); });
       const list = $('[data-gl-list]', v);
       const hl = (s) => { const q = gs.q.trim(); if (!q) return esc(s); const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'ig'); return esc(s).replace(re, '<mark>$1</mark>'); };
       const itemHTML = (g) => {
@@ -9097,7 +9324,7 @@ function viewGlossary(termParam) {
       };
       const draw = () => {
         const q = gs.q.trim().toLowerCase();
-        const res = sorted.filter((g) => (gs.cat === 'All' || g.cat === gs.cat) && (!gs.letter || g.term[0].toUpperCase() === gs.letter) && (!q || `${g.term} ${g.full} ${g.def} ${g.simple}`.toLowerCase().includes(q)));
+        const res = sorted.filter((g) => inDept(g) && (gs.cat === 'All' || g.cat === gs.cat) && (!gs.letter || g.term[0].toUpperCase() === gs.letter) && (!q || `${g.term} ${g.full} ${g.def} ${g.simple}`.toLowerCase().includes(q)));
         $('[data-gl-count]', v).textContent = `${res.length} term${res.length === 1 ? '' : 's'}`;
         list.innerHTML = res.length ? res.map(itemHTML).join('') : stateBlock({ ic: 'search', title: 'No matching terms', text: `Nothing matches "${gs.q}". Try an abbreviation like DPF or a word like "brake".`, action: '<button type="button" class="btn btn--sm" data-gl-clear>Clear search</button>' });
         const c = $('[data-gl-clear]', list); if (c) c.addEventListener('click', () => { gs.q = ''; gs.letter = ''; gs.cat = 'All'; $('#glQ', v).value = ''; syncChips(); draw(); });
@@ -9105,7 +9332,12 @@ function viewGlossary(termParam) {
       const syncChips = () => { $$('[data-cat]', v).forEach((b) => b.setAttribute('aria-pressed', b.dataset.cat === gs.cat)); $$('[data-letter]', v).forEach((b) => b.setAttribute('aria-pressed', b.dataset.letter === gs.letter)); };
       const openTerm = (term, scroll) => {
         let item = $$('.gl-item', list).find((x) => x.dataset.term === term);
-        if (!item) { gs.q = ''; gs.cat = 'All'; gs.letter = ''; $('#glQ', v).value = ''; syncChips(); draw(); item = $$('.gl-item', list).find((x) => x.dataset.term === term); }
+        if (!item) {
+          gs.q = ''; gs.cat = 'All'; gs.letter = ''; $('#glQ', v).value = '';
+          const g = findTerm(term);
+          if (g && !inDept(g)) { gs.dept = 'all'; sessionStorageSet('dept.glossary', 'all'); $$('[data-dept-pick]', v).forEach((c) => c.setAttribute('aria-pressed', c.dataset.deptPick === 'all')); scope(); }
+          syncChips(); draw(); item = $$('.gl-item', list).find((x) => x.dataset.term === term);
+        }
         if (!item) return;
         setOpen(item, true);
         if (scroll) { item.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' }); item.classList.remove('is-flash'); void item.offsetWidth; item.classList.add('is-flash'); }
@@ -9121,7 +9353,7 @@ function viewGlossary(termParam) {
         const g = e.target.closest('[data-goto]'); if (g) { openTerm(g.dataset.goto, true); history.replaceState(null, '', `#/glossary/${encodeURIComponent(g.dataset.goto)}`); return; }
         const h = e.target.closest('.gl-item__head'); if (h) { const it = h.closest('.gl-item'); setOpen(it, !it.classList.contains('is-open')); }
       });
-      draw();
+      scope(); syncChips(); draw();
       if (termParam) { const t = findTerm(termParam); if (t) setTimeout(() => openTerm(t.term, true), 60); }
     }
   };

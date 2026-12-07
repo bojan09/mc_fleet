@@ -86,6 +86,31 @@ const text = `document.querySelector('#view').textContent`;
 
   await go('#/glossary');
   check(await wait(`/^Glossary/.test(document.querySelector('#view h1').textContent)`), 'glossary no longer titled maintenance-only');
+  const terms = `[...document.querySelectorAll('.gl-item')].map((x) => x.dataset.term)`;
+  check(await wait(`!!document.querySelector('[data-dept-pick="operations"]') && !!document.querySelector('[data-dept-pick="security"]') && !!document.querySelector('[data-dept-pick="maintenance"]')`), 'glossary has department chips');
+  await b.evaluate(`document.querySelector('[data-dept-pick="operations"]').click()`);
+  let t = await b.evaluate(terms);
+  check(t.includes('Detention') && t.includes('HOS') && !t.includes('DPF') && !t.includes('Phishing'), 'operations glossary: dispatch terms, no emissions or phishing');
+  check(await b.evaluate(`document.querySelector('[data-cat="Emissions"]').hidden && !document.querySelector('[data-cat="Finance"]').hidden`), 'categories without operations terms are hidden');
+  await b.evaluate(`document.querySelector('[data-dept-pick="security"]').click()`);
+  t = await b.evaluate(terms);
+  check(t.includes('Phishing') && t.includes('BOL') && t.includes('Telematics') && !t.includes('DPF') && !t.includes('Detention'), 'security glossary: security terms plus shared ones (BOL, Telematics)');
+  await b.evaluate(`document.querySelector('.gl-item[data-term="Telematics"] .gl-item__head').click()`);
+  await b.evaluate(`location.hash = '#/glossary/DPF'`);
+  check(await wait(`document.querySelector('.gl-item[data-term="DPF"]')?.classList.contains('is-open') && document.querySelector('[data-dept-pick="all"]').getAttribute('aria-pressed') === 'true'`), 'link to a term outside the department widens to All and opens it');
+
+  await go('#/library');
+  check(await wait(`!!document.querySelector('[data-dept-pick="security"]')`), 'visual library has department chips');
+  await b.evaluate(`document.querySelector('[data-dept-pick="operations"]').click()`);
+  const lib = `[...document.querySelectorAll('#libResults .lib-card')].map((x) => x.getAttribute('href').split('/').pop())`;
+  let li = await b.evaluate(lib);
+  check(li.includes('placards') && li.includes('dryvan') && !li.includes('boltseal') && !li.includes('drumbrake'), 'operations library: trailers and placards, no brake parts or seals');
+  await b.evaluate(`document.querySelector('[data-dept-pick="maintenance"]').click()`);
+  li = await b.evaluate(lib);
+  check(li.includes('drumbrake') && !li.includes('placards') && !li.includes('covert-tracker'), 'maintenance library: parts, no security items');
+  check(await b.evaluate(`document.querySelector('[data-libcat="security"]').hidden`), 'library category with no maintenance items is hidden');
+  await b.evaluate(`document.querySelector('[data-dept-pick="all"]').click()`);
+
 
   await go('#/achievements');
   check(await wait(`/Security Academy/.test(${text}) && /Operations Academy/.test(${text}) && /Learning habits/.test(${text})`), 'achievements grouped by department');
