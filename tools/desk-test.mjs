@@ -8,7 +8,7 @@ import { startServer, launchBrowser } from './browser.mjs';
 const fail = [];
 const check = (ok, label) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${label}`); if (!ok) fail.push(label); };
 
-const A = loadAcademy(['localStorage', 'DESK_KEY', 'DESK_TOOLS', 'DESK_DRAFT_DAYS', 'deskDraft', 'deskDrafts', 'deskDraftSave', 'deskDraftClear', 'registerDeskTool', 'deskToolDepts', 'DAY_MS', 'intakeBuild', 'spellPhonetic', 'msgBuild', 'msgFillFromIntake', 'MSG_FROM_INTAKE', 'intakeHTML', 'msgHTML']);
+const A = loadAcademy(['localStorage', 'DESK_KEY', 'DESK_TOOLS', 'DESK_DRAFT_DAYS', 'deskDraft', 'deskDrafts', 'deskDraftSave', 'deskDraftClear', 'registerDeskTool', 'deskToolDepts', 'DAY_MS', 'intakeBuild', 'spellPhonetic', 'msgBuild', 'msgFillFromIntake', 'MSG_FROM_INTAKE', 'intakeHTML', 'msgHTML', 'convert', 'tzWallToUtc', 'tzTable', 'tzFormat']);
 // Swap the stub's no-op storage for a working one.
 const mem = new Map();
 Object.assign(A.localStorage, { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) });
@@ -93,6 +93,25 @@ check(A.deskToolDepts(A.DESK_TOOLS[A.DESK_TOOLS.length - 1]).join() === 'mainten
   check(!/EFS code"/.test(A.msgHTML()) && /never the EFS code/.test(A.msgHTML()), 'no field asks for the EFS code');
 }
 
+// Converter and time zones.
+{
+  const c = A.convert;
+  check(c('temp', 'a', '34') === '1.1' && c('temp', 'b', '-20') === '-4' && c('temp', 'a', '32') === '0', '°F ↔ °C');
+  check(c('bar', 'a', '100') === '6.89' && c('kpa', 'a', '110') === '758.4' && c('gal', 'a', '150') === '567.8' && c('mi', 'a', '100') === '160.9' && c('lb', 'a', '80000') === '36287' && c('ft', 'a', '13.5') === '4.11' && c('mph', 'b', '100') === '62', 'exact factors');
+  check(c('mi', 'a', '') === '' && c('mi', 'a', 'abc') === '' && c('mi', 'a', '1,5') === '2.4', 'empty, non-numbers, decimal comma');
+  const w = A.tzTable('2026-12-08', '02:30', 'America/Chicago');
+  const by = (t, z) => t.rows.find((r) => r.zone === z);
+  check(/03:30 EST/.test(by(w, 'America/New_York').text) && /01:30 MST/.test(by(w, 'America/Phoenix').text) && /00:30 PST/.test(by(w, 'America/Los_Angeles').text), 'winter: Central 02:30 → Eastern 03:30, Arizona 01:30, Pacific 00:30');
+  check(by(w, 'America/Anchorage').rel === 'previous day' && /23:30/.test(by(w, 'America/Anchorage').text) && /22:30 HST/.test(by(w, 'Pacific/Honolulu').text), 'winter: Alaska and Hawaii on the previous day');
+  const s = A.tzTable('2026-07-08', '02:30', 'America/Chicago');
+  check(/03:30 EDT/.test(by(s, 'America/New_York').text) && /00:30 MST/.test(by(s, 'America/Phoenix').text) && /00:30 PDT/.test(by(s, 'America/Los_Angeles').text), 'summer: Arizona stays on MST, equal to Pacific');
+  const gap = A.tzTable('2026-03-08', '02:30', 'America/Chicago');
+  check(gap.gap && /03:30 CDT/.test(by(gap, 'America/Chicago').text), 'spring forward: 02:30 does not exist, flagged');
+  const two = A.tzTable('2026-11-01', '01:30', 'America/Chicago');
+  check(two.twice && !two.gap && /01:30 CDT/.test(by(two, 'America/Chicago').text), 'fall back: 01:30 happens twice, first one shown');
+  check(A.tzTable('2026-12-08', '', 'America/Chicago') === null && A.tzTable('2026-12-08', '02:30', 'Europe/Paris') === null, 'bad input gives no table');
+}
+
 // Browser: page, live note, draft kept, Clear, phone layout.
 if (process.argv.includes('--no-browser')) { finish(); } else {
   const server = await startServer();
@@ -142,6 +161,23 @@ if (process.argv.includes('--no-browser')) { finish(); } else {
   await b.cdp('Emulation.setDeviceMetricsOverride', { width: 375, height: 900, deviceScaleFactor: 1, mobile: true });
   const over2 = await b.evaluate(`(() => { const w = document.documentElement.clientWidth; return [...document.querySelectorAll('#view *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.right > w + 1; }).map((e) => e.className || e.tagName).slice(0, 4); })()`);
   check(over2.length === 0, `message builder fits a phone (${over2.join(', ')})`);
+
+  // Converter and time zones.
+  console.log('\n— converter');
+  await b.cdp('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
+  await b.evaluate(`location.hash = '#/tools/convert', true`);
+  check(await wait(`!!document.querySelector('[data-tz-out] tr') && /Eastern/.test(document.querySelector('[data-tz-out]').textContent)`), 'converter page opens with the time table');
+  await type('input[name="c_temp_a"]', '34');
+  check(await wait(`document.querySelector('input[name="c_temp_b"]').value === '1.1'`), 'typing °F fills °C');
+  await type('input[name="c_gal_b"]', '100');
+  check(await wait(`document.querySelector('input[name="c_gal_a"]').value === '26.4'`), 'typing litres fills gallons');
+  await b.evaluate(`(() => { const s = document.querySelector('#tz-from'); s.value = 'America/Chicago'; document.querySelector('#tz-date').value = '2026-12-08'; document.querySelector('#tz-time').value = '02:30'; s.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
+  check(await wait(`/03:30 EST/.test(document.querySelector('[data-tz-out]').textContent)`), 'time table follows the inputs');
+  await b.cdp('Page.reload');
+  check(await wait(`document.querySelector('input[name="c_temp_a"]') && document.querySelector('input[name="c_temp_a"]').value === '34' && document.querySelector('input[name="c_temp_b"]').value === '1.1' && document.querySelector('#tz-time').value === '02:30'`), 'converter draft survives a reload');
+  await b.cdp('Emulation.setDeviceMetricsOverride', { width: 375, height: 900, deviceScaleFactor: 1, mobile: true });
+  const over3 = await b.evaluate(`(() => { const w = document.documentElement.clientWidth; return [...document.querySelectorAll('#view *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.right > w + 1; }).map((e) => e.className || e.tagName).slice(0, 4); })()`);
+  check(over3.length === 0, `converter fits a phone (${over3.join(', ')})`);
   check(b.exceptions.length === 0, `no script errors${b.exceptions.length ? ': ' + b.exceptions.join(' | ') : ''}`);
   await b.close(); server.close();
   finish();
