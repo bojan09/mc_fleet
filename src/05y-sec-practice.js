@@ -39,13 +39,13 @@ Object.assign(SIMS, {
 
   /* Vendor bank-change email. */
   'sim:bankchange': (el) => {
-    const FLAGS = [['Sent from ridgeline-tire.co, not ridgelinetire.com', true], ['A deadline before Friday\'s payment run', true], ['"Please don\'t call our office"', true], ['The invoice amount matches the usual monthly order', false], ['New bank details requested by email', true], ['Signed with the contact\'s real name', false]];
+    const FLAGS = [['Sent from ridgeline-tire.example, not ridgelinetire.example', true], ['A deadline before Friday\'s payment run', true], ['"Please don\'t call our office"', true], ['The invoice amount matches the usual monthly order', false], ['New bank details requested by email', true], ['Signed with the contact\'s real name', false]];
     opsSim(el, {
       id: 'sim:bankchange', ic: 'mail', title: 'Spot a bank-change request', bar: 'Email · accounts payable inbox',
       label: 'Fictional vendor and addresses. Who may change payee details is set by your company.',
-      brief: `<div class="sim__mail"><p><strong>From:</strong> Dana Wells &lt;accounts@ridgeline-tire.co&gt;<br><strong>Subject:</strong> Updated remittance details</p>
+      brief: `<div class="sim__mail"><p><strong>From:</strong> Dana Wells &lt;accounts@ridgeline-tire.example&gt;<br><strong>Subject:</strong> Updated remittance details</p>
         <p>Hello, we've moved banks. Please update our details before Friday's payment run so invoice RT-8841 ($14,260) isn't delayed. New account letter attached. Please don't call our office this week; our phones are being upgraded.<br>Dana Wells, Ridgeline Tire Supply</p></div>
-        <p class="small muted">Ridgeline Tire Supply is a real vendor in your file at ridgelinetire.com.</p>`,
+        <p class="small muted">Ridgeline Tire Supply (fictional) is a genuine vendor in your vendor file at ridgelinetire.example.</p>`,
       form: `${simChecks('flag', 'Which details are warning signs? Pick every one.', FLAGS.map(([t]) => esc(t)))}
         ${simRadios('verify', 'How do you check the request?', ['Reply to the email and ask them to confirm', 'Call the number in the email signature', 'Call Ridgeline on the phone number already in the vendor file', 'Look at their website'])}
         ${simRadios('who', 'Who changes the payee details?', ['You, once the call confirms it', 'Accounts payable, with a second approval, as the procedure says', 'The vendor, through the attachment', 'IT'])}
@@ -244,7 +244,7 @@ FLASHCARDS.push(...[
   ['Cargo & seals', 'Safe parking', 'Staffed, lit, fenced lot; doors backed against a wall or another trailer.'],
   ['Cyber & fraud', 'Callback verification', 'Call back on a number already on file, never one given in the message.'],
   ['Cyber & fraud', 'Bank-change request', 'Always a fraud warning sign. Verify by known number; accounts payable changes it with two approvals.'],
-  ['Cyber & fraud', 'Lookalike domain', 'An address one character off the real one, such as ridgeline-tire.co for ridgelinetire.com.'],
+  ['Cyber & fraud', 'Lookalike domain', 'An address one character off the real one, such as ridgeline-tire.example for ridgelinetire.example.'],
   ['Cyber & fraud', 'Sign-in code request', 'Never share a sign-in code. Nobody legitimate asks for it.'],
   ['Cyber & fraud', 'Clicked a bad link', 'Report to IT right away, then change the password the way IT says.'],
   ['Cyber & fraud', 'Gift-card request', 'An urgent request for gift cards from a "manager" is a scam.'],
@@ -264,7 +264,7 @@ FLASHCARDS.push(...[
 /* ---------- Glossary ---------- */
 GLOSSARY.push(
   { term: 'Callback verification', full: 'Callback verification', cat: 'Security', def: 'Confirming a request by calling the person or company back on a number already on file, never one supplied in the request.', simple: 'Call them back on the number you already had.', example: 'A "vendor" asks for new bank details; AP calls the number in the vendor file.', related: ['Business email compromise', 'Social engineering'] },
-  { term: 'Lookalike domain', full: 'Lookalike domain', cat: 'Security', def: 'An internet address made to resemble a real one, with a swapped, added or missing character, used for phishing and payment fraud.', simple: 'A fake address that looks almost right.', example: 'ridgeline-tire.co instead of ridgelinetire.com.', related: ['Spoofing', 'Phishing'] },
+  { term: 'Lookalike domain', full: 'Lookalike domain', cat: 'Security', def: 'An internet address made to resemble a real one, with a swapped, added or missing character, used for phishing and payment fraud.', simple: 'A fake address that looks almost right.', example: 'ridgeline-tire.example instead of ridgelinetire.example.', related: ['Spoofing', 'Phishing'] },
   { term: 'Account takeover', full: 'Account takeover', cat: 'Security', def: 'A criminal gains control of a real account (email, load board, fuel card portal) and uses it to commit fraud.', simple: 'Someone else is in your account.', example: 'A stolen password lets a fraudster post loads as your company.', related: ['Multi-factor authentication', 'Phishing'] },
   { term: 'Pretexting', full: 'Pretexting', cat: 'Security', def: 'Inventing a believable story (a role, an emergency) to get information or access.', simple: 'A made-up story to get you to help.', example: '"I\'m the new driver, I lost the load number, can you read it to me?"', related: ['Social engineering'] },
   { term: 'Tailgating', full: 'Tailgating (piggybacking)', cat: 'Security', def: 'Following an authorized person through a secured door or gate without using your own access.', simple: 'Slipping in behind someone with a badge.', example: 'A "vendor" asks you to hold the badge door.', related: ['Social engineering'] },
@@ -311,7 +311,7 @@ Object.assign(REF, {
   ], note: 'Who approves what is set by your company: see the Escalation Matrix.' },
   secPhish: { ig: 'table', icon: 'mail', title: 'Phishing warning signs', head: ['Sign', 'Example'], rows: [
     ['Urgency or a deadline', '"Within 1 hour or your card is cancelled"'],
-    ['Lookalike sender', 'ridgeline-tire.co for ridgelinetire.com'],
+    ['Lookalike sender', 'ridgeline-tire.example for ridgelinetire.example'],
     ['Asks you to sign in or for a code', '"Sign in to view the shared invoice"'],
     ['Money by a new route', 'New bank account, gift cards, crypto'],
     ['Discourages checking', '"Don\'t call, I\'m in meetings"']

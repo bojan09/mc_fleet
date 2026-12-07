@@ -40,3 +40,31 @@ security ROI and expected-loss examples.
 
 If a reviewer had a specific item in mind that is not listed here, send the
 lesson name and the sentence; it will be checked the same way.
+
+## Added since this review (December 2026)
+
+New practice material for Operations and Security, written against the same
+checked rules. Reviewers are welcome to check these too.
+
+| Area | Operations | Security |
+|---|---|---|
+| Simulations | Rate confirmation check · Trip plan within driving hours · Scale ticket · Repower a load | Seal check at delivery · Bank-change request · Incident report · Phishing sort |
+| Calculators | Driving hours left (practice estimate) · Trip time & ETA · Rate per mile · Detention · Operating ratio | Expected loss & control value |
+| Scenarios | 8 | 6 (12 in total) |
+| Decision trees | Late load · Breakdown with a load · OS&D at delivery | Seal problem at pickup · Payment-change request · First hour of a theft |
+| Flashcards | 30 new (40 in total) | 25 |
+| Glossary | 25 terms | 17 terms |
+| Quick reference | Dispatch desk · Money and limits (6 sheets) | Cargo, seals & theft · Fraud, cyber & reporting (6 sheets) |
+| Fleet Board | Loads tab: 10 loads, rule-based actions | Alerts tab: 7 alerts, "You can do" vs "Escalate, don't decide" |
+
+Also new:
+- **Visual Library, Security & hazmat:** drawings of a bolt seal, door lock,
+  kingpin lock, glad-hand lock, covert tracker and hazmat placards
+  (simplified; rules cited, exact designs in 49 CFR 172 Subpart F).
+- **No screenshots.** The 21 Samsara and Fleetio screen slots are now text
+  screen guides with a link to the vendor's own help article. No buttons or
+  menu names are invented.
+
+Things worth a reviewer's eye: the Loads board rules (fixed rules on
+fictional data, not company policy) and the role names on the Alerts board
+(each company sets its own owners in the Escalation Matrix).

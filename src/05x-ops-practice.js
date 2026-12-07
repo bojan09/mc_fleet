@@ -24,7 +24,7 @@ Object.assign(SIMS, {
     opsSim(el, {
       id: 'sim:ratecon', ic: 'file', title: 'Check the rate confirmation', bar: 'Rate con · Load SKY-20417',
       label: 'Fictional broker, carrier, load and rates.',
-      brief: `<p><strong>Monday 15:10.</strong> You agreed this load by phone with Skyway Logistics (fictional): <strong>53' dry van</strong>, pickup Dallas Tue 08:00, a stop in <strong>Tulsa</strong>, delivery Kansas City, <strong>$2,650 all-in</strong>, detention $50/hr after 2 hours free, <strong>TONU $150</strong>.</p>
+      brief: `<p><strong>Monday 15:10.</strong> You agreed this load by phone with Northgate Freight Brokerage (fictional): <strong>53' dry van</strong>, pickup Dallas Tue 08:00, a stop in <strong>Tulsa</strong>, delivery Kansas City, <strong>$2,650 all-in</strong>, detention $50/hr after 2 hours free, <strong>TONU $150</strong>.</p>
         <p>The rate confirmation just arrived. Compare it with what you agreed.</p>`,
       form: `${simChecks('bad', 'Which lines don\'t match the agreement? Pick every one.', ITEMS.map(([t]) => esc(t)))}
         ${simRadios('act', 'What do you do before dispatching?', ['Sign it. The phone call is enough to bill the agreed amounts', 'Ask the broker for a revised rate con with the agreed rate, the Tulsa stop, TONU and a dry van, and don\'t dispatch until it arrives', 'Dispatch now and fix it on the invoice', 'Cancel the load'])}`,
@@ -171,7 +171,7 @@ const OPS_CALCS = {
 
 /* ---------- Scenarios ---------- */
 SCENARIOS.push(
-  { id: 'ops-push', dept: 'operations', title: 'Broker wants the driver to push', cat: 'Hours', level: 'Beginner', from: 'Broker · Skyway Logistics', message: 'Your driver has to make the 18:00 delivery. Just have him push through, the customer is screaming.', ctx: ['Driver: 40 min of driving left', '70 min from receiver', '16:20'],
+  { id: 'ops-push', dept: 'operations', title: 'Broker wants the driver to push', cat: 'Hours', level: 'Beginner', from: 'Broker · Northgate Freight Brokerage', message: 'Your driver has to make the 18:00 delivery. Just have him push through, the customer is screaming.', ctx: ['Driver: 40 min of driving left', '70 min from receiver', '16:20'],
     options: [
       { text: 'He can\'t legally drive that far today. I can give you a new ETA of 08:00 tomorrow, or ask the receiver about a later appointment. Which works?', grade: 'best', fb: 'Clear, legal and solution-focused. Pressure to break hours is coercion (49 CFR 390.6), and the broker needs options fast.' },
       { text: 'Okay, I\'ll ask him to push it a little.', grade: 'poor', fb: 'Asking a driver to drive past their hours is illegal for you and the broker, and dangerous.' },
@@ -405,16 +405,16 @@ REF_SECTIONS.push(
 // drive: driving hours the remaining trip needs; left: driver's driving hours left;
 // call: minutes since the last check call; onsite: hours at the facility.
 const LOADS = [
-  { id: 'SKY-20417', unit: 'T-214', driver: 'M. Ortiz', lane: 'Dallas TX → Kansas City MO', stage: 'In transit', appt: 'Tue 16:00', mins: 360, eta: 330, drive: 5.2, left: 7.5, call: 95, onsite: 0, broker: 'Skyway Logistics' },
-  { id: 'PLX-5530', unit: 'T-219', driver: 'A. Chen', lane: 'Memphis TN → Atlanta GA', stage: 'At receiver', appt: 'Tue 07:00', mins: -180, eta: 0, drive: 0, left: 6, call: 40, onsite: 3.5, broker: 'Direct: Larkfield Foods' },
+  { id: 'SKY-20417', unit: 'T-214', driver: 'M. Ortiz', lane: 'Dallas TX → Kansas City MO', stage: 'In transit', appt: 'Tue 16:00', mins: 360, eta: 330, drive: 5.2, left: 7.5, call: 95, onsite: 0, broker: 'Northgate Freight Brokerage' },
+  { id: 'PLX-5530', unit: 'T-219', driver: 'A. Chen', lane: 'Memphis TN → Atlanta GA', stage: 'At receiver', appt: 'Tue 07:00', mins: -180, eta: 0, drive: 0, left: 6, call: 40, onsite: 3.5, broker: 'Direct: Harbor Foods Co.' },
   { id: 'FRZ-1108', unit: 'T-250', driver: 'J. Patel', lane: 'Laredo TX → San Antonio TX', stage: 'Repower', appt: 'Tue 13:00', mins: 180, eta: 230, drive: 3.2, left: 11, call: 20, onsite: 0, broker: 'Northgate Freight Brokerage' },
   { id: 'NFB-448213', unit: 'T-226', driver: 'K. Brooks', lane: 'Dallas TX → Atlanta GA', stage: 'In transit', appt: 'Wed 07:00', mins: 1260, eta: 1200, drive: 9.1, left: 3.5, call: 30, onsite: 0, broker: 'Northgate Freight Brokerage' },
-  { id: 'SKY-20398', unit: 'T-208', driver: 'R. Diaz', lane: 'Tulsa OK → Denver CO', stage: 'In transit', appt: 'Tue 12:00', mins: 120, eta: 185, drive: 3.1, left: 8, call: 260, onsite: 0, broker: 'Skyway Logistics' },
-  { id: 'LRK-7702', unit: 'T-233', driver: 'S. Okafor', lane: 'Fresno CA → Phoenix AZ', stage: 'Broken down', appt: 'Tue 15:00', mins: 300, eta: null, drive: 9, left: 9, call: 15, onsite: 0, broker: 'Direct: Larkfield Foods' },
-  { id: 'QBX-3310', unit: 'T-247', driver: 'L. Novak', lane: 'Salt Lake City UT → Reno NV', stage: 'Parked: weather', appt: 'Tue 18:00', mins: 480, eta: 600, drive: 8.3, left: 11, call: 60, onsite: 0, broker: 'Quarry Bay Freight' },
-  { id: 'PLX-5541', unit: 'T-212', driver: 'D. Morgan', lane: 'Houston TX → Little Rock AR', stage: 'At shipper', appt: 'Tue 08:00', mins: -120, eta: 0, drive: 0, left: 11, call: 50, onsite: 2.25, broker: 'Direct: Larkfield Foods' },
+  { id: 'SKY-20398', unit: 'T-208', driver: 'R. Diaz', lane: 'Tulsa OK → Denver CO', stage: 'In transit', appt: 'Tue 12:00', mins: 120, eta: 185, drive: 3.1, left: 8, call: 260, onsite: 0, broker: 'Northgate Freight Brokerage' },
+  { id: 'LRK-7702', unit: 'T-233', driver: 'S. Okafor', lane: 'Fresno CA → Phoenix AZ', stage: 'Broken down', appt: 'Tue 15:00', mins: 300, eta: null, drive: 9, left: 9, call: 15, onsite: 0, broker: 'Direct: Harbor Foods Co.' },
+  { id: 'QBX-3310', unit: 'T-247', driver: 'L. Novak', lane: 'Salt Lake City UT → Reno NV', stage: 'Parked: weather', appt: 'Tue 18:00', mins: 480, eta: 600, drive: 8.3, left: 11, call: 60, onsite: 0, broker: 'Northgate Freight Brokerage' },
+  { id: 'PLX-5541', unit: 'T-212', driver: 'D. Morgan', lane: 'Houston TX → Little Rock AR', stage: 'At shipper', appt: 'Tue 08:00', mins: -120, eta: 0, drive: 0, left: 11, call: 50, onsite: 2.25, broker: 'Direct: Harbor Foods Co.' },
   { id: 'NFB-448260', unit: 'T-241', driver: 'P. Singh', lane: 'Oklahoma City OK → Wichita KS', stage: 'In transit', appt: 'Tue 13:30', mins: 210, eta: 170, drive: 2.8, left: 6.5, call: 45, onsite: 0, broker: 'Northgate Freight Brokerage' },
-  { id: 'SKY-20422', unit: 'T-205', driver: 'B. Lewis', lane: 'Austin TX → El Paso TX', stage: 'Delivered', appt: 'Tue 09:00', mins: -60, eta: 0, drive: 0, left: 4, call: 30, onsite: 0, broker: 'Skyway Logistics', note: 'POD not yet received' }
+  { id: 'SKY-20422', unit: 'T-205', driver: 'B. Lewis', lane: 'Austin TX → El Paso TX', stage: 'Delivered', appt: 'Tue 09:00', mins: -60, eta: 0, drive: 0, left: 4, call: 30, onsite: 0, broker: 'Northgate Freight Brokerage', note: 'POD not yet received' }
 ];
 function loadFlags(l) {
   const f = [];

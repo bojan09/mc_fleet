@@ -6106,7 +6106,7 @@ Object.assign(SIMS, {
     opsSim(el, {
       id: 'sim:ratecon', ic: 'file', title: 'Check the rate confirmation', bar: 'Rate con · Load SKY-20417',
       label: 'Fictional broker, carrier, load and rates.',
-      brief: `<p><strong>Monday 15:10.</strong> You agreed this load by phone with Skyway Logistics (fictional): <strong>53' dry van</strong>, pickup Dallas Tue 08:00, a stop in <strong>Tulsa</strong>, delivery Kansas City, <strong>$2,650 all-in</strong>, detention $50/hr after 2 hours free, <strong>TONU $150</strong>.</p>
+      brief: `<p><strong>Monday 15:10.</strong> You agreed this load by phone with Northgate Freight Brokerage (fictional): <strong>53' dry van</strong>, pickup Dallas Tue 08:00, a stop in <strong>Tulsa</strong>, delivery Kansas City, <strong>$2,650 all-in</strong>, detention $50/hr after 2 hours free, <strong>TONU $150</strong>.</p>
         <p>The rate confirmation just arrived. Compare it with what you agreed.</p>`,
       form: `${simChecks('bad', 'Which lines don\'t match the agreement? Pick every one.', ITEMS.map(([t]) => esc(t)))}
         ${simRadios('act', 'What do you do before dispatching?', ['Sign it. The phone call is enough to bill the agreed amounts', 'Ask the broker for a revised rate con with the agreed rate, the Tulsa stop, TONU and a dry van, and don\'t dispatch until it arrives', 'Dispatch now and fix it on the invoice', 'Cancel the load'])}`,
@@ -6253,7 +6253,7 @@ const OPS_CALCS = {
 
 /* ---------- Scenarios ---------- */
 SCENARIOS.push(
-  { id: 'ops-push', dept: 'operations', title: 'Broker wants the driver to push', cat: 'Hours', level: 'Beginner', from: 'Broker · Skyway Logistics', message: 'Your driver has to make the 18:00 delivery. Just have him push through, the customer is screaming.', ctx: ['Driver: 40 min of driving left', '70 min from receiver', '16:20'],
+  { id: 'ops-push', dept: 'operations', title: 'Broker wants the driver to push', cat: 'Hours', level: 'Beginner', from: 'Broker · Northgate Freight Brokerage', message: 'Your driver has to make the 18:00 delivery. Just have him push through, the customer is screaming.', ctx: ['Driver: 40 min of driving left', '70 min from receiver', '16:20'],
     options: [
       { text: 'He can\'t legally drive that far today. I can give you a new ETA of 08:00 tomorrow, or ask the receiver about a later appointment. Which works?', grade: 'best', fb: 'Clear, legal and solution-focused. Pressure to break hours is coercion (49 CFR 390.6), and the broker needs options fast.' },
       { text: 'Okay, I\'ll ask him to push it a little.', grade: 'poor', fb: 'Asking a driver to drive past their hours is illegal for you and the broker, and dangerous.' },
@@ -6487,16 +6487,16 @@ REF_SECTIONS.push(
 // drive: driving hours the remaining trip needs; left: driver's driving hours left;
 // call: minutes since the last check call; onsite: hours at the facility.
 const LOADS = [
-  { id: 'SKY-20417', unit: 'T-214', driver: 'M. Ortiz', lane: 'Dallas TX → Kansas City MO', stage: 'In transit', appt: 'Tue 16:00', mins: 360, eta: 330, drive: 5.2, left: 7.5, call: 95, onsite: 0, broker: 'Skyway Logistics' },
-  { id: 'PLX-5530', unit: 'T-219', driver: 'A. Chen', lane: 'Memphis TN → Atlanta GA', stage: 'At receiver', appt: 'Tue 07:00', mins: -180, eta: 0, drive: 0, left: 6, call: 40, onsite: 3.5, broker: 'Direct: Larkfield Foods' },
+  { id: 'SKY-20417', unit: 'T-214', driver: 'M. Ortiz', lane: 'Dallas TX → Kansas City MO', stage: 'In transit', appt: 'Tue 16:00', mins: 360, eta: 330, drive: 5.2, left: 7.5, call: 95, onsite: 0, broker: 'Northgate Freight Brokerage' },
+  { id: 'PLX-5530', unit: 'T-219', driver: 'A. Chen', lane: 'Memphis TN → Atlanta GA', stage: 'At receiver', appt: 'Tue 07:00', mins: -180, eta: 0, drive: 0, left: 6, call: 40, onsite: 3.5, broker: 'Direct: Harbor Foods Co.' },
   { id: 'FRZ-1108', unit: 'T-250', driver: 'J. Patel', lane: 'Laredo TX → San Antonio TX', stage: 'Repower', appt: 'Tue 13:00', mins: 180, eta: 230, drive: 3.2, left: 11, call: 20, onsite: 0, broker: 'Northgate Freight Brokerage' },
   { id: 'NFB-448213', unit: 'T-226', driver: 'K. Brooks', lane: 'Dallas TX → Atlanta GA', stage: 'In transit', appt: 'Wed 07:00', mins: 1260, eta: 1200, drive: 9.1, left: 3.5, call: 30, onsite: 0, broker: 'Northgate Freight Brokerage' },
-  { id: 'SKY-20398', unit: 'T-208', driver: 'R. Diaz', lane: 'Tulsa OK → Denver CO', stage: 'In transit', appt: 'Tue 12:00', mins: 120, eta: 185, drive: 3.1, left: 8, call: 260, onsite: 0, broker: 'Skyway Logistics' },
-  { id: 'LRK-7702', unit: 'T-233', driver: 'S. Okafor', lane: 'Fresno CA → Phoenix AZ', stage: 'Broken down', appt: 'Tue 15:00', mins: 300, eta: null, drive: 9, left: 9, call: 15, onsite: 0, broker: 'Direct: Larkfield Foods' },
-  { id: 'QBX-3310', unit: 'T-247', driver: 'L. Novak', lane: 'Salt Lake City UT → Reno NV', stage: 'Parked: weather', appt: 'Tue 18:00', mins: 480, eta: 600, drive: 8.3, left: 11, call: 60, onsite: 0, broker: 'Quarry Bay Freight' },
-  { id: 'PLX-5541', unit: 'T-212', driver: 'D. Morgan', lane: 'Houston TX → Little Rock AR', stage: 'At shipper', appt: 'Tue 08:00', mins: -120, eta: 0, drive: 0, left: 11, call: 50, onsite: 2.25, broker: 'Direct: Larkfield Foods' },
+  { id: 'SKY-20398', unit: 'T-208', driver: 'R. Diaz', lane: 'Tulsa OK → Denver CO', stage: 'In transit', appt: 'Tue 12:00', mins: 120, eta: 185, drive: 3.1, left: 8, call: 260, onsite: 0, broker: 'Northgate Freight Brokerage' },
+  { id: 'LRK-7702', unit: 'T-233', driver: 'S. Okafor', lane: 'Fresno CA → Phoenix AZ', stage: 'Broken down', appt: 'Tue 15:00', mins: 300, eta: null, drive: 9, left: 9, call: 15, onsite: 0, broker: 'Direct: Harbor Foods Co.' },
+  { id: 'QBX-3310', unit: 'T-247', driver: 'L. Novak', lane: 'Salt Lake City UT → Reno NV', stage: 'Parked: weather', appt: 'Tue 18:00', mins: 480, eta: 600, drive: 8.3, left: 11, call: 60, onsite: 0, broker: 'Northgate Freight Brokerage' },
+  { id: 'PLX-5541', unit: 'T-212', driver: 'D. Morgan', lane: 'Houston TX → Little Rock AR', stage: 'At shipper', appt: 'Tue 08:00', mins: -120, eta: 0, drive: 0, left: 11, call: 50, onsite: 2.25, broker: 'Direct: Harbor Foods Co.' },
   { id: 'NFB-448260', unit: 'T-241', driver: 'P. Singh', lane: 'Oklahoma City OK → Wichita KS', stage: 'In transit', appt: 'Tue 13:30', mins: 210, eta: 170, drive: 2.8, left: 6.5, call: 45, onsite: 0, broker: 'Northgate Freight Brokerage' },
-  { id: 'SKY-20422', unit: 'T-205', driver: 'B. Lewis', lane: 'Austin TX → El Paso TX', stage: 'Delivered', appt: 'Tue 09:00', mins: -60, eta: 0, drive: 0, left: 4, call: 30, onsite: 0, broker: 'Skyway Logistics', note: 'POD not yet received' }
+  { id: 'SKY-20422', unit: 'T-205', driver: 'B. Lewis', lane: 'Austin TX → El Paso TX', stage: 'Delivered', appt: 'Tue 09:00', mins: -60, eta: 0, drive: 0, left: 4, call: 30, onsite: 0, broker: 'Northgate Freight Brokerage', note: 'POD not yet received' }
 ];
 function loadFlags(l) {
   const f = [];
@@ -6590,13 +6590,13 @@ Object.assign(SIMS, {
 
   /* Vendor bank-change email. */
   'sim:bankchange': (el) => {
-    const FLAGS = [['Sent from ridgeline-tire.co, not ridgelinetire.com', true], ['A deadline before Friday\'s payment run', true], ['"Please don\'t call our office"', true], ['The invoice amount matches the usual monthly order', false], ['New bank details requested by email', true], ['Signed with the contact\'s real name', false]];
+    const FLAGS = [['Sent from ridgeline-tire.example, not ridgelinetire.example', true], ['A deadline before Friday\'s payment run', true], ['"Please don\'t call our office"', true], ['The invoice amount matches the usual monthly order', false], ['New bank details requested by email', true], ['Signed with the contact\'s real name', false]];
     opsSim(el, {
       id: 'sim:bankchange', ic: 'mail', title: 'Spot a bank-change request', bar: 'Email · accounts payable inbox',
       label: 'Fictional vendor and addresses. Who may change payee details is set by your company.',
-      brief: `<div class="sim__mail"><p><strong>From:</strong> Dana Wells &lt;accounts@ridgeline-tire.co&gt;<br><strong>Subject:</strong> Updated remittance details</p>
+      brief: `<div class="sim__mail"><p><strong>From:</strong> Dana Wells &lt;accounts@ridgeline-tire.example&gt;<br><strong>Subject:</strong> Updated remittance details</p>
         <p>Hello, we've moved banks. Please update our details before Friday's payment run so invoice RT-8841 ($14,260) isn't delayed. New account letter attached. Please don't call our office this week; our phones are being upgraded.<br>Dana Wells, Ridgeline Tire Supply</p></div>
-        <p class="small muted">Ridgeline Tire Supply is a real vendor in your file at ridgelinetire.com.</p>`,
+        <p class="small muted">Ridgeline Tire Supply (fictional) is a genuine vendor in your vendor file at ridgelinetire.example.</p>`,
       form: `${simChecks('flag', 'Which details are warning signs? Pick every one.', FLAGS.map(([t]) => esc(t)))}
         ${simRadios('verify', 'How do you check the request?', ['Reply to the email and ask them to confirm', 'Call the number in the email signature', 'Call Ridgeline on the phone number already in the vendor file', 'Look at their website'])}
         ${simRadios('who', 'Who changes the payee details?', ['You, once the call confirms it', 'Accounts payable, with a second approval, as the procedure says', 'The vendor, through the attachment', 'IT'])}
@@ -6795,7 +6795,7 @@ FLASHCARDS.push(...[
   ['Cargo & seals', 'Safe parking', 'Staffed, lit, fenced lot; doors backed against a wall or another trailer.'],
   ['Cyber & fraud', 'Callback verification', 'Call back on a number already on file, never one given in the message.'],
   ['Cyber & fraud', 'Bank-change request', 'Always a fraud warning sign. Verify by known number; accounts payable changes it with two approvals.'],
-  ['Cyber & fraud', 'Lookalike domain', 'An address one character off the real one, such as ridgeline-tire.co for ridgelinetire.com.'],
+  ['Cyber & fraud', 'Lookalike domain', 'An address one character off the real one, such as ridgeline-tire.example for ridgelinetire.example.'],
   ['Cyber & fraud', 'Sign-in code request', 'Never share a sign-in code. Nobody legitimate asks for it.'],
   ['Cyber & fraud', 'Clicked a bad link', 'Report to IT right away, then change the password the way IT says.'],
   ['Cyber & fraud', 'Gift-card request', 'An urgent request for gift cards from a "manager" is a scam.'],
@@ -6815,7 +6815,7 @@ FLASHCARDS.push(...[
 /* ---------- Glossary ---------- */
 GLOSSARY.push(
   { term: 'Callback verification', full: 'Callback verification', cat: 'Security', def: 'Confirming a request by calling the person or company back on a number already on file, never one supplied in the request.', simple: 'Call them back on the number you already had.', example: 'A "vendor" asks for new bank details; AP calls the number in the vendor file.', related: ['Business email compromise', 'Social engineering'] },
-  { term: 'Lookalike domain', full: 'Lookalike domain', cat: 'Security', def: 'An internet address made to resemble a real one, with a swapped, added or missing character, used for phishing and payment fraud.', simple: 'A fake address that looks almost right.', example: 'ridgeline-tire.co instead of ridgelinetire.com.', related: ['Spoofing', 'Phishing'] },
+  { term: 'Lookalike domain', full: 'Lookalike domain', cat: 'Security', def: 'An internet address made to resemble a real one, with a swapped, added or missing character, used for phishing and payment fraud.', simple: 'A fake address that looks almost right.', example: 'ridgeline-tire.example instead of ridgelinetire.example.', related: ['Spoofing', 'Phishing'] },
   { term: 'Account takeover', full: 'Account takeover', cat: 'Security', def: 'A criminal gains control of a real account (email, load board, fuel card portal) and uses it to commit fraud.', simple: 'Someone else is in your account.', example: 'A stolen password lets a fraudster post loads as your company.', related: ['Multi-factor authentication', 'Phishing'] },
   { term: 'Pretexting', full: 'Pretexting', cat: 'Security', def: 'Inventing a believable story (a role, an emergency) to get information or access.', simple: 'A made-up story to get you to help.', example: '"I\'m the new driver, I lost the load number, can you read it to me?"', related: ['Social engineering'] },
   { term: 'Tailgating', full: 'Tailgating (piggybacking)', cat: 'Security', def: 'Following an authorized person through a secured door or gate without using your own access.', simple: 'Slipping in behind someone with a badge.', example: 'A "vendor" asks you to hold the badge door.', related: ['Social engineering'] },
@@ -6862,7 +6862,7 @@ Object.assign(REF, {
   ], note: 'Who approves what is set by your company: see the Escalation Matrix.' },
   secPhish: { ig: 'table', icon: 'mail', title: 'Phishing warning signs', head: ['Sign', 'Example'], rows: [
     ['Urgency or a deadline', '"Within 1 hour or your card is cancelled"'],
-    ['Lookalike sender', 'ridgeline-tire.co for ridgelinetire.com'],
+    ['Lookalike sender', 'ridgeline-tire.example for ridgelinetire.example'],
     ['Asks you to sign in or for a code', '"Sign in to view the shared invoice"'],
     ['Money by a new route', 'New bank account, gift cards, crypto'],
     ['Discourages checking', '"Don\'t call, I\'m in meetings"']

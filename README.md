@@ -24,15 +24,15 @@ Supabase to sync progress and keep a profile. Hosted on Vercel: https://mcfleet-
 
 ```bash
 node tools/build.mjs    # build script.js from src/ and syntax-check it
-node tools/check.mjs    # content checks: answers, exercises, links, images, references
+node tools/check.mjs    # content checks: answers, exercises, links, images, references, screen-guide help links
 node tools/sweep.mjs    # every route at 375/768/1366 px: layout, headings, accessibility, contrast (needs Edge or Chrome)
 node tools/perf.mjs     # first-visit timing on a throttled phone (slow 4G, 4x CPU); optional: runs, start route
 node tools/update-test.mjs  # new release: open page offers a reload, new cache used
 node tools/trainer-test.mjs # signed-in screens (groups, assignments, CSV) with a fake Supabase
 node tools/profile-test.mjs # dashboard and profile signed in: details, picture upload, email/password change, preferences, reset
 node tools/review-test.mjs  # spaced review schedule (1, 3, 7 days) with a simulated clock
-node tools/sims-test.mjs    # DVIR, core charge and warranty simulations grade right and wrong answers
-node tools/dept-test.mjs    # department filters, achievements by department, escalation matrix (typical vs confirmed)
+node tools/sims-test.mjs    # every simulation (maintenance, operations, security) grades right and wrong answers
+node tools/dept-test.mjs    # department filters, achievements, escalation matrix, loads and security boards, ops/security calculators and reference, library security items, screen guides
 node tools/items-test.mjs   # question analysis (difficulty, separation, option picks) and before/after scores
 node tools/reviewer-pack.mjs [out.pdf]  # printable pack for a working coordinator to review 7 rebuilt tasks (needs Edge or Chrome)
 node tools/reviewer-pack.mjs --dept operations   # or --dept security / samsara / fleetio, or --track secadvanced: one task per lesson
@@ -40,6 +40,19 @@ node tools/merge-test.mjs   # two-device sync: newest change wins, removals and 
 node tools/split-test.mjs   # on-demand lesson text: every page renders as with one bundle; offline works
 node tools/qr-test.mjs      # certificate QR codes decode correctly (needs Python + opencv-python)
 ```
+
+Lessons for Samsara and Fleetio show no screenshots. Each software screen is a
+text "screen guide" (`src/05u-academy-extras.js`): what the screen is for, in
+plain words with no invented button or menu names, and a link to the vendor's
+own help article. `tools/check.mjs` fails if a guide has no text or no link on
+kb.samsara.com / help.fleetio.com. A trainer may optionally add a redacted
+screen for their group; it then replaces the guide for that group only.
+
+Practice content by department lives in `src/05x-ops-practice.js` (Operations)
+and `src/05y-sec-practice.js` (Security): simulations, calculators, scenarios,
+decision trees, flashcards, glossary terms, quick-reference sheets and the
+Fleet Board's Loads and Alerts tabs. Every name, unit, seal, company, domain
+(`.example`) and amount in them is fictional.
 
 Run the build, check and sweep before pushing. The build stamps content hashes
 into `index.html` (`script.js?v=…`, `styles.css?v=…`) and `sw.js` (`VERSION`, a
