@@ -181,5 +181,5 @@ const GLOSSARY_DEPTS = {
   'Evidence preservation': 'S',
   'IC3': 'S'
 };
-const GL_DEPT_CODE = { M: 'maintenance', O: 'operations', S: 'security' };
+const GL_DEPT_CODE = { M: 'maintenance', O: 'operations', S: 'security', A: 'afterhours' };
 const glossaryDepts = (g) => (GLOSSARY_DEPTS[g.term] || 'M').split('').map((c) => GL_DEPT_CODE[c]);

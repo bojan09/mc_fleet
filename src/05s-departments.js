@@ -26,6 +26,14 @@ const DEPARTMENTS = [
       { role: 'Dispatcher', icon: 'route', levels: ['Beginner', 'Advanced'], why: 'You hold live load details and often see a stop or deviation first.' },
       { role: 'Security or safety staff', icon: 'shield', levels: ['Beginner', 'Advanced', 'Expert'], why: 'You own the response and the program.' },
       { role: 'Terminal or fleet manager', icon: 'users', levels: ['Advanced', 'Expert'], why: 'Yards, vendor custody, insider risk and reporting land on your desk.' }
+    ] },
+  { id: 'afterhours', title: 'After-Hours Academy', short: 'After-Hours', icon: 'moon', color: 'var(--track-afterhours)',
+    summary: 'Cover the desk when the office is closed: take calls safety first, gather everything the next person needs, decide what can wait for working hours, escalate the rest to the right team leader, and hand off cleanly in the morning.',
+    certTitle: 'After-Hours Master',
+    roles: [
+      { role: 'New after-hours agent', icon: 'user', levels: ['Beginner'], why: 'The night desk from the first call to the morning handoff.' },
+      { role: 'Experienced after-hours agent', icon: 'moon', levels: ['Beginner', 'Advanced'], why: 'Several incidents at once, crashes, tows, weather and security at night.' },
+      { role: 'After-hours or maintenance team leader', icon: 'users', levels: ['Advanced', 'Expert'], why: 'Approving after-hours spending, coverage, procedures and quality.' }
     ] }
 ].map((d) => Object.assign(d, { tracks: TRACKS.filter((t) => t.dept === d.id) })).filter((d) => d.tracks.length);
 const DEPT_BY_ID = Object.fromEntries(DEPARTMENTS.map((d) => [d.id, d]));
