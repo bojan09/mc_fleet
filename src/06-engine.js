@@ -584,6 +584,7 @@ const ROUTES = [
   [/^\/trainer$/, viewTrainer],
   [/^\/trainer\/screenshots$/, viewShotManager],
   [/^\/escalations$/, viewEscalations],
+  [/^\/tools(?:\/([\w-]+))?$/, viewDeskTools],
   [/^\/trainer\/items\/([\w-]+)$/, viewItemAnalysis],
   [/^\/(pre|post)test\/(\w+)$/, viewPrePost],
   [/^\/verify(?:\/([\w-]+))?$/, viewVerify],
@@ -660,6 +661,7 @@ function refreshChrome() {
     return `<a class="nav-item nav-track" href="#/track/${t.id}" data-nav="track-${t.id}"><span class="nav-dot" style="--c:${t.color}" aria-hidden="true"></span><span>${esc(t.tier || t.level)}</span><span class="nav-track__meta">${s.done}/${s.lessons}</span><span class="nav-track__bar" aria-hidden="true"><span style="--p:${s.p};--c:${t.color}"></span></span></a>`;
   };
   const deptLink = (d) => `<a class="nav-item nav-dept" href="#/dept/${d.id}" data-nav="dept-${d.id}"><span class="nav-dept__icon" style="--c:${d.color}">${icon(d.icon, 'icon--sm')}</span><span>${esc(d.short)}</span><span class="nav-track__meta">${pct(overallProgress(d))}%</span></a>`;
+  const navTools = $('#navTools'); if (navTools) navTools.hidden = !DESK_TOOLS.length; // shown once a tool exists
   $('#navTracks').innerHTML = DEPARTMENTS.map((d) => `<div class="nav-deptgroup">${deptLink(d)}${d.tracks.map(navLink).join('')}</div>`).join('');
   const navId = document.body.dataset.nav;
   if (navId) $$('#navTracks [data-nav]').forEach((a) => { if (a.dataset.nav === navId) a.setAttribute('aria-current', 'page'); });

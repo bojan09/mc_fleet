@@ -1,0 +1,44 @@
+name: Live site matches build
+
+# After a push to master, waits for the live site to serve the release that
+# was just built (the VERSION stamped into sw.js by tools/build.mjs). If Vercel
+# didn't deploy it within 15 minutes, this fails, so a blocked or broken
+# deployment is noticed the same day instead of weeks later.
+#
+# Settings: repository variable SITE_URL (default https://mcfleet-mu.vercel.app).
+# Only reads the public sw.js file; sends nothing anywhere else.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push replaces the check for an older one.
+concurrency:
+  group: deploy-check
+  cancel-in-progress: true
+
+jobs:
+  live-version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Wait for the live site to serve this release
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://mcfleet-mu.vercel.app' }}
+        run: |
+          want=$(grep -oE "const VERSION = 'mca-[0-9a-f]+'" sw.js | grep -oE "mca-[0-9a-f]+")
+          if [ -z "$want" ]; then echo "::error::No VERSION found in sw.js"; exit 1; fi
+          echo "Expecting $want at $SITE_URL"
+          for i in $(seq 1 30); do
+            live=$(curl -fsS --max-time 20 "$SITE_URL/sw.js?ci=$GITHUB_SHA" | grep -oE "mca-[0-9a-f]+" | head -1 || true)
+            if [ "$live" = "$want" ]; then echo "Live site serves $want."; exit 0; fi
+            echo "Attempt $i: live site serves '${live:-nothing}', waiting 30 s..."
+            sleep 30
+          done
+          echo "::error::After 15 minutes the live site still serves '${live:-nothing}', not $want. Check the Vercel deployment for this commit."
+          exit 1

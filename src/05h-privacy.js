@@ -22,6 +22,7 @@ function viewPrivacy() {
 
     <section class="pv-sec"><h2>Without an account</h2>
       ${row('grid', 'Stored in your browser only', 'Completed lessons, quiz and exam scores, bookmarks, achievements, the name and profile details you type in (role, company, city), your daily goal, the days you studied, and your theme and animation preferences. It is kept in your browser\'s local storage and never leaves your device.')}
+      ${row('briefcase', 'Desk Tools drafts', 'What you type into a Desk Tool (notes, messages, numbers) is kept in this browser only, so a half-finished note survives a page reload. It is never synced, exported or uploaded, and it is deleted after 7 days or when you press <strong>Clear</strong> in that tool.')}
       ${row('rotate', 'How to delete it', 'Use <strong>Reset progress</strong> on your <a href="#/profile">Profile</a> page, or clear this site\'s data in your browser settings (this also clears answers waiting to upload).')}
     </section>
 

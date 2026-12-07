@@ -3102,3 +3102,5 @@ a, button, input, select, textarea, label, summary, [role="button"] { touch-acti
 
 .toast__actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
 .toast__actions .toast__action { margin-top: 0; }
+.desk-privacy { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 var(--sp-5, 20px); padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius, 10px); background: var(--surface-2, var(--surface)); color: var(--text-2, var(--text)); font-size: var(--fs-sm, 14px); }
+.desk-privacy .icon { flex: none; margin-top: 2px; }

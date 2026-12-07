@@ -18,7 +18,7 @@ Supabase to sync progress and keep a profile. Hosted on Vercel: https://mcfleet-
 | `fonts/` | IBM Plex (SIL Open Font License, `fonts/OFL.txt`), Latin subset plus Sans Cyrillic (for Macedonian names), self-hosted |
 | `supabase/` | SQL migrations for the cloud-sync database (progress, groups, certificates, assignments, avatars, question attempts, screenshots, escalation matrix), run in number order; `supabase/tests/access.sql` tests the access rules |
 | `tools/` | Build and check scripts (no dependencies, Node 22+) |
-| `.github/workflows/` | `ci.yml` runs the build, checks, sweep and feature tests on every push; `supabase-keepalive.yml` queries the database every 3 days so the free Supabase project doesn't pause |
+| `.github/workflows/` | `ci.yml` runs the build, checks, sweep and feature tests on every push; `deploy-check.yml` waits for the live site to serve the release just built and fails if Vercel didn't deploy it within 15 minutes; `supabase-keepalive.yml` queries the database every 3 days so the free Supabase project doesn't pause |
 
 ## Commands
 
@@ -34,6 +34,7 @@ node tools/review-test.mjs  # spaced review schedule (1, 3, 7 days) with a simul
 node tools/sims-test.mjs    # every simulation (maintenance, operations, security) grades right and wrong answers
 node tools/dept-test.mjs    # department filters, achievements, escalation matrix, loads and security boards, ops/security calculators and reference, library security items, screen guides
 node tools/items-test.mjs   # question analysis (difficulty, separation, option picks) and before/after scores
+node tools/desk-test.mjs    # Desk Tools drafts: kept on this device only, expire after 7 days, Clear removes them
 node tools/reviewer-pack.mjs [out.pdf]  # printable pack for a working coordinator to review 7 rebuilt tasks (needs Edge or Chrome)
 node tools/reviewer-pack.mjs --dept operations   # or --dept security, or --track secadvanced: one task per lesson
 node tools/merge-test.mjs   # two-device sync: newest change wins, removals and resets stick
@@ -54,6 +55,12 @@ plain words with no invented button or menu names, and a link to the vendor's
 own help article. `tools/check.mjs` fails if a guide has no text or no link on
 kb.samsara.com / help.fleetio.com. A trainer may optionally add a redacted
 screen for their group; it then replaces the guide for that group only.
+
+Desk Tools (`src/05zz2-desk-tools.js`, `#/tools`) are job aids for live work in
+every department. Each tool registers with `registerDeskTool()`; the page and
+its nav link stay hidden until at least one exists. What is typed is kept in
+this browser only (`localStorage` "mca.tools"), never synced, exported or
+uploaded, and deleted after 7 days or with Clear.
 
 Practice content by department lives in `src/05x-ops-practice.js` (Operations)
 and `src/05y-sec-practice.js` (Security): simulations, calculators, scenarios,
