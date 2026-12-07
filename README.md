@@ -34,7 +34,7 @@ node tools/review-test.mjs  # spaced review schedule (1, 3, 7 days) with a simul
 node tools/sims-test.mjs    # every simulation (maintenance, operations, security) grades right and wrong answers
 node tools/dept-test.mjs    # department filters, achievements, escalation matrix, loads and security boards, ops/security calculators and reference, library security items, screen guides
 node tools/items-test.mjs   # question analysis (difficulty, separation, option picks) and before/after scores
-node tools/desk-test.mjs    # Desk Tools: drafts on this device only (7-day expiry, Clear), call intake note and safety prompts, phone layout
+node tools/desk-test.mjs    # Desk Tools: drafts on this device only (7-day expiry, Clear), call intake note and safety prompts, message builder, phone layout
 node tools/reviewer-pack.mjs [out.pdf]  # printable pack for a working coordinator to review 7 rebuilt tasks (needs Edge or Chrome)
 node tools/reviewer-pack.mjs --dept operations   # or --dept security, or --track secadvanced: one task per lesson
 node tools/merge-test.mjs   # two-device sync: newest change wins, removals and resets stick
@@ -60,7 +60,10 @@ Desk Tools (`src/05zz2-desk-tools.js`, `#/tools`) are job aids for live work in
 every department. Each tool registers with `registerDeskTool()`; the page and
 its nav link stay hidden until at least one exists. What is typed is kept in
 this browser only (`localStorage` "mca.tools"), never synced, exported or
-uploaded, and deleted after 7 days or with Clear.
+uploaded, and deleted after 7 days or with Clear. Tools so far: call intake and
+case note (`05zz3-tool-intake.js`) and the message builder (`05zz4-tool-messages.js`:
+dispatch update, escalation, morning handoff, leadership update; it can fill
+empty fields from the intake draft, which uses the same field names).
 
 Practice content by department lives in `src/05x-ops-practice.js` (Operations)
 and `src/05y-sec-practice.js` (Security): simulations, calculators, scenarios,

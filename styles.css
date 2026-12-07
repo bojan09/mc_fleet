@@ -3123,6 +3123,7 @@ a, button, input, select, textarea, label, summary, [role="button"] { touch-acti
 .desk-alert p { font-size: var(--fs-sm); }
 .desk-note__h { font-size: var(--fs-md); margin: 0; }
 .desk-note__text { margin: 12px 0 0; padding: 12px; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--border); font-family: var(--font-mono); font-size: var(--fs-xs); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); max-height: 60vh; overflow: auto; }
+.desk-msg__subject { margin: 8px 0 0; padding: 8px 12px; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--border); font-weight: 600; overflow-wrap: anywhere; min-height: 1.6em; }
 .desk-missing { margin-top: 12px; }
 .desk-missing ul { margin: 6px 0 0 18px; color: var(--text-2); }
 .desk-missing--done { display: flex; align-items: center; gap: 6px; color: var(--success); }

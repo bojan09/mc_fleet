@@ -8,7 +8,7 @@ import { startServer, launchBrowser } from './browser.mjs';
 const fail = [];
 const check = (ok, label) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${label}`); if (!ok) fail.push(label); };
 
-const A = loadAcademy(['localStorage', 'DESK_KEY', 'DESK_TOOLS', 'DESK_DRAFT_DAYS', 'deskDraft', 'deskDrafts', 'deskDraftSave', 'deskDraftClear', 'registerDeskTool', 'deskToolDepts', 'DAY_MS', 'intakeBuild', 'spellPhonetic']);
+const A = loadAcademy(['localStorage', 'DESK_KEY', 'DESK_TOOLS', 'DESK_DRAFT_DAYS', 'deskDraft', 'deskDrafts', 'deskDraftSave', 'deskDraftClear', 'registerDeskTool', 'deskToolDepts', 'DAY_MS', 'intakeBuild', 'spellPhonetic', 'msgBuild', 'msgFillFromIntake', 'MSG_FROM_INTAKE', 'intakeHTML', 'msgHTML']);
 // Swap the stub's no-op storage for a working one.
 const mem = new Map();
 Object.assign(A.localStorage, { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) });
@@ -67,6 +67,32 @@ check(A.deskToolDepts(A.DESK_TOOLS[A.DESK_TOOLS.length - 1]).join() === 'mainten
   check(A.spellPhonetic('T-114') === 'Tango · dash · One · One · Four' && /Juliett/.test(A.spellPhonetic('j')) && A.spellPhonetic('a b') === 'Alfa  /  Bravo', 'phonetic spelling');
 }
 
+// Message builder: four messages, intake fill, field names shared with intake.
+{
+  const t = new Date(2026, 11, 8, 2, 30);
+  const f = { unit: 'T-114', trailer: 'TR-532', location: 'I-40 eastbound, mile marker 142', problem: 'reefer shut down', moves: 'yes', loadtype: 'Refrigerated', appt: '08:00 Central', reefer_set: '34', reefer_actual: '41', reefer_running: 'no', canwait: 'no', decision: 'Approve reefer road service', why_now: 'load at 41°F and rising', approval: 'yes', vendor: 'Example Reefer Service', service: 'reefer road call', amount: '$450', vendor_eta: '90 minutes', actions: 'driver restarted unit twice', next_update: '03:00', status: 'waiting for approval', eta: 'new ETA 11:00 Central', impact: 'load 3 hours late, cargo at risk', waiting: 'EFS approval', owner: 'day maintenance coordinator', escalated: 'After-hours team leader' };
+  const esc = A.msgBuild('escalation', f, t);
+  check(esc.missing.length === 0 && /^URGENT: Decision needed: Unit T-114, EFS approval$/.test(esc.subject), 'escalation: urgent subject with EFS request');
+  check(/Decision needed: Approve reefer road service/.test(esc.text) && /EFS approval requested: Example Reefer Service, reefer road call, estimate \$450, vendor ETA 90 minutes/.test(esc.text) && /UNIT NOT RUNNING/.test(esc.text), 'escalation holds decision, request and reefer state');
+  const escMiss = A.msgBuild('escalation', { approval: 'yes' }, t);
+  check(['Vendor', 'Service needed', 'Estimate amount', 'Decision you need'].every((m) => escMiss.missing.includes(m)), 'escalation lists missing EFS request fields');
+  check(!/Still unknown/.test(escMiss.text), 'missing list stays out of the sent message');
+  const dis = A.msgBuild('dispatch', f, t);
+  check(dis.missing.length === 0 && /Delivery: new ETA 11:00 Central/.test(dis.text) && !/Decision needed/.test(dis.text) && /^Unit T-114 update at I-40/.test(dis.subject), 'dispatch update');
+  const ho = A.msgBuild('handoff', f, t);
+  check(ho.missing.length === 0 && /Waiting for: EFS approval/.test(ho.text) && /Needs EFS approval: Example Reefer Service/.test(ho.text) && /Picks it up: day maintenance coordinator/.test(ho.text), 'morning handoff');
+  const ld = A.msgBuild('leadership', f, t);
+  check(ld.missing.length === 0 && /Impact: load 3 hours late/.test(ld.text) && ld.text.split('\n').length <= 7, 'leadership update is short');
+  const g = { unit: 'T-200', problem: '' };
+  const n = A.msgFillFromIntake(g, { unit: 'T-114', location: 'I-40', problem: 'flat tire', triangles: true, caller_name: 'driver 52' });
+  check(n === 2 && g.unit === 'T-200' && g.location === 'I-40' && g.problem === 'flat tire' && !('caller_name' in g) && !('triangles' in g), 'intake fill: empty fields only, shared fields only');
+  const names = (html) => new Set([...html.matchAll(/name="([\w-]+)"/g)].map((m) => m[1]));
+  const inN = names(A.intakeHTML()); const msN = names(A.msgHTML());
+  const bad = A.MSG_FROM_INTAKE.filter((k) => !inN.has(k) || !msN.has(k));
+  check(bad.length === 0, `shared fields exist in both forms${bad.length ? ': ' + bad.join(', ') : ''}`);
+  check(!/EFS code"/.test(A.msgHTML()) && /never the EFS code/.test(A.msgHTML()), 'no field asks for the EFS code');
+}
+
 // Browser: page, live note, draft kept, Clear, phone layout.
 if (process.argv.includes('--no-browser')) { finish(); } else {
   const server = await startServer();
@@ -100,6 +126,22 @@ if (process.argv.includes('--no-browser')) { finish(); } else {
     await b.evaluate(`document.querySelector('[data-desk-clear]').click(), true`);
     check(await wait(`document.querySelector('#in-unit') && document.querySelector('#in-unit').value === '' && !localStorage.getItem('mca.tools')`), 'Clear empties the form and the device');
   }
+
+  // Message builder: kind switch, fill from intake, copy-ready text.
+  console.log('\n— message builder');
+  await b.cdp('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
+  await b.evaluate(`localStorage.setItem('mca.tools', JSON.stringify({ intake: { at: Date.now(), fields: { unit: 'T-114', location: 'I-40 EB mile 142', problem: 'flat tire', canwait: 'no' } } })), location.hash = '#/tools/messages', true`);
+  check(await wait(`!!document.querySelector('[data-desk="messages"] [data-note]') && /DISPATCH UPDATE/.test(document.querySelector('[data-note]').textContent)`), 'message page opens on dispatch update');
+  check(await b.evaluate(`!document.querySelector('[data-intake-row]').hidden`), 'fill button shown when an intake draft exists');
+  await b.evaluate(`document.querySelector('[data-fill]').click(), true`);
+  check(await wait(`document.querySelector('#ms-unit').value === 'T-114' && /I-40 EB mile 142/.test(document.querySelector('[data-note]').textContent)`), 'fill from intake');
+  await pick('input[name="kind"][value="escalation"]');
+  check(await wait(`/URGENT ESCALATION/.test(document.querySelector('[data-note]').textContent) && !document.querySelector('#ms-decision').closest('[data-show]').hidden && document.querySelector('#ms-eta').closest('[data-show]').hidden`), 'escalation shows its own fields');
+  await b.cdp('Page.reload');
+  check(await wait(`document.querySelector('input[name="kind"][value="escalation"]') && document.querySelector('input[name="kind"][value="escalation"]').checked && document.querySelector('#ms-unit').value === 'T-114'`), 'message draft survives a reload');
+  await b.cdp('Emulation.setDeviceMetricsOverride', { width: 375, height: 900, deviceScaleFactor: 1, mobile: true });
+  const over2 = await b.evaluate(`(() => { const w = document.documentElement.clientWidth; return [...document.querySelectorAll('#view *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.right > w + 1; }).map((e) => e.className || e.tagName).slice(0, 4); })()`);
+  check(over2.length === 0, `message builder fits a phone (${over2.join(', ')})`);
   check(b.exceptions.length === 0, `no script errors${b.exceptions.length ? ': ' + b.exceptions.join(' | ') : ''}`);
   await b.close(); server.close();
   finish();
