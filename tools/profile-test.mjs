@@ -136,8 +136,9 @@ for (const width of [375, 1366]) {
   check(await b.evaluate(`!/installed on this device\?/.test(document.querySelector('#toasts').textContent)`), 'not asked again');
   await b.evaluate(`location.hash = '#/profile', true`);
   check(await wait(`!!document.querySelector('#prInstall [data-install]')`), 'Preferences offers Install app');
-  await b.evaluate(`document.querySelector('#prInstall [data-install]').click(), true`);
-  check(await wait(`window.__prompted === true`), 'Install app opens the browser install dialog');
+  // Click the current button on each try: the page can re-render (e.g. after a
+  // sync) between finding the button and clicking it.
+  check(await wait(`(() => { const x = document.querySelector('#prInstall [data-install]'); if (x && !window.__prompted) x.click(); return window.__prompted === true; })()`), 'Install app opens the browser install dialog');
 }
 check(b.exceptions.length === 0, `no script errors${b.exceptions.length ? ': ' + b.exceptions.join(' | ') : ''}`);
 

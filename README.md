@@ -34,7 +34,7 @@ node tools/review-test.mjs  # spaced review schedule (1, 3, 7 days) with a simul
 node tools/sims-test.mjs    # every simulation (maintenance, operations, security) grades right and wrong answers
 node tools/dept-test.mjs    # department filters, achievements, escalation matrix, loads and security boards, ops/security calculators and reference, library security items, screen guides
 node tools/items-test.mjs   # question analysis (difficulty, separation, option picks) and before/after scores
-node tools/desk-test.mjs    # Desk Tools: drafts on this device only (7-day expiry, Clear), call intake note and safety prompts, message builder, converter and time zones, phone layout
+node tools/desk-test.mjs    # Desk Tools: drafts on this device only (7-day expiry, Clear), call intake note and safety prompts, message builder, converter and time zones, VIN check digit, phone layout
 node tools/reviewer-pack.mjs [out.pdf]  # printable pack for a working coordinator to review 7 rebuilt tasks (needs Edge or Chrome)
 node tools/reviewer-pack.mjs --dept operations   # or --dept security, or --track secadvanced: one task per lesson
 node tools/merge-test.mjs   # two-device sync: newest change wins, removals and resets stick
@@ -66,7 +66,9 @@ dispatch update, escalation, morning handoff, leadership update; it can fill
 empty fields from the intake draft, which uses the same field names), and the unit
 converter with US time zones (`05zz5-tool-convert.js`: exact factors; daylight
 saving from the browser's own time zone data, with the spring-forward gap and the
-fall-back hour flagged).
+fall-back hour flagged), and the VIN check and carrier lookup (`05zz6-tool-vin.js`:
+49 CFR 565.15 check digit and model year; opens FMCSA SAFER's public search
+page and copies the USDOT number, sending nothing itself).
 
 Practice content by department lives in `src/05x-ops-practice.js` (Operations)
 and `src/05y-sec-practice.js` (Security): simulations, calculators, scenarios,

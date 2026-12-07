@@ -8,7 +8,7 @@ import { startServer, launchBrowser } from './browser.mjs';
 const fail = [];
 const check = (ok, label) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${label}`); if (!ok) fail.push(label); };
 
-const A = loadAcademy(['localStorage', 'DESK_KEY', 'DESK_TOOLS', 'DESK_DRAFT_DAYS', 'deskDraft', 'deskDrafts', 'deskDraftSave', 'deskDraftClear', 'registerDeskTool', 'deskToolDepts', 'DAY_MS', 'intakeBuild', 'spellPhonetic', 'msgBuild', 'msgFillFromIntake', 'MSG_FROM_INTAKE', 'intakeHTML', 'msgHTML', 'convert', 'tzWallToUtc', 'tzTable', 'tzFormat']);
+const A = loadAcademy(['localStorage', 'DESK_KEY', 'DESK_TOOLS', 'DESK_DRAFT_DAYS', 'deskDraft', 'deskDrafts', 'deskDraftSave', 'deskDraftClear', 'registerDeskTool', 'deskToolDepts', 'DAY_MS', 'intakeBuild', 'spellPhonetic', 'msgBuild', 'msgFillFromIntake', 'MSG_FROM_INTAKE', 'intakeHTML', 'msgHTML', 'convert', 'tzWallToUtc', 'tzTable', 'tzFormat', 'vinCheck', 'usdotCheck']);
 // Swap the stub's no-op storage for a working one.
 const mem = new Map();
 Object.assign(A.localStorage, { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) });
@@ -112,6 +112,26 @@ check(A.deskToolDepts(A.DESK_TOOLS[A.DESK_TOOLS.length - 1]).join() === 'mainten
   check(A.tzTable('2026-12-08', '', 'America/Chicago') === null && A.tzTable('2026-12-08', '02:30', 'Europe/Paris') === null, 'bad input gives no table');
 }
 
+// VIN check (49 CFR 565.15) and USDOT number.
+{
+  // Known-valid VINs: they only pass if every letter value and position weight is right.
+  ['1M8GDM9AXKP042788', '11111111111111111', '1HGCM82633A004352', 'JH4KA7561PC008269'].forEach((v) => {
+    const r = A.vinCheck(v);
+    check(r.check && r.check.ok && r.problems.length === 0, `valid VIN ${v} (check digit ${r.check && r.check.calc})`);
+  });
+  const typo = A.vinCheck('1M8GDM9AXKP042789');
+  check(typo.check && !typo.check.ok && typo.check.calc !== '9' && /Check digit doesn't match/.test(typo.problems[0]), 'one wrong character fails the check digit');
+  const ioq = A.vinCheck('1M8GDM9AXKPO42788');
+  check(ioq.bad.length === 1 && ioq.bad[0].pos === 12 && ioq.check === null && /I, O and Q/.test(ioq.problems[0]), 'letter O flagged with its position');
+  check(/has 16/.test(A.vinCheck('1M8GDM9AXKP04278').problems.join()), 'wrong length flagged');
+  check(A.vinCheck('1m8 gdm9-axkp042788').check.ok, 'spaces, dashes and lower case accepted');
+  const y = A.vinCheck('1M8GDM9AXKP042788').years;
+  check(y[0] === 1989 && y[1] === 2019, 'model year K = 1989 or 2019');
+  check(A.vinCheck('11111111111111111').years.join() === '2001,2031' && A.vinCheck('1HGCM82633A004352').years.join() === '2003,2033', 'model year digits repeat every 30 years');
+  check(A.vinCheck('').problems.length === 0, 'empty VIN: no warnings');
+  check(A.usdotCheck('1234567').ok && A.usdotCheck('USDOT 1234567').num === '1234567' && !A.usdotCheck('12a4').ok && !A.usdotCheck('123456789').ok, 'USDOT number: digits only, up to 8');
+}
+
 // Browser: page, live note, draft kept, Clear, phone layout.
 if (process.argv.includes('--no-browser')) { finish(); } else {
   const server = await startServer();
@@ -178,6 +198,24 @@ if (process.argv.includes('--no-browser')) { finish(); } else {
   await b.cdp('Emulation.setDeviceMetricsOverride', { width: 375, height: 900, deviceScaleFactor: 1, mobile: true });
   const over3 = await b.evaluate(`(() => { const w = document.documentElement.clientWidth; return [...document.querySelectorAll('#view *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.right > w + 1; }).map((e) => e.className || e.tagName).slice(0, 4); })()`);
   check(over3.length === 0, `converter fits a phone (${over3.join(', ')})`);
+
+  // VIN check and carrier lookup.
+  console.log('\n— VIN check');
+  await b.cdp('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
+  await b.evaluate(`location.hash = '#/tools/vin', true`);
+  check(await wait(`!!document.querySelector('#vin-in')`), 'VIN page opens');
+  await type('#vin-in', '1M8GDM9AXKP042788');
+  check(await wait(`/Valid VIN/.test(document.querySelector('[data-vin-out]').textContent) && /1989 or 2019/.test(document.querySelector('[data-vin-out]').textContent) && /One · Mike · Eight/.test(document.querySelector('[data-vin-out]').textContent)`), 'valid VIN: result, year and read-back');
+  await type('#vin-in', '1M8GDM9AXKPO42788');
+  check(await wait(`!!document.querySelector('.vin-ch.is-bad') && /I, O and Q/.test(document.querySelector('[data-vin-out]').textContent)`), 'bad letter highlighted');
+  check(await b.evaluate(`document.querySelector('[data-dot-open]').disabled`), 'SAFER button off without a number');
+  await type('#dot-in', '1234567');
+  check(await wait(`!document.querySelector('[data-dot-open]').disabled`), 'SAFER button on with a valid number');
+  await b.cdp('Page.reload');
+  check(await wait(`document.querySelector('#vin-in') && document.querySelector('#vin-in').value === '1M8GDM9AXKPO42788' && document.querySelector('#dot-in').value === '1234567' && !!document.querySelector('.vin-ch.is-bad')`), 'VIN draft survives a reload');
+  await b.cdp('Emulation.setDeviceMetricsOverride', { width: 375, height: 900, deviceScaleFactor: 1, mobile: true });
+  const over4 = await b.evaluate(`(() => { const w = document.documentElement.clientWidth; return [...document.querySelectorAll('#view *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.right > w + 1; }).map((e) => e.className || e.tagName).slice(0, 4); })()`);
+  check(over4.length === 0, `VIN page fits a phone (${over4.join(', ')})`);
   check(b.exceptions.length === 0, `no script errors${b.exceptions.length ? ': ' + b.exceptions.join(' | ') : ''}`);
   await b.close(); server.close();
   finish();
