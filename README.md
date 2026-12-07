@@ -79,4 +79,4 @@ The standard, enforced for rewritten questions by `tools/check.mjs`:
 - No absolute words ("only", "all", "never") that appear only in wrong options.
 - Only facts the lesson teaches. Options are shuffled on screen, so the right answer can be listed first.
 
-Done so far: Maintenance Beginner (75 questions), Operations Beginner (47), Security Beginner (42).
+Done so far: Maintenance Beginner (75 questions), Operations Beginner (47), Security Beginner (42), and the 24 before/after questions for the Maintenance levels.

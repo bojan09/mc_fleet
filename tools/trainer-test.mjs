@@ -29,8 +29,8 @@ const seed = {
       { user_id: 'ben', item_id: 'beginner.m1.l1#0', chosen: 0, correct: true, context: 'lesson', answered_at: '2027-02-04T10:00:00Z' },
       // answered before the question was rewritten: question analysis must leave it out
       { user_id: 'ben', item_id: 'beginner.m1.l1#0', chosen: 1, correct: true, context: 'lesson', answered_at: '2026-02-01T10:00:00Z' },
-      { user_id: 'ana', item_id: 'pp.beginner#0', chosen: 0, correct: false, context: 'pre', answered_at: '2026-02-01T09:00:00Z' },
-      { user_id: 'ana', item_id: 'pp.beginner#0', chosen: 1, correct: true, context: 'post', answered_at: '2026-03-01T09:00:00Z' }
+      { user_id: 'ana', item_id: 'pp.beginner#0', chosen: 1, correct: false, context: 'pre', answered_at: '2027-02-01T09:00:00Z' },
+      { user_id: 'ana', item_id: 'pp.beginner#0', chosen: 0, correct: true, context: 'post', answered_at: '2027-03-01T09:00:00Z' }
     ],
     assignments: [
       { id: 'a1', group_id: 'g1', module: 'beginner.m1', due: day(-2) },
