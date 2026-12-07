@@ -130,8 +130,15 @@ const text = `document.querySelector('#view').textContent`;
   await go('#/library/placards');
   check(await wait(`!!document.querySelector('.lib-art svg') && /simplified/.test(${text}) && /172\.504/.test(${text})`), 'placard page: drawing, simplified note and rule reference');
 
+  // The Samsara and Fleetio academies became platform pages: old course links land there.
   await go('#/lesson/samsara/m1/l2');
-  check(await wait(`!!document.querySelector('[data-shot] .shot__help a[target="_blank"][rel~="noopener"]') && !/Awaiting verified screenshot/.test(${text}) && !document.querySelector('[data-shot] img')`), 'lesson shows a screen guide with a help link and no screenshot');
+  check(await wait(`location.hash === '#/software/samsara' && !!document.querySelector('#sw-best')`), 'old Samsara lesson link opens the Samsara page');
+  check(await wait(`/Escalate, don.t decide/.test(document.querySelector('#sw-best').textContent) && !!document.querySelector('#sw-best .table') && !!document.querySelector('#sw-best [data-shot] .shot__help a[target="_blank"][rel~="noopener"]') && !document.querySelector('[data-shot] img')`), 'best practices: limits, escalation rows and screen guides with help links');
+  await go('#/dept/fleetio');
+  check(await wait(`location.hash === '#/software/fleetio' && !!document.querySelector('#sw-best')`), 'old Fleetio department link opens the Fleetio page');
+  check(await b.evaluate(`!document.querySelector('#navTracks a[href="#/dept/samsara"], #navTracks a[href="#/dept/fleetio"]')`), 'sidebar lists departments only');
+  await go('#/software/thermo-king');
+  check(await wait(`!!document.querySelector('.sw-sec') && !document.querySelector('#sw-best')`), 'other platforms have no empty best-practices section');
 
   await go('#/lesson/security/m1/l1');
   check(await wait(`!!document.querySelector('#view a[href="#/escalations"]')`), 'lesson that says escalate links to the matrix');

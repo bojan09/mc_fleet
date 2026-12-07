@@ -594,6 +594,9 @@ function router() {
   if (location.hash && !location.hash.startsWith('#/')) return;
   if (viewCleanup) { try { viewCleanup(); } catch (e) { console.warn('View cleanup failed:', e); } viewCleanup = null; }
   const path = decodeURIComponent((location.hash || '#/dashboard').slice(1).split('?')[0]);
+  // The Samsara and Fleetio academies became Software & Platforms pages: old links land there.
+  const old = path.match(/^\/(?:dept|track|lesson|quiz|final|cheatsheet|pretest|posttest)\/(samsara|samadvanced|samexpert|fleetio|fltadvanced|fltexpert)(?:\/|$)/);
+  if (old) { location.replace(`#/software/${old[1].startsWith('s') ? 'samsara' : 'fleetio'}`); return; }
   // Lesson text loads on demand: fetch it first, then render this route again.
   const need = contentFor(path);
   if (need && !hasContent(need === 'all' ? undefined : need)) {

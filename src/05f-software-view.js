@@ -35,6 +35,18 @@ function swRealHTML(s) {
     <ul>${links.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}<span class="sr-only"> (opens in a new tab)</span></a></li>`).join('')}</ul></aside>`;
 }
 
+/* Best practices: the platform's rows from the Escalation Matrix, then its
+   screen guides (a trainer can replace each with a verified screenshot). */
+function swEscalateHTML(s) {
+  const rows = ESCALATIONS.filter((r) => r.dept === s.id); if (!rows.length) return '';
+  escReadCache();
+  return `<h3>Who to escalate to</h3>${escTableHTML(rows)}<p class="small muted">Typical owners in U.S. trucking. Your company's own owners and limits are in the <a href="#/escalations">Escalation & Approval Matrix</a>.</p>`;
+}
+function swScreensHTML(s) {
+  const list = SHOT_SLOTS.filter((x) => x.slot.startsWith(`${s.id}.`)); if (!list.length) return '';
+  return `<details class="sw-screens"><summary><strong>Screen guides (${list.length})</strong> <span class="small muted">What each main screen is for, in plain words</span></summary>${list.map((x) => shotBlockHTML(x.slot)).join('')}</details>`;
+}
+
 /* ---------- Hub ---------- */
 function viewSoftware(id) {
   if (id) return viewSoftwarePage(id);
@@ -97,12 +109,14 @@ function viewSoftwarePage(id) {
   const i = SOFTWARE.indexOf(s);
   const prev = SOFTWARE[i - 1]; const next = SOFTWARE[i + 1];
   const x = { key: swCheckKey(s), l: { check: s.quiz } };
+  const secs = SW_SECTIONS.filter(([k]) => k === 'check' || (s.sections[k] || []).length);
   const body = (k) => {
     if (k === 'check') return lessonCheckHTML(x);
+    if (k === 'best') return renderBlocks(s.sections.best) + swEscalateHTML(s) + swScreensHTML(s);
     if (k === 'visual') return renderBlocks(s.sections[k] || []) + swRealHTML(s);
     return renderBlocks(s.sections[k] || []);
   };
-  const toc = SW_SECTIONS.map(([k, t, ic], n) => `<li><button type="button" class="sw-toc__link" data-sec="${k}"><span class="sw-toc__n">${n + 1}</span><span>${esc(t)}</span></button></li>`).join('');
+  const toc = secs.map(([k, t, ic], n) => `<li><button type="button" class="sw-toc__link" data-sec="${k}"><span class="sw-toc__n">${n + 1}</span><span>${esc(t)}</span></button></li>`).join('');
   const html = `<div class="page sw-page tone-${s.tone}">
     <header class="page-head sw-head">
       <div><span class="eyebrow">${icon('monitor', 'icon--sm')} Software & Platforms · ${i + 1} of ${SOFTWARE.length}</span>
@@ -120,7 +134,7 @@ function viewSoftwarePage(id) {
         <ol>${toc}</ol>
       </nav>
       <article class="sw-body">
-        ${SW_SECTIONS.map(([k, t, ic], n) => `<section class="sw-sec prose" id="sw-${k}" data-sec="${k}" aria-labelledby="sw-h-${k}"><h2 id="sw-h-${k}"><span class="sw-sec__n" aria-hidden="true">${n + 1}</span>${icon(ic)} ${esc(t)}</h2>${body(k)}</section>`).join('')}
+        ${secs.map(([k, t, ic], n) => `<section class="sw-sec prose" id="sw-${k}" data-sec="${k}" aria-labelledby="sw-h-${k}"><h2 id="sw-h-${k}"><span class="sw-sec__n" aria-hidden="true">${n + 1}</span>${icon(ic)} ${esc(t)}</h2>${body(k)}</section>`).join('')}
         <section class="sw-sources"><h2>${icon('file')} Sources</h2><p class="small muted">Facts on this page come from these official pages and were last checked in ${esc(s.checked)}. Features and plans change, so check your company's setup.</p>
           <ul>${s.sources.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)} ${icon('external', 'icon--sm')}<span class="sr-only"> (opens in a new tab)</span></a></li>`).join('')}</ul>
           <p class="small muted">${esc(s.name)} is a trademark of its owner. MC Academy is not affiliated with or endorsed by ${esc(s.maker)}. Fleets, units and people in the examples are fictional.</p>

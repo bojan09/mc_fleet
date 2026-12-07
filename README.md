@@ -35,13 +35,20 @@ node tools/sims-test.mjs    # every simulation (maintenance, operations, securit
 node tools/dept-test.mjs    # department filters, achievements, escalation matrix, loads and security boards, ops/security calculators and reference, library security items, screen guides
 node tools/items-test.mjs   # question analysis (difficulty, separation, option picks) and before/after scores
 node tools/reviewer-pack.mjs [out.pdf]  # printable pack for a working coordinator to review 7 rebuilt tasks (needs Edge or Chrome)
-node tools/reviewer-pack.mjs --dept operations   # or --dept security / samsara / fleetio, or --track secadvanced: one task per lesson
+node tools/reviewer-pack.mjs --dept operations   # or --dept security, or --track secadvanced: one task per lesson
 node tools/merge-test.mjs   # two-device sync: newest change wins, removals and resets stick
 node tools/split-test.mjs   # on-demand lesson text: every page renders as with one bundle; offline works
 node tools/qr-test.mjs      # certificate QR codes decode correctly (needs Python + opencv-python)
 ```
 
-Lessons for Samsara and Fleetio show no screenshots. Each software screen is a
+The academy has three departments: Maintenance, Operations and Security.
+Samsara and Fleetio are platform pages under Software & Platforms (they had
+their own three-level academies until December 2026; old course links now open
+the platform page). Their pages add a "Best practices" section: habits, what you
+can usually do versus what to escalate, their rows from the Escalation Matrix,
+and their screen guides.
+
+Samsara and Fleetio pages show no screenshots. Each software screen is a
 text "screen guide" (`src/05u-academy-extras.js`): what the screen is for, in
 plain words with no invented button or menu names, and a link to the vendor's
 own help article. `tools/check.mjs` fails if a guide has no text or no link on

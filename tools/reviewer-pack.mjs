@@ -44,7 +44,7 @@ const exerciseKey = (ex) => {
   if (ex.type === 'extract') return ex.fields.map((f) => `<li>${esc(f.label)}: <b>${esc(f.accept[0])}</b></li>`).join('');
   return '';
 };
-const ROLE = { operations: 'dispatcher or operations manager', security: 'security or safety lead', samsara: 'Samsara user at your company', fleetio: 'Fleetio user at your company' };
+const ROLE = { operations: 'dispatcher or operations manager', security: 'security or safety lead' };
 const SCOPE = TRACK ? (A.TRACKS.find((t) => t.id === TRACK) || {}).dept : DEPT;
 const who = (SCOPE && ROLE[SCOPE]) || 'maintenance coordinator';
 const reviewBox = (n) => `<section class="review"><h3>Task ${n} · your review</h3>

@@ -10,7 +10,7 @@
 const SW_SECTIONS = [
   ['what', 'What is it?', 'info'], ['why', 'Why is it used?', 'target'], ['who', 'Who uses it?', 'users'],
   ['concepts', 'Key concepts', 'book'], ['features', 'Main features', 'grid'], ['how', 'How it works', 'activity'],
-  ['example', 'Real-world trucking example', 'truck'], ['role', "The Maintenance Coordinator's role", 'clipboard'],
+  ['example', 'Real-world trucking example', 'truck'], ['role', "The Maintenance Coordinator's role", 'clipboard'], ['best', 'Best practices', 'shield'],
   ['workflow', 'Step-by-step workflow', 'route'], ['visual', 'Visual explanation', 'image'],
   ['mistakes', 'Common mistakes', 'alert'], ['check', 'Quick knowledge check', 'list-check'],
   ['scenario', 'Practical scenario', 'message'], ['takeaways', 'Key takeaways', 'check-circle']
@@ -103,6 +103,23 @@ const SOFTWARE = [
           ['You', 'Bring it to the shop at 07:00. They\'ll do the headlamp and the PM A together, so you\'re only stopped once.']
         ] },
         "You create **one work order** for T-214 with two line items, the PM A service and the headlamp issue, and assign it to the shop. When the technician finishes, they record parts and labor and the work order is completed. The headlamp issue is resolved, PM A's next due point moves forward, and both jobs appear in the service history."
+      ],
+      best: [
+        "Fleetio is only as useful as the records in it. These habits keep the history accurate, so PM, warranty and cost decisions are right. What you can change depends on the role your company gave you.",
+        { ul: [
+          '**Read the full vehicle record before booking work:** open issues, PM due soon, recent repairs and warranty.',
+          '**Every failed inspection item becomes an issue,** and every issue ends with a repair or a documented decision by someone allowed to make it.',
+          '**Link the work to the issue.** A work order or service entry that closes the issue it fixed keeps the history traceable.',
+          '**Enter meters and fuel as you get them,** and flag a reading that looks wrong instead of overwriting someone else\'s entry.',
+          '**Combine due PM with a repair visit** when the unit is already at the shop, and report PM you can\'t meet instead of letting it run overdue.',
+          '**Attach the paperwork:** estimates, invoices and photos. Check the invoice against the approved estimate before recording it.',
+          '**Approve only within your limit.** Anything above it goes to your manager with the estimate and the reason.',
+          '**Keep cost and vendor data inside the company.** Don\'t send prices or reports to outside parties without approval.'
+        ] },
+        { compare: {
+          yes: { title: 'You can usually do', items: ['Add clear notes, photos and attachments', 'Create issues from failed inspection items', 'Create work orders, if your role allows', 'Enter meters and fuel per procedure', 'Plan PM from due-soon and overdue lists'] },
+          no: { title: 'Escalate, don\'t decide', items: ['Roles, users or settings (administrator)', 'Deleting vehicles, history or others\' entries (manager)', 'Costs above your approval limit (manager)', 'Changing or snoozing PM schedules (manager)', 'Closing an issue without a repair (maintenance lead)'] }
+        } }
       ],
       role: [
         "A coordinator usually works in Fleetio every day. Those tasks fall into three groups:",
@@ -305,6 +322,23 @@ const SOFTWARE = [
           ['You', 'Okay. Keep going carefully and call me right away if a red stop lamp comes on or you lose power. I\'m finding a shop near your delivery so we can get it checked this afternoon.']
         ] },
         "Samsara gave you the fault, the location and the driver's available hours **before** the driver called. You still talked to the driver, judged urgency from their symptoms, and planned a diagnosis that fits the load."
+      ],
+      best: [
+        "Samsara shows a lot of data about trucks and drivers. These habits keep your work accurate and keep that data safe. What you see depends on the role your company gave you, so some of these may not apply to your account.",
+        { ul: [
+          '**Check the last-update time** before trusting a location or status. A dot on the map can be hours old if the gateway lost signal.',
+          '**Treat a fault code as a lead, not a diagnosis.** Call the driver, ask about lamps, power and smells, and tell them to stop safely if symptoms are serious.',
+          '**Give every DVIR defect an outcome** before the next trip: repaired, or certified as not needing repair by someone authorized to do that.',
+          '**Read Hours of Service, don\'t rewrite them.** Log edits and unassigned driving time belong to safety or compliance.',
+          '**Own your alerts.** Act on the ones routed to you, hand off the ones that reached you by mistake, and ask the administrator to fix noisy rules instead of filtering them out.',
+          '**Location and video are sensitive.** Share them only with verified people who need them for work, and never track a driver off duty.',
+          '**Write down what you saw and decided** in the case, with the time, so the next person doesn\'t start from zero.',
+          '**Protect your login.** Never give a password or sign-in code to anyone, including callers who say they are from Samsara or IT. Report a lost device or suspicious login right away.'
+        ] },
+        { compare: {
+          yes: { title: 'You can usually do', items: ['Look up units you are working on', 'Review DVIR defects and fault alerts on your units', 'Read remaining hours to plan a repair', 'Act on alerts you own', 'Book repairs within your approval limit'] },
+          no: { title: 'Escalate, don\'t decide', items: ['Access or features outside your role (administrator)', 'Alert rules, settings or users (administrator)', 'Log edits or unassigned driving (compliance)', 'Downloading or sharing video (safety)', 'Location requests from people you can\'t verify (security)'] }
+        } }
       ],
       role: [
         "Samsara monitors far more than a maintenance coordinator needs to act on. Know which signals are yours and which belong to someone else.",

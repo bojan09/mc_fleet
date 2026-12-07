@@ -89,6 +89,9 @@ function escTableHTML(rows) {
     <tbody>${rows.map(escRowHTML).join('')}</tbody></table></div>`;
 }
 
+/* Matrix sections: the departments, then the platforms with their own rows
+   (Samsara, Fleetio), which are also shown on their Software & Platforms pages. */
+const escGroups = () => [...DEPARTMENTS, ...SOFTWARE.filter((s) => ESCALATIONS.some((r) => r.dept === s.id)).map((s) => ({ id: s.id, short: s.name, icon: s.icon }))];
 function viewEscalations() {
   escReadCache();
   const dp = deptPick('esc', ESCALATIONS);
@@ -97,7 +100,7 @@ function viewEscalations() {
     const banner = confirmed
       ? `<div class="callout callout--info mb-6" role="note"><span class="callout__icon">${icon('check-circle')}</span><div><strong>${confirmed} of ${ESCALATIONS.length} confirmed${ESC.group ? ` for ${esc(ESC.group.name)}` : ''}.</strong><p>Rows marked "Typical" are not confirmed yet. Ask your supervisor before relying on them.</p></div></div>`
       : `<div class="callout callout--warning mb-6" role="note"><span class="callout__icon">${icon('alert')}</span><div><strong>Not confirmed by your company yet.</strong><p>These are typical owners in U.S. trucking, not your company's policy. Approval limits are left blank on purpose. Until your trainer confirms them, ask your supervisor who owns a decision.</p></div></div>`;
-    const groups = DEPARTMENTS.map((d) => [d, dp.list.filter((r) => r.dept === d.id)]).filter(([, rows]) => rows.length);
+    const groups = escGroups().map((d) => [d, dp.list.filter((r) => r.dept === d.id)]).filter(([, rows]) => rows.length);
     return `${banner}${ESC.group && ESC.group.mine ? `<p class="mb-6"><button type="button" class="btn btn--primary" data-esc-edit>${icon('list-check', 'icon--sm')} Confirm for ${esc(ESC.group.name)}</button></p>` : ''}
       ${groups.map(([d, rows]) => `<section class="ref-section"><div class="section-head"><h2>${icon(d.icon, 'icon--sm')} ${esc(d.short)}</h2></div>${escTableHTML(rows)}</section>`).join('')}`;
   };
@@ -122,7 +125,7 @@ function escEditDialog(done) {
   openModal({
     title: `Confirm escalations for ${g.name}`,
     body: `<p class="small mb-4">Fill in who really owns each decision at your company. Leave a row blank to keep showing the typical owner as "not confirmed". Don't enter names of people outside your company, phone numbers or passwords: everyone in the group can read this.</p>
-      ${DEPARTMENTS.map((d) => { const rows = ESCALATIONS.filter((r) => r.dept === d.id); return rows.length ? `<h3 class="mt-6 mb-2">${esc(d.short)}</h3>${rows.map((r) => `<fieldset class="card card--pad-sm mb-4"><legend class="small"><strong>${esc(r.situation)}</strong></legend>
+      ${escGroups().map((d) => { const rows = ESCALATIONS.filter((r) => r.dept === d.id); return rows.length ? `<h3 class="mt-6 mb-2">${esc(d.short)}</h3>${rows.map((r) => `<fieldset class="card card--pad-sm mb-4"><legend class="small"><strong>${esc(r.situation)}</strong></legend>
         ${field(r, 'owner', 'Who owns it', 120, `Typical: ${r.owner}`)}${r.limit ? field(r, 'limit', 'Approval limit', 80, 'e.g., up to $X without approval') : ''}${field(r, 'note', 'Note for your team (optional)', 300, '')}</fieldset>`).join('')}` : ''; }).join('')}`,
     foot: '<button class="btn btn--ghost" data-close>Cancel</button><button class="btn btn--primary" id="escSave">Save for the group</button>',
     onOpen: (m, close) => $('#escSave', m).addEventListener('click', async () => {

@@ -128,7 +128,8 @@ Object.keys(A.GLOSSARY_DEPTS || {}).forEach((t) => { if (!A.GLOSSARY.some((g) =>
 const swIds = new Set(A.SOFTWARE.map((s) => s.id));
 A.SOFTWARE.forEach((s) => {
   const w = `software/${s.id}`;
-  A.SW_SECTIONS.forEach(([k]) => { if (k !== 'check' && !(s.sections[k] || []).length) err(w, `section "${k}" is empty`); });
+  // "Best practices" is required only on the platforms that replaced their academies.
+  A.SW_SECTIONS.forEach(([k]) => { if (k !== 'check' && (k !== 'best' || ['samsara', 'fleetio'].includes(s.id)) && !(s.sections[k] || []).length) err(w, `section "${k}" is empty`); });
   if (s.quiz.length < 3) err(w, 'needs at least 3 quiz questions');
   if (!s.sources.length) err(w, 'needs official sources');
   if (!s.checked) err(w, 'needs a "facts checked" date');
