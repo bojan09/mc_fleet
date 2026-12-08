@@ -39,7 +39,7 @@ const before = A.DESK_TOOLS.length;
 A.registerDeskTool({ id: 'zz-test', title: 'T', icon: 'info', depts: 'all', summary: '', html: () => '' });
 try { A.registerDeskTool({ id: 'zz-test', title: 'T', icon: 'info', depts: 'all', summary: '', html: () => '' }); } catch (e) { threw = true; }
 check(threw && A.DESK_TOOLS.length === before + 1, 'a tool id can be registered only once');
-check(A.deskToolDepts(A.DESK_TOOLS[A.DESK_TOOLS.length - 1]).join() === 'maintenance,operations,security,afterhours', '"all" means every department');
+check(A.deskToolDepts(A.DESK_TOOLS[A.DESK_TOOLS.length - 1]).join() === 'maintenance,operations,security,afterhours,safety', '"all" means every department');
 
 // Call intake: note, missing list, safety prompts.
 {

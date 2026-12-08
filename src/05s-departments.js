@@ -42,6 +42,16 @@ const DEPARTMENTS = [
       { role: 'New after-hours agent', icon: 'user', levels: ['Beginner'], why: 'The night desk from the first call to the morning handoff.' },
       { role: 'Experienced after-hours agent', icon: 'moon', levels: ['Beginner', 'Advanced'], why: 'Several incidents at once, crashes, tows, weather and security at night.' },
       { role: 'After-hours or maintenance team leader', icon: 'users', levels: ['Advanced', 'Expert'], why: 'Approving after-hours spending, coverage, procedures and quality.' }
+    ] },
+  { id: 'safety', title: 'Safety & Compliance Academy', short: 'Safety', icon: 'clipboard', color: 'var(--track-safety)',
+    summary: 'The DOT rules a carrier lives by: qualified drivers, drug and alcohol testing, hours and logs, inspections, crashes and audits, and running a safety program that keeps the company allowed to operate.',
+    certTitle: 'Safety & Compliance Master',
+    roles: [
+      { role: 'Dispatcher or driver manager', icon: 'route', levels: ['Beginner'], why: 'Hours, testing, crashes and what to bring to safety.' },
+      { role: 'Maintenance coordinator', icon: 'wrench', levels: ['Beginner'], why: 'DVIRs, annual inspections and out-of-service orders.' },
+      { role: 'After-hours agent', icon: 'moon', levels: ['Beginner'], why: 'Crash calls and why safety must hear at once.' },
+      { role: 'Safety or compliance staff', icon: 'shield', levels: ['Beginner', 'Advanced', 'Expert'], why: 'You run the files, the tests, the audits and the program.' },
+      { role: 'Fleet or operations manager', icon: 'users', levels: ['Beginner', 'Expert'], why: 'Ratings, audits, culture and the decisions only managers make.' }
     ] }
 ].map((d) => {
   // Levels in order; inside a level, tracks follow the order of the paths.

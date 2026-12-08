@@ -113,7 +113,7 @@ A.LIBRARY.forEach((x) => {
 Object.values(A.LIB_EXTRA_DEPTS || {}).flat().forEach((id) => { if (!A.LIB_MAP.has(id)) err('library departments', `unknown item "${id}"`); });
 
 /* Glossary departments: every term is tagged, with known department codes only. */
-A.GLOSSARY.forEach((g) => { const c = (A.GLOSSARY_DEPTS || {})[g.term]; if (!c || !/^[MOSA]+$/.test(c)) err(`glossary/${g.term}`, 'needs a department in src/05zz-glossary-depts.js (M, O, S, A)'); });
+A.GLOSSARY.forEach((g) => { const c = (A.GLOSSARY_DEPTS || {})[g.term]; if (!c || !/^[MOSAC]+$/.test(c)) err(`glossary/${g.term}`, 'needs a department in src/05zz-glossary-depts.js (M, O, S, A, C)'); });
 Object.keys(A.GLOSSARY_DEPTS || {}).forEach((t) => { if (!A.GLOSSARY.some((g) => g.term === t)) err(`glossary departments`, `"${t}" is not a glossary term`); });
 
 /* Screen guides: every software screen slot has plain text and an official help link. */

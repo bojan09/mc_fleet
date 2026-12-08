@@ -39,7 +39,7 @@ function libLessonStrip(key) {
    (security items always include Security; LIB_EXTRA_DEPTS adds the
    vehicles and equipment other departments work with; no lessons → Maintenance). */
 function libDepts(x) {
-  const d = new Set(x.lessons.map((k) => (TRACK_BY_ID[k.split('.')[0]] || {}).dept).filter((id) => ['maintenance', 'operations', 'security', 'afterhours'].includes(id)));
+  const d = new Set(x.lessons.map((k) => (TRACK_BY_ID[k.split('.')[0]] || {}).dept).filter((id) => ['maintenance', 'operations', 'security', 'afterhours', 'safety'].includes(id)));
   if (x.cat === 'security') d.add('security');
   Object.entries(LIB_EXTRA_DEPTS).forEach(([dep, ids]) => { if (ids.includes(x.id)) d.add(dep); });
   if (!d.size) d.add('maintenance');
