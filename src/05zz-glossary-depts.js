@@ -152,7 +152,7 @@ const GLOSSARY_DEPTS = {
   'Team drivers': 'OS',
   'Sleeper berth split': 'O',
   'Personal conveyance': 'OS',
-  'Coercion': 'O',
+  'Coercion': 'OC',
   '14-hour window': 'O',
   'Carmack Amendment': 'O',
   'Scale ticket': 'O',
