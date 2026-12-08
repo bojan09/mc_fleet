@@ -126,6 +126,7 @@ async function itemAnalysisLoad(root, gid) {
     }
     if (!CONTENT_LOADED.has('beginner')) await loadContent().catch(() => {});
     // A rewritten question keeps its id; answers given before the rewrite went live picked the old options.
+    rows.forEach((r) => { r.item_id = moveKey(r.item_id); }); // answers to moved lessons count under the new key
     rows = rows.filter((r) => { const b = qById(r.item_id); return !(b && b.q.since && r.answered_at < b.q.since); });
     root.innerHTML = itemAnalysisHTML(g.data, ids.length, rows);
   } catch (e) {

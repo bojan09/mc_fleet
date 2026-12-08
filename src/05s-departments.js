@@ -1,6 +1,8 @@
 /* Departments: each groups three levels (Beginner, Advanced, Expert), each
    level a normal track with its own lessons, final and certificate. A
-   department appears once it has at least one track. */
+   department appears once it has at least one track. A department may offer
+   paths (Operations: Dispatch or Operations) that share some levels; role
+   levels may name a tier or a track id. */
 const DEPARTMENTS = [
   { id: 'maintenance', title: 'Maintenance Academy', short: 'Maintenance', icon: 'wrench', color: 'var(--track-beginner)',
     summary: 'From zero knowledge to expert fleet maintenance coordination: trucks and trailers, cases and vendors, repairs and approvals, compliance, costs and running a maintenance operation.',
@@ -13,10 +15,16 @@ const DEPARTMENTS = [
   { id: 'operations', title: 'Operations Academy', short: 'Operations', icon: 'route', color: 'var(--track-operations)',
     summary: 'The freight side of trucking: brokers and carriers, dispatch, Hours of Service, appointments, exceptions, invoicing, and managing lanes, costs and capacity.',
     certTitle: 'Transportation Operations Master',
+    paths: [
+      { id: 'dispatch', title: 'Dispatch path', icon: 'route', who: 'Dispatchers, driver managers and dispatch leads: book and plan loads, run the board, look after drivers and lead the floor.', tracks: ['dispatch', 'opsadvanced', 'dspexpert'] },
+      { id: 'operations', title: 'Operations path', icon: 'briefcase', who: 'Operations, customer service and billing staff, and managers: orders, customers, invoicing, and running the business side.', tracks: ['operations', 'opsadvanced', 'opsexpert'] }
+    ],
     roles: [
-      { role: 'Maintenance coordinator', icon: 'wrench', levels: ['Beginner'], why: 'Understand how loads, hours and appointments shape repair decisions.' },
-      { role: 'Dispatcher or load planner', icon: 'route', levels: ['Beginner', 'Advanced'], why: 'The daily work of moving and billing loads.' },
-      { role: 'Operations manager', icon: 'users', levels: ['Advanced', 'Expert'], why: 'Lanes, pricing, KPIs and capacity.' }
+      { role: 'Maintenance coordinator', icon: 'wrench', levels: ['operations'], why: 'Understand how loads, hours and appointments shape repair decisions.' },
+      { role: 'New dispatcher', icon: 'route', levels: ['dispatch', 'opsadvanced'], why: 'The daily desk, booking and assigning loads, then load management.' },
+      { role: 'Customer service or billing', icon: 'file', levels: ['operations', 'opsadvanced'], why: 'Orders, customer updates, documents and invoicing.' },
+      { role: 'Dispatch lead or supervisor', icon: 'users', levels: ['opsadvanced', 'dspexpert'], why: 'Running the board and leading the dispatch floor.' },
+      { role: 'Operations manager', icon: 'briefcase', levels: ['opsadvanced', 'opsexpert'], why: 'Lanes, pricing, KPIs and capacity.' }
     ] },
   { id: 'security', title: 'Security Academy', short: 'Security', icon: 'shield', color: 'var(--track-security)',
     summary: 'Protect drivers, cargo, vehicles and company information: verification and fraud, seals and stops, assets and custody, incidents and evidence, and running a security program.',
@@ -35,5 +43,11 @@ const DEPARTMENTS = [
       { role: 'Experienced after-hours agent', icon: 'moon', levels: ['Beginner', 'Advanced'], why: 'Several incidents at once, crashes, tows, weather and security at night.' },
       { role: 'After-hours or maintenance team leader', icon: 'users', levels: ['Advanced', 'Expert'], why: 'Approving after-hours spending, coverage, procedures and quality.' }
     ] }
-].map((d) => Object.assign(d, { tracks: TRACKS.filter((t) => t.dept === d.id) })).filter((d) => d.tracks.length);
+].map((d) => {
+  // Levels in order; inside a level, tracks follow the order of the paths.
+  const tier = (t) => ['Beginner', 'Advanced', 'Expert'].indexOf(t.tier);
+  const pathPos = (t) => { const i = (d.paths || []).findIndex((p) => p.tracks.includes(t.id)); return i < 0 ? 99 : i; };
+  const tracks = TRACKS.filter((t) => t.dept === d.id).map((t, i) => [t, i]).sort((a, b) => tier(a[0]) - tier(b[0]) || pathPos(a[0]) - pathPos(b[0]) || a[1] - b[1]).map(([t]) => t);
+  return Object.assign(d, { tracks });
+}).filter((d) => d.tracks.length);
 const DEPT_BY_ID = Object.fromEntries(DEPARTMENTS.map((d) => [d.id, d]));

@@ -12,7 +12,7 @@ let Q_BANK = null; // question object → { id, label, href, t, m }
 function qBank() {
   if (Q_BANK) return Q_BANK;
   Q_BANK = new Map();
-  LESSONS.forEach((x) => (x.l.check || []).forEach((q, i) => Q_BANK.set(q, { id: `${x.key}#${i}`, q, label: x.l.title, sub: `${x.t.level} · Module ${x.m.id.slice(1)}: ${x.m.title}`, href: lessonHref(x), t: x.t, m: x.m })));
+  LESSONS.forEach((x) => (x.l.check || []).forEach((q, i) => Q_BANK.set(q, { id: `${x.key}#${i}`, q, label: x.l.title, sub: `${x.t.level} · Module ${x.m.num}: ${x.m.title}`, href: lessonHref(x), t: x.t, m: x.m })));
   SOFTWARE.forEach((s) => s.quiz.forEach((q, i) => Q_BANK.set(q, { id: `sw.${s.id}#${i}`, q, label: s.name, sub: 'Software & Platforms', href: swHref(s) })));
   Object.entries(PREPOST).forEach(([tid, qs]) => qs.forEach((q, i) => Q_BANK.set(q, { id: `pp.${tid}#${i}`, q, label: `Before/after check · ${TRACK_BY_ID[tid].level}`, sub: 'Before and after check', href: `#/pretest/${tid}` })));
   return Q_BANK;
@@ -123,7 +123,7 @@ function moduleTerms(m) {
 function cheatSheetHTML(t, m) {
   const terms = moduleTerms(m);
   return `<article class="cs">
-    <header class="cs__head"><span class="cs__brand">MC Academy · ${esc(t.level)} · Module ${m.id.slice(1)}</span><h1>${esc(m.title)}</h1><p>${esc(m.summary)}</p></header>
+    <header class="cs__head"><span class="cs__brand">MC Academy · ${esc(t.level)} · Module ${m.num}</span><h1>${esc(m.title)}</h1><p>${esc(m.summary)}</p></header>
     <div class="cs__lessons">${m.lessons.map((l) => `<section class="cs__lesson"><h2>${esc(l.title)}</h2>
       <ul class="cs__keys">${(l.takeaways || []).map((k) => `<li>${inline(k)}</li>`).join('')}</ul>
       ${(l.mistakes || []).length ? `<p class="cs__watch"><strong>Avoid:</strong> ${l.mistakes.slice(0, 2).map((x) => inline(x)).join(' ')}</p>` : ''}</section>`).join('')}</div>

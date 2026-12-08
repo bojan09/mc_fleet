@@ -125,6 +125,7 @@ async function cloudPull() {
     return;
   }
   if (data && data.state) {
+    migrateKeys(data.state); // a copy saved before lessons moved still uses the old keys
     state = mergeProgress(state, Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), data.state));
     try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
     router();

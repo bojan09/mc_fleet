@@ -32,6 +32,11 @@ const TRACK_BY_ID = Object.fromEntries(TRACKS.map((t) => [t.id, t]));
 const focusDept = () => { let id = null; try { id = localStorage.getItem('mca-dept'); } catch (e) { /* storage blocked */ } return DEPT_BY_ID[id] || DEPARTMENTS[0]; };
 const setFocusDept = (id) => { try { if (DEPT_BY_ID[id]) localStorage.setItem('mca-dept', id); } catch (e) { /* storage blocked */ } };
 const deptOf = (t) => DEPT_BY_ID[t.dept] || DEPARTMENTS[0];
+/* Module numbers come from position, so a module id is never reused for new
+   content (saved progress is keyed by id; see LESSON_MOVES). */
+TRACKS.forEach((t) => t.modules.forEach((m, i) => { m.num = i + 1; }));
+/* A track's short name inside its department: "Advanced", or "Dispatch Beginner" where a department has paths. */
+const trackLabel = (t) => t.label || t.tier || t.level;
 const LESSONS = [];
 TRACKS.forEach((t) => t.modules.forEach((m, mi) => m.lessons.forEach((l, li) => {
   LESSONS.push({ t, m, l, mi, li, key: `${t.id}.${m.id}.${l.id}` });
@@ -52,16 +57,24 @@ const PROFILE_KEYS = ['name', 'profile', 'avatar', 'goal', 'theme', 'motion'];
 let storageOk = true;
 let state = migrateState(loadState());
 /* Lessons that moved between tracks keep their saved progress (LESSON_MOVES). */
-function migrateState(st) {
-  const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const rules = Object.entries(LESSON_MOVES).map(([from, to]) => [new RegExp(`(^|[^\\w.])${reEsc(from)}(?=$|[^\\w])`), to]);
-  const move = (k) => rules.reduce((acc, [re, to]) => acc.replace(re, `$1${to}`), k);
+/* Built on first use (a hoisted function: state loads before this line runs). */
+function moveRules() { return moveRules.cache || (moveRules.cache = Object.entries(LESSON_MOVES).map(([from, to]) => [new RegExp(`(^|[^\\w.])${from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=$|[^\\w])`), to])); }
+/* Maps an old lesson, module or question key to where it lives now. */
+function moveKey(k) { return moveRules().reduce((acc, [re, to]) => acc.replace(re, `$1${to}`), String(k)); }
+/* Rewrites old keys in a progress state in place; true if anything moved.
+   Used for this device's state, cloud copies and learners' states in trainer views. */
+function migrateKeys(st) {
+  if (!st || typeof st !== 'object') return false;
+  const move = moveKey;
   let changed = false;
   const remap = (obj) => Object.fromEntries(Object.entries(obj || {}).map(([k, v]) => { const n = move(k); if (n !== k) changed = true; return [n, v]; }));
   ['completed', 'checks', 'quizzes', 'exercises'].forEach((f) => { st[f] = remap(st[f]); });
   st.bookmarks = (st.bookmarks || []).map((k) => { const n = move(k); if (n !== k) changed = true; return n; });
   if (st.last) { const n = move(st.last); if (n !== st.last) { changed = true; st.last = n; } }
-  if (changed) { try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) {} }
+  return changed;
+}
+function migrateState(st) {
+  if (migrateKeys(st)) { try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) {} }
   return st;
 }
 function loadState() {
@@ -131,13 +144,13 @@ function streak() {
   return n;
 }
 function recommended() {
-  for (const t of focusDept().tracks) {
+  for (const t of deptOrder(focusDept())) {
     for (const m of t.modules) {
       for (const l of m.lessons) {
         const x = LESSON_MAP.get(`${t.id}.${m.id}.${l.id}`);
-        if (!isDone(x.key)) return { kind: 'lesson', x, t, m, title: l.title, sub: `${t.level} · Module ${m.id.slice(1)}: ${m.title}`, href: lessonHref(x), icon: 'book' };
+        if (!isDone(x.key)) return { kind: 'lesson', x, t, m, title: l.title, sub: `${t.level} · Module ${m.num}: ${m.title}`, href: lessonHref(x), icon: 'book' };
       }
-      if (!quizPassed(t, m)) return { kind: 'quiz', t, m, title: `Module ${m.id.slice(1)} Quiz: ${m.title}`, sub: `${t.level} · Knowledge review`, href: `#/quiz/${t.id}/${m.id}`, icon: 'target' };
+      if (!quizPassed(t, m)) return { kind: 'quiz', t, m, title: `Module ${m.num} Quiz: ${m.title}`, sub: `${t.level} · Knowledge review`, href: `#/quiz/${t.id}/${m.id}`, icon: 'target' };
     }
     if (!finalPassed(t)) return { kind: 'final', t, title: t.final.title, sub: `${t.level} · Final assessment`, href: `#/final/${t.id}`, icon: 'award' };
   }
@@ -168,7 +181,7 @@ const ACHIEVEMENTS = [
   { id: 'cert-operations', dept: 'operations', title: 'Operations Fundamentals Certified', desc: 'Pass the Operations Beginner final exam.', icon: 'route', test: () => finalPassed(OPERATIONS) },
   ...TRACKS.filter((t) => t.dept !== 'maintenance' && t.id !== 'operations').map((t) => ({ id: `cert-${t.id}`, dept: t.dept, title: t.certTitle || `${t.level} Certified`, desc: `Pass the ${deptOf(t).short} ${t.level} final assessment.`, icon: t.icon, test: () => finalPassed(t) })),
   { id: 'master', dept: 'maintenance', title: 'Master Coordinator', desc: 'Earn the Beginner, Advanced and Expert maintenance certificates.', icon: 'star', test: () => [BEGINNER, ADVANCED, EXPERT].every(finalPassed) },
-  ...DEPARTMENTS.filter((d) => d.id !== 'maintenance' && d.tracks.length === 3).map((d) => ({ id: `master-${d.id}`, dept: d.id, title: d.certTitle, desc: `Earn all three ${d.short} certificates.`, icon: 'star', test: () => d.tracks.every(finalPassed) }))
+  ...DEPARTMENTS.filter((d) => d.id !== 'maintenance' && d.tracks.length >= 3).map((d) => ({ id: `master-${d.id}`, dept: d.id, title: d.certTitle, desc: d.paths ? `Earn the three ${d.short} certificates of either path.` : `Earn all three ${d.short} certificates.`, icon: 'star', test: () => (d.paths ? d.paths.map((p) => p.tracks.map((id) => TRACK_BY_ID[id])) : [d.tracks]).some((ts) => ts.every((t) => t && finalPassed(t))) }))
 ];
 function checkAchievements() {
   let changed = false;
@@ -658,7 +671,7 @@ function setNav(navId, bottomId) {
 function refreshChrome() {
   const navLink = (t) => {
     const s = trackStats(t);
-    return `<a class="nav-item nav-track" href="#/track/${t.id}" data-nav="track-${t.id}"><span class="nav-dot" style="--c:${t.color}" aria-hidden="true"></span><span>${esc(t.tier || t.level)}</span><span class="nav-track__meta">${s.done}/${s.lessons}</span><span class="nav-track__bar" aria-hidden="true"><span style="--p:${s.p};--c:${t.color}"></span></span></a>`;
+    return `<a class="nav-item nav-track" href="#/track/${t.id}" data-nav="track-${t.id}"><span class="nav-dot" style="--c:${t.color}" aria-hidden="true"></span><span>${esc(trackLabel(t))}</span><span class="nav-track__meta">${s.done}/${s.lessons}</span><span class="nav-track__bar" aria-hidden="true"><span style="--p:${s.p};--c:${t.color}"></span></span></a>`;
   };
   const deptLink = (d) => `<a class="nav-item nav-dept" href="#/dept/${d.id}" data-nav="dept-${d.id}"><span class="nav-dept__icon" style="--c:${d.color}">${icon(d.icon, 'icon--sm')}</span><span>${esc(d.short)}</span><span class="nav-track__meta">${pct(overallProgress(d))}%</span></a>`;
   const navTools = $('#navTools'); if (navTools) navTools.hidden = !DESK_TOOLS.length; // shown once a tool exists
@@ -728,7 +741,7 @@ function viewDashboard() {
   const roleLine = [prof.role, prof.company, prof.city].filter(Boolean).map(esc).join(' · ');
   const lastX = state.last && LESSON_MAP.get(state.last);
   const cont = lastX && !isDone(lastX.key);
-  const next = cont ? { kind: 'Continue where you left off', title: lastX.l.title, sub: `${lastX.t.level} · Module ${lastX.m.id.slice(1)}: ${lastX.m.title}`, href: lessonHref(lastX), ic: 'book', cta: 'Continue' }
+  const next = cont ? { kind: 'Continue where you left off', title: lastX.l.title, sub: `${lastX.t.level} · Module ${lastX.m.num}: ${lastX.m.title}`, href: lessonHref(lastX), ic: 'book', cta: 'Continue' }
     : rec ? { kind: done ? 'Up next' : 'Start here', title: rec.title, sub: rec.sub, href: rec.href, ic: rec.icon, cta: done ? 'Start' : 'Start learning' } : null;
 
   // Today: lessons finished today against the daily goal, and this calendar week (Monday to Sunday).
@@ -749,7 +762,7 @@ function viewDashboard() {
   // Recent activity: finished lessons, quizzes and final assessments, newest first.
   const activity = [];
   Object.entries(state.completed).forEach(([k, at]) => { const x = LESSON_MAP.get(k); if (x && typeof at === 'number') activity.push({ at, ic: 'check-circle', label: x.l.title, sub: `${x.t.level} · Lesson`, href: lessonHref(x) }); });
-  TRACKS.forEach((t) => t.modules.forEach((m) => { const q = state.quizzes[quizKey(t, m)]; if (q && q.at) activity.push({ at: q.at, ic: 'target', label: `Module ${m.id.slice(1)} quiz: ${m.title}`, sub: `${t.level} · Quiz`, href: `#/quiz/${t.id}/${m.id}`, s: q.best }); }));
+  TRACKS.forEach((t) => t.modules.forEach((m) => { const q = state.quizzes[quizKey(t, m)]; if (q && q.at) activity.push({ at: q.at, ic: 'target', label: `Module ${m.num} quiz: ${m.title}`, sub: `${t.level} · Quiz`, href: `#/quiz/${t.id}/${m.id}`, s: q.best }); }));
   TRACKS.forEach((t) => { const f = state.finals[t.id]; if (f && f.at) activity.push({ at: f.at, ic: 'award', label: t.final.title, sub: `${t.level} · Final assessment`, href: `#/final/${t.id}`, s: f.score }); });
   activity.sort((a, b) => b.at - a.at);
 
@@ -855,9 +868,28 @@ function viewCurriculum() {
 function rolePathsHTML(d) {
   if (!d.roles) return '';
   const byTier = Object.fromEntries(d.tracks.map((t) => [t.tier, t]));
+  const pick = (lv) => TRACK_BY_ID[lv] || byTier[lv];
   return `<section class="card card--pad mb-6"><span class="eyebrow">${icon('route', 'icon--sm')} Learning paths by role</span>
     <div class="grid grid--2 mt-3">${d.roles.map((r) => `<div class="role-path"><h3 class="row" style="gap:8px;font-size:var(--fs-base)">${icon(r.icon || 'users', 'icon--sm')}${esc(r.role)}</h3>
-      <p class="small muted mt-1">${esc(r.why)}</p><p class="row row--wrap mt-2" style="gap:6px">${r.levels.map((lv) => byTier[lv] ? `<a class="chip" href="#/track/${byTier[lv].id}">${esc(lv)}</a>` : `<span class="chip">${esc(lv)} · in preparation</span>`).join('')}</p></div>`).join('')}</div></section>`;
+      <p class="small muted mt-1">${esc(r.why)}</p><p class="row row--wrap mt-2" style="gap:6px">${r.levels.map((lv) => pick(lv) ? `<a class="chip" href="#/track/${pick(lv).id}">${esc(TRACK_BY_ID[lv] ? trackLabel(pick(lv)) : lv)}</a>` : `<span class="chip">${esc(lv)} · in preparation</span>`).join('')}</p></div>`).join('')}</div></section>`;
+}
+/* Paths: a department can offer more than one route through its levels
+   (Operations: Dispatch or Operations). Tracks may be shared between paths. */
+function deptPathsHTML(d) {
+  if (!d.paths) return '';
+  return `<section class="card card--pad mb-6"><span class="eyebrow">${icon('route', 'icon--sm')} Choose your path</span>
+    <div class="grid grid--2 mt-3">${d.paths.map((p) => `<div class="role-path"><h2 class="row" style="gap:8px;font-size:var(--fs-base)">${icon(p.icon || 'route', 'icon--sm')}${esc(p.title)}</h2>
+      <p class="small muted mt-1">${esc(p.who)}</p><ol class="path-steps mt-2">${p.tracks.map((id) => TRACK_BY_ID[id]).filter(Boolean).map((t) => { const s = trackStats(t); return `<li><a href="#/track/${t.id}"><span class="badge badge--track" style="--c:${t.color}">${esc(trackLabel(t))}</span> ${esc(t.title)}</a> <span class="small muted num">${s.final ? 'Certified' : `${pct(s.p)}%`}</span></li>`; }).join('')}</ol></div>`).join('')}</div></section>`;
+}
+/* The order to recommend a department's tracks in: the path the learner is
+   furthest along (ties go to the first path), then any remaining tracks. */
+function deptOrder(d) {
+  if (!d.paths) return d.tracks;
+  const own = (p) => p.tracks.filter((id) => !d.paths.every((q) => q.tracks.includes(id)));
+  const score = (p) => own(p).reduce((a, id) => { const t = TRACK_BY_ID[id]; if (!t) return a; const s = trackStats(t); return a + s.done + (s.final ? 100 : 0); }, 0);
+  const best = d.paths.reduce((a, p) => (score(p) > score(a) ? p : a), d.paths[0]);
+  const first = best.tracks.map((id) => TRACK_BY_ID[id]).filter(Boolean);
+  return [...first, ...d.tracks.filter((t) => !first.includes(t))];
 }
 /* ---------- Department landing page ---------- */
 function viewDept(id) {
@@ -872,6 +904,7 @@ function viewDept(id) {
       ${ring(p, { size: 112, stroke: 9, color: d.color, sub: 'Complete', fs: 24 })}
     </header>
     <p class="small muted mb-6">${certs}/${d.tracks.length} level certificates earned. Levels are recommended in order, but you can open any of them.</p>
+    ${deptPathsHTML(d)}
     <div class="grid grid--3 stagger mb-6">${d.tracks.map(trackCard).join('')}</div>
     ${missing.length ? `<p class="small muted mb-6">${esc(missing.join(' and '))} ${missing.length > 1 ? 'levels are' : 'level is'} in preparation.</p>` : ''}
     ${rolePathsHTML(d)}
@@ -884,7 +917,7 @@ function trackCard(t) {
   const started = s.done > 0;
   return `<article class="card card--hover track-card" style="--c:${t.color}">
     <div class="track-card__top">
-      <div class="track-card__level"><span class="track-icon">${icon(t.icon)}</span><span class="badge badge--track" style="--c:${t.color}">${esc(t.tier || t.level)}</span></div>
+      <div class="track-card__level"><span class="track-icon">${icon(t.icon)}</span><span class="badge badge--track" style="--c:${t.color}">${esc(trackLabel(t))}</span></div>
       <h2>${esc(t.title)}</h2><p>${esc(t.summary)}</p>
       <div class="track-card__meta"><span>${icon('layers')} ${t.modules.length} modules</span><span>${icon('book')} ${s.lessons} lessons</span><span>${icon('clock')} ~${Math.round(mins / 60)} h</span></div>
     </div>
@@ -907,7 +940,7 @@ function viewTrack(tid) {
   const html = `<div class="page page--narrow">
     <header class="page-head page-head--ring">
       <div>
-        <span class="badge badge--track" style="--c:${t.color}">${icon(t.icon)} ${esc(deptOf(t).short)} · ${esc(t.tier || t.level)}</span>
+        <span class="badge badge--track" style="--c:${t.color}">${icon(t.icon)} ${esc(deptOf(t).short)} · ${esc(trackLabel(t))}</span>
         <h1>${esc(t.title)}</h1>
         <p>${esc(t.summary)}</p>
       </div>
@@ -926,7 +959,7 @@ function viewTrack(tid) {
     </div>
   </div>`;
   return {
-    html, title: `${t.level} track`, nav: `track-${t.id}`, bottom: 'curriculum', crumbs: [['Curriculum', '#/curriculum'], [deptOf(t).short, `#/dept/${t.dept}`], [t.tier || t.level]],
+    html, title: `${t.level} track`, nav: `track-${t.id}`, bottom: 'curriculum', crumbs: [['Curriculum', '#/curriculum'], [deptOf(t).short, `#/dept/${t.dept}`], [trackLabel(t)]],
     after: (v) => {
       $$('.module__head', v).forEach((b) => b.addEventListener('click', () => {
         const mod = b.closest('.module'); const open = !mod.classList.contains('is-open');
@@ -982,7 +1015,7 @@ function viewLesson(tid, mid, lid) {
       <header class="lesson-head">
         <div class="lesson-head__top">
           <span class="badge badge--track" style="--c:${t.color}">${t.level}</span>
-          <span class="badge badge--outline">Module ${m.id.slice(1)} · ${esc(m.title)}</span>
+          <span class="badge badge--outline">Module ${m.num} · ${esc(m.title)}</span>
           ${done ? `<span class="badge badge--success">${icon('check')} Completed</span>` : ''}
         </div>
         <h1 id="lessonTitle">${esc(l.title)}</h1>
@@ -1020,12 +1053,12 @@ function viewLesson(tid, mid, lid) {
         <span class="spacer"></span>
         <button type="button" class="btn btn--primary btn--lg" data-continue>${done ? nextLabel : 'Complete & continue'} ${icon('arrow-r', 'icon--nudge')}</button>
       </nav>
-      ${reportHTML(`${t.level} · M${m.id.slice(1)} · ${l.title}`)}
+      ${reportHTML(`${t.level} · M${m.num} · ${l.title}`)}
     </article>
 
     <aside class="lesson-rail" aria-label="Lesson navigation">
       <div class="rail-card"><h2>On this page</h2><nav class="toc">${sections.map(([id, label]) => `<a href="#sec-${id}" data-toc="${id}">${label}</a>`).join('')}</nav></div>
-      <div class="rail-card"><h2>Module ${m.id.slice(1)} · ${esc(m.title)}</h2><div class="rail-lessons">
+      <div class="rail-card"><h2>Module ${m.num} · ${esc(m.title)}</h2><div class="rail-lessons">
         ${m.lessons.map((ll) => { const k = `${t.id}.${m.id}.${ll.id}`; const xx = LESSON_MAP.get(k); return `<a href="${lessonHref(xx)}" class="${isDone(k) ? 'is-done' : ''}" ${k === key ? 'aria-current="page"' : ''}><span class="dot">${isDone(k) ? icon('check') : ''}</span><span>${esc(ll.title)}</span></a>`; }).join('')}
         <a href="#/quiz/${t.id}/${m.id}" class="${quizPassed(t, m) ? 'is-done' : ''}"><span class="dot">${quizPassed(t, m) ? icon('check') : ''}</span><span>Module quiz</span></a>
       </div></div>
@@ -1041,7 +1074,7 @@ function viewLesson(tid, mid, lid) {
 
   return {
     html, title: l.title, nav: `track-${t.id}`, bottom: 'curriculum',
-    crumbs: [['Curriculum', '#/curriculum'], [t.level, `#/track/${t.id}`], [`M${m.id.slice(1)}`, `#/track/${t.id}`], [l.title, '', `M${m.id.slice(1)} · Lesson ${m.lessons.indexOf(l) + 1}`]],
+    crumbs: [['Curriculum', '#/curriculum'], [t.level, `#/track/${t.id}`], [`M${m.num}`, `#/track/${t.id}`], [l.title, '', `M${m.num} · Lesson ${m.lessons.indexOf(l) + 1}`]],
     after: (v) => {
       mountLessonCheck(v, x);
       $$('[data-toc]', v).forEach((a) => a.addEventListener('click', (e) => {
@@ -1061,8 +1094,8 @@ function viewLesson(tid, mid, lid) {
         const b = $('[data-complete]', v); b.classList.toggle('is-active', on); b.innerHTML = `${icon(on ? 'check-circle' : 'check')} ${on ? 'Completed' : 'Mark complete'}`;
         $$('[data-continue]', v).forEach((c) => { c.innerHTML = `${on ? nextLabel : 'Complete & continue'} ${icon('arrow-r', 'icon--nudge')}`; });
         if (on) {
-          $('#completeSlot', v).innerHTML = `<div class="complete-banner" role="status">${icon('check-circle')} Lesson complete${moduleStats(t, m).complete ? ` — Module ${m.id.slice(1)} finished! Take the module quiz to lock it in.` : '.'}</div>`;
-          if (moduleStats(t, m).complete) toast({ kind: 'success', title: `Module ${m.id.slice(1)} complete`, text: m.title });
+          $('#completeSlot', v).innerHTML = `<div class="complete-banner" role="status">${icon('check-circle')} Lesson complete${moduleStats(t, m).complete ? ` — Module ${m.num} finished! Take the module quiz to lock it in.` : '.'}</div>`;
+          if (moduleStats(t, m).complete) toast({ kind: 'success', title: `Module ${m.num} complete`, text: m.title });
         } else $('#completeSlot', v).innerHTML = '';
         checkAchievements(); refreshChrome();
       };
@@ -1091,7 +1124,7 @@ function viewQuiz(tid, mid) {
   const pool = [];
   m.lessons.forEach((l) => (l.check || []).forEach((q) => pool.push(q)));
   const html = `<div class="page page--narrow">
-    ${pageHead({ eyebrow: `<span class="badge badge--track" style="--c:${t.color}">${t.level}</span> Module ${m.id.slice(1)} quiz`, title: esc(m.title), text: `${pool.length} questions drawn from this module's lessons, in random order. Score 80% or higher to pass the module.` })}
+    ${pageHead({ eyebrow: `<span class="badge badge--track" style="--c:${t.color}">${t.level}</span> Module ${m.num} quiz`, title: esc(m.title), text: `${pool.length} questions drawn from this module's lessons, in random order. Score 80% or higher to pass the module.` })}
     <div id="quizRoot"></div>
   </div>`;
   return {
@@ -1489,7 +1522,7 @@ function viewExercises() {
   const items = dp.list.filter((x) => filter === 'all' || x.t.id === filter);
   const html = `<div class="page page--narrow">${pageHead({ eyebrow: `${icon('clipboard', 'icon--sm')} Practice Lab`, title: 'Practical Exercises', text: 'Realistic work information from every department — you do the task. These are the same exercises embedded in each lesson, collected in one place.' })}
     ${dp.chips}    <div class="row row--wrap mb-6" role="group" aria-label="Filter by track">${[['all', dp.cur === 'all' ? 'All tracks' : 'All levels'], ...tracks.map((t) => { const lv = t.level.replace(deptOf(t).short + ' ', ''); return [t.id, dp.cur === 'all' ? `${deptOf(t).short} ${lv}` : lv]; })].map(([id, l]) => `<button type="button" class="chip" data-f="${id}" aria-pressed="${id === filter}">${l}</button>`).join('')}</div>
-    <div class="accordion">${items.map((x) => { const pid = nextId('exacc'); const sc = state.exercises['ex:' + x.key]; return `<div class="acc-item" data-exkey="${x.key}"><h2 class="acc-heading"><button type="button" class="acc-trigger" aria-expanded="false" aria-controls="${pid}"><span class="badge badge--track" style="--c:${x.t.color}">${x.t.level.slice(0, 3)}</span><span class="grow">${esc(x.l.practical.title || EX_META[x.l.practical.exercise.type][1])}<br><span class="small muted" style="font-weight:400">M${x.m.id.slice(1)} · ${esc(x.l.title)}</span></span>${sc != null ? scorePill(sc) : ''}${icon('chev-d')}</button></h2><div class="acc-panel" id="${pid}" role="region"><div><div class="acc-panel__inner" data-exslot></div></div></div></div>`; }).join('')}</div></div>`;
+    <div class="accordion">${items.map((x) => { const pid = nextId('exacc'); const sc = state.exercises['ex:' + x.key]; return `<div class="acc-item" data-exkey="${x.key}"><h2 class="acc-heading"><button type="button" class="acc-trigger" aria-expanded="false" aria-controls="${pid}"><span class="badge badge--track" style="--c:${x.t.color}">${x.t.level.slice(0, 3)}</span><span class="grow">${esc(x.l.practical.title || EX_META[x.l.practical.exercise.type][1])}<br><span class="small muted" style="font-weight:400">M${x.m.num} · ${esc(x.l.title)}</span></span>${sc != null ? scorePill(sc) : ''}${icon('chev-d')}</button></h2><div class="acc-panel" id="${pid}" role="region"><div><div class="acc-panel__inner" data-exslot></div></div></div></div>`; }).join('')}</div></div>`;
   return {
     html, title: 'Practical Exercises', nav: 'exercises', bottom: 'practice', crumbs: [['Practice Lab', '#/practice'], ['Exercises']],
     after: (v) => {
@@ -2106,7 +2139,7 @@ function viewGlossary(termParam) {
 function viewBookmarks() {
   const items = state.bookmarks.map((k) => LESSON_MAP.get(k)).filter(Boolean);
   const html = `<div class="page page--narrow">${pageHead({ eyebrow: `${icon('bookmark', 'icon--sm')} Reference`, title: 'Bookmarks', text: 'Lessons you saved for quick reference.' })}
-    ${items.length ? `<div class="stack-sm stagger">${items.map((x) => `<div class="card card--hover rec-card" style="padding:var(--sp-4) var(--sp-5)"><span class="rec-card__icon" style="width:40px;height:40px">${icon('book')}</span><a class="grow" href="${lessonHref(x)}" style="color:inherit;text-decoration:none"><strong>${esc(x.l.title)}</strong><br><span class="small muted">${x.t.level} · Module ${x.m.id.slice(1)}: ${esc(x.m.title)}</span></a><button type="button" class="btn-icon" data-unbm="${x.key}" aria-label="Remove bookmark: ${esc(x.l.title)}">${icon('x')}</button></div>`).join('')}</div>`
+    ${items.length ? `<div class="stack-sm stagger">${items.map((x) => `<div class="card card--hover rec-card" style="padding:var(--sp-4) var(--sp-5)"><span class="rec-card__icon" style="width:40px;height:40px">${icon('book')}</span><a class="grow" href="${lessonHref(x)}" style="color:inherit;text-decoration:none"><strong>${esc(x.l.title)}</strong><br><span class="small muted">${x.t.level} · Module ${x.m.num}: ${esc(x.m.title)}</span></a><button type="button" class="btn-icon" data-unbm="${x.key}" aria-label="Remove bookmark: ${esc(x.l.title)}">${icon('x')}</button></div>`).join('')}</div>`
       : stateBlock({ ic: 'bookmark', title: 'No bookmarks yet', text: 'Use the bookmark button on any lesson to save it here for quick reference.', action: `<a class="btn btn--primary" href="#/curriculum">Browse curriculum</a>` })}</div>`;
   return {
     html, title: 'Bookmarks', nav: 'bookmarks', crumbs: [['Bookmarks']],
@@ -2165,7 +2198,7 @@ function openSearch() {
       const draw = () => {
         const q = inp.value.trim().toLowerCase();
         const lessons = LESSONS.map((x) => ({ x, s: !q ? 0 : x.l.title.toLowerCase().includes(q) ? 3 : x.m.title.toLowerCase().includes(q) ? 2 : ((x.l.objectives || []).join(' ') + ' ' + (x.l.takeaways || []).join(' ')).toLowerCase().includes(q) ? 1 : -1 })).filter((r) => r.s >= 0);
-        const L = (q ? lessons.sort((a, b) => b.s - a.s) : lessons.filter((r) => !isDone(r.x.key))).slice(0, q ? 7 : 4).map((r) => ({ href: lessonHref(r.x), ic: 'book', t: r.x.l.title, s: `${r.x.t.level} · M${r.x.m.id.slice(1)} ${r.x.m.title}`, b: isDone(r.x.key) ? 'Done' : '' }));
+        const L = (q ? lessons.sort((a, b) => b.s - a.s) : lessons.filter((r) => !isDone(r.x.key))).slice(0, q ? 7 : 4).map((r) => ({ href: lessonHref(r.x), ic: 'book', t: r.x.l.title, s: `${r.x.t.level} · M${r.x.m.num} ${r.x.m.title}`, b: isDone(r.x.key) ? 'Done' : '' }));
         const G = GLOSSARY.filter((g) => q && (`${g.term} ${g.full}`.toLowerCase().includes(q) || g.def.toLowerCase().includes(q))).sort((a, b) => (b.term.toLowerCase().startsWith(q) ? 1 : 0) - (a.term.toLowerCase().startsWith(q) ? 1 : 0)).slice(0, 6).map((g) => ({ href: `#/glossary/${encodeURIComponent(g.term)}`, ic: 'book', t: g.term, s: g.full, b: 'Term' }));
         const P = SEARCH_PAGES.filter(([t]) => !q || t.toLowerCase().includes(q)).slice(0, q ? 5 : 6).map(([t, href, ic]) => ({ href, ic, t, s: 'Go to page' }));
         const V = LIBRARY.filter((x) => q && `${x.name} ${(x.terms || []).join(' ')}`.toLowerCase().includes(q)).slice(0, 5).map((x) => ({ href: `#/library/${x.id}`, ic: 'image', t: x.name, s: x.short, b: 'Visual' }));

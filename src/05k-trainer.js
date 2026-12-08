@@ -28,11 +28,11 @@ function progressSummary(st) {
 
 /* ---------- Assignments ---------- */
 function moduleByKey(k) {
-  const [tid, mid] = String(k).split('.'); const t = TRACK_BY_ID[tid];
+  const [tid, mid] = moveKey(k).split('.'); const t = TRACK_BY_ID[tid];
   const m = t && t.modules.find((x) => x.id === mid);
   return m ? { t, m } : null;
 }
-const moduleLabel = (x) => `${x.t.level} · M${x.m.id.slice(1)} ${x.m.title}`;
+const moduleLabel = (x) => `${x.t.level} · M${x.m.num} ${x.m.title}`;
 function moduleDoneIn(st, x) {
   const c = (st || {}).completed || {};
   return x.m.lessons.every((l) => c[`${x.t.id}.${x.m.id}.${l.id}`]);
@@ -171,7 +171,7 @@ async function trainerLoad(root) {
       const r = await db.from('group_members').select('group_id,user_id,display_name,joined_at').in('group_id', groups.map((g) => g.id)).order('joined_at');
       if (r.error) throw r.error; members = r.data || [];
       const ids = [...new Set(members.map((m) => m.user_id))];
-      if (ids.length) { const p = await db.from('progress').select('user_id,state,updated_at').in('user_id', ids); if (p.error) throw p.error; progress = p.data || []; }
+      if (ids.length) { const p = await db.from('progress').select('user_id,state,updated_at').in('user_id', ids); if (p.error) throw p.error; progress = p.data || []; progress.forEach((r) => migrateKeys(r.state)); }
     }
     const prog = new Map(progress.map((p) => [p.user_id, p]));
     const gids = [...groups.map((g) => g.id), ...memberships.map((m) => m.group_id)];
@@ -213,7 +213,7 @@ function trainerGroupHTML(g, members, prog, me, assigns) {
     const late = mods.filter((a) => a.due && a.due < todayISO() && !moduleDoneIn(p && p.state, a.x)).length;
     return `<tr><td><div class="tr-who">${avatarHTML(36, '', p && p.state, learnerName(m, prog))}<div><strong>${esc(learnerName(m, prog))}</strong><div class="small muted">joined ${new Date(m.joined_at).toLocaleDateString()}</div></div></div></td>
       <td><div class="tr-bar">${progressBar(s.total ? s.lessons / s.total : 0, { cls: 'progress--sm', label: 'Lessons completed' })}<span class="num small">${s.lessons}/${s.total}</span></div></td>
-      <td>${s.tracks.map((x) => `<span class="tr-track ${x.passed ? 'is-passed' : ''}" title="${esc(x.t.level)}: ${x.done}/${x.total} lessons${x.passed ? ` · final ${pct(x.score)}%` : ''}" style="--c:${x.t.color}">${x.passed ? icon('award', 'icon--sm') : ''}${esc(x.t.level.slice(0, 3))} ${pct(x.total ? x.done / x.total : 0)}%</span>`).join('')}</td>
+      <td>${s.tracks.map((x) => `<span class="tr-track ${x.passed ? 'is-passed' : ''}" title="${esc(x.t.level)}: ${x.done}/${x.total} lessons${x.passed ? ` · final ${pct(x.score)}%` : ''}" style="--c:${x.t.color}">${x.passed ? icon('award', 'icon--sm') : ''}${esc(`${deptOf(x.t).short.slice(0, 3)} ${x.t.label && x.t.tier ? x.t.label[0] + '·' : ''}${(x.t.tier || x.t.level).slice(0, 3)}`)} ${pct(x.total ? x.done / x.total : 0)}%</span>`).join('')}</td>
       ${mods.length ? `<td class="num small">${asg}/${mods.length}${late ? `<div class="tr-late">${late} overdue</div>` : ''}</td>` : ''}
       <td class="num">${s.quiz == null ? '—' : pct(s.quiz) + '%'}</td>
       <td class="num">${s.missed}</td>
@@ -228,7 +228,7 @@ function trainerGroupHTML(g, members, prog, me, assigns) {
       <h4>Assigned modules</h4>
       ${mods.length ? `<ul class="tr-assigned">${mods.map((a) => `<li>${icon('book', 'icon--sm')}<span class="grow">${esc(moduleLabel(a.x))}</span>${dueHTML(a, false)}${learners.length ? `<span class="num small muted">${doneBy(a)}/${learners.length} done</span>` : ''}<button type="button" class="btn-icon" data-unassign="${a.id}" aria-label="Remove assignment ${esc(moduleLabel(a.x))}">${icon('x', 'icon--sm')}</button></li>`).join('')}</ul>` : '<p class="small muted">Nothing assigned yet. Members see assigned modules on their dashboard.</p>'}
       <form class="tr-assign__form" data-group="${g.id}" novalidate>
-        <label class="field grow"><span>Module</span><select class="select" name="module" required><option value="">Choose a module…</option>${TRACKS.map((t) => `<optgroup label="${esc(t.level)}">${t.modules.map((m) => { const k = `${t.id}.${m.id}`; return mods.some((a) => a.module === k) ? '' : `<option value="${k}">M${m.id.slice(1)} ${esc(m.title)}</option>`; }).join('')}</optgroup>`).join('')}</select></label>
+        <label class="field grow"><span>Module</span><select class="select" name="module" required><option value="">Choose a module…</option>${TRACKS.map((t) => `<optgroup label="${esc(t.level)}">${t.modules.map((m) => { const k = `${t.id}.${m.id}`; return mods.some((a) => a.module === k) ? '' : `<option value="${k}">M${m.num} ${esc(m.title)}</option>`; }).join('')}</optgroup>`).join('')}</select></label>
         <label class="field"><span>Due date (optional)</span><input class="input" type="date" name="due" min="${todayISO()}"></label>
         <button type="submit" class="btn btn--primary">${icon('plus')} Assign</button>
       </form>

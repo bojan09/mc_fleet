@@ -3104,7 +3104,7 @@ a, button, input, select, textarea, label, summary, [role="button"] { touch-acti
 
 .toast__actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
 .toast__actions .toast__action { margin-top: 0; }
-.desk-privacy { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 var(--sp-5, 20px); padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius, 10px); background: var(--surface-2, var(--surface)); color: var(--text-2, var(--text)); font-size: var(--fs-sm, 14px); }
+.desk-privacy { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 var(--sp-5, 20px); padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius, 10px); background: var(--surface-2, var(--surface)); color: var(--text-2, var(--text)); font-size: var(--fs-sm); }
 .desk-privacy .icon { flex: none; margin-top: 2px; }
 
 /* Desk Tools: form beside a live output (stacks on phones) */
@@ -3164,3 +3164,10 @@ a, button, input, select, textarea, label, summary, [role="button"] { touch-acti
   .desk-alerts-top:not(:empty) { display: flex; flex-direction: column; gap: var(--sp-3); margin-bottom: var(--sp-4); }
   .desk-out [data-alerts] { display: none; }
 }
+
+/* Department paths (Operations: Dispatch or Operations) */
+.path-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; counter-reset: pstep; }
+.path-steps li { display: flex; align-items: center; justify-content: space-between; gap: 10px; counter-increment: pstep; }
+.path-steps li::before { content: counter(pstep); flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: var(--fs-xs); font-weight: 600; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); }
+.path-steps a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--text); text-decoration: none; font-size: var(--fs-sm); }
+.path-steps a:hover { text-decoration: underline; }

@@ -11,13 +11,13 @@
    - Visual Library thumbnails: precached; full photos cached once viewed (stale-while-revalidate).
    VERSION is stamped by tools/build.mjs; a new release gets a new cache and
    the old one is cleared on activate. */
-const VERSION = 'mca-db0cca3d4f';
+const VERSION = 'mca-a1c6b02653';
 const APP_CACHE = `${VERSION}-app`;
 const APP_SHELL = [
   './',
   'index.html',
-  'styles.css?v=e5ccf084dd',
-  'script.js?v=16b148a178',
+  'styles.css?v=ead5a09c76',
+  'script.js?v=55e5c83f26',
   'manifest.webmanifest',
   'theme.js',
   // Lesson text per track (tools/build.mjs fills this list).
@@ -25,8 +25,8 @@ const APP_SHELL = [
   'content/beginner.json?v=6ea89c81f5',
   'content/advanced.json?v=727f2c1f20',
   'content/expert.json?v=25a0728d6d',
-  'content/operations.json?v=47cd52d566',
-  'content/opsadvanced.json?v=c668652820',
+  'content/operations.json?v=d9cc442bb8',
+  'content/opsadvanced.json?v=c4b80a8a2a',
   'content/opsexpert.json?v=dd708b3e74',
   'content/security.json?v=214ec80c43',
   'content/secadvanced.json?v=55a1f6cefa',
@@ -34,6 +34,8 @@ const APP_SHELL = [
   'content/afterhours.json?v=ccf541ce4c',
   'content/afhadvanced.json?v=88d06d2388',
   'content/afhexpert.json?v=739d5d8ceb',
+  'content/dispatch.json?v=a0c78ecf2d',
+  'content/dspexpert.json?v=61dc4423e3',
   'content/software.json?v=0d40c85e71',
   // content:end
   'fonts/plex-sans-latin.woff2',

@@ -118,9 +118,9 @@ Object.assign(SIMS, {
   }
 });
 SIM_LIST.push(
-  ['sim:ratecon', 'Check the rate confirmation', 'Dispatch', { href: '#/lesson/operations/m3/l2', name: 'Reading a Rate Confirmation and Load Tender' }, 'operations'],
+  ['sim:ratecon', 'Check the rate confirmation', 'Dispatch', { href: '#/lesson/dispatch/m1/l2', name: 'Reading a Rate Confirmation and Load Tender' }, 'operations'],
   ['sim:tripplan', 'Plan the trip within driving hours', 'Hours of Service', { href: '#/lesson/opsadvanced/m1/l1', name: 'Appointments, Load Planning and Hours' }, 'operations'],
-  ['sim:scale', 'Read the scale ticket', 'Weight limits', { href: '#/lesson/operations/m4/l2', name: 'Weight Limits and Load Securement Basics' }, 'operations'],
+  ['sim:scale', 'Read the scale ticket', 'Weight limits', { href: '#/lesson/dispatch/m2/l2', name: 'Weight Limits and Load Securement Basics' }, 'operations'],
   ['sim:repower', 'Repower a load', 'Breakdowns', { href: '#/lesson/opsadvanced/m5/l2', name: 'Repowering and Recovering a Load' }, 'operations']
 );
 
