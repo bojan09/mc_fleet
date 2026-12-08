@@ -184,9 +184,9 @@ const SAFETY_ADV = {
         },
         {
           id: 'l2', title: 'Reasonable Suspicion and Refusals', minutes: 12,
-          objectives: ['Explain who may order a reasonable suspicion test and on what basis', 'Recognise what counts as a refusal', 'Document both correctly'],
+          objectives: ['Explain who may order a reasonable suspicion test and on what basis', 'Recognize what counts as a refusal', 'Document both correctly'],
           body: [
-            `A **reasonable suspicion** test is based on **specific, contemporaneous** observations of the driver's appearance, behaviour, speech or body odour by a supervisor trained under 382.603: at least **60 minutes on drugs and 60 minutes on alcohol**. A rumour, a phone call or an anonymous tip is not enough.`,
+            `A **reasonable suspicion** test is based on **specific, contemporaneous** observations of the driver's appearance, behavior, speech or body odour by a supervisor trained under 382.603: at least **60 minutes on drugs and 60 minutes on alcohol**. A rumour, a phone call or an anonymous tip is not enough.`,
             { h: 'Document it' },
             `Write down what was seen and when, and sign it: within **24 hours** of the observation for drugs, or before the results are released, whichever is earlier (382.307). Don't let the driver drive to the site.`,
             { h: 'Refusals' },
@@ -199,7 +199,7 @@ const SAFETY_ADV = {
               { text: 'A trained supervisor sees slurred speech and smells alcohol', answer: 'Reasonable suspicion', why: 'Specific, observed signs.' },
               { text: 'An anonymous caller says the driver drinks', answer: 'Not enough', why: 'Not a trained supervisor\'s observation.' },
               { text: 'The driver had a crash last month', answer: 'Not enough', why: 'History isn\'t a present observation.' },
-              { text: 'A trained supervisor sees dilated pupils and erratic behaviour', answer: 'Reasonable suspicion', why: 'Specific, observed signs.' }
+              { text: 'A trained supervisor sees dilated pupils and erratic behavior', answer: 'Reasonable suspicion', why: 'Specific, observed signs.' }
             ] } }
           ] },
           check: [
@@ -258,7 +258,7 @@ const SAFETY_ADV = {
               ['Hazardous Materials Compliance', 'Hazmat papers, placards, securement'],
               ['Driver Fitness', 'Licence and medical problems']
             ] } },
-            `FMCSA sets **intervention thresholds** for each BASIC; they are lower for those most linked to crashes. Above a threshold, the carrier is prioritised for an intervention.`,
+            `FMCSA sets **intervention thresholds** for each BASIC; they are lower for those most linked to crashes. Above a threshold, the carrier is prioritized for an intervention.`,
             { h: 'What is changing' },
             `FMCSA approved a redesigned SMS in November 2024 (renamed categories, grouped violations, simpler severity weights). As of late 2026 it has **not launched**; carriers are still measured with the current method (version 3.21, updated May 2026). Check **csa.fmcsa.dot.gov** for the status.`,
             { callout: { kind: 'tip', title: 'Clean inspections help', text: 'Inspections with no violations still count in the calculation and lower measures. Encourage drivers to accept inspections and send every report.' } }
@@ -266,14 +266,14 @@ const SAFETY_ADV = {
           example: { title: 'Lights, not brakes', text: 'A carrier\'s Vehicle Maintenance measure kept rising. Sorting the violations showed 60% were lighting, mostly trailer lamps. A pre-trip lighting check and spare bulbs in every cab cut lighting violations by more than half in a year.' },
           practical: { title: 'Which BASIC?', blocks: [
             { exercise: { type: 'classify', prompt: 'Which BASIC does the violation feed?', categories: ['Unsafe Driving', 'HOS Compliance', 'Vehicle Maintenance', 'Driver Fitness'], items: [
-              { text: 'Speeding 15 mph over the limit', answer: 'Unsafe Driving', why: 'A driving behaviour.' },
+              { text: 'Speeding 15 mph over the limit', answer: 'Unsafe Driving', why: 'A driving behavior.' },
               { text: 'Driving past the 14-hour window', answer: 'HOS Compliance', why: 'An hours violation.' },
               { text: 'Brake out of adjustment', answer: 'Vehicle Maintenance', why: 'A vehicle defect.' },
               { text: 'Expired medical certificate', answer: 'Driver Fitness', why: 'A qualification problem.' }
             ] } }
           ] },
           check: [
-            { t: 'scenario', q: 'An inspection finds a driver using a hand-held phone while driving. Which BASIC does it feed?', o: ['Unsafe Driving', 'Driver Fitness', 'HOS Compliance', 'Crash Indicator'], a: 0, e: 'Phone use is a driving behaviour.' },
+            { t: 'scenario', q: 'An inspection finds a driver using a hand-held phone while driving. Which BASIC does it feed?', o: ['Unsafe Driving', 'Driver Fitness', 'HOS Compliance', 'Crash Indicator'], a: 0, e: 'Phone use is a driving behavior.' },
             { t: 'scenario', q: 'How many months of data does the SMS use?', o: ['24 months', '12 months', '36 months', '6 months'], a: 0, e: 'Two years, with recent events weighted more.' },
             { t: 'scenario', q: 'A vendor says the new SMS categories replaced the BASICs in 2026. What do you check?', o: ['FMCSA\'s CSA site for current status', 'The vendor\'s own blog for the date', 'A driver forum discussion on it', 'Last year\'s compliance training'], a: 0, e: 'As of late 2026 the redesign had not launched; check csa.fmcsa.dot.gov.' }
           ],
@@ -356,7 +356,7 @@ const SAFETY_ADV = {
           id: 'l1', title: 'Ready for an Audit', minutes: 12,
           objectives: ['List what auditors and investigators ask for', 'Explain the new entrant program', 'Keep the carrier\'s registration current'],
           body: [
-            `Whether it is a new entrant safety audit or an investigation, the requests are similar. Have them ready, organised by driver and unit.`,
+            `Whether it is a new entrant safety audit or an investigation, the requests are similar. Have them ready, organized by driver and unit.`,
             { ul: ['Driver qualification files for a sample of drivers', 'Drug and alcohol program: policy, random selection records, results, Clearinghouse queries', 'Hours of service records and supporting documents for a sample', 'DVIRs, annual inspections and maintenance files', 'The accident register', 'Proof of insurance'] },
             { h: 'New entrants' },
             `A new carrier is monitored for **18 months**. A safety audit is done within **12 months** for property carriers. Some violations cause **automatic failure**, such as having no drug and alcohol testing program or using a driver without a valid CDL.`,
@@ -395,7 +395,7 @@ const SAFETY_ADV = {
               ['Maintenance records', '1 year where the vehicle is housed, and 6 months after it leaves the carrier\'s control', '396.3'],
               ['Accident register', '3 years', '390.15'],
               ['Positive drug, alcohol 0.04+, refusals, SAP records', '5 years', '382.401'],
-              ['Negative and cancelled results, alcohol under 0.02', '1 year', '382.401'],
+              ['Negative and canceled results, alcohol under 0.02', '1 year', '382.401'],
               ['Hazmat training records', 'Current training (3 years) + 90 days after employment ends', '172.704']
             ] } },
             { callout: { kind: 'warning', title: 'Legal holds come first', text: 'If a claim, lawsuit or investigation is open or likely, nothing related is destroyed, whatever the map says.' } },
@@ -483,7 +483,7 @@ const SAFETY_ADV = {
         },
         {
           id: 'l3', title: 'Coercion, Whistleblowers and Driver Complaints', minutes: 12,
-          objectives: ['Recognise coercion and the driver\'s right to complain', 'Explain whistleblower protection and its deadlines', 'Handle a complaint inside the company'],
+          objectives: ['Recognize coercion and the driver\'s right to complain', 'Explain whistleblower protection and its deadlines', 'Handle a complaint inside the company'],
           body: [
             `Drivers have two federal routes when pressured to break safety rules.`,
             { table: { head: ['Route', 'What', 'Deadline'], rows: [

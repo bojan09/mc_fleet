@@ -107,7 +107,7 @@ EXAMS.safadvanced = {
         { text: 'Tell your manager, then list each record, owner and due date', correct: true, why: 'An investigation is managed: scope, owners, deadlines, and the manager informed.' },
         { text: 'Start fixing the files quietly so nobody is worried yet', correct: false, why: 'Leadership needs to know, and records are never back-filled.' },
         { text: 'Upload everything the company has so nothing is missed', correct: false, why: 'Send what was asked for, organized and checked.' },
-        { text: 'Call FMCSA to ask for the investigation to be cancelled', correct: false, why: 'The investigation goes ahead; your job is to prepare.' }
+        { text: 'Call FMCSA to ask for the investigation to be canceled', correct: false, why: 'The investigation goes ahead; your job is to prepare.' }
       ] } },
     { label: 'Week 1, Tuesday', title: 'A gap in a file',
       blocks: [{ dialog: [['Coordinator', 'Driver 240\'s file is missing his previous employer check from 2024. Should I just print one and date it back then?']] }],
@@ -169,7 +169,7 @@ EXAMS.safadvanced = {
 };
 
 GLOSSARY.push(
-  { term: 'Reasonable suspicion test', def: 'A drug or alcohol test ordered when a trained supervisor sees specific, current signs of use in a driver\'s appearance, behaviour, speech or smell (49 CFR 382.307). The observations are written down and signed.', simple: 'A test ordered because a trained supervisor saw signs of use.', related: ['DER', 'Clearinghouse'] },
+  { term: 'Reasonable suspicion test', def: 'A drug or alcohol test ordered when a trained supervisor sees specific, current signs of use in a driver\'s appearance, behavior, speech or smell (49 CFR 382.307). The observations are written down and signed.', simple: 'A test ordered because a trained supervisor saw signs of use.', related: ['DER', 'Clearinghouse'] },
   { term: 'SAP', def: 'Substance abuse professional: the qualified person who evaluates a driver after a drug or alcohol violation, recommends education or treatment, and sets the follow-up testing plan.', simple: 'The specialist a driver sees after a violation.', related: ['Return-to-duty process', 'Clearinghouse'] },
   { term: 'Return-to-duty process', def: 'The steps after a drug or alcohol violation: SAP evaluation, education or treatment, a follow-up SAP evaluation, a negative return-to-duty test, then at least 6 follow-up tests in the first 12 months (up to 5 years).', simple: 'The path back to driving after a violation.', related: ['SAP'] },
   { term: 'Safety rating', def: 'FMCSA\'s rating of a carrier after an investigation: Satisfactory, Conditional or Unsatisfactory (49 CFR 385). A carrier can ask for an upgrade after fixing the problems.', simple: 'The grade FMCSA gives a carrier after an investigation.', related: ['CSA'] },
@@ -185,4 +185,96 @@ FLASHCARDS.push(...[
   ['Safety', 'Hazmat training', 'Within 90 days of starting, then at least every 3 years. Records kept 90 days after the employee leaves.'],
   ['Safety', 'Cargo securement', 'Total working load limit at least half the cargo weight (393.106).'],
   ['Safety', 'Driver complaints', 'Coercion: FMCSA within 90 days. Retaliation (STAA): OSHA within 180 days.']
+].map(([deck, front, back]) => ({ deck, front, back, dept: 'safety' })));
+
+EXAMS.safexpert = {
+  passing: 0.75,
+  intro: 'You start as safety lead at a 140-truck fleet. The owner wants a safety plan in 90 days. Each step is a decision from those months. Each step is scored; 75% is required to pass.',
+  caseFile: [['Fleet', '140 tractors, 3 terminals, property-carrying, interstate'], ['Your role', 'Safety lead, reporting to the operations director'], ['Data', 'CSA profile, 12-month loss run, camera and ELD events'], ['Units', 'T-512, T-640, TR-733 (fictional)']],
+  steps: [
+    { label: 'Week 1', title: 'Where to start',
+      blocks: [{ msg: { kind: 'note', title: 'Handover', text: 'Last year: 14 HOS form-and-manner violations, 9 expired medical cards found late, 31 speeding events never reviewed.' } }],
+      exercise: { type: 'choose', prompt: 'How do you approach these findings?', options: [
+        { text: 'Ask which process failed for each, and fix those', correct: true, why: 'Training, roles and monitoring gaps sit behind these symptoms.' },
+        { text: 'Write up each driver who is named in the findings', correct: false, why: 'Treats system gaps as individual problems.' },
+        { text: 'Send the drivers a reminder about the rules', correct: false, why: 'A weak control that leaves the gaps in place.' },
+        { text: 'Wait for FMCSA to point out what to fix first', correct: false, why: 'Leads find and fix problems first.' }
+      ] } },
+    { label: 'Week 3', title: 'The first dashboard',
+      blocks: [{ msg: { kind: 'note', title: 'Data', text: 'Recordable crashes: 9 last year, 11 this year. Miles: 9 million last year, 14 million this year.' } }],
+      exercise: { type: 'choose', prompt: 'What do you tell the owner?', options: [
+        { text: 'The count rose, but the rate per million miles fell', correct: true, why: '1.0 → about 0.79 per million miles.' },
+        { text: 'Safety got worse: crashes went up by two this year', correct: false, why: 'Raw counts ignore the extra miles.' },
+        { text: 'The numbers are too small to be worth reporting', correct: false, why: 'Report them, normalized and with context.' },
+        { text: 'Safety improved, so no plan is needed now', correct: false, why: 'A lower rate still leaves risks to work on.' }
+      ] } },
+    { label: 'Week 5', title: 'Setting up the review board',
+      blocks: [{ dialog: [['Terminal manager', 'I should chair the crash board. I know my drivers best.']] }],
+      exercise: { type: 'choose', prompt: 'Your answer:', options: [
+        { text: 'You\'ll give input; a neutral member chairs it', correct: true, why: 'Board members shouldn\'t be directly over the driver.' },
+        { text: 'Agreed: knowing the drivers makes it fairer', correct: false, why: 'Closeness undermines neutrality.' },
+        { text: 'Agreed, as long as he applies the written standard', correct: false, why: 'The standard matters, and so does who applies it.' },
+        { text: 'No board is needed; safety decides alone', correct: false, why: 'A board brings balance and buy-in.' }
+      ] } },
+    { label: 'Week 7', title: 'Two rear-ends',
+      blocks: [{ msg: { kind: 'note', title: 'Board', text: 'Both rear-end crashes this quarter followed pickups that were more than 3 hours late. Both drivers were rushing to make delivery windows.' } }],
+      exercise: { type: 'choose', prompt: 'What corrective action is strongest?', options: [
+        { text: 'A replan rule for late pickups, checked monthly', correct: true, why: 'Removes the pressure behind the crashes, with a check.' },
+        { text: 'A following-distance reminder in the newsletter', correct: false, why: 'Leaves the rush in place.' },
+        { text: 'Final warnings for both drivers involved', correct: false, why: 'The cause sits in planning.' },
+        { text: 'A defensive driving video for the drivers', correct: false, why: 'Training alone won\'t remove the schedule pressure.' }
+      ] } },
+    { label: 'Week 8', title: 'A camera event',
+      blocks: [{ msg: { kind: 'note', title: 'Event', text: 'T-640: hard braking. The clip shows a car cutting in from the right and braking; our driver stops in time.' } }],
+      exercise: { type: 'choose', prompt: 'What do you do with it?', options: [
+        { text: 'Recognize the driver for a good avoidance', correct: true, why: 'Context first; good catches deserve recognition.' },
+        { text: 'Coach the driver on smoother braking', correct: false, why: 'The hard brake avoided a crash.' },
+        { text: 'Count it on his monthly event score', correct: false, why: 'Scores without context are unfair.' },
+        { text: 'Share the clip with the other drivers by name', correct: false, why: 'Footage use follows the viewing policy.' }
+      ] } },
+    { label: 'Week 9', title: 'A covered lens',
+      blocks: [{ msg: { kind: 'note', title: 'Device alert', text: 'T-512\'s inward camera was covered with tape for four shifts. The driver says he "just wanted some privacy".' } }],
+      exercise: { type: 'choose', prompt: 'How do you respond?', options: [
+        { text: 'Apply the policy for defeating a safety device', correct: true, why: 'Deliberately disabling a control is a reckless choice under most response matrices.' },
+        { text: 'Console him; it was an honest mistake', correct: false, why: 'Taping a lens is a deliberate act.' },
+        { text: 'Ignore it unless an incident happens', correct: false, why: 'Respond to the behavior, not the outcome.' },
+        { text: 'Remove the inward cameras to avoid any more conflict', correct: false, why: 'Review the policy if needed, but respond to this case.' }
+      ] } },
+    { label: 'Week 11', title: 'The mock audit',
+      blocks: [{ msg: { kind: 'note', title: 'Results', text: 'Findings: one driver used without a pre-employment drug test result; two logs with missing shipping document numbers; one DQ file missing the annual review note.' } }],
+      exercise: { type: 'choose', prompt: 'What do you fix first?', options: [
+        { text: 'The driver used without a pre-employment result', correct: true, why: 'An acute violation; take him off safety-sensitive work until fixed.' },
+        { text: 'The two logs that are missing document numbers', correct: false, why: 'Form-and-manner issues come after acute gaps.' },
+        { text: 'The missing annual review note', correct: false, why: 'Needed, but less serious than the testing gap.' },
+        { text: 'Whichever finding is quickest to close out', correct: false, why: 'Rank by seriousness, not speed.' }
+      ] } },
+    { label: 'Week 13', title: 'The plan to the owner',
+      blocks: [{ msg: { kind: 'note', title: 'Loss run', text: 'Rear-end crashes: 4 of 37 claims, 51% of claim cost. Backing: 19 claims, 12% of cost.' } }],
+      exercise: { type: 'choose', prompt: 'What do you present?', options: [
+        { text: 'Rear-ends first: replan rule, camera pilot, 6-month check', correct: true, why: 'Data, a ranked plan and a way to measure it.' },
+        { text: 'Backing first, because it is the most frequent', correct: false, why: 'Frequency alone ignores severity.' },
+        { text: 'A promise that premiums will drop at the next renewal', correct: false, why: 'Insurers decide terms; don\'t promise outcomes.' },
+        { text: 'A full list of this year\'s incidents, in detail', correct: false, why: 'Leaders need trends, priorities and an ask.' }
+      ] } }
+  ]
+};
+
+GLOSSARY.push(
+  { term: 'Safety Management Cycle', def: 'FMCSA\'s tool for finding the cause behind safety problems, built on six processes: policies and procedures, roles and responsibilities, qualification and hiring, training and communication, monitoring and tracking, and meaningful action.', simple: 'Six processes that show why a safety problem keeps happening.', related: ['CSA'] },
+  { term: 'Leading indicator', def: 'A measure of activity or behavior that comes before harm, such as coaching done on time or events per 1,000 miles. Compare with lagging indicators, which count harm after it happens.', simple: 'A number that warns before something goes wrong.', related: ['Lagging indicator'] },
+  { term: 'Lagging indicator', def: 'A measure of results after the fact, such as crashes, injuries, claims or out-of-service orders. Usually normalized by miles or inspections.', simple: 'A number that counts what already went wrong.', related: ['Leading indicator'] },
+  { term: 'Crash review board', def: 'A carrier\'s internal group that reviews crashes against a written standard, decides internal preventability, and sets coaching and system fixes. Separate from FMCSA\'s CPDP.', simple: 'The company\'s own crash review meeting.', related: ['Recordable accident'] },
+  { term: 'Loss run', def: 'An insurer\'s report of a carrier\'s claims history: dates, types, amounts paid and reserved, and open claims. Used in renewals and to find loss patterns.', simple: 'The list of insurance claims a carrier has had.', related: [] },
+  { term: 'ELDT', def: 'Entry-level driver training: training required before a first Class A or B CDL and some endorsements, given by a provider on FMCSA\'s Training Provider Registry (49 CFR 380 subpart F, since February 7, 2022).', simple: 'Required training for new CDL drivers.', related: ['FMCSA'] }
+);
+Object.assign(GLOSSARY_DEPTS, { 'Safety Management Cycle': 'C', 'Leading indicator': 'CO', 'Lagging indicator': 'CO', 'Crash review board': 'C', 'Loss run': 'C', 'ELDT': 'C' });
+
+FLASHCARDS.push(...[
+  ['Safety', 'Safety Management Cycle', 'Policies and procedures, roles and responsibilities, qualification and hiring, training and communication, monitoring and tracking, meaningful action.'],
+  ['Safety', 'Normalize', 'Crashes per million miles; violations per inspection; events per 1,000 miles.'],
+  ['Safety', 'Crash review board', 'Written standard, facts first, neutral members, actions with owners and follow-up. Separate from CPDP.'],
+  ['Safety', 'Stronger controls', 'Change the work or equipment first; reminders and posters are weakest.'],
+  ['Safety', 'Camera mounting', '393.60(e): up to 8.5 in below the top of the wiper sweep or 7 in above the bottom, outside sight lines.'],
+  ['Safety', 'Fair responses', 'Honest error: console and fix the system. At-risk: coach. Reckless: discipline per policy.'],
+  ['Safety', 'ELDT', 'Before a first Class A/B CDL, from a Training Provider Registry provider (since Feb 7, 2022).']
 ].map(([deck, front, back]) => ({ deck, front, back, dept: 'safety' })));

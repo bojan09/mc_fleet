@@ -61,7 +61,7 @@ const SAFETY = {
             ] } },
             { h: 'What safety owns' },
             { ig: 'process', icon: 'shield', title: 'The safety desk, day to day', items: [
-              { icon: 'user', t: 'Qualify', d: 'Driver files, medical, licences' },
+              { icon: 'user', t: 'Qualify', d: 'Driver files, medical, licenses' },
               { icon: 'clipboard', t: 'Test', d: 'Drug and alcohol program' },
               { icon: 'clock', t: 'Monitor', d: 'Hours, logs, speeding' },
               { icon: 'wrench', t: 'Inspect', d: 'DVIRs, annuals, roadside' },
@@ -85,7 +85,7 @@ const SAFETY = {
           check: [
             { t: 'scenario', q: 'A new hire asks what the safety team is for. Which answer fits best?', o: ['Keeping drivers, trucks, hours and records legal', 'Booking loads that keep the trucks moving safely each day', 'Approving repair spending on the trucks', 'Handling payroll for drivers and staff'], a: 0, e: 'Safety owns qualification, testing, hours, inspections, crashes and the records behind them.' },
             { t: 'scenario', q: 'An inspector puts a truck out of service using a set list of conditions. Who writes that list?', o: ['CVSA', 'The carrier', 'The broker', 'The state DMV'], a: 0, e: 'CVSA sets the North American Standard Out-of-Service Criteria.' },
-            { t: 'wwyd', q: 'A dispatcher hears that a driver\'s licence was suspended last week. You:', o: ['Tell safety now; they decide if he may drive', 'Let the driver finish the week, then tell safety about it', 'Ask the driver if it\'s true and decide yourself', 'Move the driver to local loads in the meantime'], a: 0, e: 'Whether a driver may drive is safety\'s decision.' }
+            { t: 'wwyd', q: 'A dispatcher hears that a driver\'s license was suspended last week. You:', o: ['Tell safety now; they decide if he may drive', 'Let the driver finish the week, then tell safety about it', 'Ask the driver if it\'s true and decide yourself', 'Move the driver to local loads in the meantime'], a: 0, e: 'Whether a driver may drive is safety\'s decision.' }
           ],
           takeaways: ['Safety owns qualification, testing, hours, inspections, crashes and records.', 'FMCSA writes the rules; states and CVSA enforce them on the road.', 'Every department follows the rules for its own work.', 'Driver eligibility, crashes, OOS and audits go to safety.'],
           tips: ['Keep the safety contact list where you can see it.', 'Pass facts, not guesses.'],
@@ -98,7 +98,7 @@ const SAFETY = {
             `The FMCSRs are in Title 49 of the Code of Federal Regulations (49 CFR), split into numbered **parts**. You don't need to memorise them, but knowing which part covers a question gets you to the right answer, and the right person, much faster.`,
             { table: { head: ['Part', 'Covers'], rows: [
               ['382', 'Drug and alcohol testing, the Clearinghouse'],
-              ['383', 'Commercial driver\'s licences (CDL)'],
+              ['383', 'Commercial driver\'s licenses (CDL)'],
               ['387', 'Minimum insurance and financial responsibility'],
               ['390', 'General rules, definitions (such as "accident"), the accident register, coercion'],
               ['391', 'Driver qualification: application, record checks, medical, the DQ file'],
@@ -142,7 +142,7 @@ const SAFETY = {
           body: [
             `Before a driver can drive for a carrier, and for as long as they do, the carrier must be able to show the driver is **qualified**. The proof lives in the **driver qualification (DQ) file** (49 CFR 391.51).`,
             { h: 'What goes in it' },
-            { ul: ['**Employment application** (391.21)', '**Driving record (MVR) inquiry** to each state where the driver held a licence in the past 3 years, at hire (391.23)', '**Safety performance history** from DOT-regulated employers in the past 3 years (391.23)', '**Road test** certificate, or an accepted equivalent such as a valid CDL (391.31, 391.33)', '**Medical** proof: the examiner\'s certificate or, for CDL drivers, the state record (391.43, 391.51)', '**Annual review**: a new driving record every 12 months and a review of it (391.25)'] },
+            { ul: ['**Employment application** (391.21)', '**Driving record (MVR) inquiry** to each state where the driver held a license in the past 3 years, at hire (391.23)', '**Safety performance history** from DOT-regulated employers in the past 3 years (391.23)', '**Road test** certificate, or an accepted equivalent such as a valid CDL (391.31, 391.33)', '**Medical** proof: the examiner\'s certificate or, for CDL drivers, the state record (391.43, 391.51)', '**Annual review**: a new driving record every 12 months and a review of it (391.25)'] },
             { ig: 'process', icon: 'user', title: 'Hire to annual review', items: [
               { icon: 'file', t: 'Apply', d: 'Application, 3-year history' },
               { icon: 'search', t: 'Check', d: 'MVRs, past employers, Clearinghouse' },
@@ -242,7 +242,7 @@ const SAFETY = {
       lessons: [
         {
           id: 'l1', title: 'Hours of Service: The Compliance View', minutes: 12,
-          objectives: ['State the main property-carrying hours limits', 'Recognise common hours violations', 'Explain who decides when hours are in doubt'],
+          objectives: ['State the main property-carrying hours limits', 'Recognize common hours violations', 'Explain who decides when hours are in doubt'],
           body: [
             `Dispatch plans inside the hours; safety checks that it happened. The main limits for property-carrying drivers (49 CFR 395.3) are below. The [Dispatch lesson on planning a driver's week](#/lesson/dispatch/m3/l3) covers planning.`,
             { table: { head: ['Limit', 'Rule'], rows: [
@@ -275,7 +275,7 @@ const SAFETY = {
         },
         {
           id: 'l2', title: 'ELDs, Log Audits and Pressure', minutes: 12,
-          objectives: ['Explain who edits and certifies ELD records', 'Know what to do when an ELD malfunctions', 'Recognise coercion and why it is prohibited'],
+          objectives: ['Explain who edits and certifies ELD records', 'Know what to do when an ELD malfunctions', 'Recognize coercion and why it is prohibited'],
           body: [
             `Most drivers record hours on an **electronic logging device (ELD)**. The carrier keeps records of duty status and **supporting documents** (such as fuel receipts and bills of lading) for **6 months** (395.8(k)), and audits them against each other.`,
             { h: 'Edits' },
@@ -347,7 +347,7 @@ const SAFETY = {
             { table: { head: ['Level', 'What is checked'], rows: [
               ['I', 'Full inspection: driver documents and the vehicle, including under it'],
               ['II', 'Walk-around: driver and vehicle, without getting under it'],
-              ['III', 'Driver only: licence, medical, hours, records'],
+              ['III', 'Driver only: license, medical, hours, records'],
               ['V', 'Vehicle only, often at the carrier\'s site']
             ] } },
             { h: 'Out of service' },
@@ -361,7 +361,7 @@ const SAFETY = {
             { exercise: { type: 'order', prompt: 'A truck gets a brake violation at a roadside inspection. Order the steps.', items: ['Driver sends the report the same day', 'Maintenance repairs the brake', 'Carrier certifies the correction', 'Report returned within 15 days'] } }
           ] },
           check: [
-            { t: 'scenario', q: 'An inspector checks a driver\'s licence, medical and hours, and skips the truck. Which level is it?', o: ['Level III', 'Level I', 'Level II', 'Level V'], a: 0, e: 'Level III is driver-only.' },
+            { t: 'scenario', q: 'An inspector checks a driver\'s license, medical and hours, and skips the truck. Which level is it?', o: ['Level III', 'Level I', 'Level II', 'Level V'], a: 0, e: 'Level III is driver-only.' },
             { t: 'wwyd', q: 'A truck is placed out of service for brakes 5 miles from your shop. Dispatch wants it driven there. You:', o: ['No: repair on site or tow', 'Yes, slowly, with hazards on the whole way', 'Yes, if the driver agrees', 'Yes, using back roads'], a: 0, e: 'An OOS vehicle may not move until the condition is fixed.' },
             { t: 'scenario', q: 'An inspection report lists a violation for a part your truck doesn\'t have. What can safety do?', o: ['Challenge it in DataQs with evidence', 'Ask the driver to call the inspector', 'Wait for the violation to drop off the record', 'Delete it from the company file'], a: 0, e: 'DataQs is the route for disputing data on FMCSA systems.' }
           ],
@@ -377,7 +377,7 @@ const SAFETY = {
       lessons: [
         {
           id: 'l1', title: 'When a Crash Happens', minutes: 13,
-          objectives: ['Take the first steps after a crash call', 'Recognise a DOT-recordable crash', 'Explain why safety must hear at once'],
+          objectives: ['Take the first steps after a crash call', 'Recognize a DOT-recordable crash', 'Explain why safety must hear at once'],
           body: [
             `Every crash call starts the same way: **is anyone hurt, and is the scene safe?** Then protect the scene, gather facts and tell safety.`,
             { ig: 'process', icon: 'alert', title: 'First steps', items: [
