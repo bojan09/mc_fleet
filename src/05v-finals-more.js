@@ -59,7 +59,7 @@ EXAMS.security.steps.push(
     exercise: { type: 'multi', prompt: 'Which transactions do you flag? Select all that apply.', options: [
       { text: '260 gallons on a truck with 200-gallon tanks', correct: true, why: 'More than the tanks hold.' },
       { text: 'Gasoline on a diesel tractor\'s card', correct: true, why: 'Wrong product.' },
-      { text: 'A normal fill at the usual stop on the route', correct: false, why: 'Normal.' },
+      { text: 'A normal fill at the usual stop on the route', correct: false, why: 'It fits the tanks, the route and the usual stop, so nothing points to misuse.' },
       { text: 'A fill 200 miles from where GPS shows the truck', correct: true, why: 'Card used away from the truck.' }
     ] } }
 );

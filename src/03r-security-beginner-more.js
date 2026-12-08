@@ -165,7 +165,7 @@ SECURITY.modules.push(
         example: { title: 'Fuel in two states at once', text: 'A fuel report shows two purchases on one card 25 minutes apart, 300 miles apart. The truck\'s GPS matches the first. The card admin cancels the card and issues a new one; the driver confirms he used a pump with a loose reader that morning. The company reports the skimmer location to the truck stop.' },
         practical: { title: 'Flag it?', exercise: { type: 'multi', prompt: 'Which transactions should you flag? Select all that apply.', options: [
           { text: '260 gallons on a truck with 200-gallon tanks', correct: true, why: 'More than the tanks hold.' },
-          { text: '140 gallons at the usual stop on the route', correct: false, why: 'Normal.' },
+          { text: '140 gallons at the usual stop on the route', correct: false, why: 'It fits the tanks, the route and the usual stop, so nothing points to misuse.' },
           { text: 'Gasoline purchase on a diesel tractor\'s card', correct: true, why: 'Wrong product.' },
           { text: 'Purchase 200 miles from where the truck\'s GPS shows it', correct: true, why: 'Card used away from the truck.' }
         ] } },

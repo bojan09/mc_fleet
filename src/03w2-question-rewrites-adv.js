@@ -469,7 +469,7 @@ const QUESTION_REWRITES_2 = {
   ],
   'secadvanced.m5.l4': [
     { was: 'Which could be a sign of trafficking', t: 'scenario', q: "Which could be a sign of trafficking at a truck stop?", o: ["A person who seems controlled, unable to speak for themselves", "A driver eating alone late at night in the truck stop's diner", "Two drivers arguing about a parking space in the lot", "A family stopping to use the restrooms on a road trip"], a: 0, e: "Trucking sees trafficking; learn the signs." },
-    { was: 'What number is the U.S. National Human Trafficking', t: 'scenario', q: "A driver sees signs of trafficking but no one is in danger right now. What number can they call?", o: ["1-888-373-7888", "1-800-222-1222", "1-888-327-4236", "1-800-424-8802"], a: 0, e: "911 for danger; the National Human Trafficking Hotline otherwise." },
+    { was: 'What number is the U.S. National Human Trafficking', since: '2026-12-08T12:00:00Z', t: 'scenario', q: "A driver sees signs of trafficking but no one is in danger right now. Who should they call?", o: ["The trafficking hotline, 1-888-373-7888", "911, every time, even with no one in danger", "The truck stop manager, and let them decide", "No one, unless they can confirm it first"], a: 0, e: "With no one in danger right now, call the National Human Trafficking Hotline (1-888-373-7888, or text 233733); trained staff judge the details. 911 is for someone in danger now. Leaving it to the truck stop manager means it may never be reported, and drivers don't need to confirm anything before reporting." },
     { was: 'You must be sure it\'s trafficking before', t: 'scenario', q: "A driver isn't sure what they saw is trafficking. Should they report it?", o: ["Yes: report what they saw; experts judge", "No: they need to be sure before reporting", "Not until they talk to the person involved first", "If they saw money change hands, yes"], a: 0, e: "You don't need to be sure; note details and report." }
   ],
   /* ---------- Security Expert ---------- */
@@ -560,6 +560,6 @@ TRACKS.forEach((t) => t.modules.forEach((m) => m.lessons.forEach((l) => {
   if (!l.check || list.length !== l.check.length) throw new Error(`question rewrites for ${key}: ${list.length} given, lesson has ${(l.check || []).length}`);
   l.check = list.map((r, i) => {
     if (!l.check[i].q.startsWith(r.was)) throw new Error(`question rewrites for ${key}#${i}: expected "${r.was}…", found "${l.check[i].q.slice(0, 50)}"`);
-    const q = Object.assign({}, r, { since: QUESTION_REWRITE_SINCE_2 }); delete q.was; return q;
+    const q = Object.assign({ since: QUESTION_REWRITE_SINCE_2 }, r); delete q.was; return q;
   });
 })));
