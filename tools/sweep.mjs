@@ -176,6 +176,9 @@ for (const theme of ['light', 'dark']) {
 /* Images on the library pages */
 await cdp('Page.navigate', { url: base + '#/library' });
 await new Promise((r) => setTimeout(r, 1500));
+// check every item, whichever department filter the earlier pages left selected
+await evaluate(`(() => { const all = document.querySelector('[data-dept-pick="all"]'); if (all && all.getAttribute('aria-pressed') !== 'true') all.click(); })()`);
+await new Promise((r) => setTimeout(r, 800));
 const broken = await evaluate(`(async () => { const imgs = [...document.querySelectorAll('img')]; imgs.forEach((i) => { i.loading = 'eager'; }); await new Promise((r) => setTimeout(r, 2500)); return { total: imgs.length, broken: imgs.filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.getAttribute('src')) }; })()`);
 console.log(`Library images: ${broken.total} checked, ${broken.broken.length} broken`);
 broken.broken.forEach((s) => console.log('  ' + s));

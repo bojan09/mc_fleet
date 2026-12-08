@@ -69,17 +69,17 @@ const SAFETY = {
             ], note: 'Who does each task differs by company. Your safety manager owns the program.' },
             { compare: {
               yes: { title: 'Every department does', items: ['Follow the rules for its own work', 'Pass safety facts on quickly and accurately', 'Stop a truck or driver that is unsafe to go', 'Keep its records complete and unaltered'] },
-              no: { title: 'Bring it to safety', items: ['Whether a driver may drive (qualification, medical, testing)', 'Any crash, injury or out-of-service order', 'Log edits, unassigned driving or hours doubts', 'Audit, investigation or letter from FMCSA or a state'] }
+              no: { title: 'Tell the safety team', items: ['Whether a driver may drive (qualification, medical, testing)', 'Any crash, injury or out-of-service order', 'Log edits, unassigned driving or hours doubts', 'Audit, investigation or letter from FMCSA or a state'] }
             } },
             { callout: { kind: 'warning', title: 'Permissions differ', text: 'Companies split safety work differently: some have a full team, others share it between operations, maintenance and a manager. Follow what your company gives your role, and ask when unsure.' } }
           ],
           example: { title: 'A Monday on the safety desk', text: 'By 09:00 the safety specialist has removed one driver from the board whose medical certificate expired on Sunday, sent a roadside inspection report to maintenance for repair, answered a dispatcher who asked whether a driver could take a load at 13 hours on duty, and reported a weekend crash to the insurer. None of it is dramatic; all of it is what keeps the company allowed to run.' },
           practical: { title: 'Who owns it?', blocks: [
-            { exercise: { type: 'classify', prompt: 'Does the department handle it, or bring it to safety?', categories: ['Department handles', 'Bring to safety'], items: [
-              { text: 'A driver\'s medical card expires in two days', answer: 'Bring to safety', why: 'Qualification decisions belong to safety.' },
-              { text: 'A shop repairs a defect written on a DVIR', answer: 'Department handles', why: 'Maintenance repairs and certifies the defect; safety audits the records.' },
-              { text: 'A truck was put out of service at a roadside inspection', answer: 'Bring to safety', why: 'OOS orders affect the safety record and need follow-up.' },
-              { text: 'Dispatch replans a load so the driver stays inside their hours', answer: 'Department handles', why: 'Planning inside the limits is dispatch\'s own job.' }
+            { exercise: { type: 'classify', prompt: 'You work outside the safety team, for example in dispatch (planning trips), maintenance (repairs) or the night desk. For each situation, choose: can your own team deal with it, or must you tell the safety team?', categories: ['My team deals with it', 'Tell the safety team'], items: [
+              { text: 'A driver\'s medical card (the health certificate every truck driver must have) runs out in two days', answer: 'Tell the safety team', why: 'Whether a driver is allowed to drive is decided by safety. An expired medical card means the driver may not drive.' },
+              { text: 'A mechanic fixes a problem the driver wrote on the daily inspection form (the DVIR)', answer: 'My team deals with it', why: 'Repairs are maintenance\'s job. Safety only checks the paperwork later.' },
+              { text: 'A roadside inspector orders a truck not to move until it is repaired (an "out-of-service" order)', answer: 'Tell the safety team', why: 'Out-of-service orders go on the company\'s safety record and have a deadline for paperwork, so safety must know at once.' },
+              { text: 'A dispatcher changes a trip so the driver stays within the legal limit on working hours', answer: 'My team deals with it', why: 'Planning trips inside the hour limits is dispatch\'s normal job.' }
             ] } }
           ] },
           check: [

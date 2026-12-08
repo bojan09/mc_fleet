@@ -71,10 +71,10 @@ EXAMS.afterhours = {
 };
 
 GLOSSARY.push(
-  { term: 'After hours', def: 'Evenings, nights, weekends and holidays when the office is closed and a small team covers calls.', simple: 'When the office is closed.', related: ['Morning handoff'] },
-  { term: 'Morning handoff', def: 'The written summary of every open case left by the after-hours shift for the day team: status, what it waits for, approvals needed and who picks it up.', simple: 'The night shift\'s list for the day shift.', related: ['After hours'] },
-  { term: 'EFS code', def: 'A payment code issued from the company\'s EFS account by someone with approval authority, used to pay a vendor for approved service. Treat it like cash: never write it in notes, chats or emails.', simple: 'A code that pays a vendor. Keep it secret.', related: ['After hours'] },
-  { term: 'Stop-now warning', def: 'A dash warning that means the driver should stop safely and not keep driving, such as a red stop-engine lamp, low air pressure or high coolant temperature.', simple: 'A warning that means stop driving.', related: [] }
+  { term: 'After hours', full: 'After hours', cat: 'Operations', def: 'Evenings, nights, weekends and holidays when the office is closed and a small team covers calls.', simple: 'When the office is closed.', related: ['Morning handoff'] },
+  { term: 'Morning handoff', full: 'Morning handoff', cat: 'Operations', def: 'The written summary of every open case left by the after-hours shift for the day team: status, what it waits for, approvals needed and who picks it up.', simple: 'The night shift\'s list for the day shift.', related: ['After hours'] },
+  { term: 'EFS code', full: 'EFS payment code', cat: 'Finance', def: 'A payment code issued from the company\'s EFS account by someone with approval authority, used to pay a vendor for approved service. Treat it like cash: never write it in notes, chats or emails.', simple: 'A code that pays a vendor. Keep it secret.', related: ['After hours'] },
+  { term: 'Stop-now warning', full: 'Stop-now warning', cat: 'Diagnostics', def: 'A dash warning that means the driver should stop safely and not keep driving, such as a red stop-engine lamp, low air pressure or high coolant temperature.', simple: 'A warning that means stop driving.', related: [] }
 );
 Object.assign(GLOSSARY_DEPTS, { 'After hours': 'A', 'Morning handoff': 'A', 'EFS code': 'AM', 'Stop-now warning': 'AM' });
 

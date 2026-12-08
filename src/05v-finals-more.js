@@ -13,7 +13,7 @@ EXAMS.operations.steps.push(
     blocks: [{ msg: { kind: 'note', title: 'Scale ticket', text: 'Steer 11,600 lb · Drives 35,200 lb · Trailer tandem 31,900 lb · Gross 78,700 lb' } }],
     exercise: { type: 'choose', prompt: 'What do you tell the driver?', options: [
       { text: '"Under 80,000, you\'re legal. Go."', correct: false, why: 'The drive tandem is over 34,000 lb.' },
-      { text: '"Slide the fifth wheel back and rescale before leaving."', correct: true, why: 'Shifting weight off the drives can fix an axle overweight.' },
+      { text: '"Slide the trailer tandems forward, then rescale."', correct: true, why: 'Tandems forward moves weight off the drives onto the trailer axles, which have room (31,900 lb). Rescale before leaving.' },
       { text: '"Ask the shipper to remove half the load."', correct: false, why: 'Gross is legal; the weight just needs to be redistributed.' }
     ] } }
 );

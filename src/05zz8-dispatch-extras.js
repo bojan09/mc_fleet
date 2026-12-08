@@ -142,9 +142,9 @@ EXAMS.dspexpert = {
 };
 
 GLOSSARY.push(
-  { term: '34-hour restart', def: 'Under 49 CFR 395.3, a property-carrying driver may restart the 60-hour/7-day or 70-hour/8-day count by taking 34 or more consecutive hours off duty.', simple: '34 hours off in a row resets the weekly hours.', related: ['HOS'] },
-  { term: 'Driver manager', def: 'A dispatcher who owns a group of drivers end to end: their loads, hours, home time and issues. Some companies split this from load planning.', simple: 'The dispatcher who looks after your drivers.', related: [] },
-  { term: 'Revenue per total mile', def: 'What a load pays divided by all the miles it takes, loaded and empty, including the empty miles to reach the pickup.', simple: 'Pay divided by every mile driven for the load.', related: ['Deadhead'] }
+  { term: '34-hour restart', full: '34-hour restart', cat: 'Regulatory', def: 'Under 49 CFR 395.3, a property-carrying driver may restart the 60-hour/7-day or 70-hour/8-day count by taking 34 or more consecutive hours off duty.', simple: '34 hours off in a row resets the weekly hours.', related: ['HOS'] },
+  { term: 'Driver manager', full: 'Driver manager', cat: 'Operations', def: 'A dispatcher who owns a group of drivers end to end: their loads, hours, home time and issues. Some companies split this from load planning.', simple: 'The dispatcher who looks after your drivers.', related: [] },
+  { term: 'Revenue per total mile', full: 'Revenue per total mile', cat: 'Finance', def: 'What a load pays divided by all the miles it takes, loaded and empty, including the empty miles to reach the pickup.', simple: 'Pay divided by every mile driven for the load.', related: ['Deadhead'] }
 );
 Object.assign(GLOSSARY_DEPTS, { '34-hour restart': 'OA', 'Driver manager': 'O', 'Revenue per total mile': 'O' });
 

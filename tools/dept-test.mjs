@@ -113,7 +113,7 @@ const text = `document.querySelector('#view').textContent`;
 
 
   await go('#/achievements');
-  check(await wait(`/Security Academy/.test(${text}) && /Operations Academy/.test(${text}) && /Learning habits/.test(${text})`), 'achievements grouped by department');
+  check(await wait(`/Security Academy/.test(${text}) && /Operations & Dispatch Academy/.test(${text}) && /Learning habits/.test(${text})`), 'achievements grouped by department');
   check(await b.evaluate(`/Maintenance Operations Certified/.test(${text}) && !/Fleet Operations Certified/.test(${text})`), 'maintenance badge titles no longer clash with Operations');
 
   await go('#/escalations');

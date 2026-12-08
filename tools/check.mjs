@@ -92,7 +92,7 @@ A.GLOSSARY.forEach((g) => {
   const k = g.term.toLowerCase();
   if (terms.has(k)) err('GLOSSARY', `duplicate term "${g.term}"`);
   terms.set(k, g);
-  if (!g.def || !g.simple) err('GLOSSARY', `"${g.term}" needs def and simple`);
+  if (!g.def || !g.simple || !g.full || !g.cat) err('GLOSSARY', `"${g.term}" needs full, cat, def and simple`);
   (g.related || []).forEach((r) => { if (!A.findTerm(r)) warn('GLOSSARY', `"${g.term}" relates to missing term "${r}"`); });
 });
 
@@ -113,7 +113,7 @@ A.LIBRARY.forEach((x) => {
 Object.values(A.LIB_EXTRA_DEPTS || {}).flat().forEach((id) => { if (!A.LIB_MAP.has(id)) err('library departments', `unknown item "${id}"`); });
 
 /* Glossary departments: every term is tagged, with known department codes only. */
-A.GLOSSARY.forEach((g) => { const c = (A.GLOSSARY_DEPTS || {})[g.term]; if (!c || !/^[MOSAC]+$/.test(c)) err(`glossary/${g.term}`, 'needs a department in src/05zz-glossary-depts.js (M, O, S, A, C)'); });
+A.GLOSSARY.forEach((g) => { const c = (A.GLOSSARY_DEPTS || {})[g.term]; if (!c || !/^[MOSACN]+$/.test(c)) err(`glossary/${g.term}`, 'needs a department in src/05zz-glossary-depts.js (M, O, S, A, C, N)'); });
 Object.keys(A.GLOSSARY_DEPTS || {}).forEach((t) => { if (!A.GLOSSARY.some((g) => g.term === t)) err(`glossary departments`, `"${t}" is not a glossary term`); });
 
 /* Screen guides: every software screen slot has plain text and an official help link. */
