@@ -1519,7 +1519,7 @@ function scenarioHTML(s) {
     <div class="scenario__call"><div class="incoming"><span class="incoming__avatar">${icon(s.from.startsWith('Driver') ? 'phone' : 'message')}</span><div><div class="incoming__who">${esc(s.from)}</div><p class="incoming__msg">“${esc(s.message)}”</p></div></div>
       <div class="scenario__ctx">${s.ctx.map((c) => `<span class="badge badge--outline">${esc(c)}</span>`).join('')}</div></div>
     <div class="scenario__body"><h3 class="mb-4" style="font-size:var(--fs-md)">How do you respond?</h3>
-      <div class="resp">${s.options.map((o, k) => `<button type="button" data-k="${k}"><span class="opt__key" aria-hidden="true">${String.fromCharCode(65 + k)}</span><span class="grow">${esc(o.text)}</span></button>`).join('')}</div>
+      <div class="resp">${shuffle(s.options.map((o, k) => [o, k])).map(([o, k], pos) => `<button type="button" data-k="${k}"><span class="opt__key" aria-hidden="true">${String.fromCharCode(65 + pos)}</span><span class="grow">${esc(o.text)}</span></button>`).join('')}</div>
       <div data-scen-out aria-live="polite"></div></div></div>`;
 }
 function mountScenario(el, s, onAnswer) {
@@ -1529,7 +1529,7 @@ function mountScenario(el, s, onAnswer) {
     $$('.resp button', el).forEach((x) => { x.disabled = true; });
     b.classList.add('is-picked', o.grade);
     b.insertAdjacentHTML('beforeend', `<span class="resp__grade badge badge--${o.grade === 'best' ? 'success' : o.grade === 'ok' ? 'warning' : 'critical'}">${o.grade === 'best' ? 'Best' : o.grade === 'ok' ? 'Acceptable' : 'Poor'}</span>`);
-    if (k !== bestIdx) $$('.resp button', el)[bestIdx].classList.add('is-best-reveal');
+    if (k !== bestIdx) $(`.resp button[data-k="${bestIdx}"]`, el).classList.add('is-best-reveal');
     $('.resp', el).classList.add('is-answered');
     const kind = o.grade === 'best' ? 'correct' : o.grade === 'ok' ? 'partial' : 'wrong';
     $('[data-scen-out]', el).innerHTML = `<div class="feedback feedback--${kind}">${icon(kind === 'correct' ? 'check-circle' : kind === 'partial' ? 'info' : 'x-circle')}<div><strong>${o.grade === 'best' ? 'Best response' : o.grade === 'ok' ? 'Acceptable — but there\'s a better option' : 'Poor response'}</strong><p>${esc(o.fb)}</p>${k !== bestIdx ? `<p class="mt-2"><strong style="color:var(--success);display:inline">Best:</strong> ${esc(s.options[bestIdx].fb)}</p>` : ''}</div></div>
