@@ -1,4 +1,4 @@
-/* RoadDesk Academy — service worker
+/* S Academy — service worker
    - App shell precached so the academy works offline.
    - Page navigations: network-first (fresh HTML when online), cached copy offline.
    - script.js, styles.css and content/<track>.json (lesson text) are
@@ -11,13 +11,13 @@
    - Visual Library thumbnails: precached; full photos cached once viewed (stale-while-revalidate).
    VERSION is stamped by tools/build.mjs; a new release gets a new cache and
    the old one is cleared on activate. */
-const VERSION = 'mca-8b2b820471';
+const VERSION = 'mca-9b6488a654';
 const APP_CACHE = `${VERSION}-app`;
 const APP_SHELL = [
   './',
   'index.html',
-  'styles.css?v=c1cc3d3834',
-  'script.js?v=147356fedc',
+  'styles.css?v=31304fed5d',
+  'script.js?v=c8c9ed77e3',
   'manifest.webmanifest',
   'theme.js',
   // Lesson text per track (tools/build.mjs fills this list).
@@ -48,10 +48,10 @@ const APP_SHELL = [
   'fonts/plex-mono-400-latin.woff2',
   'fonts/plex-mono-500-latin.woff2',
   'fonts/plex-mono-600-latin.woff2',
-  'icons/icon-192.png?v=35a174f03b',
-  'icons/icon-512.png?v=b362b51be9',
-  'icons/icon-maskable-512.png?v=427afafb13',
-  'icons/apple-touch-icon.png?v=287fef32c6'
+  'icons/icon-192.png?v=cc40885753',
+  'icons/icon-512.png?v=e72b51ea3f',
+  'icons/icon-maskable-512.png?v=50ab1cca9b',
+  'icons/apple-touch-icon.png?v=3af5351744'
 ];
 
 // Visual Library thumbnails are precached so browsing works offline from the first visit;

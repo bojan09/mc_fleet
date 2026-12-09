@@ -317,10 +317,10 @@ async function issueCertificate(t) {
 
 function viewVerify(code) {
   const html = `<div class="page page--narrow vf">
-    ${pageHead({ eyebrow: `${icon('award', 'icon--sm')} Certificates`, title: 'Check a certificate', text: 'Enter the verification code printed on a RoadDesk Academy certificate to confirm it was issued.' })}
+    ${pageHead({ eyebrow: `${icon('award', 'icon--sm')} Certificates`, title: 'Check a certificate', text: 'Enter the verification code printed on an S Academy certificate to confirm it was issued.' })}
     <form class="vf-form card card--pad" novalidate><label class="field grow"><span>Verification code</span><input class="input mono" name="code" maxlength="10" value="${esc(code || '')}" placeholder="10 characters" autocomplete="off" required></label><button type="submit" class="btn btn--primary">${icon('search')} Check</button></form>
     <div id="vfOut" aria-live="polite"></div>
-    <p class="scope-note">${icon('info', 'icon--sm')}<span>RoadDesk Academy certificates are self-paced training records. Assessments are taken online without supervision, and the score is recorded by the learner’s own device — a trainer who needs proof of skill should test the learner directly. A certificate is not a CDL, government license or third-party industry certification.</span></p>
+    <p class="scope-note">${icon('info', 'icon--sm')}<span>S Academy certificates are self-paced training records. Assessments are taken online without supervision, and the score is recorded by the learner’s own device — a trainer who needs proof of skill should test the learner directly. A certificate is not a CDL, government license or third-party industry certification.</span></p>
   </div>`;
   return {
     html, title: 'Check a certificate', nav: '', crumbs: [['Check a certificate']],

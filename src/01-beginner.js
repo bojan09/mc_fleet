@@ -1,5 +1,5 @@
 /* =========================================================================
-   ROADDESK ACADEMY — script.js
+   S ACADEMY — script.js
    Structure:
      1. Content data   (tracks → modules → lessons → blocks/questions)
      2. Practice data  (glossary, flashcards, scenarios, trees, exercises, fleet)

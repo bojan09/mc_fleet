@@ -193,7 +193,7 @@ async function authClient() {
 
 function openAuth(mode = 'in') {
   openModal({
-    title: 'Sign in to RoadDesk Academy', size: 'modal--auth',
+    title: 'Sign in to S Academy', size: 'modal--auth',
     body: '<div class="auth" id="authBox"></div>',
     onOpen: (m, close) => {
       const box = $('#authBox', m);
@@ -515,9 +515,9 @@ function applyMotion() {
   else document.documentElement.removeAttribute('data-motion');
 }
 function exportProgress() {
-  const data = { app: 'RoadDesk Academy', exported: new Date().toISOString(), account: CLOUD.user ? { email: CLOUD.user.email, id: CLOUD.user.id } : null, progress: cloudSnapshot() };
+  const data = { app: 'S Academy', exported: new Date().toISOString(), account: CLOUD.user ? { email: CLOUD.user.email, id: CLOUD.user.id } : null, progress: cloudSnapshot() };
   const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
-  const a = document.createElement('a'); a.href = url; a.download = `roaddesk-academy-progress-${todayStr()}.json`;
+  const a = document.createElement('a'); a.href = url; a.download = `s-academy-progress-${todayStr()}.json`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   toast({ kind: 'success', title: 'Progress exported', icon: 'download', timeout: 2500 });
