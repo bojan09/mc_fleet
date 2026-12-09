@@ -9669,11 +9669,12 @@ function editName() {
 
 /* ---------- Dashboard ---------- */
 function viewDashboard() {
-  const p = overallProgress();
+  const d = focusDept();
+  const p = overallProgress(d);
   const rec = recommended();
-  const done = completedCount();
   const avg = avgQuiz();
   const certs = TRACKS.filter(finalPassed).length;
+  const deptCerts = d.tracks.filter(finalPassed).length;
   const days = streak();
   const hour = new Date().getHours();
   const greet = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
@@ -9682,8 +9683,8 @@ function viewDashboard() {
   const roleLine = [prof.role, prof.company, prof.city].filter(Boolean).map(esc).join(' · ');
   const lastX = state.last && LESSON_MAP.get(state.last);
   const cont = lastX && !isDone(lastX.key);
-  const next = cont ? { kind: 'Continue where you left off', title: lastX.l.title, sub: `${lastX.t.level} · Module ${lastX.m.num}: ${lastX.m.title}`, href: lessonHref(lastX), ic: 'book', cta: 'Continue' }
-    : rec ? { kind: done ? 'Up next' : 'Start here', title: rec.title, sub: rec.sub, href: rec.href, ic: rec.icon, cta: done ? 'Start' : 'Start learning' } : null;
+  const next = cont ? { kind: 'Continue where you left off', title: lastX.l.title, sub: `${lastX.t.level} · Module ${lastX.m.num}: ${lastX.m.title}`, href: lessonHref(lastX), ic: 'book', cta: 'Continue', mins: lastX.l.minutes }
+    : rec ? { kind: completedCount() ? 'Up next' : 'Start here', title: rec.title, sub: rec.sub, href: rec.href, ic: rec.icon, cta: completedCount() ? 'Start' : 'Start learning', mins: rec.x ? rec.x.l.minutes : null } : null;
 
   // Today: lessons finished today against the daily goal, and this calendar week (Monday to Sunday).
   const today = todayStr();
@@ -9692,12 +9693,12 @@ function viewDashboard() {
   const studied = new Set(state.days);
   const monday = new Date(); monday.setHours(12, 0, 0, 0); monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
   const week = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((label, i) => {
-    const d = new Date(monday); d.setDate(monday.getDate() + i);
-    const key = dayKey(d);
+    const dd = new Date(monday); dd.setDate(monday.getDate() + i);
+    const key = dayKey(dd);
     const st = studied.has(key) ? 'studied' : key === today ? 'today' : key < today ? 'missed' : 'future';
-    return { key, label, st, full: d.toLocaleDateString('en-GB', { weekday: 'long' }) };
+    return { key, label, st, full: dd.toLocaleDateString('en-GB', { weekday: 'long' }) };
   });
-  const weekDays = week.filter((d) => d.st === 'studied').length;
+  const weekDays = week.filter((w) => w.st === 'studied').length;
   const dayState = { studied: 'studied', today: 'not studied yet', missed: 'not studied', future: 'still to come' };
 
   // Recent activity: finished lessons, quizzes and final assessments, newest first.
@@ -9707,79 +9708,137 @@ function viewDashboard() {
   TRACKS.forEach((t) => { const f = state.finals[t.id]; if (f && f.at) activity.push({ at: f.at, ic: 'award', label: t.final.title, sub: `${t.level} · Final assessment`, href: `#/final/${t.id}`, s: f.score }); });
   activity.sort((a, b) => b.at - a.at);
 
+  const upcoming = ACHIEVEMENTS.filter((a) => !state.achievements[a.id]).slice(0, 2);
   const earned = ACHIEVEMENTS.filter((a) => state.achievements[a.id]);
-  const upcoming = ACHIEVEMENTS.filter((a) => !state.achievements[a.id]).slice(0, 3);
   const missed = Object.keys(state.missed || {}).length;
 
+  // Your path: the department's levels in order, with where you stand in each.
+  const curTrack = (rec && rec.t) || (lastX && lastX.t) || d.tracks[0];
+  const path = d.tracks.map((t) => {
+    const s = trackStats(t);
+    const status = s.final ? 'done' : t === curTrack ? 'current' : s.done ? 'started' : 'todo';
+    const label = { done: 'Certified', current: s.done ? 'In progress' : 'Up next', started: 'In progress', todo: 'Not started' }[status];
+    return `<li class="dpath__step is-${status}" style="--c:${t.color}">
+      <span class="dpath__dot" aria-hidden="true">${status === 'done' ? icon('check', 'icon--sm') : ''}</span>
+      <a class="dpath__body" href="#/track/${t.id}">
+        <span class="dpath__top"><strong>${esc(trackLabel(t))}</strong><span class="dpath__status">${label}</span></span>
+        ${progressBar(s.p, { color: t.color, cls: 'progress--sm', label: `${trackLabel(t)} progress` })}
+        <span class="dpath__meta">${s.done}/${s.lessons} lessons · ${s.quizzes}/${s.modules} quizzes · ${pct(s.p)}%</span>
+      </a></li>`;
+  }).join('');
+
+  // Up next: the next few steps in the current level (lessons, then each module quiz, then the final).
+  const steps = [];
+  curTrack.modules.forEach((m) => {
+    m.lessons.forEach((l) => { const x = LESSON_MAP.get(`${curTrack.id}.${m.id}.${l.id}`); if (!isDone(x.key)) steps.push({ ic: 'book', title: l.title, sub: `Module ${m.num} · ${l.minutes} min`, href: lessonHref(x) }); });
+    if (!quizPassed(curTrack, m)) steps.push({ ic: 'target', title: `Module ${m.num} quiz`, sub: `${m.title} · 80% to pass`, href: `#/quiz/${curTrack.id}/${m.id}` });
+  });
+  if (!finalPassed(curTrack)) steps.push({ ic: 'award', title: curTrack.final.title, sub: `Final ${curTrack.final.kind === 'sim' ? 'simulation' : 'assessment'} · certificate`, href: `#/final/${curTrack.id}` });
+  // Drop the item already shown as the main "continue" card.
+  const nextList = steps.filter((x) => !next || x.href !== next.href).slice(0, 4);
+
+  // Needs attention: things that are ready and waiting.
+  const attention = [];
+  if (missed) attention.push({ ic: 'rotate', tone: 'warning', title: `${missed} question${missed === 1 ? '' : 's'} to review`, sub: 'Answer them again until they stick.', href: '#/review', cta: 'Review' });
+  TRACKS.forEach((t) => t.modules.forEach((m) => { if (moduleStats(t, m).complete && !quizPassed(t, m)) attention.push({ ic: 'target', tone: 'info', title: `Module ${m.num} quiz is ready`, sub: `${trackLabel(t)} · ${m.title}`, href: `#/quiz/${t.id}/${m.id}`, cta: 'Take quiz' }); }));
+  TRACKS.forEach((t) => { const s = trackStats(t); if (s.done === s.lessons && !s.final) attention.push({ ic: 'award', tone: 'success', title: 'Ready for the final', sub: `${deptOf(t).short} · ${trackLabel(t)}`, href: `#/final/${t.id}`, cta: 'Start' }); });
+
+  const otherDepts = DEPARTMENTS.filter((x) => x !== d);
   const html = `<div class="page dash">
     <section class="hero dash-top" aria-labelledby="dashTitle">
-      <div class="dash-top__who">
-        <a class="dash-top__avatar" href="#/profile" aria-label="Your profile">${avatarHTML(64)}</a>
-        <div class="grow">
-          <span class="eyebrow">${greet}</span>
-          <h1 id="dashTitle">${first ? esc(first) : 'Welcome to MC Academy'}</h1>
-          <p class="dash-top__role">${roleLine || `<a href="#/profile">Add your role and company</a>`}</p>
+      <div class="dash-top__main">
+        <div class="dash-top__who">
+          <a class="dash-top__avatar" href="#/profile" aria-label="Your profile">${avatarHTML(56)}</a>
+          <div class="grow">
+            <span class="eyebrow">${greet}</span>
+            <h1 id="dashTitle">${first ? esc(first) : 'Welcome to MC Academy'}</h1>
+            <p class="dash-top__role">${roleLine || `<a href="#/profile">Add your role and company</a>`}</p>
+          </div>
         </div>
-        <div class="dash-top__ring">${ring(p, { size: 88, stroke: 8, cls: 'ring--dark', label: pct(p) + '%', sub: 'Overall', color: '#4f8cc9', fs: 20 })}</div>
+        ${next ? `<a class="dash-next" href="${next.href}">
+          <span class="dash-next__ic">${icon(next.ic)}</span>
+          <span class="dash-next__text"><small>${next.kind}${next.mins ? ` · ${next.mins} min` : ''}</small><strong>${esc(next.title)}</strong><span>${esc(next.sub)}</span></span>
+          <span class="btn btn--primary dash-next__btn">${icon('play')} ${next.cta}</span>
+        </a>` : `<a class="dash-next" href="#/achievements"><span class="dash-next__ic">${icon('award')}</span><span class="dash-next__text"><small>Department complete</small><strong>You've finished every level of ${esc(d.short)}.</strong><span>View your certificates, or pick another department.</span></span><span class="btn btn--primary dash-next__btn">${icon('award')} Certificates</span></a>`}
       </div>
-      ${next ? `<a class="dash-next" href="${next.href}">
-        <span class="dash-next__ic">${icon(next.ic)}</span>
-        <span class="dash-next__text"><small>${next.kind}</small><strong>${esc(next.title)}</strong><span>${esc(next.sub)}</span></span>
-        <span class="btn btn--primary dash-next__btn">${icon('play')} ${next.cta}</span>
-      </a>` : `<a class="dash-next" href="#/achievements"><span class="dash-next__ic">${icon('award')}</span><span class="dash-next__text"><small>Everything complete</small><strong>You've finished every track.</strong><span>View and share your certificates.</span></span><span class="btn btn--primary dash-next__btn">${icon('award')} Certificates</span></a>`}
-      <div class="dash-top__bar">${progressBar(p, { label: 'Overall progress' })}<span class="small">${done} of ${LESSONS.length} lessons · ${pct(p)}% overall</span></div>
+      <div class="dash-focus">
+        ${ring(p, { size: 104, stroke: 9, cls: 'ring--dark', label: pct(p) + '%', sub: 'Complete', color: '#4f8cc9', fs: 22 })}
+        <div class="dash-focus__text">
+          <span class="eyebrow">Your department</span>
+          <label class="dash-focus__pick"><span class="sr-only">Change department</span>
+            <select class="dash-focus__select" data-dash-dept>${DEPARTMENTS.map((x) => `<option value="${x.id}"${x === d ? ' selected' : ''}>${esc(x.title)}</option>`).join('')}</select>${icon('chev-d', 'icon--sm')}
+          </label>
+          <span class="small">${deptCerts}/${d.tracks.length} level certificates</span>
+        </div>
+      </div>
     </section>
 
-    <div class="dash-today mt-6">
-      <section class="card dash-week" aria-labelledby="weekTitle">
-        <div class="dash-week__head"><h2 id="weekTitle">This week</h2><a class="small" href="#/profile">Goal: ${goal} lesson${goal === 1 ? '' : 's'} a day</a></div>
-        <div class="dash-week__stats">
-          <div class="dash-week__stat"><span class="dash-week__ic${days ? ' is-on' : ''}">${icon('zap')}</span><div><strong class="num">${days}</strong><span>day streak</span></div></div>
-          <div class="dash-week__stat">${ring(Math.min(doneToday / goal, 1), { size: 40, stroke: 5, label: ' ', color: doneToday >= goal ? 'var(--success)' : '' })}<div><strong class="num">${Math.min(doneToday, 99)}<small>/${goal}</small></strong><span>${doneToday >= goal ? 'goal reached today' : 'lessons today'}</span></div></div>
-        </div>
-        <ol class="week" aria-label="Days studied this week">${week.map((d) => `<li class="week__day is-${d.st}${d.key === today ? ' is-now' : ''}"><span class="week__mark" aria-hidden="true">${d.st === 'studied' ? icon('check', 'icon--sm') : ''}</span><span class="week__label" aria-hidden="true">${d.label}</span><span class="sr-only">${d.full}${d.key === today ? ' (today)' : ''}: ${dayState[d.st]}</span></li>`).join('')}</ol>
-        <p class="dash-week__foot">${weekDays} of 7 days studied this week</p>
-      </section>
-      <div class="dash-stats">
-        <div class="card dash-stat"><span class="stat__icon">${icon('target')}</span><div><strong class="num">${avg == null ? '—' : pct(avg) + '%'}</strong><span>Average quiz score</span>${progressBar(avg || 0, { cls: 'progress--sm dash-stat__bar', label: 'Average quiz score' })}</div></div>
-        <a class="card card--hover dash-stat" href="#/achievements"><span class="stat__icon">${icon('award')}</span><div><strong class="num">${certs}<small> / ${TRACKS.length}</small></strong><span>Certificates</span>${progressBar(certs / TRACKS.length, { cls: 'progress--sm dash-stat__bar', color: 'var(--success)', label: 'Certificates earned' })}</div></a>
-      </div>
-    </div>
-
-    <div class="dash-cols mt-6">
+    <div class="dash-grid mt-6">
       <div class="stack">
         <div id="dashAssigned" class="dash-assigned-slot"></div>
-        <section class="card" aria-labelledby="tpTitle">
-          <div class="card__head"><h2 id="tpTitle">Your tracks</h2><a class="btn btn--ghost btn--sm" href="#/curriculum">Curriculum ${icon('chev-r', 'icon--sm')}</a></div>
-          <div class="card__body track-progress">
-            ${TRACKS.map((t) => { const s = trackStats(t); return `<a class="tp-row" href="#/track/${t.id}" style="color:inherit;text-decoration:none">
-              <span class="track-icon" style="--c:${t.color}">${icon(t.icon)}</span>
-              <span><span class="tp-row__name"><strong>${t.level}</strong><span class="muted">${s.done}/${s.lessons} lessons${s.final ? ' · Certified' : ''}</span></span>${progressBar(s.p, { color: t.color, label: `${t.level} progress` })}</span>
-              <span class="tp-row__pct">${pct(s.p)}%</span></a>`; }).join('')}
-          </div>
+        <section class="card" aria-labelledby="pathTitle">
+          <div class="card__head"><h2 id="pathTitle">Your path in ${esc(d.short)}</h2><a class="btn btn--ghost btn--sm" href="#/dept/${d.id}">Department ${icon('chev-r', 'icon--sm')}</a></div>
+          <div class="card__body"><ol class="dpath">${path}</ol></div>
+        </section>
+        <section class="card" aria-labelledby="nextTitle">
+          <div class="card__head"><h2 id="nextTitle">Next in ${esc(trackLabel(curTrack))}</h2><a class="btn btn--ghost btn--sm" href="#/track/${curTrack.id}">All of it ${icon('chev-r', 'icon--sm')}</a></div>
+          <div class="card__body">${nextList.length ? `<ul class="activity">${nextList.map((r) => `<li><a href="${r.href}"><span class="activity__ic">${icon(r.ic, 'icon--sm')}</span><span class="grow"><strong>${esc(r.title)}</strong><span>${esc(r.sub)}</span></span>${icon('chev-r', 'icon--sm')}</a></li>`).join('')}</ul>`
+            : `<p class="small muted">Nothing left in this level after your next step. Well done.</p>`}</div>
         </section>
         <section class="card" aria-labelledby="actTitle">
           <div class="card__head"><h2 id="actTitle">Recent activity</h2></div>
-          <div class="card__body">${activity.length ? `<ul class="activity">${activity.slice(0, 6).map((r) => `<li><a href="${r.href}"><span class="activity__ic">${icon(r.ic, 'icon--sm')}</span><span class="grow"><strong>${esc(r.label)}</strong><span>${esc(r.sub)} · ${timeAgo(r.at)}</span></span>${r.s != null ? scorePill(r.s) : ''}</a></li>`).join('')}</ul>`
+          <div class="card__body">${activity.length ? `<ul class="activity">${activity.slice(0, 5).map((r) => `<li><a href="${r.href}"><span class="activity__ic">${icon(r.ic, 'icon--sm')}</span><span class="grow"><strong>${esc(r.label)}</strong><span>${esc(r.sub)} · ${timeAgo(r.at)}</span></span>${r.s != null ? scorePill(r.s) : ''}</a></li>`).join('')}</ul>`
             : `<p class="small muted">Nothing yet. Finished lessons and quiz results will show up here.</p>`}</div>
         </section>
       </div>
       <div class="stack">
+        <section class="card dash-week" aria-labelledby="weekTitle">
+          <div class="dash-week__head"><h2 id="weekTitle">This week</h2><a class="small" href="#/profile">Goal: ${goal} lesson${goal === 1 ? '' : 's'} a day</a></div>
+          <div class="dash-week__stats">
+            <div class="dash-week__stat"><span class="dash-week__ic${days ? ' is-on' : ''}">${icon('zap')}</span><div><strong class="num">${days}</strong><span>day streak</span></div></div>
+            <div class="dash-week__stat">${ring(Math.min(doneToday / goal, 1), { size: 40, stroke: 5, label: ' ', color: doneToday >= goal ? 'var(--success)' : '' })}<div><strong class="num">${Math.min(doneToday, 99)}<small>/${goal}</small></strong><span>${doneToday >= goal ? 'goal reached today' : 'lessons today'}</span></div></div>
+          </div>
+          <ol class="week" aria-label="Days studied this week">${week.map((w) => `<li class="week__day is-${w.st}${w.key === today ? ' is-now' : ''}"><span class="week__mark" aria-hidden="true">${w.st === 'studied' ? icon('check', 'icon--sm') : ''}</span><span class="week__label" aria-hidden="true">${w.label}</span><span class="sr-only">${w.full}${w.key === today ? ' (today)' : ''}: ${dayState[w.st]}</span></li>`).join('')}</ol>
+          <p class="dash-week__foot">${weekDays} of 7 days studied this week</p>
+        </section>
+        <div class="dash-kpis">
+          <div class="card dash-kpi"><span class="stat__icon">${icon('target')}</span><strong class="num">${avg == null ? '—' : pct(avg) + '%'}</strong><span>Average quiz score</span></div>
+          <a class="card card--hover dash-kpi" href="#/achievements"><span class="stat__icon">${icon('award')}</span><strong class="num">${certs}<small> / ${TRACKS.length}</small></strong><span>Certificates</span></a>
+        </div>
+        <section class="card" aria-labelledby="attTitle">
+          <div class="card__head"><h2 id="attTitle">Needs attention</h2></div>
+          <div class="card__body">${attention.length ? `<ul class="dash-att">${attention.slice(0, 4).map((a) => `<li class="dash-att__item tone-${a.tone}"><span class="dash-att__ic">${icon(a.ic, 'icon--sm')}</span><span class="grow"><strong>${esc(a.title)}</strong><span>${esc(a.sub)}</span></span><a class="btn btn--sm" href="${a.href}">${a.cta}</a></li>`).join('')}</ul>`
+            : `<p class="dash-att__clear">${icon('check-circle', 'icon--sm')} All caught up. Nothing is waiting for you.</p>`}</div>
+        </section>
         <section class="card" aria-labelledby="practTitle">
           <div class="card__head"><h2 id="practTitle">Practice</h2><a class="btn btn--ghost btn--sm" href="#/practice">All tools ${icon('chev-r', 'icon--sm')}</a></div>
           <div class="card__body dash-links">
-            ${[['#/review', 'rotate', 'Review mistakes', missed ? `${missed} question${missed === 1 ? '' : 's'} to revisit` : 'No missed questions'], ['#/scenarios', 'message', 'Scenario simulator', 'Answer real driver and shop calls'], ['#/flashcards', 'cards', 'Flashcards', `${Object.keys(state.flash.known).length} cards known`], ['#/calculators', 'calc', 'Calculators', 'Cost, downtime and rates']].map(([href, ic, t, d]) => `<a href="${href}"><span class="activity__ic">${icon(ic, 'icon--sm')}</span><span class="grow"><strong>${t}</strong><span>${d}</span></span>${icon('chev-r', 'icon--sm')}</a>`).join('')}
+            ${[['#/scenarios', 'message', 'Scenario simulator', 'Answer real driver and shop calls'], ['#/flashcards', 'cards', 'Flashcards', `${Object.keys(state.flash.known).length} cards known`], ['#/trees', 'branch', 'Decision trees', 'One decision at a time']].map(([href, ic, t, dd]) => `<a href="${href}"><span class="activity__ic">${icon(ic, 'icon--sm')}</span><span class="grow"><strong>${t}</strong><span>${dd}</span></span>${icon('chev-r', 'icon--sm')}</a>`).join('')}
           </div>
         </section>
         <section class="card" aria-labelledby="achTitle">
           <div class="card__head"><h2 id="achTitle">Achievements</h2><a class="btn btn--ghost btn--sm" href="#/achievements">${earned.length}/${ACHIEVEMENTS.length} ${icon('chev-r', 'icon--sm')}</a></div>
-          <div class="card__body" style="display:grid;gap:var(--sp-3)">${(upcoming.length ? upcoming : earned.slice(-3)).map(achHTML).join('')}</div>
+          <div class="card__body" style="display:grid;gap:var(--sp-3)">${(upcoming.length ? upcoming : earned.slice(-2)).map(achHTML).join('')}</div>
         </section>
       </div>
     </div>
+
+    ${otherDepts.length ? `<section class="mt-8" aria-labelledby="otherTitle">
+      <div class="row row--between mb-4"><h2 id="otherTitle" class="dash-h2">Other departments</h2><a class="small" href="#/curriculum">Full curriculum</a></div>
+      <div class="dash-depts">${otherDepts.map((x) => { const xp = overallProgress(x); return `<a class="card card--hover dash-dept" href="#/dept/${x.id}" style="--c:${x.color}">
+        <span class="track-icon">${icon(x.icon)}</span>
+        <span class="grow"><strong>${esc(x.short)}</strong>${progressBar(xp, { color: x.color, cls: 'progress--sm', label: `${x.short} progress` })}<small>${pct(xp)}% · ${x.tracks.length} level${x.tracks.length === 1 ? '' : 's'}</small></span></a>`; }).join('')}</div>
+    </section>` : ''}
     <p class="scope-note">${icon('info', 'icon--sm')}<span>Educational training focused on U.S. trucking practice. Not legal or regulatory advice — company procedures and current official rules come first. <a href="#/reference">Sources &amp; scope</a></span></p>
   </div>`;
-  return { html, title: 'Dashboard', nav: 'dashboard', after: (v) => dashAssigned($('#dashAssigned', v)) };
+  return {
+    html, title: 'Dashboard', nav: 'dashboard',
+    after: (v) => {
+      dashAssigned($('#dashAssigned', v));
+      const sel = $('[data-dash-dept]', v);
+      if (sel) sel.addEventListener('change', () => { setFocusDept(sel.value); refreshChrome(); router(); });
+    }
+  };
 }
 /* "Today", "Yesterday", "3 days ago", then a date. */
 function timeAgo(at) {
