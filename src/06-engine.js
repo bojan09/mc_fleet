@@ -2484,6 +2484,20 @@ function setupPWA() {
     });
   }
   if (isStandalone()) setInstallAnswer('installed'); // opened as the installed app
+  // iPhone and iPad never refresh a home-screen app's name or icon, and removing
+  // the icon also removes what it stored, so explain the safe order once.
+  if (isStandalone() && isAppleMobile()) {
+    let seen = 'blocked'; try { seen = localStorage.getItem('mca-rename-note'); } catch (e) { /* storage blocked */ }
+    if (!seen) {
+      try { localStorage.setItem('mca-rename-note', '1'); } catch (e) { /* storage blocked */ }
+      const signedIn = cloudHasSession();
+      setTimeout(() => toast({ kind: 'info', icon: 'download', title: 'Old name or icon on your home screen?', timeout: 0,
+        text: signedIn
+          ? 'iPhone and iPad keep the name and icon from when the app was added. To update them, remove the icon and add FleetOps Academy again from Safari. Your progress is saved to your account.'
+          : 'iPhone and iPad keep the name and icon from when the app was added. To update them, first sign in so your progress is saved to your account, then remove the icon and add FleetOps Academy again from Safari.',
+        action: signedIn ? undefined : { label: 'Sign in', onClick: () => openAuth('in') } }), 4000);
+    }
+  }
   else if (isAppleMobile()) askInstallOnce(); // Safari never offers an install event
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e; askInstallOnce(); refreshInstallRow(); });
   window.addEventListener('appinstalled', () => { deferredInstall = null; setInstallAnswer('installed'); refreshInstallRow(); });

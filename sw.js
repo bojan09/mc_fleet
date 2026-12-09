@@ -11,36 +11,36 @@
    - Visual Library thumbnails: precached; full photos cached once viewed (stale-while-revalidate).
    VERSION is stamped by tools/build.mjs; a new release gets a new cache and
    the old one is cleared on activate. */
-const VERSION = 'mca-ff7334897b';
+const VERSION = 'mca-6bfc205f1e';
 const APP_CACHE = `${VERSION}-app`;
 const APP_SHELL = [
   './',
   'index.html',
   'styles.css?v=5d923bb220',
-  'script.js?v=24a4c377a6',
+  'script.js?v=f7f69ef5d2',
   'manifest.webmanifest',
   'theme.js',
   // Lesson text per track (tools/build.mjs fills this list).
   // content:start
   'content/beginner.json?v=08edf56dd1',
-  'content/advanced.json?v=5295796081',
+  'content/advanced.json?v=fce5aad181',
   'content/expert.json?v=eab48b13fe',
   'content/operations.json?v=aa6ee96c08',
   'content/opsadvanced.json?v=da1523c013',
   'content/opsexpert.json?v=50dce07a66',
   'content/security.json?v=badddeecc2',
   'content/secadvanced.json?v=c62c3168fe',
-  'content/secexpert.json?v=c5a811f959',
-  'content/afterhours.json?v=c2274eba5b',
+  'content/secexpert.json?v=8004213fe6',
+  'content/afterhours.json?v=8a4ef37610',
   'content/afhadvanced.json?v=711c6dcf8a',
   'content/afhexpert.json?v=cc1d523125',
-  'content/dispatch.json?v=a51cb34d41',
+  'content/dispatch.json?v=60acdd031f',
   'content/dspexpert.json?v=4f43489fe0',
   'content/safety.json?v=5cac60424c',
   'content/safadvanced.json?v=7015e8f418',
-  'content/safexpert.json?v=e86e9a6cc4',
-  'content/msah.json?v=08c60779e2',
-  'content/msahadvanced.json?v=07210adbe6',
+  'content/safexpert.json?v=a5b979e51d',
+  'content/msah.json?v=24ce646dab',
+  'content/msahadvanced.json?v=fab5b8bf63',
   'content/software.json?v=0d40c85e71',
   // content:end
   'fonts/plex-sans-latin.woff2',
@@ -48,10 +48,10 @@ const APP_SHELL = [
   'fonts/plex-mono-400-latin.woff2',
   'fonts/plex-mono-500-latin.woff2',
   'fonts/plex-mono-600-latin.woff2',
-  'icons/icon-192.png',
-  'icons/icon-512.png',
-  'icons/icon-maskable-512.png',
-  'icons/apple-touch-icon.png'
+  'icons/icon-192.png?v=35a174f03b',
+  'icons/icon-512.png?v=b362b51be9',
+  'icons/icon-maskable-512.png?v=427afafb13',
+  'icons/apple-touch-icon.png?v=287fef32c6'
 ];
 
 // Visual Library thumbnails are precached so browsing works offline from the first visit;

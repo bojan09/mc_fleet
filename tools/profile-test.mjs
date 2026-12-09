@@ -123,18 +123,22 @@ for (const width of [375, 1366]) {
 // Install: no top-bar button; asked once per device; installing lives in Preferences.
 {
   console.log('\n— install prompt');
+  // The app waits 20 s before asking. Shorten that one timer in the page so the
+  // test doesn't race a real 20 s clock on a slow CI machine.
+  // Injected before page scripts: the browser itself may offer install during load.
+  await b.cdp('Page.addScriptToEvaluateOnNewDocument', { source: `{ const st = window.setTimeout; window.setTimeout = (f, ms, ...r) => st(f, ms === 20000 ? 300 : ms, ...r); }` });
   const fireInstallable = `(() => { const e = new Event('beforeinstallprompt'); e.prompt = () => { window.__prompted = true; }; e.userChoice = Promise.resolve({ outcome: 'accepted' }); window.dispatchEvent(e); return true; })()`;
   await b.evaluate(`localStorage.removeItem('mca-install'), location.hash = '#/dashboard', true`);
   await b.cdp('Page.reload'); await wait(`!!document.querySelector('#view .page')`);
   check(await b.evaluate(`!document.querySelector('#installBtn')`), 'no install button in the top bar');
   await b.evaluate(fireInstallable);
-  check(await wait(`/installed on this device\?/.test(document.querySelector('#toasts').textContent)`, 25000), 'asks once whether the app is installed');
+  check(await wait(`/installed on this device\?/.test(document.querySelector('#toasts').textContent)`, 10000), 'asks once whether the app is installed');
   await b.evaluate(`[...document.querySelectorAll('#toasts .toast__action')].find((x) => x.textContent === 'Yes').click(), true`);
   check(await wait(`/Profile → Preferences → App on this device/.test(document.querySelector('#toasts').textContent)`), 'tells where to find install later');
   check(await b.evaluate(`localStorage.getItem('mca-install') === 'installed'`), 'answer stored on this device');
   await b.cdp('Page.reload'); await wait(`!!document.querySelector('#view .page')`);
   await b.evaluate(fireInstallable);
-  await sleep(21000);
+  await sleep(2000);
   check(await b.evaluate(`!/installed on this device\?/.test(document.querySelector('#toasts').textContent)`), 'not asked again');
   await b.evaluate(`location.hash = '#/profile', true`);
   check(await wait(`!!document.querySelector('#prInstall [data-install]')`), 'Preferences offers Install app');

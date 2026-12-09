@@ -128,6 +128,15 @@ stamp('sw.js', [
   [/'styles\.css(\?v=\w+)?'/, `'styles.css?v=${v.css}'`],
   [/(\/\/ content:start(\r?\n))[\s\S]*?([ \t]*\/\/ content:end)/, (_, start, nl, end) => `${start}${Object.values(contentFiles).map((f) => `  '${f}',${nl}`).join('')}${end}`]
 ]);
+// App icons get a content hash too, so a changed icon has a new URL. Browsers
+// that update an installed app (Chrome on Android) compare the manifest's icon
+// URLs; an icon redrawn under the same file name may never reach the home screen.
+for (const icon of ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png']) {
+  const iv = hash(`icons/${icon}`), esc = icon.replace(/\./g, '\\.');
+  if (icon === 'apple-touch-icon.png') stamp('index.html', [[new RegExp(`icons/${esc}(\\?v=\\w+)?"`, 'g'), `icons/${icon}?v=${iv}"`]]);
+  else stamp('manifest.webmanifest', [[new RegExp(`"icons/${esc}(\\?v=\\w+)?"`, 'g'), `"icons/${icon}?v=${iv}"`]]);
+  stamp('sw.js', [[new RegExp(`'icons/${esc}(\\?v=\\w+)?'`), `'icons/${icon}?v=${iv}'`]]);
+}
 // The release covers every precached file listed in sw.js (fonts, icons, content, thumbnails).
 const precached = [...readFileSync(join(root, 'sw.js'), 'utf8').matchAll(/^\s+'([\w./-]+?)(?:\?v=\w+)?',?$/gm)].map((m) => m[1]).filter((f) => f !== './');
 const release = hash(...new Set(['index.html', ...precached]));
