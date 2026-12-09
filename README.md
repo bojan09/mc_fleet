@@ -1,6 +1,10 @@
 # MC Academy
 
-Maintenance Coordinator training academy: a static, framework-free web app
+Fleet Operations Training: six departments (Maintenance & Safety After-Hours,
+Maintenance, Safety & Compliance, After-Hours, Operations & Dispatch, Security),
+each with Beginner, Advanced and Expert levels. First-time visitors land on a
+welcome page (`#/welcome`, `src/05zzz-welcome.js`) with a free demo lesson.
+It is a static, framework-free web app
 (HTML, CSS and vanilla JavaScript) with optional sign-in (Google, or email and password) through
 Supabase to sync progress and keep a profile. Hosted on Vercel: https://mcfleet-mu.vercel.app
 

@@ -573,6 +573,7 @@ function gradeExercise(el, ex) {
 let viewCleanup = null;
 const ROUTES = [
   [/^\/(?:dashboard)?$/, viewDashboard],
+  [/^\/welcome$/, viewWelcome],
   [/^\/curriculum$/, viewCurriculum],
   [/^\/dept\/(\w+)$/, viewDept],
   [/^\/track\/(\w+)$/, viewTrack],
@@ -609,6 +610,8 @@ function router() {
   // In-page anchors (#sec-…, #main) are not routes — let the browser handle them.
   if (location.hash && !location.hash.startsWith('#/')) return;
   if (viewCleanup) { try { viewCleanup(); } catch (e) { console.warn('View cleanup failed:', e); } viewCleanup = null; }
+  // First visit with no route: show the landing page once instead of an empty dashboard.
+  if (!location.hash && isNewVisitor()) { location.replace('#/welcome'); return; }
   const path = decodeURIComponent((location.hash || '#/dashboard').slice(1).split('?')[0]);
   // The Samsara and Fleetio academies became Software & Platforms pages: old links land there.
   const old = path.match(/^\/(?:dept|track|lesson|quiz|final|cheatsheet|pretest|posttest)\/(samsara|samadvanced|samexpert|fleetio|fltadvanced|fltexpert)(?:\/|$)/);
@@ -1334,7 +1337,7 @@ function certificateHTML(t) {
   const date = f && f.at ? new Date(f.at).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
   return `<div class="certificate">
     <div class="cert-seal">${icon('award', 'icon--lg')}</div>
-    <p class="cert-eyebrow mt-4">MC Academy · Fleet &amp; Transportation Training · Certificate of Completion</p>
+    <p class="cert-eyebrow mt-4">MC Academy · Fleet Operations Training · Certificate of Completion</p>
     <h2>${esc(t.title)}</h2>
     <p>This certifies that</p>
     <div class="cert-name">${esc(state.name || 'Your Name')}</div>

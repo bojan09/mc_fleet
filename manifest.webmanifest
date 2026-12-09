@@ -1,7 +1,7 @@
 {
-  "name": "MC Academy · Fleet & Transportation Training",
+  "name": "MC Academy · Fleet Operations Training",
   "short_name": "MC Academy",
-  "description": "Training for fleet and transportation teams: maintenance, operations, security, Samsara and Fleetio, from fundamentals to expert.",
+  "description": "Fleet operations training: maintenance, operations and dispatch, after-hours, safety and compliance, and security, from your first day in trucking to expert.",
   "id": "./",
   "start_url": "./#/dashboard",
   "scope": "./",
