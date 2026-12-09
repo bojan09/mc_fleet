@@ -1,5 +1,5 @@
 /* =========================================================================
-   FLEETOPS ACADEMY — Design System + Components
+   ROADDESK ACADEMY — Design System + Components
    Sections:
    1. Tokens (light / dark)      8. Lesson experience
    2. Reset + base               9. Content blocks
@@ -3470,7 +3470,7 @@ body[data-nav="welcome"] .navbar > .crumbs, body[data-nav="dashboard"] .navbar >
 @media (max-width: 1024px) { .dash-grid { gap: var(--sp-4); } .dash-grid > .stack > * { margin-top: 0; } }
 @media (max-width: 760px) { .dash-depts .dash-dept { flex-direction: column; align-items: flex-start; } }
 
-/* ===== BRAND v3: FleetOps Academy — ocean blue, navy, orange accent ===== */
+/* ===== BRAND v3: RoadDesk Academy — ocean blue, navy, orange accent ===== */
 :root {
   --brand-orange: #ff8a3d;
   --navy-950: #071a30; --navy-900: #0a2240; --navy-800: #0f2d52; --navy-700: #15396a; --navy-600: #1b4a85;

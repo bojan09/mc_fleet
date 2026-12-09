@@ -129,8 +129,8 @@ const total = pages.length;
 // after task 5, whose invoice runs the scenario onto a second page.
 const notes = '<article class="page notes"><h3>Notes</h3><div class="lines" style="height:600pt"></div></article>';
 if (!SCOPE) pages.splice(5, 0, notes);
-const cover = `<article class="page cover"><span class="tag">FleetOps Academy · reviewer pack</span><h1>Would a real ${who} do it this way?</h1>
-  <p>FleetOps Academy is a free online course for fleet and transportation teams.${SCOPE ? ` This pack covers ${esc(TRACK ? A.TRACKS.find((t) => t.id === TRACK).level : (A.DEPT_BY_ID && A.DEPT_BY_ID[DEPT] ? A.DEPT_BY_ID[DEPT].title : DEPT))}.` : ''} These ${total} tasks come from the course exactly as learners see them, with the answers the course teaches.</p>
+const cover = `<article class="page cover"><span class="tag">RoadDesk Academy · reviewer pack</span><h1>Would a real ${who} do it this way?</h1>
+  <p>RoadDesk Academy is a free online course for fleet and transportation teams.${SCOPE ? ` This pack covers ${esc(TRACK ? A.TRACKS.find((t) => t.id === TRACK).level : (A.DEPT_BY_ID && A.DEPT_BY_ID[DEPT] ? A.DEPT_BY_ID[DEPT].title : DEPT))}.` : ''} These ${total} tasks come from the course exactly as learners see them, with the answers the course teaches.</p>
   <p><b>What we ask:</b> each task has the scenario on the front and a review sheet on the back. Spend 5–10 minutes per task. Tell us what a real ${who} would do differently, and anything wrong, outdated or unrealistic. Short notes are perfect. You don't need to check spelling or layout.</p>
   <p><b>About you (optional):</b></p><div class="about"><div>Name: ____________________</div><div>Role: ____________________</div><div>Years in this kind of work: ______</div><div>Fleet size you work with: ______</div></div>
   <p><b>Return it</b> by photo or scan to <b>${esc(A.CONTACT_EMAIL)}</b>. Thank you.</p>
@@ -153,7 +153,7 @@ h1 { font-size: 22pt; margin: 6pt 0 10pt; } h2 { font-size: 15pt; margin: 4pt 0;
 .sdoc, .dgfig { break-inside: avoid; } .sdoc__notes { display: none; }
 .sdoc { zoom: .74; margin: 4pt 0; } .dgfig { zoom: .9; }
 `;
-const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>FleetOps Academy — Reviewer pack</title>
+const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>RoadDesk Academy — Reviewer pack</title>
 <link rel="stylesheet" href="${pathToFileURL(join(root, 'styles.css')).href}">
 <style>${readFileSync(join(root, 'tools/print-bw.css'), 'utf8')}${css}</style></head>
 <body>${cover}${notes}${pages.join('').replace(/TOTAL/g, total)}</body></html>`;

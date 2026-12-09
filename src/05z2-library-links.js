@@ -3,7 +3,8 @@
    Lessons that talk about a vehicle, trailer or part but had no "Study these
    visually" strip. Each link was picked by hand: the item has to be central
    to the lesson, not just mentioned once. Photos and their credits stay in
-   LIB_PHOTOS; this file only adds lesson keys.
+   LIB_PHOTOS; this file only adds lesson keys, kept in `strip` so they show
+   the item in that lesson without changing which departments list it.
    --------------------------------------------------------------------------- */
 const LIB_LESSON_LINKS = {
   // Maintenance
@@ -85,5 +86,6 @@ const LIB_LESSON_LINKS = {
 Object.entries(LIB_LESSON_LINKS).forEach(([key, ids]) => ids.forEach((id) => {
   const item = LIBRARY.find((x) => x.id === id);
   if (!item) throw new Error(`Visual Library link: no item "${id}"`);
-  if (!item.lessons.includes(key)) item.lessons.push(key);
+  item.strip = item.strip || [];
+  if (!item.lessons.includes(key) && !item.strip.includes(key)) item.strip.push(key);
 }));

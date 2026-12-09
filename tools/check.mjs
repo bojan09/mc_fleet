@@ -154,7 +154,7 @@ A.LIBRARY.forEach((x) => {
     if (!p) err(w, `photo "${x.photo}" missing from LIB_PHOTOS`);
     else [p.local, p.localSm].forEach((f) => { if (!existsSync(join(root, f))) err(w, `image file ${f} not found`); });
   }
-  x.lessons.forEach((k) => { if (!A.LESSON_MAP.has(k)) err(w, `lesson ${k} not found`); });
+  [...x.lessons, ...(x.strip || [])].forEach((k) => { if (!A.LESSON_MAP.has(k)) err(w, `lesson ${k} not found`); });
   (x.related || []).forEach((r) => { if (!A.LIB_MAP.has(r)) err(w, `related item ${r} not found`); });
 });
 

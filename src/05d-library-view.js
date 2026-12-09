@@ -27,7 +27,7 @@ function libCard(x) {
   return `<a class="lib-card" href="#/library/${x.id}"><div class="lib-thumb">${libThumb(x)}${x.photo ? '' : '<span class="lib-badge">Illustration</span>'}</div>
     <div class="lib-card__body"><strong>${esc(x.name)}</strong><span>${esc(x.short)}</span></div></a>`;
 }
-function libItemsForLesson(key) { return LIBRARY.filter((x) => x.lessons.includes(key)); }
+function libItemsForLesson(key) { return LIBRARY.filter((x) => x.lessons.includes(key) || (x.strip || []).includes(key)); }
 /* Strip shown in lessons: "See it in the Visual Library". */
 function libLessonStrip(key) {
   const items = libItemsForLesson(key); if (!items.length) return '';
@@ -92,7 +92,7 @@ function viewLibraryItem(id) {
   const x = LIB_MAP.get(id);
   if (!x) return viewNotFound();
   const catName = (LIB_CATS.find(([k]) => k === x.cat) || [])[1];
-  const lessons = x.lessons.map((k) => LESSON_MAP.get(k)).filter(Boolean);
+  const lessons = [...x.lessons, ...(x.strip || [])].map((k) => LESSON_MAP.get(k)).filter(Boolean);
   const related = (x.related || []).map((r) => LIB_MAP.get(r)).filter(Boolean);
   const visual = x.photo
     ? `<figure class="lib-figure">${libPhotoImg(x, 960, 'lib-photo')}<figcaption>${libCredit(x)}</figcaption></figure>${x.art ? `<figure class="lib-figure lib-figure--art"><span class="lib-label">${icon('layers', 'icon--sm')} Diagram</span>${libArt(x)}<figcaption class="lib-credit">Schematic illustration — simplified, not to scale.</figcaption></figure>` : ''}`

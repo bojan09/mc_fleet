@@ -1,4 +1,4 @@
-/* FleetOps Academy — service worker
+/* RoadDesk Academy — service worker
    - App shell precached so the academy works offline.
    - Page navigations: network-first (fresh HTML when online), cached copy offline.
    - script.js, styles.css and content/<track>.json (lesson text) are
@@ -11,13 +11,13 @@
    - Visual Library thumbnails: precached; full photos cached once viewed (stale-while-revalidate).
    VERSION is stamped by tools/build.mjs; a new release gets a new cache and
    the old one is cleared on activate. */
-const VERSION = 'mca-6bfc205f1e';
+const VERSION = 'mca-8b2b820471';
 const APP_CACHE = `${VERSION}-app`;
 const APP_SHELL = [
   './',
   'index.html',
-  'styles.css?v=5d923bb220',
-  'script.js?v=f7f69ef5d2',
+  'styles.css?v=c1cc3d3834',
+  'script.js?v=147356fedc',
   'manifest.webmanifest',
   'theme.js',
   // Lesson text per track (tools/build.mjs fills this list).
