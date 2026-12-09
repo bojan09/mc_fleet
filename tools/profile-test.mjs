@@ -141,10 +141,13 @@ for (const width of [375, 1366]) {
   await sleep(2000);
   check(await b.evaluate(`!/installed on this device\?/.test(document.querySelector('#toasts').textContent)`), 'not asked again');
   await b.evaluate(`location.hash = '#/profile', true`);
+  // Chrome may fire its own install event late (seen in CI); offer the test's again so
+  // the click reaches the fake prompt, not the real browser dialog.
+  await b.evaluate(fireInstallable);
   check(await wait(`!!document.querySelector('#prInstall [data-install]')`), 'Preferences offers Install app');
   // Click the current button on each try: the page can re-render (e.g. after a
   // sync) between finding the button and clicking it.
-  check(await wait(`(() => { const x = document.querySelector('#prInstall [data-install]'); if (x && !window.__prompted) x.click(); return window.__prompted === true; })()`), 'Install app opens the browser install dialog');
+  check(await wait(`(() => { if (!window.__prompted) ${fireInstallable}; const x = document.querySelector('#prInstall [data-install]'); if (x && !window.__prompted) x.click(); return window.__prompted === true; })()`), 'Install app opens the browser install dialog');
 }
 check(b.exceptions.length === 0, `no script errors${b.exceptions.length ? ': ' + b.exceptions.join(' | ') : ''}`);
 
