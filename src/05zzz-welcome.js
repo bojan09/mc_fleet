@@ -1,7 +1,7 @@
 /* ============================================================
    WELCOME — the public landing page and the free demo lesson.
    First-time visitors who open the site with no route land here;
-   anyone can open it again from the sidebar. Every number and
+   anyone can open it again from the Learn menu. Every number and
    department on the page is read from the live curriculum, so the
    page stays true as departments and lessons are added.
    ============================================================ */

@@ -13,8 +13,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="MC Academy" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="preload" href="script.js?v=c4cecae326" as="script" />
-  <link rel="stylesheet" href="styles.css?v=b2fc995cc9" />
+  <link rel="preload" href="script.js?v=51576760b6" as="script" />
+  <link rel="stylesheet" href="styles.css?v=fb2eec0c23" />
   <script src="theme.js"></script>
 </head>
 <body>
@@ -90,37 +90,44 @@
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <div class="app" id="app">
-    <!-- Sidebar -->
-    <aside class="sidebar" id="sidebar" aria-label="Primary">
-      <div class="sidebar__brand">
-        <a href="#/dashboard" class="brand" aria-label="MC Academy — Dashboard">
-          <span class="brand__mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32"><path d="M16 1.75 27.5 5.75v9.1c0 7.1-4.8 12.6-11.5 15.4C9.3 27.45 4.5 21.95 4.5 14.85v-9.1z" class="brand__bg"/><path d="M10.5 19V11l5.5 4.4 5.5-4.4v8" class="brand__stroke"/><path d="M11.5 23.5h2M18.5 23.5h2" class="brand__accent"/></svg>
-          </span>
-          <span class="brand__text">
-            <strong>MC Academy</strong>
-            <small>Fleet Operations Training</small>
-          </span>
+    <!-- Navbar: drop-down menus on wide screens; on narrow screens the menus open in a drawer -->
+    <header class="topbar navbar" id="topbar">
+      <button class="btn-icon topbar__menu" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+      <a href="#/dashboard" class="brand navbar__brand" aria-label="MC Academy — Dashboard">
+          <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 1.75 27.5 5.75v9.1c0 7.1-4.8 12.6-11.5 15.4C9.3 27.45 4.5 21.95 4.5 14.85v-9.1z" class="brand__bg"/><path d="M10.5 19V11l5.5 4.4 5.5-4.4v8" class="brand__stroke"/><path d="M11.5 23.5h2M18.5 23.5h2" class="brand__accent"/></svg></span>
+          <span class="brand__text"><strong>MC Academy</strong><small>Fleet Operations Training</small></span>
         </a>
-        <button class="btn-icon sidebar__close" id="sidebarClose" aria-label="Close navigation"><svg class="icon"><use href="#i-x"/></svg></button>
-      </div>
-
-      <nav class="sidebar__nav" id="sideNav">
-        <p class="nav-label">Academy</p>
-        <a class="nav-item" href="#/welcome" data-nav="welcome"><svg class="icon"><use href="#i-info"/></svg><span>Welcome &amp; free lesson</span></a>
-        <a class="nav-item" href="#/dashboard" data-nav="dashboard"><svg class="icon"><use href="#i-grid"/></svg><span>Dashboard</span></a>
-        <a class="nav-item" href="#/curriculum" data-nav="curriculum"><svg class="icon"><use href="#i-layers"/></svg><span>Curriculum</span></a>
-        <a class="nav-item" href="#/trainer" data-nav="trainer"><svg class="icon"><use href="#i-users"/></svg><span>Trainer Groups</span></a>
-        <a class="nav-item" href="#/software" data-nav="software"><svg class="icon"><use href="#i-monitor"/></svg><span>Software &amp; Platforms</span></a>
-
-        <p class="nav-label">Departments</p>
-        <div id="navTracks"></div>
-
-        <p class="nav-label">Practice Lab</p>
-        <a class="nav-item" href="#/practice" data-nav="practice"><svg class="icon"><use href="#i-flask"/></svg><span>All practice tools</span></a>
-        <a class="nav-item" href="#/review" data-nav="review"><svg class="icon"><use href="#i-rotate"/></svg><span>Review Mistakes</span><span class="nav-count" id="navMissed" hidden></span></a>
-        <details class="nav-group" id="navPractice">
-          <summary class="nav-item"><svg class="icon nav-group__chev"><use href="#i-chev-r"/></svg><span>Tools</span><span class="nav-track__meta">7</span></summary>
+      <nav class="sidebar" id="sidebar" aria-label="Primary">
+        <div class="sidebar__brand">
+        <a href="#/dashboard" class="brand" aria-label="MC Academy — Dashboard">
+          <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 1.75 27.5 5.75v9.1c0 7.1-4.8 12.6-11.5 15.4C9.3 27.45 4.5 21.95 4.5 14.85v-9.1z" class="brand__bg"/><path d="M10.5 19V11l5.5 4.4 5.5-4.4v8" class="brand__stroke"/><path d="M11.5 23.5h2M18.5 23.5h2" class="brand__accent"/></svg></span>
+          <span class="brand__text"><strong>MC Academy</strong><small>Fleet Operations Training</small></span>
+        </a>
+          <button class="btn-icon sidebar__close" id="sidebarClose" aria-label="Close navigation"><svg class="icon"><use href="#i-x"/></svg></button>
+        </div>
+        <ul class="sidebar__nav nav-menus" id="sideNav">
+        <li class="nav-menu">
+          <button type="button" class="nav-menu__btn" aria-expanded="false" aria-controls="menuLearn"><span>Learn</span><svg class="icon nav-menu__chev"><use href="#i-chev-d"/></svg></button>
+          <div class="nav-menu__panel" id="menuLearn" hidden>
+          <a class="nav-item" href="#/welcome" data-nav="welcome"><svg class="icon"><use href="#i-info"/></svg><span>Welcome &amp; free lesson</span></a>
+          <a class="nav-item" href="#/dashboard" data-nav="dashboard"><svg class="icon"><use href="#i-grid"/></svg><span>Dashboard</span></a>
+          <a class="nav-item" href="#/curriculum" data-nav="curriculum"><svg class="icon"><use href="#i-layers"/></svg><span>Curriculum</span></a>
+          <a class="nav-item" href="#/software" data-nav="software"><svg class="icon"><use href="#i-monitor"/></svg><span>Software &amp; Platforms</span></a>
+          <a class="nav-item" href="#/trainer" data-nav="trainer"><svg class="icon"><use href="#i-users"/></svg><span>Trainer Groups</span></a>
+          </div>
+        </li>
+        <li class="nav-menu nav-menu--wide">
+          <button type="button" class="nav-menu__btn" aria-expanded="false" aria-controls="menuDepts"><span>Departments</span><svg class="icon nav-menu__chev"><use href="#i-chev-d"/></svg></button>
+          <div class="nav-menu__panel" id="menuDepts" hidden>
+          <div id="navTracks" class="nav-depts"></div>
+          <a class="nav-menu__all" href="#/curriculum">See the full curriculum <svg class="icon icon--sm"><use href="#i-arrow-r"/></svg></a>
+          </div>
+        </li>
+        <li class="nav-menu nav-menu--cols">
+          <button type="button" class="nav-menu__btn" aria-expanded="false" aria-controls="menuPractice"><span>Practice</span><svg class="icon nav-menu__chev"><use href="#i-chev-d"/></svg></button>
+          <div class="nav-menu__panel" id="menuPractice" hidden>
+          <a class="nav-item" href="#/practice" data-nav="practice"><svg class="icon"><use href="#i-flask"/></svg><span>All practice tools</span></a>
+          <a class="nav-item" href="#/review" data-nav="review"><svg class="icon"><use href="#i-rotate"/></svg><span>Review Mistakes</span><span class="nav-count" id="navMissed" hidden></span></a>
           <a class="nav-item" href="#/simulations" data-nav="simulations"><svg class="icon"><use href="#i-activity"/></svg><span>Simulations</span></a>
           <a class="nav-item" href="#/scenarios" data-nav="scenarios"><svg class="icon"><use href="#i-message"/></svg><span>Scenario Simulator</span></a>
           <a class="nav-item" href="#/trees" data-nav="trees"><svg class="icon"><use href="#i-branch"/></svg><span>Decision Trees</span></a>
@@ -128,38 +135,41 @@
           <a class="nav-item" href="#/flashcards" data-nav="flashcards"><svg class="icon"><use href="#i-cards"/></svg><span>Flashcards</span></a>
           <a class="nav-item" href="#/calculators" data-nav="calculators"><svg class="icon"><use href="#i-calc"/></svg><span>Calculators</span></a>
           <a class="nav-item" href="#/fleet" data-nav="fleet"><svg class="icon"><use href="#i-truck"/></svg><span>Fleet Board</span></a>
-        </details>
-
-        <p class="nav-label">Reference</p>
-        <a class="nav-item" href="#/tools" data-nav="tools" id="navTools" hidden><svg class="icon"><use href="#i-briefcase"/></svg><span>Desk Tools</span></a>
-        <a class="nav-item" href="#/glossary" data-nav="glossary"><svg class="icon"><use href="#i-book"/></svg><span>Glossary</span></a>
-        <a class="nav-item" href="#/library" data-nav="library"><svg class="icon"><use href="#i-image"/></svg><span>Visual Library</span></a>
-        <a class="nav-item" href="#/reference" data-nav="reference"><svg class="icon"><use href="#i-file"/></svg><span>Quick Reference</span></a>
-        <a class="nav-item" href="#/escalations" data-nav="escalations"><svg class="icon"><use href="#i-users"/></svg><span>Escalation Matrix</span></a>
-        <a class="nav-item" href="#/bookmarks" data-nav="bookmarks"><svg class="icon"><use href="#i-bookmark"/></svg><span>Bookmarks</span></a>
-        <a class="nav-item" href="#/achievements" data-nav="achievements"><svg class="icon"><use href="#i-award"/></svg><span>Achievements</span></a>
+          </div>
+        </li>
+        <li class="nav-menu">
+          <button type="button" class="nav-menu__btn" aria-expanded="false" aria-controls="menuReference"><span>Reference</span><svg class="icon nav-menu__chev"><use href="#i-chev-d"/></svg></button>
+          <div class="nav-menu__panel" id="menuReference" hidden>
+          <a class="nav-item" href="#/tools" data-nav="tools" id="navTools" hidden><svg class="icon"><use href="#i-briefcase"/></svg><span>Desk Tools</span></a>
+          <a class="nav-item" href="#/glossary" data-nav="glossary"><svg class="icon"><use href="#i-book"/></svg><span>Glossary</span></a>
+          <a class="nav-item" href="#/library" data-nav="library"><svg class="icon"><use href="#i-image"/></svg><span>Visual Library</span></a>
+          <a class="nav-item" href="#/reference" data-nav="reference"><svg class="icon"><use href="#i-file"/></svg><span>Quick Reference</span></a>
+          <a class="nav-item" href="#/escalations" data-nav="escalations"><svg class="icon"><use href="#i-users"/></svg><span>Escalation Matrix</span></a>
+          <a class="nav-item" href="#/bookmarks" data-nav="bookmarks"><svg class="icon"><use href="#i-bookmark"/></svg><span>Bookmarks</span></a>
+          <a class="nav-item" href="#/achievements" data-nav="achievements"><svg class="icon"><use href="#i-award"/></svg><span>Achievements</span></a>
+          </div>
+        </li>
+        </ul>
       </nav>
-
-      <div class="sidebar__foot" id="sidebarFoot"></div>
-    </aside>
+      <div class="topbar__actions">
+        <button class="search-trigger" id="searchBtn" aria-label="Search lessons and glossary" aria-keyshortcuts="Control+K">
+          <svg class="icon"><use href="#i-search"/></svg>
+          <span class="search-trigger__text">Search academy…</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <button class="btn-icon" id="themeBtn" aria-label="Toggle dark mode"><svg class="icon"><use href="#i-moon"/></svg></button>
+        <a class="topbar__progress" href="#/dashboard" id="topProgress" aria-label="Overall progress"></a>
+        <div class="nav-menu nav-menu--account">
+          <button type="button" class="nav-menu__btn nav-account__btn" id="accountBtn" aria-expanded="false" aria-controls="menuAccount" aria-label="Your account"></button>
+          <div class="nav-menu__panel nav-menu__panel--end" id="menuAccount" hidden><div class="sidebar__foot" id="sidebarFoot"></div></div>
+        </div>
+      </div>
+      <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
+    </header>
     <div class="scrim" id="scrim" hidden></div>
 
     <!-- Main column -->
     <div class="main-col">
-      <header class="topbar" id="topbar">
-        <button class="btn-icon topbar__menu" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
-        <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
-        <div class="topbar__actions">
-          <button class="search-trigger" id="searchBtn" aria-label="Search lessons and glossary" aria-keyshortcuts="Control+K">
-            <svg class="icon"><use href="#i-search"/></svg>
-            <span class="search-trigger__text">Search academy…</span>
-            <kbd>Ctrl K</kbd>
-          </button>
-          <button class="btn-icon" id="themeBtn" aria-label="Toggle dark mode"><svg class="icon"><use href="#i-moon"/></svg></button>
-          <a class="topbar__progress" href="#/dashboard" id="topProgress" aria-label="Overall progress"></a>
-        </div>
-      </header>
-
       <div id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
       <main id="main" class="main" tabindex="-1">
         <div class="view" id="view">
@@ -191,6 +201,6 @@
   <div id="modalRoot"></div>
   <div class="print-root" id="printRoot" aria-hidden="true"></div>
 
-  <script src="script.js?v=c4cecae326"></script>
+  <script src="script.js?v=51576760b6"></script>
 </body>
 </html>

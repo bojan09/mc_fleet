@@ -649,7 +649,7 @@ function router() {
   if (out.after) out.after(view);
   hydrateShots(view);
   Q_CLOCK = Date.now(); // question timing starts when the page is shown
-  closeSidebar();
+  closeSidebar(); closeMenus();
   if (!out.keepScroll) window.scrollTo({ top: 0, behavior: 'auto' });
   $('#main').focus({ preventScroll: true });
   refreshChrome();
@@ -667,8 +667,7 @@ function setCrumbs(list) {
 function setNav(navId, bottomId) {
   document.body.dataset.nav = navId || '';
   $$('#sideNav [data-nav]').forEach((a) => { if (a.dataset.nav === navId) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  // Keep the collapsed Practice tools group open while one of its pages is showing.
-  const group = $('#navPractice'); if (group && $('[aria-current]', group)) group.open = true;
+  markMenus();
   $$('.bottom-nav [data-nav]').forEach((a) => { if (a.dataset.nav === (bottomId || navId)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
 }
 function refreshChrome() {
@@ -681,6 +680,7 @@ function refreshChrome() {
   $('#navTracks').innerHTML = DEPARTMENTS.map((d) => `<div class="nav-deptgroup">${deptLink(d)}${d.tracks.map(navLink).join('')}</div>`).join('');
   const navId = document.body.dataset.nav;
   if (navId) $$('#navTracks [data-nav]').forEach((a) => { if (a.dataset.nav === navId) a.setAttribute('aria-current', 'page'); });
+  markMenus();
   updateMissedBadge();
   const p = overallProgress();
   $('#topProgress').innerHTML = ring(p, { size: 38, stroke: 3.5, fs: 10.5, cls: 'topbar__ring' });
@@ -690,17 +690,41 @@ function refreshChrome() {
   $('#sidebarFoot').innerHTML = `<a class="side-profile" id="profileBtn" href="#/profile" data-nav="profile" aria-label="Your profile: ${esc(name)}">${avatarHTML(34, 'side-avatar')}<span class="grow"><strong>${esc(name)}</strong><small>${ctx.t.level} track · ${pct(p)}%</small></span>${icon('chev-r', 'icon--sm')}</a>`;
   if (document.body.dataset.nav === 'profile') $('#profileBtn').setAttribute('aria-current', 'page');
   $('#sidebarFoot').insertAdjacentHTML('beforeend', cloudAccountHTML());
+  const acc = $('#accountBtn');
+  if (acc) { acc.innerHTML = `${avatarHTML(32, 'side-avatar')}${icon('chev-d', 'nav-menu__chev')}`; acc.setAttribute('aria-label', `Your account: ${name}`); }
+}
+
+/* ---------- Navbar drop-down menus ----------
+   Each menu is a disclosure button with a panel. On wide screens one panel
+   opens at a time and closes on an outside click, Escape or navigation; in
+   the narrow-screen drawer the same panels work as an accordion. */
+const inDrawer = () => matchMedia('(max-width: 1024px)').matches;
+function menuPanel(btn) { return document.getElementById(btn.getAttribute('aria-controls')); }
+function setMenu(btn, open) { btn.setAttribute('aria-expanded', String(open)); const p = menuPanel(btn); if (p) p.hidden = !open; }
+function closeMenus(except) { $$('.nav-menu__btn[aria-expanded="true"]').forEach((b) => { if (b !== except) setMenu(b, false); }); }
+function toggleMenu(btn) {
+  const open = btn.getAttribute('aria-expanded') !== 'true';
+  if (!inDrawer() || btn.id === 'accountBtn') closeMenus(btn);
+  setMenu(btn, open);
+}
+// The menu holding the current page is marked, so the navbar shows where you are.
+function markMenus() {
+  $$('.nav-menu').forEach((li) => { const b = $('.nav-menu__btn', li); const p = b && menuPanel(b); if (b) b.classList.toggle('is-current', !!(p && $('[aria-current="page"]', p))); });
 }
 
 /* ---------- Sidebar (mobile drawer) ---------- */
 function openSidebar() {
-  const sb = $('#sidebar'); sb.classList.add('is-open'); $('#scrim').hidden = false;
+  closeMenus();
+  // Open the section that holds the current page.
+  const cur = $('#sideNav .nav-menu__btn.is-current'); if (cur) setMenu(cur, true);
+  const sb = $('#sidebar'); sb.classList.add('is-open'); $('#scrim').hidden = false; document.body.classList.add('nav-open');
   $('#menuBtn').setAttribute('aria-expanded', 'true');
   setTimeout(() => { const a = $('#sidebarClose'); a && a.focus(); }, 50);
 }
 function closeSidebar() {
   const sb = $('#sidebar'); if (!sb.classList.contains('is-open')) return;
-  sb.classList.remove('is-open'); $('#scrim').hidden = true; $('#menuBtn').setAttribute('aria-expanded', 'false');
+  sb.classList.remove('is-open'); $('#scrim').hidden = true; document.body.classList.remove('nav-open'); $('#menuBtn').setAttribute('aria-expanded', 'false');
+  closeMenus();
 }
 
 /* ---------- Theme ---------- */
@@ -2257,7 +2281,11 @@ function onDocKey(e) {
   const typing = e.target.matches('input, textarea, select, [contenteditable]');
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); return; }
   if (e.key === '/' && !typing && !modalStack.length) { e.preventDefault(); openSearch(); return; }
-  if (e.key === 'Escape' && $('#sidebar').classList.contains('is-open')) { closeSidebar(); $('#menuBtn').focus(); }
+  if (e.key === 'Escape') {
+    const open = (!inDrawer() && $('.nav-menu__btn[aria-expanded="true"]')) || $('#accountBtn[aria-expanded="true"]');
+    if (open) { setMenu(open, false); open.focus(); }
+    else if ($('#sidebar').classList.contains('is-open')) { closeSidebar(); $('#menuBtn').focus(); }
+  }
   const tab = e.target.closest && e.target.closest('.tabs [role="tab"]');
   if (tab && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
     const tabs = $$('[role="tab"]', tab.closest('[role="tablist"]')); const i = tabs.indexOf(tab);
@@ -2340,7 +2368,12 @@ function boot() {
   $('#scrim').addEventListener('click', closeSidebar);
   $('#searchBtn').addEventListener('click', openSearch);
   $('.skip-link').addEventListener('click', (e) => { e.preventDefault(); $('#main').focus(); });
-  $('#sideNav').addEventListener('click', (e) => { if (e.target.closest('a')) closeSidebar(); });
+  $('#sideNav').addEventListener('click', (e) => { if (e.target.closest('a')) { closeSidebar(); closeMenus(); } });
+  $('#topbar').addEventListener('click', (e) => { const b = e.target.closest('.nav-menu__btn'); if (b) toggleMenu(b); else if (e.target.closest('#menuAccount a, #menuAccount button')) closeMenus(); });
+  // An outside click closes an open drop-down (the drawer's accordion stays as it is).
+  document.addEventListener('click', (e) => { if (!e.target.closest('.nav-menu')) $$('.nav-menu__btn[aria-expanded="true"]').forEach((b) => { if (!inDrawer() || b.id === 'accountBtn') setMenu(b, false); }); });
+  // Crossing the drawer breakpoint closes the drawer and any open menu.
+  matchMedia('(max-width: 1024px)').addEventListener('change', () => { closeSidebar(); closeMenus(); });
   document.addEventListener('click', onDocClick);
   document.addEventListener('keydown', onDocKey);
   window.addEventListener('hashchange', router);
