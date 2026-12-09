@@ -83,7 +83,7 @@ const SAFETY = {
             ] } }
           ] },
           check: [
-            { t: 'scenario', q: 'A new hire asks what the safety team is for. Which answer fits best?', o: ['Keeping drivers, trucks, hours and records legal', 'Booking loads that keep the trucks moving safely each day', 'Approving repair spending on the trucks', 'Handling payroll for drivers and staff'], a: 0, e: 'Safety owns qualification, testing, hours, inspections, crashes and the records behind them.' },
+            { t: 'scenario', q: 'A new hire asks what the safety team is for. Which answer fits best?', o: ['Keeping drivers, trucks, hours and records legal', 'Booking loads that keep the trucks moving safely each day', 'Approving repair spending on the trucks', 'Handling payroll for drivers and staff'], a: 0, e: 'Safety owns qualification, testing, hours, inspections, crashes and the records behind them. Booking loads is dispatch, approving repairs is maintenance, and payroll is finance or HR.' },
             { t: 'scenario', q: 'An inspector puts a truck out of service using a set list of conditions. Who writes that list?', o: ['CVSA', 'The carrier', 'The broker', 'The state DMV'], a: 0, e: 'CVSA sets the North American Standard Out-of-Service Criteria.' },
             { t: 'wwyd', q: 'A dispatcher hears that a driver\'s license was suspended last week. You:', o: ['Tell safety now; they decide if he may drive', 'Let the driver finish the week, then tell safety about it', 'Ask the driver if it\'s true and decide yourself', 'Move the driver to local loads in the meantime'], a: 0, e: 'Whether a driver may drive is safety\'s decision.' }
           ],

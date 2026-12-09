@@ -11,36 +11,36 @@
    - Visual Library thumbnails: precached; full photos cached once viewed (stale-while-revalidate).
    VERSION is stamped by tools/build.mjs; a new release gets a new cache and
    the old one is cleared on activate. */
-const VERSION = 'mca-057623d91c';
+const VERSION = 'mca-ff7334897b';
 const APP_CACHE = `${VERSION}-app`;
 const APP_SHELL = [
   './',
   'index.html',
   'styles.css?v=5d923bb220',
-  'script.js?v=e34ced6642',
+  'script.js?v=24a4c377a6',
   'manifest.webmanifest',
   'theme.js',
   // Lesson text per track (tools/build.mjs fills this list).
   // content:start
-  'content/beginner.json?v=ee8c0cb15d',
-  'content/advanced.json?v=3367c4050a',
-  'content/expert.json?v=9e99c3bd5f',
-  'content/operations.json?v=15081460c6',
-  'content/opsadvanced.json?v=7d6dfd841c',
+  'content/beginner.json?v=08edf56dd1',
+  'content/advanced.json?v=5295796081',
+  'content/expert.json?v=eab48b13fe',
+  'content/operations.json?v=aa6ee96c08',
+  'content/opsadvanced.json?v=da1523c013',
   'content/opsexpert.json?v=50dce07a66',
-  'content/security.json?v=bef9d7c662',
-  'content/secadvanced.json?v=be8c49808c',
+  'content/security.json?v=badddeecc2',
+  'content/secadvanced.json?v=c62c3168fe',
   'content/secexpert.json?v=c5a811f959',
-  'content/afterhours.json?v=71e0d4b68d',
+  'content/afterhours.json?v=c2274eba5b',
   'content/afhadvanced.json?v=711c6dcf8a',
-  'content/afhexpert.json?v=3e996e3c63',
-  'content/dispatch.json?v=59a3479150',
+  'content/afhexpert.json?v=cc1d523125',
+  'content/dispatch.json?v=a51cb34d41',
   'content/dspexpert.json?v=4f43489fe0',
-  'content/safety.json?v=7fbc84d62e',
-  'content/safadvanced.json?v=c1a3e04b61',
-  'content/safexpert.json?v=58b758be39',
-  'content/msah.json?v=a45d86da6b',
-  'content/msahadvanced.json?v=111c47c8e8',
+  'content/safety.json?v=5cac60424c',
+  'content/safadvanced.json?v=7015e8f418',
+  'content/safexpert.json?v=e86e9a6cc4',
+  'content/msah.json?v=08c60779e2',
+  'content/msahadvanced.json?v=07210adbe6',
   'content/software.json?v=0d40c85e71',
   // content:end
   'fonts/plex-sans-latin.woff2',
