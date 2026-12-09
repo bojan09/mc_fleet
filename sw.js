@@ -11,12 +11,12 @@
    - Visual Library thumbnails: precached; full photos cached once viewed (stale-while-revalidate).
    VERSION is stamped by tools/build.mjs; a new release gets a new cache and
    the old one is cleared on activate. */
-const VERSION = 'mca-9b6488a654';
+const VERSION = 'mca-ab3afb3ea8';
 const APP_CACHE = `${VERSION}-app`;
 const APP_SHELL = [
   './',
   'index.html',
-  'styles.css?v=31304fed5d',
+  'styles.css?v=51286147e5',
   'script.js?v=c8c9ed77e3',
   'manifest.webmanifest',
   'theme.js',
@@ -48,10 +48,10 @@ const APP_SHELL = [
   'fonts/plex-mono-400-latin.woff2',
   'fonts/plex-mono-500-latin.woff2',
   'fonts/plex-mono-600-latin.woff2',
-  'icons/icon-192.png?v=cc40885753',
-  'icons/icon-512.png?v=e72b51ea3f',
-  'icons/icon-maskable-512.png?v=50ab1cca9b',
-  'icons/apple-touch-icon.png?v=3af5351744'
+  'icons/icon-192.png?v=8f24eac14f',
+  'icons/icon-512.png?v=d6187501b8',
+  'icons/icon-maskable-512.png?v=8e661acad4',
+  'icons/apple-touch-icon.png?v=6e92e3d4ad'
 ];
 
 // Visual Library thumbnails are precached so browsing works offline from the first visit;
