@@ -33,7 +33,8 @@ const playExam = (tid) => b.evaluate(`(async () => {
   return { firstStep, steps, docs, review: document.querySelectorAll('.final-review__step').length, live: document.querySelectorAll('.final-review [data-ex]').length, ring: !!document.querySelector('.result') };
 })()`);
 
-for (const tid of ['beginner', 'advanced']) {
+const TIDS = ['beginner', 'advanced', 'operations', 'opsadvanced', 'opsexpert', 'security', 'secadvanced', 'secexpert', 'afterhours', 'afhadvanced', 'afhexpert', 'dispatch', 'dspexpert', 'safety', 'safadvanced', 'safexpert', 'msah', 'msahadvanced'];
+for (const tid of TIDS) {
   const seen = [];
   for (let n = 0; n < 4; n++) {
     const r = await playExam(tid);

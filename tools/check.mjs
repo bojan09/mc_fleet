@@ -118,6 +118,7 @@ Object.entries(A.EXAMS || {}).forEach(([tid, E]) => [E, ...(E.variants || [])].f
   const where = `EXAMS.${tid}${k ? `.variants[${k - 1}]` : ''}`; finalCases++;
   if (!Array.isArray(c.steps) || c.steps.length < 4) err(where, 'a final case needs 4+ steps');
   (c.steps || []).forEach((s, i) => { if (!s.exercise || !s.title || !s.label) err(`${where}.steps[${i}]`, 'step needs label, title and exercise'); });
+  if (!k && (E.variants || []).length < 2) err(where, 'each final needs 2+ extra cases (variants)');
   if (k) {
     if (!c.caseTitle || !c.intro) err(where, 'a variant needs caseTitle and intro');
     if (!JSON.stringify(c.steps).includes('"doc":')) err(where, 'a variant needs one document step ({doc} block)');
@@ -125,6 +126,7 @@ Object.entries(A.EXAMS || {}).forEach(([tid, E]) => [E, ...(E.variants || [])].f
 }));
 if (A.SIM) [A.SIM, ...(A.SIM.variants || [])].forEach((S, k) => {
   const where = `SIM${k ? `.variants[${k - 1}]` : ''}`; finalCases++;
+  if (!k && (S.variants || []).length < 2) err(where, 'the simulation needs 2+ extra days (variants)');
   if (!S.intro || !Array.isArray(S.stages) || S.stages.length < 5) err(where, 'a simulation day needs an intro and 5+ stages');
   (S.stages || []).forEach((st, i) => {
     if (st.options.filter((o) => o.pts === 3).length !== 1) err(`${where}.stages[${i}]`, 'needs exactly one best (pts 3) option');

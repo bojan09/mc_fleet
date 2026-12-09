@@ -10522,6 +10522,551 @@ EXAMS.afhexpert.variants = [
     ]
   }
 ];
+/* ===========================================================================
+   FINAL EXAM VARIANTS — Safety & Compliance (Beginner, Advanced, Expert).
+   Picked at random per attempt. Every case has one fictional document step.
+   Rules referenced are the US FMCSA rules taught in the lessons (driver
+   qualification, post-accident testing, hours of service, record keeping).
+   =========================================================================== */
+EXAMS.safety.variants = [
+  {
+    caseTitle: 'The new hire file',
+    intro: 'Monday. Operations wants a new driver on the road tomorrow. Check the driver qualification file first. 75% is required to pass.',
+    caseFile: [['Driver', 'New hire, Class A CDL'], ['Start wanted', 'Tuesday 06:00'], ['Today', 'Monday, March 10']],
+    steps: [
+      { label: 'File', title: 'Read the file checklist',
+        blocks: [{ doc: { kind: 'Driver qualification file checklist', vendor: 'Safety department', vendorSub: 'Internal form · fictional', no: 'New hire DQ-2291',
+          table: { head: ['Item', 'Status', 'Date'], rows: [
+            { cells: ['Employment application', 'Received', 'Mar 3'] },
+            { cells: ['Motor vehicle record (MVR), each state of license', 'Received', 'Mar 4'] },
+            { cells: ['Medical examiner\'s certificate', 'Received', 'Expires Mar 12'] },
+            { cells: ['Road test or accepted equivalent', 'Not done', '-'] },
+            { cells: ['Clearinghouse full pre-employment query', 'Not run', '-'] },
+            { cells: ['Previous employer safety history requests (3 years)', 'Sent', 'Mar 4'] },
+            { cells: ['Pre-employment drug test', 'Negative result', 'Mar 6'] }
+          ] } } }],
+        exercise: { type: 'multi', prompt: 'Which items stop the driver from starting tomorrow? Select all that apply.', options: [
+          { text: 'No road test or accepted equivalent', correct: true, why: 'A driver cannot be put to work driving a CMV until the road test or an accepted equivalent is on file.' },
+          { text: 'The Clearinghouse pre-employment query has not been run', correct: true, why: 'A full query is required before a new driver performs safety-sensitive work.' },
+          { text: 'The medical certificate expires in two days', correct: false, why: 'It is still valid tomorrow, so it does not block day one. Book a new exam now, though: on Mar 12 the driver stops being qualified to drive.' },
+          { text: 'Previous employer requests sent but not yet answered', correct: false, why: 'The investigation must be done within 30 days of hire; a sent request is the right step and does not stop day one.' },
+          { text: 'The negative pre-employment drug test', correct: false, why: 'That is exactly what is needed before starting.' }
+        ] },
+        reveal: [['Blockers', 'Road test, Clearinghouse query'], ['Due soon', 'Medical certificate, Mar 12']] },
+      { label: 'Ops', title: 'Answer operations',
+        blocks: [{ p: 'Operations: "Just let the driver run tomorrow, we will finish the paperwork this week."' }],
+        exercise: { type: 'choose', prompt: 'What do you say?', options: [
+          { text: '"Not tomorrow. I can run the Clearinghouse query today and book the road test and a new medical exam for Tuesday morning; the driver can start Tuesday afternoon if all pass."', correct: true, why: 'A clear no, with a fast plan. Operations gets a real start time instead of a blocked driver.' },
+          { text: '"Okay, but only short trips."', correct: false, why: 'Trip length does not change the qualification rules.' },
+          { text: '"Fine, I will back-date the road test."', correct: false, why: 'That would be falsifying a record.' },
+          { text: '"No." and hang up', correct: false, why: 'Right answer, no help. Give a plan.' }
+        ] },
+        reveal: [['Plan', 'Query today, road test + medical Tue 08:00']] },
+      { label: 'Medical', title: 'Check the new medical card',
+        blocks: [{ p: 'Tuesday: the driver passes a new exam. The certificate is dated Mar 11 and valid for 1 year because of a blood pressure reading.' }],
+        exercise: { type: 'extract', sourceLabel: 'New medical certificate', source: 'Exam date: March 11\nValid: 1 year\nNote: shorter certificate due to blood pressure',
+          fields: [
+            { label: 'New expiry date (month and day)', accept: ['march 11', 'mar 11', '3/11', 'march11'] },
+            { label: 'Usual maximum validity (months)', accept: ['24'] }
+          ] } },
+      { label: 'Clearinghouse', title: 'Read the query result',
+        blocks: [{ p: 'The full query returns: "No violation records found."' }],
+        exercise: { type: 'choose', prompt: 'What else does the Clearinghouse need from now on?', options: [
+          { text: 'A limited query at least once a year while the driver works for you', correct: true, why: 'Carriers must query every driver at least annually. A limited query is enough unless it shows information.' },
+          { text: 'Nothing; the pre-employment query covers the whole job', correct: false, why: 'The annual query is required.' },
+          { text: 'A full query every month', correct: false, why: 'Not required; costly and needs the driver\'s consent each time.' },
+          { text: 'Only if the driver has a crash', correct: false, why: 'The annual query is required whatever happens.' }
+        ] } },
+      { label: 'Track', title: 'Stop it happening again',
+        exercise: { type: 'choose', prompt: 'What process change helps most?', options: [
+          { text: 'A hire checklist that operations cannot skip: no truck is assigned in the system until safety marks the file complete, with expiry reminders 30 days before each date', correct: true, why: 'Builds the rule into the tool, so pressure cannot bypass it, and catches expiring items early.' },
+          { text: 'A reminder email to operations', correct: false, why: 'Easy to ignore under pressure.' },
+          { text: 'Hire drivers only on Mondays', correct: false, why: 'Does not fix missing items.' },
+          { text: 'Let drivers keep their own files', correct: false, why: 'The carrier must keep the file.' }
+        ] } }
+    ]
+  },
+  {
+    caseTitle: 'The highway crash',
+    intro: 'Thursday, 14:05. One of your trucks is in a crash. Work the safety response. 75% is required to pass.',
+    caseFile: [['Unit', 'T-1420'], ['Driver', 'Sam'], ['Location', 'US-30, two-lane highway']],
+    steps: [
+      { label: 'Report', title: 'Read the first crash report',
+        blocks: [{ doc: { kind: 'Crash first report', vendor: 'Safety department', vendorSub: 'Intake form · fictional', no: 'CR-0612',
+          meta: [['Time', 'Thursday 13:50'], ['Location', 'US-30 near mile 41'], ['Unit', 'T-1420, loaded']],
+          blocks: [
+            { t: 'What happened', text: 'A pickup truck pulled out of a side road. Our truck hit its side.' },
+            { t: 'Injuries', text: 'Pickup driver taken by ambulance to hospital. Our driver not hurt.' },
+            { t: 'Vehicles', text: 'Pickup towed from scene, cannot be driven. Our truck drivable.' },
+            { t: 'Police', text: 'State police on scene. Citation: the officer has not decided yet.' }
+          ] } }],
+        exercise: { type: 'multi', prompt: 'What makes this a DOT-recordable crash? Select all that apply.', options: [
+          { text: 'A person was taken away from the scene for medical treatment', correct: true, why: 'An injury treated away from the scene makes a crash recordable.' },
+          { text: 'A vehicle was towed away with disabling damage', correct: true, why: 'Disabling damage that needs a tow also makes it recordable.' },
+          { text: 'The truck was loaded', correct: false, why: 'Load status does not affect whether a crash is recordable.' },
+          { text: 'The other driver caused it', correct: false, why: 'Fault does not decide if a crash is recordable.' }
+        ] },
+        reveal: [['Recordable', 'Yes: injury away from scene, tow']] },
+      { label: 'Testing', title: 'Decide on post-accident testing',
+        blocks: [{ p: '14:20: the officer issues the truck driver a citation for an unsafe lane movement.' }],
+        exercise: { type: 'choose', prompt: 'Is post-accident testing required?', options: [
+          { text: 'Yes: an injury treated away from the scene plus a citation to the truck driver requires alcohol and drug tests', correct: true, why: 'With no fatality, testing is required when there is an injury treated away from the scene or a disabling-damage tow, and the CMV driver gets a citation.' },
+          { text: 'No: nobody died', correct: false, why: 'A fatality always requires testing, but injury or tow plus a citation also does.' },
+          { text: 'Only if the driver looks impaired', correct: false, why: 'Post-accident testing is based on the event, not on how the driver looks.' },
+          { text: 'Only if the other driver was at fault', correct: false, why: 'The citation to your driver is what matters here.' }
+        ] },
+        reveal: [['Testing', 'Required: alcohol and drug']] },
+      { label: 'Clock', title: 'Watch the testing clock',
+        exercise: { type: 'extract', sourceLabel: 'Testing time limits', source: 'Crash: 13:50\nAlcohol test: should be done within 2 hours; if not, record why; stop trying after 8 hours\nDrug test: within 32 hours',
+          fields: [
+            { label: 'Alcohol test should be done by', accept: ['15:50'] },
+            { label: 'Stop trying for alcohol after', accept: ['21:50'] },
+            { label: 'Drug test deadline (hours after crash)', accept: ['32'] }
+          ] },
+        reveal: [['Alcohol', 'Collector booked 15:10'], ['Drug', 'Same visit']] },
+      { label: 'Records', title: 'Keep the records',
+        exercise: { type: 'multi', prompt: 'What do you record? Select all that apply.', options: [
+          { text: 'An entry in the accident register', correct: true, why: 'Recordable crashes go on the register, kept for 3 years.' },
+          { text: 'The police report number and citation details', correct: true, why: 'Needed for the register, the insurer and testing records.' },
+          { text: 'Test times, and any reason a test was late', correct: true, why: 'Shows the testing rules were followed.' },
+          { text: 'Your opinion of the driver\'s skill', correct: false, why: 'Keep records factual. Driver review is a separate process.' }
+        ] } },
+      { label: 'Driver', title: 'Look after the driver',
+        exercise: { type: 'choose', prompt: 'Sam is shaken. What do you do?', options: [
+          { text: 'Check in with Sam, offer a relief driver for the load and time off if needed, and share the employee support line', correct: true, why: 'Crashes affect people. A shaken driver should not be pushed back on the road; support helps them return safely.' },
+          { text: 'Ask Sam to finish the delivery since the truck is drivable', correct: false, why: 'Sam must stay for testing and may be in no state to drive.' },
+          { text: 'Suspend Sam until the investigation ends, without talking', correct: false, why: 'Silence and punishment before facts damage trust. Talk first.' },
+          { text: 'Tell Sam it was the other driver\'s fault', correct: false, why: 'Fault is still being decided.' }
+        ] } }
+    ]
+  }
+];
+
+EXAMS.safadvanced.variants = [
+  {
+    caseTitle: 'The log audit',
+    intro: 'An auditor will sample hours-of-service records next week. You check a sample first. 75% is required to pass.',
+    caseFile: [['Sample', '10 drivers, 30 days'], ['Audit', 'In 7 days'], ['Records kept', '6 months']],
+    steps: [
+      { label: 'Log', title: 'Compare the log to a receipt',
+        blocks: [{ doc: { kind: 'Log vs supporting document', vendor: 'Audit worksheet', vendorSub: 'Internal · fictional', no: 'Driver 7, Tue',
+          table: { head: ['Source', 'Time', 'Location / status'], rows: [
+            { cells: ['ELD log', '18:00-04:00', 'Off duty, at home terminal'] },
+            { cells: ['Fuel receipt (company card)', '21:42', 'Truck stop 160 miles away'] },
+            { cells: ['ELD', '21:00-22:30', 'Unassigned driving 92 miles on the same truck'] }
+          ] } } }],
+        exercise: { type: 'choose', prompt: 'What does this show?', options: [
+          { text: 'The driver likely drove while logged off duty: a fuel stop 160 miles away and unassigned driving on the same truck during "off duty" time', correct: true, why: 'Supporting documents like fuel receipts are compared to logs to find false entries. Two independent records disagree with the log.' },
+          { text: 'Nothing; fuel receipts are not part of an audit', correct: false, why: 'Supporting documents are kept exactly to check logs.' },
+          { text: 'A different driver must have used the card', correct: false, why: 'Possible, but you must find out. The unassigned driving on the same truck points the other way.' },
+          { text: 'An ELD error', correct: false, why: 'Two separate sources agree on the movement. Check, but do not assume a fault.' }
+        ] } },
+      { label: 'Sort', title: 'Sort the findings',
+        exercise: { type: 'classify', prompt: 'How serious is each finding?', categories: ['Serious: possible false record', 'Hours limit violation', 'Process gap'], items: [
+          { text: 'Driver 7: driving while logged off duty', answer: 'Serious: possible false record', why: 'False logs are treated as some of the most serious violations.' },
+          { text: 'Driver 3: drove 11.5 hours in one shift', answer: 'Hours limit violation', why: 'Over the 11-hour driving limit.' },
+          { text: 'Driver 5: no 30-minute break after 8 hours driving', answer: 'Hours limit violation', why: 'The break is required after 8 hours of driving time.' },
+          { text: 'Unassigned driving events not reviewed for 3 weeks', answer: 'Process gap', why: 'The carrier must review unassigned driving and assign or explain it.' }
+        ] } },
+      { label: 'Act', title: 'Act before the audit',
+        exercise: { type: 'choose', prompt: 'What do you do with the findings?', options: [
+          { text: 'Interview drivers 3, 5 and 7, correct what can be honestly corrected with notes, start coaching and discipline per policy, and fix the unassigned-driving review; do not hide anything from the auditor', correct: true, why: 'Showing the auditor that you found problems and acted is far better than hiding them. Edits must be honest and annotated.' },
+          { text: 'Edit driver 7\'s log to match the receipt and say nothing', correct: false, why: 'An unexplained edit to cover a false log is another false record.' },
+          { text: 'Remove driver 7 from the sample', correct: false, why: 'The auditor chooses the sample. Hiding records is serious.' },
+          { text: 'Wait for the auditor to find them', correct: false, why: 'Loses the chance to show a working safety process.' }
+        ] } },
+      { label: 'Root', title: 'Find out why',
+        blocks: [{ p: 'Driver 7 explains: "Dispatch needed the truck at the other terminal and said to log it later."' }],
+        exercise: { type: 'choose', prompt: 'What does this change?', options: [
+          { text: 'It may be coercion by dispatch: investigate the dispatcher\'s instructions too, and treat the case as a company problem, not only a driver problem', correct: true, why: 'Carriers must not pressure drivers to break hours rules. Fixing only the driver leaves the cause in place.' },
+          { text: 'Nothing; the driver is responsible for the log', correct: false, why: 'The driver is responsible, and so is anyone who pressured them.' },
+          { text: 'Fire the driver for lying now', correct: false, why: 'The driver just told the truth about the cause. Punishing that stops honest reports.' },
+          { text: 'Ask dispatch to keep it quiet', correct: false, why: 'Covering up makes it worse.' }
+        ] } },
+      { label: 'Monitor', title: 'Keep it fixed',
+        exercise: { type: 'choose', prompt: 'Which ongoing check helps most?', options: [
+          { text: 'Weekly: compare fuel and toll records to logs for a sample of drivers, review all unassigned driving, and report findings to the safety manager', correct: true, why: 'Regular checks catch problems while they are small and show the auditor an ongoing process.' },
+          { text: 'Check logs once a year before audits', correct: false, why: 'Too late to correct habits.' },
+          { text: 'Only check drivers you suspect', correct: false, why: 'Biased and misses others.' },
+          { text: 'Trust the ELD; it cannot be wrong', correct: false, why: 'The ELD records what drivers enter for status. Supporting documents catch false status.' }
+        ] } }
+    ]
+  },
+  {
+    caseTitle: 'The vehicle files',
+    intro: 'The audit will also look at maintenance records. Check three truck files before the auditor does. 75% is required to pass.',
+    caseFile: [['Units sampled', 'T-1501, T-1502, T-1503'], ['Audit', 'In 7 days'], ['Shop', 'In-house plus vendors']],
+    steps: [
+      { label: 'Files', title: 'Read the file review',
+        blocks: [{ doc: { kind: 'Vehicle file review', vendor: 'Safety department', vendorSub: 'Internal worksheet · fictional', no: 'Audit prep',
+          table: { head: ['Unit', 'Annual inspection', 'DVIRs kept', 'Repairs for reported defects'], rows: [
+            { cells: ['T-1501', 'Done 11 months ago', 'Last 3 months', 'All signed off'] },
+            { cells: ['T-1502', 'Done 13 months ago', 'Last 3 months', 'One defect, no repair record'] },
+            { cells: ['T-1503', 'Done 5 months ago', 'Only last 2 weeks', 'All signed off'] }
+          ] } } }],
+        exercise: { type: 'classify', prompt: 'Sort each file.', categories: ['Problem to fix now', 'OK'], items: [
+          { text: 'T-1501', answer: 'OK', why: 'Inspection within 12 months, DVIRs for 3 months, repairs signed off.' },
+          { text: 'T-1502: inspection 13 months ago', answer: 'Problem to fix now', why: 'The periodic inspection is due every 12 months. The truck should not run until inspected.' },
+          { text: 'T-1502: defect with no repair record', answer: 'Problem to fix now', why: 'A reported safety defect needs a record that it was repaired, or that repair was not needed, before the truck runs again.' },
+          { text: 'T-1503: DVIRs only for 2 weeks', answer: 'Problem to fix now', why: 'DVIRs, with the repair certifications, must be kept for 3 months.' }
+        ] } },
+      { label: 'T-1502', title: 'Handle T-1502',
+        exercise: { type: 'choose', prompt: 'T-1502 is out on a load. What do you do?', options: [
+          { text: 'Ask dispatch to bring it in after this delivery for an annual inspection and the open defect check before any new load', correct: true, why: 'It is overdue. Inspect and fix it before its next dispatch, with records.' },
+          { text: 'Write an inspection date of last month on the file', correct: false, why: 'Falsifying a record.' },
+          { text: 'Leave it until after the audit', correct: false, why: 'Running past the inspection date is a violation every day.' },
+          { text: 'Ask the driver to do the annual inspection on the road', correct: false, why: 'Annual inspections must be done by a qualified inspector.' }
+        ] } },
+      { label: 'DVIR', title: 'Find the missing DVIRs',
+        exercise: { type: 'multi', prompt: 'Where do you look for T-1503\'s missing DVIRs? Select all that apply.', options: [
+          { text: 'The ELD or electronic DVIR system history', correct: true, why: 'Electronic DVIRs are often stored in the app longer than the paper files.' },
+          { text: 'The shop\'s repair records for those weeks', correct: true, why: 'Repairs made against DVIRs may have the reports attached.' },
+          { text: 'The driver\'s truck, in case paper copies are in the cab', correct: true, why: 'Paper reports are often left in the cab.' },
+          { text: 'Make new ones from memory', correct: false, why: 'That would be falsification.' }
+        ] } },
+      { label: 'Explain', title: 'Prepare for the auditor',
+        exercise: { type: 'choose', prompt: 'If two weeks of DVIRs cannot be found, what do you tell the auditor?', options: [
+          { text: 'The truth: which records are missing, what you found, why it happened and the process fix already in place', correct: true, why: 'Auditors see gaps often. Honesty and a working fix carry far more weight than excuses.' },
+          { text: 'That the truck was parked those weeks', correct: false, why: 'Untrue statements to an auditor are serious.' },
+          { text: 'Nothing; hope they do not check T-1503', correct: false, why: 'If found, the missing records plus silence look worse.' },
+          { text: 'Blame the driver', correct: false, why: 'The carrier must keep the records.' }
+        ] } },
+      { label: 'Fix', title: 'Fix the process',
+        exercise: { type: 'choose', prompt: 'Which change prevents repeats?', options: [
+          { text: 'Move to electronic DVIRs stored centrally for at least 3 months, with automatic reminders 30 days before each annual inspection', correct: true, why: 'Storage and reminders become automatic, so no one has to remember.' },
+          { text: 'Tell drivers to keep DVIRs longer', correct: false, why: 'The carrier must keep them, not the driver.' },
+          { text: 'Check files once a year', correct: false, why: 'Too late to catch overdue inspections.' },
+          { text: 'Only inspect trucks when they break', correct: false, why: 'Periodic inspection is required regardless.' }
+        ] } }
+    ]
+  }
+];
+
+EXAMS.safexpert.variants = [
+  {
+    caseTitle: 'The warning letter',
+    intro: 'Your carrier receives a warning letter about its safety measurement scores. Build the response plan. 75% is required to pass.',
+    caseFile: [['Fleet', '150 trucks'], ['Letter', 'Received Monday'], ['Plan due', 'In 30 days (internal goal)']],
+    steps: [
+      { label: 'Scores', title: 'Read the score summary',
+        blocks: [{ doc: { kind: 'Safety measurement summary', vendor: 'Carrier score summary', vendorSub: 'Printed for the review · fictional', no: '24-month window',
+          table: { head: ['Category', 'Status', 'Top violations'], rows: [
+            { cells: ['Unsafe Driving', 'Alert', 'Speeding 6-10 mph over, phone use'] },
+            { cells: ['Hours-of-Service Compliance', 'Alert', 'False log, 11-hour rule'] },
+            { cells: ['Vehicle Maintenance', 'No alert, rising', 'Lights, tires'] },
+            { cells: ['Driver Fitness', 'No alert', '-'] },
+            { cells: ['Crash Indicator', 'Not public', '-'] }
+          ] } } }],
+        exercise: { type: 'classify', prompt: 'Where do you focus?', categories: ['Act now', 'Watch and prevent', 'Keep as is'], items: [
+          { text: 'Unsafe Driving: alert', answer: 'Act now', why: 'An alert means the score is past the intervention level. Speeding and phone use also cause crashes.' },
+          { text: 'Hours of Service: alert', answer: 'Act now', why: 'Alert plus false logs, which are among the most serious violations.' },
+          { text: 'Vehicle Maintenance: rising', answer: 'Watch and prevent', why: 'No alert yet, but the trend is up. Cheap fixes like light and tire checks stop it early.' },
+          { text: 'Driver Fitness: no alert', answer: 'Keep as is', why: 'No issue shown. Keep the current file process.' }
+        ] } },
+      { label: 'Causes', title: 'Find the causes',
+        exercise: { type: 'multi', prompt: 'Which root causes do you check? Select all that apply.', options: [
+          { text: 'Are planned trip times realistic, or do dispatch plans need speeding to make appointments?', correct: true, why: 'Tight plans push both speeding and false logs.' },
+          { text: 'Are a few drivers responsible for most violations?', correct: true, why: 'Often a small group drives the score; targeted coaching works best.' },
+          { text: 'Do phone rules and hands-free equipment exist in every truck?', correct: true, why: 'Hand-held phone use is banned for CMV drivers; equipment and clear rules help.' },
+          { text: 'Is the safety measurement system unfair?', correct: false, why: 'You can challenge wrong data, but complaining does not fix driving behavior.' }
+        ] } },
+      { label: 'Plan', title: 'Build the plan',
+        exercise: { type: 'order', prompt: 'Put the plan steps in order.', items: [
+          'Check each violation is correct and challenge any wrong ones through the official data review process',
+          'Find the drivers and lanes behind most violations',
+          'Fix dispatch planning so trips fit legal speeds and hours',
+          'Coach the drivers involved, with clear follow-up',
+          'Track monthly and report progress to leadership'
+        ] } },
+      { label: 'Tech', title: 'Choose the tool',
+        blocks: [{ p: 'Options: (A) speed limiters set at 65 mph, (B) camera with in-cab alerts for phone use, (C) both, (D) none.' }],
+        exercise: { type: 'choose', prompt: 'Which do you recommend first, and how?', options: [
+          { text: 'C, with drivers told first about what is recorded, who sees it and how it is used for coaching, not only for punishment', correct: true, why: 'Both target your top violations. Clear, fair rules about the footage build trust and make the program work.' },
+          { text: 'A only: cameras upset drivers', correct: false, why: 'Speed is half the problem; phone use is the other half.' },
+          { text: 'B, installed quietly without telling drivers', correct: false, why: 'Secret monitoring destroys trust and may break rules on employee notice.' },
+          { text: 'D: tools do not change behavior', correct: false, why: 'Evidence shows in-cab feedback and limiters reduce speeding and distraction.' }
+        ] } },
+      { label: 'Measure', title: 'Report the plan',
+        exercise: { type: 'choose', prompt: 'Which goal do you report to leadership?', options: [
+          { text: 'Cut speeding and phone events per 1,000 miles by half in 6 months, zero false-log findings in monthly audits, with monthly reports', correct: true, why: 'Specific, measurable and tied to the alerts. Rates per mile allow fair comparison.' },
+          { text: 'Get the scores down', correct: false, why: 'Too vague, and scores lag months behind behavior.' },
+          { text: 'No violations ever', correct: false, why: 'Not realistic; it makes the plan easy to dismiss.' },
+          { text: 'Fewer complaints from drivers', correct: false, why: 'Not tied to the safety problem.' }
+        ] } }
+    ]
+  },
+  {
+    caseTitle: 'The near misses',
+    intro: 'Telematics shows a rise in harsh braking on one route. No crash yet. Decide what to do before one happens. 75% is required to pass.',
+    caseFile: [['Route', 'Regional, city deliveries'], ['Drivers', '12'], ['Period', 'Last 60 days']],
+    steps: [
+      { label: 'Data', title: 'Read the event report',
+        blocks: [{ doc: { kind: 'Telematics event report', vendor: 'Fleet safety dashboard', vendorSub: 'Export · fictional', no: 'Route 9, 60 days',
+          table: { head: ['Event', 'Count', 'Where most happen', 'Time of day'], rows: [
+            { cells: ['Harsh braking', '84', 'One downtown street with a new bike lane', '15:00-18:00'] },
+            { cells: ['Speeding over 10 mph', '6', 'Spread out', 'Mixed'] },
+            { cells: ['Following too close', '31', 'Same downtown street', '15:00-18:00'] }
+          ] } } }],
+        exercise: { type: 'choose', prompt: 'What does the data point to?', options: [
+          { text: 'A location problem: one busy street after a layout change, at rush hour, rather than one bad driver', correct: true, why: 'Most events share a place and time. That points to the route and schedule, not to individuals.' },
+          { text: 'All 12 drivers are unsafe', correct: false, why: 'The pattern is about place and time, not every driver.' },
+          { text: 'The telematics system is broken', correct: false, why: 'Events are clustered in a logical place and time.' },
+          { text: 'Speeding is the main issue', correct: false, why: 'Only 6 speeding events compared with 84 harsh braking.' }
+        ] } },
+      { label: 'Options', title: 'Pick responses',
+        exercise: { type: 'multi', prompt: 'Which responses fit? Select all that apply.', options: [
+          { text: 'Ask dispatch if deliveries on that street can move outside 15:00-18:00', correct: true, why: 'Avoids the worst time on the riskiest street.' },
+          { text: 'Brief drivers on the new bike lane layout with a short video or map', correct: true, why: 'A layout change is new for everyone; awareness helps.' },
+          { text: 'Talk with drivers about where they stop and turn on that street', correct: true, why: 'Drivers know the real problems, like where trucks must stop.' },
+          { text: 'Discipline the drivers with the most events', correct: false, why: 'Those drivers may simply run that street most. Punishing them misses the cause.' }
+        ] } },
+      { label: 'Ask', title: 'Hear from the drivers',
+        blocks: [{ p: 'Drivers say the receiver\'s dock is only reachable by crossing the bike lane, and cyclists come fast from behind.' }],
+        exercise: { type: 'choose', prompt: 'What do you do with this?', options: [
+          { text: 'Ask the receiver for a different entrance or delivery window, and report the street layout risk to the city traffic department', correct: true, why: 'Fixes the cause at the source and helps everyone using that street.' },
+          { text: 'Tell drivers to be more careful', correct: false, why: 'They already are; the design is the issue.' },
+          { text: 'Stop serving the receiver', correct: false, why: 'Too extreme before trying simple changes.' },
+          { text: 'Ignore it until a crash', correct: false, why: 'Near misses are the warning. Acting now prevents the crash.' }
+        ] } },
+      { label: 'Result', title: 'Check the result',
+        blocks: [{ p: 'After 30 days with a new 10:00-12:00 window and a side entrance: harsh braking on that street fell from 84 (60 days) to 6 (30 days).' }],
+        exercise: { type: 'extract', sourceLabel: 'Before and after', source: 'Before: 84 events in 60 days\nAfter: 6 events in 30 days',
+          fields: [
+            { label: 'Events per 30 days before', accept: ['42'] },
+            { label: 'Drop in % (per 30 days)', accept: ['85.7', '86'] }
+          ] } },
+      { label: 'Share', title: 'Share the lesson',
+        exercise: { type: 'choose', prompt: 'How do you share it?', options: [
+          { text: 'A short story to all drivers and dispatch: what the data showed, what drivers told us, what changed and the result, thanking the drivers who spoke up', correct: true, why: 'Shows that reporting works and that safety data is used to help, which brings more reports.' },
+          { text: 'A note only to management', correct: false, why: 'Drivers who helped never hear the result.' },
+          { text: 'Nothing; it is fixed', correct: false, why: 'Misses the chance to build a reporting culture.' },
+          { text: 'A ranking of drivers by events', correct: false, why: 'Shifts focus back to blame.' }
+        ] } }
+    ]
+  }
+];
+/* ===========================================================================
+   FINAL EXAM VARIANTS — Maintenance & Safety After-Hours (Beginner, Advanced).
+   Picked at random per attempt. Every case has one fictional document step.
+   Fleets, vendors, people and numbers are invented for training.
+   =========================================================================== */
+EXAMS.msah.variants = [
+  {
+    caseTitle: 'The pre-trip defects',
+    intro: 'Your second night alone. A driver starting an early run sends a pre-trip report with defects. Work it from the report to the morning hand-off. 75% is required to pass.',
+    caseFile: [['Shift', '22:00-06:00'], ['Driver', 'Kai, T-1610'], ['Run', 'Leaves 04:30, grocery store deliveries']],
+    steps: [
+      { label: 'DVIR', title: 'Read the driver vehicle inspection report',
+        blocks: [{ doc: { kind: 'Driver vehicle inspection report (DVIR)', vendor: 'Pre-trip, T-1610 + TR-1677', vendorSub: 'Electronic DVIR · fictional', no: '03:55',
+          table: { head: ['Item', 'Driver note'], rows: [
+            { cells: ['Lights', 'Left rear turn signal on trailer not working'] },
+            { cells: ['Tires', 'Trailer axle 2 right inside tire flat'] },
+            { cells: ['Cab', 'Passenger sun visor broken'] },
+            { cells: ['Air system', 'Audible air leak at trailer glad hands when connected'] }
+          ] },
+          foot: [['Driver signature', 'Kai, 03:58'], ['Mechanic certification', 'Not yet']] } }],
+        exercise: { type: 'classify', prompt: 'Sort each defect.', categories: ['Must be fixed before the truck leaves', 'Can wait for the day shop'], items: [
+          { text: 'Trailer turn signal not working', answer: 'Must be fixed before the truck leaves', why: 'Required lights must work. Other drivers cannot see the turn.' },
+          { text: 'Flat inside tire on the trailer', answer: 'Must be fixed before the truck leaves', why: 'A flat tire is an out-of-service condition and overloads the tire beside it.' },
+          { text: 'Broken passenger sun visor', answer: 'Can wait for the day shop', why: 'Does not affect safe operation. Record it for normal repair.' },
+          { text: 'Air leak at the glad hands', answer: 'Must be fixed before the truck leaves', why: 'Air leaks can reduce brake air. Often a cheap seal, but it must be fixed and checked.' }
+        ] },
+        reveal: [['Blockers', 'Turn signal, flat tire, air leak']] },
+      { label: 'Plan', title: 'Get the truck out on time',
+        blocks: [{ p: 'Night shop has one technician until 06:00. A spare trailer, TR-1690, is in the yard, but it is empty.' }],
+        exercise: { type: 'choose', prompt: 'The run leaves at 04:30. What do you do?', options: [
+          { text: 'Ask the night tech to fix the glad-hand seal and lamp first (quick jobs), and call road service for the tire; tell dispatch the departure may slip about 45 minutes', correct: true, why: 'Quick fixes first, the tire in parallel, and dispatch warned early so stores can be told. The loaded trailer stays with the order.' },
+          { text: 'Let Kai go and fix it at the first store', correct: false, why: 'The truck has defects that must be repaired before it runs.' },
+          { text: 'Move the load to the empty spare trailer at night', correct: false, why: 'Re-loading a full grocery trailer takes hours and dock staff you do not have at 04:00.' },
+          { text: 'Cancel the run', correct: false, why: 'The fixes are small. Cancelling hurts stores for no reason.' }
+        ] },
+        reveal: [['Repairs', 'Seal + lamp done 04:25, tire done 05:05'], ['Departure', '05:15']] },
+      { label: 'Sign', title: 'Close the DVIR properly',
+        exercise: { type: 'multi', prompt: 'What must be on record before T-1610 leaves? Select all that apply.', options: [
+          { text: 'The tech certifies each safety defect was repaired, with name and time', correct: true, why: 'A defect listed on a DVIR needs a certification that it was fixed (or that no repair was needed) before the vehicle runs again.' },
+          { text: 'The driver reviews and signs the repair certification at the next pre-trip', correct: true, why: 'The driver confirms they saw the repairs were done.' },
+          { text: 'The sun visor stays on the open list for the day shop', correct: true, why: 'It was reported, so it needs a record of when it is fixed.' },
+          { text: 'Delete the defects that were fixed so the report looks clean', correct: false, why: 'The defects and their repairs are the record. Deleting them is falsifying it.' }
+        ] } },
+      { label: 'Call', title: 'Talk to the driver',
+        blocks: [{ dialog: [['Kai', 'Am I in trouble for the late start? I have to be at the first store by 06:00.']] }],
+        exercise: { type: 'choose', prompt: 'What do you say?', options: [
+          { text: '"No. You did exactly the right thing reporting it. Dispatch is telling the stores. Drive safely and do not rush to make up time."', correct: true, why: 'Thanks the driver for reporting, removes pressure to speed and makes the next report more likely.' },
+          { text: '"Try to make up the time on the highway."', correct: false, why: 'Encourages speeding.' },
+          { text: '"Next time do the pre-trip earlier."', correct: false, why: 'The pre-trip was on time. Defects were found, which is the point.' },
+          { text: '"That is between you and dispatch."', correct: false, why: 'You are the person handling it; support the driver.' }
+        ] } },
+      { label: 'Hand-off', title: 'Morning hand-off',
+        exercise: { type: 'choose', prompt: 'Which note do you leave?', options: [
+          { text: '"03:55 T-1610/TR-1677 DVIR: 3 safety defects (trailer LR turn signal, axle 2 R inside flat, glad-hand air leak), 1 non-safety (passenger visor). Night tech fixed seal + lamp 04:25; road service tire 05:05, invoice to follow. DVIR certified. Left 05:15, stores told by dispatch. Open: visor; check why the tire went flat."', correct: true, why: 'All defects, fixes, times, costs coming, and what is still open. The day shop can pick it up in seconds.' },
+          { text: '"Kai\'s truck had some problems. Fixed."', correct: false, why: 'No detail for the shop or the record.' },
+          { text: '"Truck late again."', correct: false, why: 'No facts; sounds like blame.' },
+          { text: '"See DVIR."', correct: false, why: 'The DVIR does not show the vendor, times, departure or open items.' }
+        ] } }
+    ]
+  },
+  {
+    caseTitle: 'The tow bill',
+    intro: 'A truck needs a tow at night and the bill arrives before your shift ends. Handle the night and the invoice. 75% is required to pass.',
+    caseFile: [['Shift', '22:00-06:00'], ['Unit', 'T-1622, empty'], ['Location', 'Rural highway, 30 miles from your shop']],
+    steps: [
+      { label: 'Decide', title: 'Road repair or tow?',
+        blocks: [{ dialog: [['Driver', 'Truck stopped running. Engine cranks but won\'t start. I\'m on a wide shoulder, hazards and triangles out. I smelled diesel before it quit.']] }],
+        exercise: { type: 'choose', prompt: 'What do you do first?', options: [
+          { text: 'Ask a mobile mechanic to check it on site, since a fuel leak may be a simple repair; ask for the tow only if it cannot be fixed there', correct: true, why: 'Cranks but no start with a diesel smell often means a fuel line problem that a mobile mechanic can fix. A tow is the backup.' },
+          { text: 'Order the heaviest tow right away', correct: false, why: 'Expensive, and may not be needed.' },
+          { text: 'Ask the driver to keep cranking until it starts', correct: false, why: 'Drains the batteries and can damage the starter.' },
+          { text: 'Leave it until the day shop opens', correct: false, why: 'A truck on a shoulder at night is a safety risk and loses hours.' }
+        ] },
+        reveal: [['Mechanic', 'Cracked fuel filter housing; part not on hand']] },
+      { label: 'Tow', title: 'Order the tow',
+        exercise: { type: 'multi', prompt: 'What do you give the tow company? Select all that apply.', options: [
+          { text: 'Unit type and weight: tractor only, empty, no trailer', correct: true, why: 'Lets them send the right size wrecker. Sending one too big costs more.' },
+          { text: 'Exact location and which side of the road', correct: true, why: 'Saves time finding the truck at night.' },
+          { text: 'Where to tow it: your shop, 30 miles', correct: true, why: 'Sets the distance and price up front.' },
+          { text: 'Your company card number in a text', correct: false, why: 'Send payment details only through the agreed, secure process.' }
+        ] },
+        reveal: [['Tow', 'Medium wrecker, quote $5.50/mile + $250 hook-up']] },
+      { label: 'Invoice', title: 'Check the tow invoice',
+        blocks: [{ p: 'Quote: $250 hook-up, $5.50 per loaded mile for 30 miles.' },
+          { doc: { kind: 'Tow invoice', vendor: 'Crossroads Towing', vendorSub: 'Towing and recovery · fictional', no: 'INV 3318',
+            meta: [['Unit', 'T-1622 tractor'], ['From', 'Highway shoulder'], ['To', 'Your shop'], ['Truck', 'Heavy wrecker']],
+            table: { head: ['Item', 'Qty', 'Rate', 'Total'], rows: [
+              { cells: ['Hook-up', '1', '$250.00', '$250.00'] },
+              { cells: ['Loaded miles', '30', '$5.50', '$165.00'] },
+              { cells: ['Heavy wrecker surcharge', '1', '$400.00', '$400.00'] },
+              { cells: ['Waiting time', '1 h', '$95.00', '$95.00'] },
+              { cells: ['Fuel surcharge', '1', '$40.00', '$40.00'] }
+            ] },
+            totals: [['Total', '$950.00']] } }],
+        exercise: { type: 'multi', prompt: 'Which lines do you question? Select all that apply.', options: [
+          { text: 'The heavy wrecker surcharge: you ordered a medium wrecker for a tractor only', correct: true, why: 'You gave the right details and were quoted for a medium wrecker. The surcharge needs a reason.' },
+          { text: 'Waiting time: who waited, and why?', correct: true, why: 'Not in the quote. Ask what the wait was; if it was their delay, it is not yours to pay.' },
+          { text: 'The fuel surcharge that was not quoted', correct: true, why: 'Unquoted charges need an explanation.' },
+          { text: 'Loaded miles: 30 x $5.50', correct: false, why: 'Matches the quote and the distance.' },
+          { text: 'The $250 hook-up', correct: false, why: 'Matches the quote.' }
+        ] },
+        reveal: [['Quote total', '$415'], ['Invoice', 'On hold: $535 queried']] },
+      { label: 'Math', title: 'Work out the right total',
+        exercise: { type: 'extract', sourceLabel: 'Quote', source: 'Hook-up: $250\nLoaded miles: 30 x $5.50',
+          fields: [
+            { label: 'Quoted total ($)', accept: ['415'] },
+            { label: 'Amount queried ($)', accept: ['535'] }
+          ] } },
+      { label: 'Note', title: 'Write the hand-off',
+        exercise: { type: 'choose', prompt: 'Which note do you leave?', options: [
+          { text: '"T-1622 no-start, cracked fuel filter housing, part not on hand. Towed to shop by Crossroads, quote $415. Invoice 3318 shows $950: heavy wrecker, waiting time and fuel surcharge queried, on hold. Shop: fuel filter housing needed."', correct: true, why: 'Cause, what happened, the quote, the disputed lines and what the shop must do.' },
+          { text: '"Towed T-1622. Bill $950."', correct: false, why: 'Does not show the bill is wrong or what to repair.' },
+          { text: '"Tow company is ripping us off."', correct: false, why: 'Opinion. Give the lines and the quote.' },
+          { text: '"Paid tow bill."', correct: false, why: 'It should not be paid as billed.' }
+        ] } }
+    ]
+  }
+];
+
+EXAMS.msahadvanced.variants = [
+  {
+    caseTitle: 'The leaking drum',
+    intro: 'A placarded load starts to leak at a truck stop at night. Maintenance, safety and operations all need you. 75% is required to pass.',
+    caseFile: [['Unit', 'T-1720 + TR-1755'], ['Load', 'Placarded hazmat, drums'], ['Time', 'Wednesday 01:20']],
+    steps: [
+      { label: 'Papers', title: 'Read the shipping papers',
+        blocks: [{ doc: { kind: 'Hazardous materials shipping paper', vendor: 'Brightwater Chemical', vendorSub: 'Shipper · fictional', no: 'BOL HM-44102',
+          table: { head: ['Description', 'Qty', 'Weight'], rows: [
+            { cells: ['UN1993, Flammable liquid, n.o.s., 3, PG III', '20 drums', '8,400 lb'] }
+          ] },
+          foot: [['24-hour emergency response phone', '(listed on paper, fictional)'], ['Emergency info', 'Response guide attached']] } }],
+        exercise: { type: 'extract', sourceLabel: 'BOL HM-44102', source: 'UN1993, Flammable liquid, n.o.s., Class 3, Packing Group III\n20 drums, 8,400 lb\n24-hour emergency response phone on paper',
+          fields: [
+            { label: 'UN number', accept: ['un1993', '1993'] },
+            { label: 'Hazard class', accept: ['3'] },
+            { label: 'Number of drums', accept: ['20'] }
+          ] },
+        reveal: [['Material', 'UN1993, flammable liquid, class 3']] },
+      { label: 'First', title: 'First instructions',
+        blocks: [{ dialog: [['Driver', 'There\'s liquid dripping from the trailer doors and a strong fuel smell. I\'m parked at the back of the truck stop.']] }],
+        exercise: { type: 'order', prompt: 'Put your instructions in order.', items: [
+          'Move away from the trailer, upwind, and keep others away; no smoking or engines near it',
+          'Call 911 and give the UN number and that it is a flammable liquid',
+          'Call the emergency response number on the shipping papers',
+          'Tell the on-call safety contact and the shipper',
+          'Keep the shipping papers with you to hand to responders'
+        ] } },
+      { label: 'Do not', title: 'What not to do',
+        exercise: { type: 'multi', prompt: 'Which actions should the driver avoid? Select all that apply.', options: [
+          { text: 'Opening the trailer to look at the drums', correct: true, why: 'Vapors inside can be dangerous and flammable. Responders decide when and how to open it.' },
+          { text: 'Staying upwind and keeping other people back', correct: false, why: 'That is exactly what the driver should do until responders arrive.' },
+          { text: 'Trying to stop the leak with rags', correct: true, why: 'Without training and gear, touching the product risks burns or fumes.' },
+          { text: 'Leaving the scene to make the delivery', correct: true, why: 'Leaving with a leaking hazmat load spreads the danger and breaks the rules.' }
+        ] } },
+      { label: 'Report', title: 'Reporting after the night',
+        exercise: { type: 'choose', prompt: 'Responders contain the leak. 2 drums were damaged. No injuries, no evacuation. What reporting follows?', options: [
+          { text: 'Safety reviews whether a written hazmat incident report to the federal regulator is due (unintended release in transport usually needs one within 30 days) and keeps all records', correct: true, why: 'Most unintended releases of hazmat in transport need a written incident report within 30 days, even when no phone report was needed. Safety owns that decision.' },
+          { text: 'Nothing, because nobody was hurt', correct: false, why: 'Written reporting can be required even with no injuries.' },
+          { text: 'Only an internal email', correct: false, why: 'External reporting rules may apply.' },
+          { text: 'Only the insurer', correct: false, why: 'The insurer needs to know, but regulators may too.' }
+        ] } },
+      { label: 'Repair', title: 'Get the trailer back in service',
+        exercise: { type: 'choose', prompt: 'The trailer floor was soaked. What does maintenance do?', options: [
+          { text: 'Have the trailer cleaned by a qualified hazmat cleanup company, inspect the floor and seals, and record it before any new load', correct: true, why: 'Leftover product can contaminate the next load or create fire risk. Professional cleanup and an inspection make the trailer safe.' },
+          { text: 'Hose it out at the wash bay', correct: false, why: 'Sends flammable liquid into drains, and may be illegal.' },
+          { text: 'Load it again; it will dry', correct: false, why: 'Residue can damage or contaminate the next load and is a fire risk.' },
+          { text: 'Scrap the trailer', correct: false, why: 'Usually not needed; cleaning and inspection come first.' }
+        ] } }
+    ]
+  },
+  {
+    caseTitle: 'The chest pain call',
+    intro: 'A driver calls at night feeling unwell. Health, the load and the truck all need decisions. 75% is required to pass.',
+    caseFile: [['Unit', 'T-1735, loaded, reefer'], ['Driver', 'Noor'], ['Time', 'Thursday 00:40']],
+    steps: [
+      { label: 'Health', title: 'Act on the symptoms',
+        blocks: [{ dialog: [['Noor', 'I have pressure in my chest and my left arm feels weird. I pulled into a rest area.']] }],
+        exercise: { type: 'choose', prompt: 'What do you do?', options: [
+          { text: 'Tell Noor to call 911 now (or you call 911 with the exact location while Noor stays on the line), unlock the cab door and stay seated', correct: true, why: 'Chest pressure with arm symptoms can be a heart attack. Emergency services first; minutes matter.' },
+          { text: 'Suggest resting for 30 minutes and calling back', correct: false, why: 'Delay can be deadly with these symptoms.' },
+          { text: 'Ask Noor to drive to a hospital', correct: false, why: 'Driving during a possible heart attack endangers Noor and others.' },
+          { text: 'Ask if Noor can finish the delivery first', correct: false, why: 'Health always comes first.' }
+        ] },
+        reveal: [['911', 'Ambulance on the way, ETA 9 min']] },
+      { label: 'Notify', title: 'Who to call next',
+        exercise: { type: 'multi', prompt: 'After the ambulance is on the way, who do you notify? Select all that apply.', options: [
+          { text: 'The on-call safety or operations manager', correct: true, why: 'A driver medical emergency needs a manager to support and decide on next steps.' },
+          { text: 'Noor\'s emergency contact on file, as company policy allows', correct: true, why: 'The family should hear quickly and from someone with facts.' },
+          { text: 'Dispatch, to plan for the load', correct: true, why: 'The load cannot move until someone takes it.' },
+          { text: 'Everyone in the driver group chat', correct: false, why: 'Medical information is private.' }
+        ] } },
+      { label: 'Relief', title: 'Find a relief driver',
+        blocks: [{ p: 'Two drivers can recover the truck in the morning. Here are their hours.' },
+          { doc: { kind: 'Driver hours available', vendor: 'ELD summary', vendorSub: 'Night desk view · fictional', no: '01:15',
+            table: { head: ['Driver', 'Off duty since', 'Driving left today', 'Cycle hours left', 'Distance to truck'], rows: [
+              { cells: ['Driver A', '21:00', '11 h after 10-h break ends', '9 h', '60 miles'] },
+              { cells: ['Driver B', '15:00', '11 h now', '30 h', '140 miles'] }
+            ] } } }],
+        exercise: { type: 'choose', prompt: 'The load has 7 hours of driving left plus 1 hour to deliver, after reaching the truck. Who do you send?', options: [
+          { text: 'Driver B: rested since 15:00, has 30 cycle hours, and can leave now; the trip to the truck plus 8 hours of work fits', correct: true, why: 'Driver A would not finish a 10-hour break until 07:00 and has only 9 cycle hours: 1 hour to the truck plus 8 hours of work uses all of them, with no margin for delays.' },
+          { text: 'Driver A: closer to the truck', correct: false, why: 'Closer, but still on a required break and with no margin in the cycle.' },
+          { text: 'Both, to be safe', correct: false, why: 'One driver is enough; two wastes a driver\'s day.' },
+          { text: 'Wait for Noor to recover', correct: false, why: 'Noor\'s health comes first, and the load cannot wait days.' }
+        ] },
+        reveal: [['Relief', 'Driver B, at truck ~03:45']] },
+      { label: 'Reefer', title: 'Protect the load meanwhile',
+        exercise: { type: 'choose', prompt: 'The reefer is running and the truck is at the rest area. What do you check?', options: [
+          { text: 'Reefer fuel level and temperature on the tracking portal, and that the truck is locked once the ambulance leaves (ask the paramedics or police to help)', correct: true, why: 'The load must stay cold for hours and the truck must be secure while unattended.' },
+          { text: 'Nothing until the relief driver arrives', correct: false, why: 'A reefer can run low on fuel or alarm in that time.' },
+          { text: 'Ask Noor to set the reefer before leaving in the ambulance', correct: false, why: 'Noor\'s only job is to get medical care.' },
+          { text: 'Turn the reefer off to save fuel', correct: false, why: 'The load would warm and be lost.' }
+        ] } },
+      { label: 'After', title: 'Before Noor drives again',
+        exercise: { type: 'choose', prompt: 'Noor is released from hospital two days later. What happens before Noor drives again?', options: [
+          { text: 'Safety checks whether the medical certificate is still valid for this condition and arranges a new medical exam if the event affects fitness to drive', correct: true, why: 'A heart event can affect whether a driver meets the physical standards. A medical examiner decides, not the desk.' },
+          { text: 'Noor goes back to work the next day', correct: false, why: 'Fitness to drive must be checked first.' },
+          { text: 'Noor is let go', correct: false, why: 'Illness is not misconduct, and many drivers return after treatment.' },
+          { text: 'The night desk decides from how Noor sounds on the phone', correct: false, why: 'Medical fitness is for a medical examiner.' }
+        ] } }
+    ]
+  }
+];
 
 /* ===========================================================================
    4. ENGINE
