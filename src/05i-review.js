@@ -80,11 +80,12 @@ function viewReview() {
     after: (v) => { const b = $('[data-review-start]', v); if (b) b.addEventListener('click', () => { b.closest('.rv-start').hidden = true; runReview($('#reviewRoot', v), shuffle(list).slice(0, 15)); }); }
   };
 }
-function runReview(root, items) {
+function runReview(root, items, opts = {}) {
   let i = 0; const res = [];
   const draw = () => {
     if (i >= items.length) {
       const ok = res.filter(Boolean).length; const left = missedCount(); const total = missedList().length;
+      if (opts.finish) { root.innerHTML = opts.finish(ok, items.length); return; }
       root.innerHTML = `<div class="card result anim-scale-in">${ring(ok / items.length, { size: 140, stroke: 12, color: 'var(--success)', sub: `${ok}/${items.length}`, fs: 28 })}
         <h2>${ok === items.length ? 'All correct' : 'Review complete'}</h2><p>${ok} right: ${ok === 1 ? 'it moves' : 'they move'} to a later review. ${left ? `${left} still due now.` : total ? `Nothing else is due today. ${total} question${total === 1 ? '' : 's'} scheduled for later.` : 'Your list is empty.'}</p>
         <div class="result__actions">${left ? `<button class="btn btn--primary" data-again>${icon('rotate')} Review again</button>` : ''}<a class="btn" href="#/curriculum">${icon('layers')} Curriculum</a></div></div>`;
@@ -99,11 +100,12 @@ function runReview(root, items) {
         <div class="q__actions"><button class="btn btn--primary" data-q-check>Check answer</button></div><div data-q-fb aria-live="polite"></div></div></div>`;
     const qel = $('.q', root); const btn = $('[data-q-check]', qel);
     btn.addEventListener('click', () => {
+      const listed = !!state.missed[x.id];
       const r = gradeQuestion(qel, q);
       if (!r) { $('[data-q-fb]', qel).innerHTML = '<p class="small muted mt-2">Select an answer first.</p>'; return; }
       res[i] = r.ok;
       const st = state.missed[x.id];
-      $('[data-q-fb]', qel).innerHTML = r.html + (r.ok ? `<p class="small mt-2">${st ? `Next review ${whenText(st.due)}.` : 'Cleared from your list.'}</p>` : `<p class="small mt-2"><a href="${x.b.href}">Re-read the lesson</a>. It's due again now and starts over.</p>`);
+      $('[data-q-fb]', qel).innerHTML = r.html + (r.ok ? (listed ? `<p class="small mt-2">${st ? `Next review ${whenText(st.due)}.` : 'Cleared from your list.'}</p>` : '') : `<p class="small mt-2"><a href="${x.b.href}">Re-read the lesson</a>. ${listed ? 'It\'s due again now and starts over.' : 'It\'s on your review list now.'}</p>`);
       btn.outerHTML = `<button class="btn btn--primary" data-q-next>${i + 1 < items.length ? 'Next question' : 'See results'} ${icon('arrow-r', 'icon--nudge')}</button>`;
       const nb = $('[data-q-next]', qel); nb.focus(); nb.addEventListener('click', () => { i++; draw(); });
     });

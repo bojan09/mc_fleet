@@ -118,7 +118,7 @@ SOFTWARE.push(
       ]
     },
     quiz: [
-      { t: 'mc', q: 'What was Motive called before 2022?', o: ['KeepTruckin', 'TruckTrack', 'FleetNet', 'Speedco'], a: 0, e: 'Motive rebranded from KeepTruckin in 2022.' },
+      { t: 'mc', q: 'What was Motive called before 2022?', o: ['KeepTruckin', 'TruckTrack', 'FleetNet', 'Speedco'], a: 0, e: 'Motive rebranded from KeepTruckin in 2022, so older documents, invoices and driver apps may still use the old name. The other names are made up or belong to unrelated companies (Speedco is Love\'s service brand).' },
       { t: 'tf', q: 'According to Motive\'s help center, drivers see engine fault codes in the Motive Driver App.', a: false, e: 'Fault codes appear on the fleet dashboard, not in the Driver App. Call the driver for symptoms.' },
       { t: 'mc', q: 'Which Motive signal is most clearly a maintenance coordinator\'s job?', o: ['A dash cam event for tailgating', 'An active engine fault code', 'A late delivery', 'An idling report'], a: 1, e: 'Fault codes are maintenance triage. Driving behavior belongs to safety; deliveries to dispatch.' }
     ],
@@ -220,9 +220,9 @@ SOFTWARE.push(
       ]
     },
     quiz: [
-      { t: 'mc', q: 'Where does a coordinator find fault codes in MyGeotab?', o: ['Maintenance > Faults', 'The fuel card portal', 'The driver\'s pay stub', 'The trailer\'s VIN plate'], a: 0, e: 'Geotab documents fault codes under Maintenance > Faults.' },
-      { t: 'tf', q: 'A fault with status "None" in MyGeotab is no longer active.', a: true, e: 'None means not active now. Still check the history for repeats.' },
-      { t: 'scenario', q: 'MyGeotab shows the same code three times this week, all now inactive. What do you do?', o: ['Nothing: inactive codes mean the problem fixed itself', 'Plan an inspection, for example with the next PM, and note the history', 'Replace the part the code names before the next load', 'Delete the history so the faults page stays clean'], a: 1, e: 'Repeats point to a real problem. Plan a diagnosis before it becomes a road call.' }
+      { t: 'mc', q: 'Where does a coordinator find fault codes in MyGeotab?', o: ['Maintenance > Faults', 'The fuel card portal', 'The driver\'s pay stub', 'The trailer\'s VIN plate'], a: 0, e: 'MyGeotab lists engine fault codes under Maintenance > Faults. Fuel card portals, pay stubs and VIN plates hold no fault data. Knowing the exact menu saves time on a live breakdown call.' },
+      { t: 'tf', q: 'A fault with status "None" in MyGeotab is no longer active.', a: true, e: 'True. Status "None" means the fault isn\'t active right now. That doesn\'t mean it\'s fixed: check the history, because a fault that keeps coming back points to a real problem.' },
+      { t: 'scenario', q: 'MyGeotab shows the same code three times this week, all now inactive. What do you do?', o: ['Nothing: inactive codes mean the problem fixed itself', 'Plan an inspection, for example with the next PM, and note the history', 'Replace the part the code names before the next load', 'Delete the history so the faults page stays clean'], a: 1, e: 'The same code three times in a week is a pattern, even if each one cleared itself. Plan an inspection, for example at the next PM, and note the history so the shop knows what to look for. Ignoring it risks a road call; replacing the named part without diagnosis can waste money.' }
     ],
     sources: [
       ['Geotab Support — Faults', 'https://support.geotab.com/help/mygeotab/maintenance-and-diagnostics/diagnostics/faults'],
@@ -326,9 +326,9 @@ SOFTWARE.push(
       ]
     },
     quiz: [
-      { t: 'mc', q: 'What does SRM stand for in Decisiv\'s description?', o: ['Service Relationship Management', 'Shop Repair Manual', 'Safety Risk Monitor', 'Standard Repair Mileage'], a: 0, e: 'Decisiv describes its platform as Service Relationship Management.' },
-      { t: 'mc', q: 'Who mainly uses Decisiv together?', o: ['Fleets and their service providers', 'Drivers and the brokers who book their loads', 'Shippers and receivers tracking deliveries', 'Fuel stations billing fleet accounts'], a: 0, e: 'It connects fleets with dealers and service providers around repairs.' },
-      { t: 'tf', q: 'An estimate waiting for fleet approval adds to downtime.', a: true, e: 'Every hour an estimate waits is an hour the truck is not being repaired.' }
+      { t: 'mc', q: 'What does SRM stand for in Decisiv\'s description?', o: ['Service Relationship Management', 'Shop Repair Manual', 'Safety Risk Monitor', 'Standard Repair Mileage'], a: 0, e: 'Decisiv calls its platform Service Relationship Management (SRM): it manages the service relationship between fleets and repair providers. "Shop Repair Manual" sounds plausible but isn\'t what the letters stand for.' },
+      { t: 'mc', q: 'Who mainly uses Decisiv together?', o: ['Fleets and their service providers', 'Drivers and the brokers who book their loads', 'Shippers and receivers tracking deliveries', 'Fuel stations billing fleet accounts'], a: 0, e: 'Decisiv connects fleets with dealers and service providers around repairs: estimates, approvals and status updates in one case. Drivers, brokers, shippers and fuel stations don\'t use it for that.' },
+      { t: 'tf', q: 'An estimate waiting for fleet approval adds to downtime.', a: true, e: 'True. While an estimate waits for approval, the truck sits in the bay with no work done. Every hour of waiting is an hour of downtime, so approve or escalate quickly.' }
     ],
     sources: [
       ['Decisiv', 'https://www.decisiv.com'],
@@ -427,9 +427,9 @@ SOFTWARE.push(
       ]
     },
     quiz: [
-      { t: 'mc', q: 'What is VMRS?', o: ['A standard coding system for vehicle maintenance', 'A tire tracking system for retreads', 'A national network of truck stop shops', 'A fuel tax reporting program for fleets'], a: 0, e: 'Vehicle Maintenance Reporting Standards, from ATA\'s Technology & Maintenance Council.' },
-      { t: 'mc', q: 'Which company sold TMT before Trimble\'s branding?', o: ['TMW Systems', 'KeepTruckin', 'Speedco', 'Comdata'], a: 0, e: 'Trimble TMT Fleet Maintenance was formerly from TMW Systems.' },
-      { t: 'tf', q: 'Outside repairs do not need to be entered in the fleet\'s maintenance system.', a: false, e: 'Every repair belongs in the unit\'s history, or costs, repeats and warranty get lost.' }
+      { t: 'mc', q: 'What is VMRS?', o: ['A standard coding system for vehicle maintenance', 'A tire tracking system for retreads', 'A national network of truck stop shops', 'A fuel tax reporting program for fleets'], a: 0, e: 'VMRS (Vehicle Maintenance Reporting Standards) is a coding system from ATA\'s Technology & Maintenance Council. Standard codes let fleets compare repairs by system and part across units and shops. It isn\'t a tire, shop network or fuel tax program.' },
+      { t: 'mc', q: 'Which company sold TMT before Trimble\'s branding?', o: ['TMW Systems', 'KeepTruckin', 'Speedco', 'Comdata'], a: 0, e: 'Trimble TMT Fleet Maintenance was formerly sold by TMW Systems, which Trimble acquired. KeepTruckin is Motive\'s old name, Speedco belongs to Love\'s, and Comdata is a payments company.' },
+      { t: 'tf', q: 'Outside repairs do not need to be entered in the fleet\'s maintenance system.', a: false, e: 'False. Every repair, outside or in-house, belongs in the unit\'s history. Without outside repairs, costs per unit are too low, repeat failures look like first-time failures, and warranty claims get missed.' }
     ],
     sources: [
       ['Trimble — Fleet maintenance solutions', 'https://transportation.trimble.com/fleet-maintenance-solutions-page'],
@@ -504,9 +504,9 @@ SOFTWARE.push(
       takeaways: [ { ul: ['Carrier Transicold makes many of the reefer units in the field; Lynx Fleet monitors them remotely.', 'Setpoint, return air and alarm code are the first three facts to get.', 'Alarm meanings come from the model\'s own manual or dealer.', 'Protect the load in parallel with the repair.'] } ]
     },
     quiz: [
-      { t: 'mc', q: 'What is Lynx Fleet?', o: ['Carrier Transicold\'s telematics platform for refrigerated fleets', 'A Carrier Transicold tire monitoring system', 'A fuel card for refrigerated carriers', 'A roadside network for reefer breakdowns'], a: 0, e: 'Lynx Fleet monitors refrigeration units remotely.' },
-      { t: 'tf', q: 'A coordinator may tell the driver to lower the setpoint to protect a load.', a: false, e: 'The setpoint comes from the shipper. Changing it can ruin the freight.' },
-      { t: 'mc', q: 'Where should you look up what a Carrier reefer alarm code means?', o: ['The unit\'s own manual or a Carrier dealer', 'Another reefer brand\'s alarm code chart', 'The trailer\'s last annual inspection report', 'The tractor\'s engine fault code list'], a: 0, e: 'Codes differ by maker and model. Use the official manual or dealer.' }
+      { t: 'mc', q: 'What is Lynx Fleet?', o: ['Carrier Transicold\'s telematics platform for refrigerated fleets', 'A Carrier Transicold tire monitoring system', 'A fuel card for refrigerated carriers', 'A roadside network for reefer breakdowns'], a: 0, e: 'Lynx Fleet is Carrier Transicold\'s telematics platform for reefer units: remote temperature, alarms and setpoint data. It isn\'t a tire system, fuel card or roadside network.' },
+      { t: 'tf', q: 'A coordinator may tell the driver to lower the setpoint to protect a load.', a: false, e: 'False. The setpoint comes from the shipper\'s instructions on the load documents. Lowering it can freeze and ruin fresh freight. If the temperature drifts, the coordinator escalates and follows the shipper\'s instructions instead of changing the setpoint.' },
+      { t: 'mc', q: 'Where should you look up what a Carrier reefer alarm code means?', o: ['The unit\'s own manual or a Carrier dealer', 'Another reefer brand\'s alarm code chart', 'The trailer\'s last annual inspection report', 'The tractor\'s engine fault code list'], a: 0, e: 'Alarm codes differ by maker and model, so the same number can mean different things. Use the unit\'s own manual or a Carrier dealer. Another brand\'s chart or the tractor\'s engine codes will give a wrong answer.' }
     ],
     sources: [
       ['Carrier — Lynx Fleet platform enhanced monitoring (news)', 'https://www.carrier.com/carrier/en/worldwide/news/news-article/carrier-transicold-s-lynx-fleet-platform-rolls-out-enhanced-monitoring-of-refrigerated-fleets.html'],
@@ -578,9 +578,9 @@ SOFTWARE.push(
       takeaways: [ { ul: ['Connected Diagnostics adds the engine maker\'s priority and recommended action to a fault.', 'Derate timing is your deadline.', 'It runs through your telematics provider or Cummins.', 'Use certified locations when warranty applies.'] } ]
     },
     quiz: [
-      { t: 'mc', q: 'What does a Cummins Connected Diagnostics notification add to a plain fault code?', o: ['Priority and a recommended action', 'The driver\'s pay', 'Fuel prices', 'A delivery appointment'], a: 0, e: 'It states urgency, recommended action, likely cause and derate timing.' },
-      { t: 'tf', q: 'A derate warning tells you a power limit may come after a set time.', a: true, e: 'Use it as a deadline for the repair.' },
-      { t: 'mc', q: 'How is the service usually activated?', o: ['Through a telematics reseller, a Cummins representative or Cummins Care', 'Automatically, on every truck with a Cummins engine', 'By the shipper, for loads that need tracking', 'Through the fleet\'s fuel card provider'], a: 0, e: 'Cummins documents activation through these channels.' }
+      { t: 'mc', q: 'What does a Cummins Connected Diagnostics notification add to a plain fault code?', o: ['Priority and a recommended action', 'The driver\'s pay', 'Fuel prices', 'A delivery appointment'], a: 0, e: 'A plain fault code just names the fault. Cummins Connected Diagnostics adds priority, a recommended action, the likely cause and, if relevant, how long before a derate. That turns a code into a decision: keep going, plan a stop, or stop now.' },
+      { t: 'tf', q: 'A derate warning tells you a power limit may come after a set time.', a: true, e: 'True. A derate warning means engine power may be limited after a set time or distance. Treat that time as the deadline to get the truck to a shop, before the derate makes it slow or unsafe on the highway.' },
+      { t: 'mc', q: 'How is the service usually activated?', o: ['Through a telematics reseller, a Cummins representative or Cummins Care', 'Automatically, on every truck with a Cummins engine', 'By the shipper, for loads that need tracking', 'Through the fleet\'s fuel card provider'], a: 0, e: 'Cummins says the service is activated through a telematics reseller, a Cummins representative or Cummins Care. It isn\'t automatic on every Cummins engine, so don\'t assume a truck has it; check first.' }
     ],
     sources: [
       ['Cummins — Mobile apps bring Cummins service anywhere', 'https://www.cummins.com/news/2016/03/17/mobile-apps-bring-cummins-service-anywhere-you-roam'],
@@ -652,9 +652,9 @@ SOFTWARE.push(
       takeaways: [ { ul: ['Virtual Technician sends fault severity for Detroit powertrains.', 'Severe events get expert follow-up with cause, parts and stocked locations.', 'Choose the shop with the part.', 'Use the portal for history per VIN.'] } ]
     },
     quiz: [
-      { t: 'mc', q: 'Who reviews severe Detroit Connect fault events, according to Detroit?', o: ['Experts at the Detroit Customer Support Center', 'The driver, using the Detroit Connect app', 'The fleet\'s own telematics provider', 'The nearest Freightliner dealer\'s parts desk'], a: 0, e: 'Detroit describes CSC experts analyzing severe events and following up.' },
-      { t: 'tf', q: 'For severe events, the follow-up can include nearby service locations with the needed parts in stock.', a: true, e: 'That helps you pick the shop that can fix it today.' },
-      { t: 'mc', q: 'Which trucks commonly use Detroit engines?', o: ['Freightliner and Western Star', 'Only trailers and converter dollies', 'Reefer units and APUs', 'Forklifts and yard tractors'], a: 0, e: 'Detroit is part of Daimler Truck North America, maker of Freightliner and Western Star.' }
+      { t: 'mc', q: 'Who reviews severe Detroit Connect fault events, according to Detroit?', o: ['Experts at the Detroit Customer Support Center', 'The driver, using the Detroit Connect app', 'The fleet\'s own telematics provider', 'The nearest Freightliner dealer\'s parts desk'], a: 0, e: 'Detroit says experts at its Customer Support Center review severe fault events and follow up with the fleet. The driver app and the parts desk don\'t do that review. Know who calls you, so you\'re ready to act on it.' },
+      { t: 'tf', q: 'For severe events, the follow-up can include nearby service locations with the needed parts in stock.', a: true, e: 'True. For severe events, Detroit\'s follow-up can include nearby service locations with the needed parts in stock. That helps you pick a shop that can fix it today instead of one that has to order the part.' },
+      { t: 'mc', q: 'Which trucks commonly use Detroit engines?', o: ['Freightliner and Western Star', 'Only trailers and converter dollies', 'Reefer units and APUs', 'Forklifts and yard tractors'], a: 0, e: 'Detroit engines are made by Daimler Truck North America, which also builds Freightliner and Western Star trucks, so those are the usual pairings. Trailers, reefer units and forklifts don\'t use Detroit truck engines.' }
     ],
     sources: [
       ['Freightliner (AU) — Detroit Connect Virtual Technician', 'https://freightliner.com.au/siteassets/documents/detroit-connect-virtual-technician.pdf'],
@@ -727,9 +727,9 @@ SOFTWARE.push(
       takeaways: [ { ul: ['FleetNet America is a 24/7 roadside and repair network for medium and heavy fleets.', 'It finds the provider; you still own the case.', 'Complete facts and clear limits make it fast.', 'Every network event belongs in your records.'] } ]
     },
     quiz: [
-      { t: 'mc', q: 'What does FleetNet America mainly provide?', o: ['A 24/7 roadside and repair network', 'Engine fault codes from the truck', 'Fuel cards for over-the-road fleets', 'Refrigeration units for trailers'], a: 0, e: 'It triages breakdowns and dispatches providers from its network.' },
-      { t: 'tf', q: 'Once FleetNet takes an event, the coordinator has nothing more to do.', a: false, e: 'You still authorize, follow up, inform dispatch and record it.' },
-      { t: 'mc', q: 'Which company owns FleetNet America?', o: ['Cox Automotive', 'Cummins Inc.', 'Trimble Inc.', 'Carrier Global'], a: 0, e: 'FleetNet is a Cox Automotive brand.' }
+      { t: 'mc', q: 'What does FleetNet America mainly provide?', o: ['A 24/7 roadside and repair network', 'Engine fault codes from the truck', 'Fuel cards for over-the-road fleets', 'Refrigeration units for trailers'], a: 0, e: 'FleetNet America runs a 24/7 roadside and repair network: it triages breakdowns and dispatches service providers. It doesn\'t read fault codes, issue fuel cards or make reefer units.' },
+      { t: 'tf', q: 'Once FleetNet takes an event, the coordinator has nothing more to do.', a: false, e: 'False. FleetNet handles the vendor, but the coordinator still authorizes spending, follows up on the ETR, keeps dispatch informed and records the repair in the unit\'s history. Handing off a call isn\'t handing off responsibility.' },
+      { t: 'mc', q: 'Which company owns FleetNet America?', o: ['Cox Automotive', 'Cummins Inc.', 'Trimble Inc.', 'Carrier Global'], a: 0, e: 'FleetNet America is a Cox Automotive brand. Cummins makes engines, Trimble makes fleet software, and Carrier Global owns Carrier Transicold. Knowing the owner helps when contracts or contacts change.' }
     ],
     sources: [
       ['FleetNet America — Emergency roadside assistance', 'https://fleetnetamerica.com/?p=32'],
@@ -801,9 +801,9 @@ SOFTWARE.push(
       takeaways: [ { ul: ["Love's Truck Care and Speedco are an on-route service network.", 'Tires, lube/PM, light mechanical, roadside and DOT inspections.', 'Time service with fuel stops and breaks.', 'Check which services each site offers.'] } ]
     },
     quiz: [
-      { t: 'mc', q: "What is Speedco?", o: ["Love's quick lube and preventive maintenance brand", 'A fuel card for Love\'s customers', 'A telematics device for Love\'s fleets', 'A brand of reefer units'], a: 0, e: "Love's bought Speedco from Bridgestone in 2017." },
-      { t: 'tf', q: 'Booking a PM during the driver\'s break at an on-route location can avoid extra downtime.', a: true, e: 'The truck is already stopped; the work fits the break.' },
-      { t: 'mc', q: "Which service does Love's Truck Care NOT list in its standard menu?", o: ['Tire work', 'Lube and PM', 'DOT inspections', 'Freight brokerage'], a: 3, e: 'It is a truck service network, not a freight broker.' }
+      { t: 'mc', q: "What is Speedco?", o: ["Love's quick lube and preventive maintenance brand", 'A fuel card for Love\'s customers', 'A telematics device for Love\'s fleets', 'A brand of reefer units'], a: 0, e: "Speedco is Love's quick lube and preventive maintenance brand; Love's bought it from Bridgestone in 2017. It isn't a fuel card, telematics device or reefer brand." },
+      { t: 'tf', q: 'Booking a PM during the driver\'s break at an on-route location can avoid extra downtime.', a: true, e: 'True. If the driver is stopping for a required break anyway, an on-route PM uses time when the truck isn\'t moving. The work fits inside the break, so the PM adds little or no downtime.' },
+      { t: 'mc', q: "Which service does Love's Truck Care NOT list in its standard menu?", o: ['Tire work', 'Lube and PM', 'DOT inspections', 'Freight brokerage'], a: 3, e: 'Love\'s Truck Care lists tire work, lube and PM and DOT inspections. Freight brokerage isn\'t a service it offers; it\'s a truck service network, not a freight broker.' }
     ],
     sources: [
       ["Love's — Truck services", 'https://loves.com/truck-services'],
@@ -873,9 +873,9 @@ SOFTWARE.push(
       takeaways: [ { ul: ['FleetPride is a heavy-duty parts distributor with a national branch network.', 'Exact part numbers or VIN fit prevent wrong parts.', 'Check other branches before accepting a parts delay.', 'Record the cost and track cores.'] } ]
     },
     quiz: [
-      { t: 'mc', q: 'What is FleetPride?', o: ['A heavy-duty parts distributor', 'A telematics and ELD platform', 'A fuel card for heavy trucks', 'A maker of heavy-duty engines'], a: 0, e: 'It sells parts through branches and online.' },
-      { t: 'mc', q: 'What should you have before searching for a part?', o: ['The exact part number or the unit\'s VIN', 'The driver\'s phone number and location', 'The load number and delivery time', 'The fuel price at the nearest stop'], a: 0, e: 'Part number or VIN fit avoids ordering the wrong part.' },
-      { t: 'tf', q: 'If the usual supplier is out of a part, checking other branches can cut downtime.', a: true, e: 'Another branch or dealer may have it today.' }
+      { t: 'mc', q: 'What is FleetPride?', o: ['A heavy-duty parts distributor', 'A telematics and ELD platform', 'A fuel card for heavy trucks', 'A maker of heavy-duty engines'], a: 0, e: 'FleetPride is a heavy-duty parts distributor that sells through branches and online. It doesn\'t make engines or offer telematics or fuel cards.' },
+      { t: 'mc', q: 'What should you have before searching for a part?', o: ['The exact part number or the unit\'s VIN', 'The driver\'s phone number and location', 'The load number and delivery time', 'The fuel price at the nearest stop'], a: 0, e: 'The exact part number or the unit\'s VIN makes sure the part fits that truck. Searching by description alone often brings the wrong part, which means another day down. The driver\'s phone and the load number don\'t identify a part.' },
+      { t: 'tf', q: 'If the usual supplier is out of a part, checking other branches can cut downtime.', a: true, e: 'True. If the usual branch is out, another branch or a dealer may have the part on the shelf today. Checking costs a few calls; waiting for a restock can cost days of downtime.' }
     ],
     sources: [
       ['FleetPride — About', 'https://www.fleetpride.com/About'],
@@ -942,9 +942,9 @@ SOFTWARE.push(
       takeaways: [ { ul: ['LoadMaster is a TMS: dispatch\'s system.', 'Maintenance status and ETR drive dispatch planning.', 'Linked systems can flag units unavailable automatically.', 'Release units promptly.'] } ]
     },
     quiz: [
-      { t: 'mc', q: 'What kind of software is McLeod LoadMaster?', o: ['A transportation management system (TMS)', 'An engine diagnostic tool for shops', 'A reefer temperature controller', 'A heavy-duty parts catalog'], a: 0, e: 'It manages loads, dispatch and billing.' },
-      { t: 'tf', q: 'A unit with an open repair order can be flagged unavailable for dispatch when maintenance and LoadMaster are linked.', a: true, e: 'Maintenance vendors describe this integration.' },
-      { t: 'mc', q: 'What is the coordinator\'s main job in the TMS?', o: ['Keep unit status and ETR accurate', 'Book loads for idle trucks', 'Price freight for customers', 'Approve driver pay each week'], a: 0, e: 'Dispatch plans from your status and ETR.' }
+      { t: 'mc', q: 'What kind of software is McLeod LoadMaster?', o: ['A transportation management system (TMS)', 'An engine diagnostic tool for shops', 'A reefer temperature controller', 'A heavy-duty parts catalog'], a: 0, e: 'McLeod LoadMaster is a transportation management system (TMS): loads, dispatch and billing. It isn\'t a shop diagnostic tool, reefer controller or parts catalog.' },
+      { t: 'tf', q: 'A unit with an open repair order can be flagged unavailable for dispatch when maintenance and LoadMaster are linked.', a: true, e: 'True. When the maintenance system and LoadMaster are linked, a unit with an open repair order can be flagged unavailable, so dispatch doesn\'t book it. Maintenance software vendors describe this integration.' },
+      { t: 'mc', q: 'What is the coordinator\'s main job in the TMS?', o: ['Keep unit status and ETR accurate', 'Book loads for idle trucks', 'Price freight for customers', 'Approve driver pay each week'], a: 0, e: 'Dispatch plans loads from unit status and ETR. If those are wrong, trucks get booked while in the shop or sit idle after they\'re ready. Booking loads, pricing freight and approving pay are other teams\' jobs.' }
     ],
     sources: [
       ['McLeod Software', 'https://www.mcleodsoftware.com'],
@@ -1015,9 +1015,9 @@ SOFTWARE.push(
       takeaways: [ { ul: ['Comdata provides fuel cards and on-road payments.', 'Express Codes and virtual cards can pay roadside vendors.', 'Approve, verify, pay exactly, record.', 'Payment codes are money: guard them.'] } ]
     },
     quiz: [
-      { t: 'mc', q: 'What can a Comdata Express Code be used for, according to Comdata?', o: ['Sending funds to registered payees, like repair shops', 'Reading engine fault codes from the truck', 'Booking loads on a freight load board', 'Setting the reefer unit\'s temperature'], a: 0, e: 'It transfers funds to registered cardholders, including repair shops.' },
-      { t: 'tf', q: 'You should verify a vendor through a number you already trust before sending a payment code.', a: true, e: 'Never send money to an unverified contact.' },
-      { t: 'mc', q: 'How much should you pay a roadside vendor?', o: ['Exactly the approved amount', 'Whatever they ask', 'Double to be safe', 'Nothing until next month'], a: 0, e: 'Pay the approved amount and record it.' }
+      { t: 'mc', q: 'What can a Comdata Express Code be used for, according to Comdata?', o: ['Sending funds to registered payees, like repair shops', 'Reading engine fault codes from the truck', 'Booking loads on a freight load board', 'Setting the reefer unit\'s temperature'], a: 0, e: 'Comdata says Express Codes send funds to registered payees, such as repair shops on the road. They don\'t read engine codes, book loads or control reefer units. Treat a code like cash.' },
+      { t: 'tf', q: 'You should verify a vendor through a number you already trust before sending a payment code.', a: true, e: 'True. Scammers pose as vendors to collect payment codes. Call back on a number you already trust (from your vendor list or the vendor\'s official site), not the one the caller gives you, before sending any code.' },
+      { t: 'mc', q: 'How much should you pay a roadside vendor?', o: ['Exactly the approved amount', 'Whatever they ask', 'Double to be safe', 'Nothing until next month'], a: 0, e: 'Pay exactly the approved amount and record it. Paying whatever the vendor asks skips the approval, and overpaying "to be safe" is money that\'s hard to get back.' }
     ],
     sources: [
       ['Comdata — Comchek', 'https://www.comdata.com/products-services/comchek'],
@@ -1088,9 +1088,9 @@ SOFTWARE.push(
       takeaways: [ { ul: ['TA Truck Service is the shop network at TA and Petro travel centers.', 'Call ahead: bays, hours and parts differ by location.', 'RoadSquad is TA\'s roadside brand; confirm current coverage.', 'Treat its invoices like any other: check every line.'] } ]
     },
     quiz: [
-      { t: 'mc', q: 'Which travel center brands belong to TravelCenters of America?', o: ['TA and Petro', 'Love\'s and Speedco', 'Two fuel card brands', 'Two parts distributors'], a: 0, e: 'TA and Petro are TravelCenters of America brands.' },
-      { t: 'mc', q: 'What is RoadSquad?', o: ['TA\'s roadside service brand', 'A tire size', 'A fuel card', 'A telematics device'], a: 0, e: 'Confirm its current coverage before relying on it.' },
-      { t: 'tf', q: 'Every TA Truck Service location is open 24/7.', a: false, e: 'Hours and bay counts differ by location. Call ahead.' }
+      { t: 'mc', q: 'Which travel center brands belong to TravelCenters of America?', o: ['TA and Petro', 'Love\'s and Speedco', 'Two fuel card brands', 'Two parts distributors'], a: 0, e: 'TA and Petro are both TravelCenters of America brands, so their truck service sites belong to one network. Love\'s and Speedco belong to Love\'s.' },
+      { t: 'mc', q: 'What is RoadSquad?', o: ['TA\'s roadside service brand', 'A tire size', 'A fuel card', 'A telematics device'], a: 0, e: 'RoadSquad is TA\'s roadside service brand. It isn\'t a tire size, fuel card or telematics device. Confirm its current coverage for your area before you rely on it at night.' },
+      { t: 'tf', q: 'Every TA Truck Service location is open 24/7.', a: false, e: 'False. Hours and the number of service bays differ by location; some aren\'t open 24/7. Call ahead before sending a truck, or it may arrive at a closed shop.' }
     ],
     sources: [
       ['TA Petro — New TA Truck Service center in Lake City, FL', 'https://www.ta-petro.com/blog/new-ta-truck-service-center-now-open-in-lake-city-florida/'],

@@ -15,7 +15,7 @@ const CLOUD = {
   sdkIntegrity: 'sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok',
   client: null, user: null, status: 'off', timer: null, ready: false
 };
-const CLOUD_LOCAL_ONLY = ['theme', 'motion', 'accent']; // per-device preferences that never sync
+const CLOUD_LOCAL_ONLY = ['theme', 'motion', 'accent', 'bg']; // per-device preferences that never sync
 
 function cloudLoadSdk() {
   if (window.supabase) return Promise.resolve();
@@ -37,7 +37,7 @@ function cloudLoadSdk() {
 function mergeProgress(a, b) {
   const fresh = () => JSON.parse(JSON.stringify(DEFAULT_STATE));
   const ra = a.resetAt || 0, rb = b.resetAt || 0;
-  if (ra !== rb) return Object.assign(fresh(), JSON.parse(JSON.stringify(rb > ra ? b : a)), { theme: a.theme, motion: a.motion, accent: a.accent });
+  if (ra !== rb) return Object.assign(fresh(), JSON.parse(JSON.stringify(rb > ra ? b : a)), { theme: a.theme, motion: a.motion, accent: a.accent, bg: a.bg });
   const out = fresh();
   const union = (x, y) => Object.assign({}, y || {}, x || {});
   const ea = a.edits || {}, eb = b.edits || {};
@@ -85,9 +85,13 @@ function mergeProgress(a, b) {
     const post = [x.post, y.post].filter(Boolean).sort((p, q) => q.at - p.at)[0]; if (post) r.post = post;
     out.prepost[tid] = r;
   });
+  // Daily drill: one record per day, the better score wins.
+  out.drill = Object.assign({}, b.drill, a.drill);
+  Object.keys(b.drill || {}).forEach((k) => { const x = (a.drill || {})[k], y = b.drill[k]; if (x && y && (y.ok || 0) > (x.ok || 0)) out.drill[k] = y; });
   out.theme = a.theme;
   out.motion = a.motion;
   out.accent = a.accent;
+  out.bg = a.bg;
   return out;
 }
 function cloudSnapshot() {

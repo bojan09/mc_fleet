@@ -437,7 +437,7 @@ const EXPLANATIONS = {
   'afhexpert.m3.l1': {
     0: ["What is the aim of an after-hours incident review", "A blameless review fixes the system so it doesn't happen again. Blame makes people hide mistakes, and bonuses or customer satisfaction aren't the aim."],
     1: ["Which is a strong fix for a missed escalation", "System-level changes, like a decision guide and a tested backup chain, help every agent on every night. Telling one agent to be careful, a file warning or a reminder email change little."],
-    2: ["Each action from a review needs an owner", "True. Without an owner and a date, actions don't happen."]
+    2: ["Each action from a review needs an owner", "True. An action with no owner belongs to nobody, and one with no date never comes due. Give each action a named owner and a date, and check them at the next review."]
   },
   'afhexpert.m3.l2': {
     0: ["Why should agents NOT be judged on low", "Measures change behavior: judged on low escalation counts, agents would escalate less, even when they should. Counting is easy, leaders don't want more calls for their own sake, and escalations aren't free; the risk is the missed one."],
@@ -449,7 +449,7 @@ const EXPLANATIONS = {
   'dspexpert.m1.l1': {
     0: ["How should board size be set", "Set board size from the work: messages, exceptions and the type of freight. The same number for everyone, seniority or what fits on a screen ignore how much work each truck creates."],
     1: ["What is a main weakness of the driver manager", "In the driver manager model, each dispatcher owns a group of drivers end to end: strong relationships, but uneven workload and gaps when that dispatcher is out. Relationships are its strength, and it doesn't need more trucks or over-serve customers."],
-    2: ["Every board should have a named backup", "True. A named backup who knows the board prevents gaps when a dispatcher is out or busy."]
+    2: ["Every board should have a named backup", "True. A named backup who knows the board (drivers, loads, customer rules) can take over when the dispatcher is out, sick or overloaded. Without one, loads and drivers are left without anyone to call."]
   },
   'dspexpert.m1.l2': {
     0: ["Who decides that a driver should stop", "The driver decides to stop in unsafe weather; the floor supports it and replans. Dispatch, the lead and the customer can't overrule that decision for a delivery time."],
@@ -469,7 +469,7 @@ const EXPLANATIONS = {
   'dspexpert.m3.l1': {
     0: ["What is the aim of a load review", "Find the system cause and change it, so the next person doesn't face the same problem. Deciding who pays, writing a customer report or grading the dispatcher aren't the aim."],
     1: ["Why review some good saves too", "Good saves show what works and are easier to learn from, so good practice spreads. Balancing numbers, customer requests or bonuses aren't the reason."],
-    2: ["Each action from a load review needs", "True. Without an owner and a date, the action doesn't happen."]
+    2: ["Each action from a load review needs", "True. An action with no owner belongs to nobody, and one with no date never comes due. Give each action from a load review a named owner and a date, and check them at the next review."]
   },
   'dspexpert.m3.l2': {
     0: ["What does standard work do for dispatchers", "Standard work settles common tasks so attention is free for the hard parts; judgment stays for the rest. It doesn't remove judgment, replace training or replace the TMS."],
@@ -555,7 +555,7 @@ const EXPLANATIONS = {
   'opsadvanced.m6.l3': {
     0: ["Why use templates for dispatch messages", "Templates are faster to write, easier to read and leave out fewer fields. Contracts don't usually require them, they don't replace calls when something is urgent, and the TMS stores any message."],
     1: ["Where should load communication be kept", "Keep it in the load record or company messaging, so others can follow it and billing and claims can use it. A personal phone, a desk notebook or the driver's own messages can't be found by the team."],
-    2: ["Drivers should read and answer dispatch messages", "True. Drivers reply when safely stopped; for anything urgent, dispatch calls."]
+    2: ["Drivers should read and answer dispatch messages", "True. Reading or typing messages while driving takes the driver's eyes off the road, and texting while driving a CMV is banned under 49 CFR 392.80. Drivers reply when safely stopped; if something can't wait, dispatch calls."]
   },
   /* ---------- Operations Expert ---------- */
   'opsexpert.m1.l1': {

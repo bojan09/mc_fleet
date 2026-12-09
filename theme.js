@@ -7,5 +7,6 @@
     document.documentElement.setAttribute('data-theme', t);
     if (s.motion === 'reduce') document.documentElement.setAttribute('data-motion', 'reduce');
     if (s.accent && /^[a-z]{3,10}$/.test(s.accent)) document.documentElement.setAttribute('data-accent', s.accent);
+    if (s.bg && /^[a-z]{3,10}$/.test(s.bg)) document.documentElement.setAttribute('data-bg', s.bg);
   } catch (e) {}
 })();

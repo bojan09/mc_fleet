@@ -140,8 +140,8 @@ const SAFETY_ADV = {
             ] } }
           ] },
           check: [
-            { t: 'scenario', q: 'What does an internal preventability review decide?', o: ['Whether our driver could have prevented it', 'Whether the crash goes in the accident register', 'Whether a post-accident test is required', 'Whether the other driver gets a citation'], a: 0, e: 'Internal reviews drive coaching; recordability and testing follow other rules.' },
-            { t: 'scenario', q: 'Through the CPDP, FMCSA agrees our driver couldn\'t have avoided a crash. What happens?', o: ['It stays listed but leaves the Crash Indicator', 'It is erased from the carrier\'s FMCSA crash records', 'The other driver\'s insurer pays the claim', 'The carrier\'s safety rating is upgraded'], a: 0, e: 'The crash stays on the record, marked, and out of the Crash Indicator.' },
+            { t: 'scenario', q: 'What does an internal preventability review decide?', o: ['Whether our driver could have prevented it', 'Whether the crash goes in the accident register', 'Whether a post-accident test is required', 'Whether the other driver gets a citation'], a: 0, e: 'An internal preventability review asks whether our driver could have done something to avoid the crash, and the result drives coaching. Whether it goes in the accident register and whether a post-accident test is needed are decided by other rules, not this review.' },
+            { t: 'scenario', q: 'Through the CPDP, FMCSA agrees our driver couldn\'t have avoided a crash. What happens?', o: ['It stays listed but leaves the Crash Indicator', 'It is erased from the carrier\'s FMCSA crash records', 'The other driver\'s insurer pays the claim', 'The carrier\'s safety rating is upgraded'], a: 0, e: 'When FMCSA finds a crash not preventable through the CPDP, it stays on the record, marked not preventable, and is left out of the Crash Indicator. It isn\'t erased, it doesn\'t decide who pays the claim, and it doesn\'t change the safety rating by itself.' },
             { t: 'scenario', q: 'What most often decides a CPDP request?', o: ['Evidence: police report, photos, video', 'How long the carrier has been operating', 'The driver\'s years of experience', 'The number of trucks in the fleet'], a: 0, e: 'Evidence wins; check eligibility first.' }
           ],
           takeaways: ['Internal review: could our driver have prevented it?', 'CPDP: should FMCSA count it?', '21 eligible crash types since December 2024.', 'File with evidence; check eligibility first.'],
@@ -275,7 +275,7 @@ const SAFETY_ADV = {
           check: [
             { t: 'scenario', q: 'An inspection finds a driver using a hand-held phone while driving. Which BASIC does it feed?', o: ['Unsafe Driving', 'Driver Fitness', 'HOS Compliance', 'Crash Indicator'], a: 0, e: 'Phone use is a driving behavior.' },
             { t: 'scenario', q: 'How many months of data does the SMS use?', o: ['24 months', '12 months', '36 months', '6 months'], a: 0, e: 'Two years, with recent events weighted more.' },
-            { t: 'scenario', q: 'A vendor says the new SMS categories replaced the BASICs in 2026. What do you check?', o: ['FMCSA\'s CSA site for current status', 'The vendor\'s own blog for the date', 'A driver forum discussion on it', 'Last year\'s compliance training'], a: 0, e: 'As of late 2026 the redesign had not launched; check csa.fmcsa.dot.gov.' }
+            { t: 'scenario', q: 'A vendor says the new SMS categories replaced the BASICs in 2026. What do you check?', o: ['FMCSA\'s CSA site for current status', 'The vendor\'s own blog for the date', 'A driver forum discussion on it', 'Last year\'s compliance training'], a: 0, e: 'Check the source: FMCSA\'s CSA site (csa.fmcsa.dot.gov) shows what is actually live. As of late 2026 the redesign had not launched. Vendor blogs, forums and last year\'s training can be wrong or out of date.' }
           ],
           takeaways: ['Seven BASICs from 24 months of data.', 'Recent and severe events weigh more.', 'Thresholds are lower for crash-linked BASICs.', 'The SMS redesign is approved but not live: check FMCSA.'],
           tips: ['Sort violations by type before planning a fix.'],
@@ -413,7 +413,7 @@ const SAFETY_ADV = {
           check: [
             { t: 'scenario', q: 'How long is a verified positive drug test record kept?', o: ['5 years', '1 year', '3 years', '6 months'], a: 0, e: '382.401: five years.' },
             { t: 'scenario', q: 'A record is past its retention period but a lawsuit about it is pending. What happens?', o: ['Keep it until the hold is lifted', 'Shred it as the retention map says', 'Give the original to the driver', 'Move it to a manager\'s home office'], a: 0, e: 'Legal holds override retention schedules.' },
-            { t: 'scenario', q: 'How long are a truck\'s maintenance records kept after it is sold?', o: ['6 months', '3 months', '3 years', '14 months'], a: 0, e: '396.3: while held, plus 6 months after it leaves the carrier\'s control.' }
+            { t: 'scenario', q: 'How long are a truck\'s maintenance records kept after it is sold?', o: ['6 months', '3 months', '3 years', '14 months'], a: 0, e: '49 CFR 396.3 requires maintenance records for as long as the carrier has the vehicle, plus 6 months after it leaves the carrier\'s control. 3 months is too short; 3 years is the retention for other records, not this one.' }
           ],
           takeaways: ['DQ: employment + 3 years. RODS: 6 months. DVIR: 3 months.', 'Annual: 14 months. Register: 3 years.', 'D&A: 5 years for violations, 1 year for negatives.', 'Legal holds override everything.'],
           tips: ['Review the map every January.'],
@@ -505,7 +505,7 @@ const SAFETY_ADV = {
           ] },
           check: [
             { t: 'scenario', q: 'A driver was fired 2 months ago after refusing an over-hours load. Where can he complain, and is there time?', o: ['OSHA under STAA; within 180 days', 'FMCSA under coercion; within 30 days', 'His state DMV, at any time', 'The carrier\'s insurer, within a year'], a: 0, e: 'STAA complaints go to OSHA within 180 days.' },
-            { t: 'scenario', q: 'Who can be guilty of coercion under 390.6?', o: ['Carriers, shippers, receivers and brokers', 'Carriers, as the employer of the drivers', 'Drivers who pressure each other', 'State inspectors at the roadside'], a: 0, e: '390.6 covers carriers, shippers, receivers and transportation intermediaries.' },
+            { t: 'scenario', q: 'Who can be guilty of coercion under 390.6?', o: ['Carriers, shippers, receivers and brokers', 'Carriers, as the employer of the drivers', 'Drivers who pressure each other', 'State inspectors at the roadside'], a: 0, e: 'Section 390.6 applies to carriers, shippers, receivers and transportation intermediaries such as brokers. It isn\'t limited to the employer. Shippers or brokers who threaten to pull business to make a driver break rules can be fined too.' },
             { t: 'scenario', q: 'A driver reported a supervisor. A month later his miles drop. What should safety do?', o: ['Check whether it is retaliation and fix it', 'Leave it, as miles go up and down', 'Ask the supervisor to explain to the driver', 'Tell the driver to file with OSHA'], a: 0, e: 'Protect reporters; check outcomes after a report.' }
           ],
           takeaways: ['Coercion: FMCSA, within 90 days.', 'Retaliation: OSHA under STAA, within 180 days.', 'Investigate inside, fix, and protect the reporter.', 'Watch for retaliation after every report.'],

@@ -38,6 +38,6 @@ function contentFor(path) {
   const m = path.match(/^\/(?:lesson|quiz|cheatsheet)\/(\w+)/);
   if (m) return [m[1]];
   if (/^\/(?:academy\/)?software\/[\w-]+/.test(path)) return ['software'];
-  if (/^\/(?:review|exercises)$/.test(path)) return 'all';
+  if (/^\/(?:review|exercises|drill)$/.test(path)) return 'all';
   return null;
 }

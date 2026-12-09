@@ -394,6 +394,10 @@ function viewProfile() {
           <div class="accent-picker" role="radiogroup" aria-labelledby="acLabel">${ACCENTS.map(([v, l, c]) => `<label class="accent-opt" style="--sw:${c}"><input type="radio" name="prAccent" value="${v}" ${(state.accent || 'ocean') === v ? 'checked' : ''}><span class="accent-opt__dot">${icon('check')}</span><span>${l}</span></label>`).join('')}</div>
         </div>
         <div class="prof-row">
+          <div><h3 id="bgLabel">Background</h3><p class="small">Pattern at the edges of the page. Saved on this device.</p></div>
+          <div class="bg-picker" role="radiogroup" aria-labelledby="bgLabel">${BACKGROUNDS.map(([v, l]) => `<label class="bg-opt"><input type="radio" name="prBg" value="${v}" ${(state.bg || 'routes') === v ? 'checked' : ''}><span class="bg-opt__sw" data-p="${v}" aria-hidden="true"></span><span>${l}</span></label>`).join('')}</div>
+        </div>
+        <div class="prof-row">
           <div><h3><label for="prGoal">Daily goal</label></h3><p class="small">Lessons to finish each day, shown on your dashboard.</p></div>
           <select class="select" id="prGoal">${GOAL_OPTIONS.map((n) => opt(n, `${n} lesson${n === 1 ? '' : 's'} a day`, state.goal || 1)).join('')}</select>
         </div>
@@ -478,6 +482,7 @@ function viewProfile() {
         applyTheme(state.theme || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
       }));
       $$('input[name="prAccent"]', v).forEach((r) => r.addEventListener('change', () => { state.accent = r.value === 'ocean' ? null : r.value; applyAccent(); save(); }));
+      $$('input[name="prBg"]', v).forEach((r) => r.addEventListener('change', () => { state.bg = r.value === 'routes' ? null : r.value; applyBg(); save(); }));
       $('#prGoal', v).addEventListener('change', (e) => { state.goal = Number(e.target.value) || 1; touch('goal'); save(); toast({ kind: 'success', title: `Daily goal: ${state.goal} lesson${state.goal === 1 ? '' : 's'}`, timeout: 2000 }); });
       refreshInstallRow();
       $('#prMotion', v).addEventListener('change', (e) => { state.motion = e.target.checked ? 'reduce' : null; applyMotion(); save(); });
@@ -499,6 +504,11 @@ const ACCENTS = [['ocean', 'Ocean', '#1570b0'], ['navy', 'Navy', '#1d5a96'], ['t
 function applyAccent() {
   if (state.accent && ACCENTS.some(([v]) => v === state.accent)) document.documentElement.setAttribute('data-accent', state.accent);
   else document.documentElement.removeAttribute('data-accent');
+}
+const BACKGROUNDS = [['routes', 'Routes'], ['topo', 'Contours'], ['grid', 'Grid'], ['dots', 'Dots'], ['plain', 'Plain']];
+function applyBg() {
+  if (state.bg && BACKGROUNDS.some(([v]) => v === state.bg)) document.documentElement.setAttribute('data-bg', state.bg);
+  else document.documentElement.removeAttribute('data-bg');
 }
 function applyMotion() {
   if (state.motion === 'reduce') document.documentElement.setAttribute('data-motion', 'reduce');

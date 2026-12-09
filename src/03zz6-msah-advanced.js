@@ -281,7 +281,7 @@ const MSAH_ADV = {
             ] } }
           ] },
           check: [
-            { t: 'scenario', q: 'A truck is put out of service at a scale. The nearest shop is 3 miles away. What happens?', o: ['It stays until fixed, unless rules allow a move', 'The driver drives it slowly to the shop', 'It moves once the inspector has left the scale area', 'It moves once dispatch approves it'], a: 0, e: 'An OOS vehicle doesn\'t move until the condition is fixed, unless allowed.' },
+            { t: 'scenario', q: 'A truck is put out of service at a scale. The nearest shop is 3 miles away. What happens?', o: ['It stays until fixed, unless rules allow a move', 'The driver drives it slowly to the shop', 'It moves once the inspector has left the scale area', 'It moves once dispatch approves it'], a: 0, e: 'An out-of-service vehicle can\'t move until the condition is fixed, unless the rules allow a specific move (for example, towing it, or an inspector authorizing it). Driving 3 miles, or leaving once the inspector has gone, is a serious violation. Dispatch can\'t override it.' },
             { t: 'scenario', q: 'Why send safety a photo of a clean inspection?', o: ['Clean inspections help the company record', 'Safety must approve each clean result', 'It replaces the truck\'s annual inspection', 'Drivers are paid a bonus for each one'], a: 0, e: 'Clean inspections count in the company\'s favor.' },
             { t: 'wwyd', q: 'The driver thinks the inspector made a mistake. You:', o: ['Note why and pass it to safety', 'Coach him to argue with the inspector', 'Tell him to drive off once it\'s done', 'Tell him the report can\'t be changed'], a: 0, e: 'Safety can challenge real errors later through DataQs.' }
           ],

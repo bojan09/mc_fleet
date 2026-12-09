@@ -51,9 +51,9 @@ const lessonHref = (x) => `#/lesson/${x.t.id}/${x.m.id}/${x.l.id}`;
 
 /* ---------- State (localStorage) ---------- */
 const STORE_KEY = 'mca.v1';
-const DEFAULT_STATE = { completed: {}, checks: {}, quizzes: {}, finals: {}, bookmarks: [], last: null, flash: { known: {} }, scen: {}, trees: {}, glossaryViewed: {}, exercises: {}, calcUsed: {}, achievements: {}, theme: null, name: '', days: [], missed: {}, certIds: {}, edits: {}, resetAt: 0, profile: { role: '', company: '', city: '' }, avatar: { src: '', url: '', color: '' }, goal: 1, motion: null, accent: null, prepost: {} };
+const DEFAULT_STATE = { completed: {}, checks: {}, quizzes: {}, finals: {}, bookmarks: [], last: null, flash: { known: {} }, scen: {}, trees: {}, glossaryViewed: {}, exercises: {}, calcUsed: {}, achievements: {}, theme: null, name: '', days: [], missed: {}, certIds: {}, edits: {}, resetAt: 0, profile: { role: '', company: '', city: '' }, avatar: { src: '', url: '', color: '' }, goal: 1, motion: null, accent: null, bg: null, prepost: {}, drill: {} };
 /* Who the learner is and how they like the app: kept when progress is reset. */
-const PROFILE_KEYS = ['name', 'profile', 'avatar', 'goal', 'theme', 'motion', 'accent'];
+const PROFILE_KEYS = ['name', 'profile', 'avatar', 'goal', 'theme', 'motion', 'accent', 'bg'];
 let storageOk = true;
 let state = migrateState(loadState());
 /* Lessons that moved between tracks keep their saved progress (LESSON_MOVES). */
@@ -596,6 +596,7 @@ const ROUTES = [
   [/^\/(?:academy\/)?software(?:\/([\w-]+))?$/, viewSoftware],
   [/^\/privacy$/, viewPrivacy],
   [/^\/review$/, viewReview],
+  [/^\/drill$/, viewDrill],
   [/^\/simulations$/, viewSimulations],
   [/^\/trainer$/, viewTrainer],
   [/^\/trainer\/screenshots$/, viewShotManager],
@@ -853,9 +854,15 @@ function viewDashboard() {
         ${ring(p, { size: 104, stroke: 9, cls: 'ring--dark', label: pct(p) + '%', sub: 'Complete', color: '#4f8cc9', fs: 22 })}
         <div class="dash-focus__text">
           <span class="eyebrow">Your department</span>
-          <label class="dash-focus__pick"><span class="sr-only">Change department</span>
-            <select class="dash-focus__select" data-dash-dept>${DEPARTMENTS.map((x) => `<option value="${x.id}"${x === d ? ' selected' : ''}>${esc(x.title)}</option>`).join('')}</select>${icon('chev-d', 'icon--sm')}
-          </label>
+          <div class="dpick" data-dpick>
+            <button type="button" class="dpick__btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="dpickList" aria-label="Your department: ${esc(d.title)}. Change department">
+              <span class="dpick__ic" style="--c:${d.color}">${icon(d.icon, 'icon--sm')}</span><span class="dpick__name">${esc(d.title)}</span>${icon('chev-d', 'icon--sm dpick__chev')}
+            </button>
+            <ul class="dpick__list" id="dpickList" role="listbox" tabindex="-1" aria-label="Departments" hidden>${DEPARTMENTS.map((x) => { const xp = overallProgress(x); return `<li role="option" class="dpick__opt" data-id="${x.id}" aria-selected="${x === d}" tabindex="-1">
+              <span class="dpick__ic" style="--c:${x.color}">${icon(x.icon, 'icon--sm')}</span>
+              <span class="dpick__txt"><strong>${esc(x.title)}</strong><small>${x.tracks.length} level${x.tracks.length === 1 ? '' : 's'} · ${pct(xp)}% done</small></span>
+              ${x === d ? icon('check', 'icon--sm dpick__tick') : ''}</li>`; }).join('')}</ul>
+          </div>
           <span class="small">${deptCerts}/${d.tracks.length} level certificates</span>
         </div>
       </div>
@@ -888,6 +895,11 @@ function viewDashboard() {
           </div>
           <ol class="week" aria-label="Days studied this week">${week.map((w) => `<li class="week__day is-${w.st}${w.key === today ? ' is-now' : ''}"><span class="week__mark" aria-hidden="true">${w.st === 'studied' ? icon('check', 'icon--sm') : ''}</span><span class="week__label" aria-hidden="true">${w.label}</span><span class="sr-only">${w.full}${w.key === today ? ' (today)' : ''}: ${dayState[w.st]}</span></li>`).join('')}</ol>
           <p class="dash-week__foot">${weekDays} of 7 days studied this week</p>
+        </section>
+        <section class="card dash-drill" aria-labelledby="drillTitle">${(() => { const t = (state.drill || {})[todayStr()]; const s = drillStreak(); const due = Math.min(missed, DRILL_FROM_REVIEW); return `
+          <div class="dash-drill__body"><span class="dash-drill__ic${t ? ' is-done' : ''}">${icon(t ? 'check' : 'zap')}</span>
+            <div class="grow"><h2 id="drillTitle">Daily drill</h2><p class="small muted">${t ? `Done today · ${t.ok}/${t.n} right` : `${DRILL_SIZE} questions · about 5 min${due ? ` · ${due} from your mistakes` : ''}`}${s > 1 ? ` · ${s}-day streak` : ''}</p></div>
+            <a class="btn btn--${t ? 'ghost' : 'primary'} btn--sm" href="#/drill">${t ? 'Again' : 'Start'}</a></div>`; })()}
         </section>
         <div class="dash-kpis">
           <div class="card dash-kpi"><span class="stat__icon">${icon('target')}</span><strong class="num">${avg == null ? '—' : pct(avg) + '%'}</strong><span>Average quiz score</span></div>
@@ -923,10 +935,31 @@ function viewDashboard() {
     html, title: 'Dashboard', nav: 'dashboard',
     after: (v) => {
       dashAssigned($('#dashAssigned', v));
-      const sel = $('[data-dash-dept]', v);
-      if (sel) sel.addEventListener('change', () => { setFocusDept(sel.value); refreshChrome(); router(); });
+      const dp = $('[data-dpick]', v); if (dp) mountDeptPicker(dp);
     }
   };
+}
+/* Dashboard department picker: a button + listbox (arrow keys, Enter, Esc, type-ahead). */
+function mountDeptPicker(root) {
+  const btn = $('.dpick__btn', root); const list = $('.dpick__list', root); const opts = $$('.dpick__opt', list);
+  const outside = (e) => { if (!root.contains(e.target)) close(false); };
+  const open = () => { list.hidden = false; btn.setAttribute('aria-expanded', 'true'); (opts.find((o) => o.getAttribute('aria-selected') === 'true') || opts[0]).focus(); document.addEventListener('pointerdown', outside, true); };
+  function close(refocus = true) { list.hidden = true; btn.setAttribute('aria-expanded', 'false'); document.removeEventListener('pointerdown', outside, true); if (refocus) btn.focus(); }
+  const pick = (o) => { close(); if (o.getAttribute('aria-selected') === 'true') return; setFocusDept(o.dataset.id); refreshChrome(); router(); };
+  btn.addEventListener('click', () => (list.hidden ? open() : close()));
+  btn.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); } });
+  opts.forEach((o) => o.addEventListener('click', () => pick(o)));
+  list.addEventListener('keydown', (e) => {
+    const i = opts.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); opts[Math.min(i + 1, opts.length - 1)].focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); opts[Math.max(i - 1, 0)].focus(); }
+    else if (e.key === 'Home') { e.preventDefault(); opts[0].focus(); }
+    else if (e.key === 'End') { e.preventDefault(); opts[opts.length - 1].focus(); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (i >= 0) pick(opts[i]); }
+    else if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'Tab') close(false);
+    else if (e.key.length === 1) { const k = e.key.toLowerCase(); const f = opts.find((o, n) => n > i && o.textContent.trim().toLowerCase().startsWith(k)) || opts.find((o) => o.textContent.trim().toLowerCase().startsWith(k)); if (f) f.focus(); }
+  });
 }
 /* "Today", "Yesterday", "3 days ago", then a date. */
 function timeAgo(at) {
@@ -1496,6 +1529,7 @@ function showCertificate(t) {
 /* ---------- Practice hub ---------- */
 function viewPractice() {
   const tools = [
+    ['drill', 'zap', 'Daily drill', `${DRILL_SIZE} quick mixed questions a day from the levels you have started, plus anything due on your review list.`, (state.drill || {})[todayStr()] ? `Done today · ${(state.drill || {})[todayStr()].ok}/${(state.drill || {})[todayStr()].n}` : 'Not done today'],
     ['review', 'rotate', 'Review my mistakes', 'Retry questions you answered wrong, spaced out over 1, 3 and 7 days until they stick.', `${missedCount()} due now`],
     ['simulations', 'activity', 'Simulations', 'Do real tasks on simplified training screens: work orders, alerts, DVIRs, parts, warranty and dispatch, with more added for each department.', `${SIM_LIST.filter(([id]) => state.exercises[id]).length}/${SIM_LIST.length} completed`],
     ['scenarios', 'message', 'Scenario Simulator', 'Respond to realistic messages from drivers, dispatch, shops and management — and see the reasoning.', `${Object.keys(state.scen).length}/${SCENARIOS.length} attempted`],
@@ -2315,7 +2349,7 @@ function viewNotFound() {
 }
 
 /* ---------- Command palette search ---------- */
-const SEARCH_PAGES = [['Dashboard', '#/dashboard', 'grid'], ['Software & Platforms', '#/software', 'monitor'], ...SOFTWARE.map((s) => [`${s.name} (${s.kind})`, swHref(s), s.icon]), ['Visual Library', '#/library', 'image'], ['Curriculum', '#/curriculum', 'layers'], ['Scenario Simulator', '#/scenarios', 'message'], ['Decision Trees', '#/trees', 'branch'], ['Practical Exercises', '#/exercises', 'clipboard'], ['Flashcards', '#/flashcards', 'cards'], ['Calculators', '#/calculators', 'calc'], ['Fleet Board', '#/fleet', 'truck'], ['Glossary', '#/glossary', 'book'], ['Quick Reference', '#/reference', 'file'], ['Escalation & Approval Matrix', '#/escalations', 'users'], ['Bookmarks', '#/bookmarks', 'bookmark'], ['Achievements', '#/achievements', 'award'], ['Profile & account settings', '#/profile', 'user'], ['Privacy', '#/privacy', 'shield'], ['Review my mistakes', '#/review', 'rotate'], ['Simulations: DVIR, parts, warranty and software practice', '#/simulations', 'activity'], ['Trainer groups', '#/trainer', 'users'], ['Check a certificate', '#/verify', 'award']];
+const SEARCH_PAGES = [['Dashboard', '#/dashboard', 'grid'], ['Software & Platforms', '#/software', 'monitor'], ...SOFTWARE.map((s) => [`${s.name} (${s.kind})`, swHref(s), s.icon]), ['Visual Library', '#/library', 'image'], ['Curriculum', '#/curriculum', 'layers'], ['Scenario Simulator', '#/scenarios', 'message'], ['Decision Trees', '#/trees', 'branch'], ['Practical Exercises', '#/exercises', 'clipboard'], ['Flashcards', '#/flashcards', 'cards'], ['Calculators', '#/calculators', 'calc'], ['Fleet Board', '#/fleet', 'truck'], ['Glossary', '#/glossary', 'book'], ['Quick Reference', '#/reference', 'file'], ['Escalation & Approval Matrix', '#/escalations', 'users'], ['Bookmarks', '#/bookmarks', 'bookmark'], ['Achievements', '#/achievements', 'award'], ['Profile & account settings', '#/profile', 'user'], ['Privacy', '#/privacy', 'shield'], ['Review my mistakes', '#/review', 'rotate'], ['Daily drill', '#/drill', 'zap'], ['Simulations: DVIR, parts, warranty and software practice', '#/simulations', 'activity'], ['Trainer groups', '#/trainer', 'users'], ['Check a certificate', '#/verify', 'award']];
 function openSearch() {
   if (modalStack.length) return;
   openModal({
@@ -2460,7 +2494,7 @@ function setupPWA() {
 /* ---------- Boot ---------- */
 function boot() {
   applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
-  applyMotion(); applyAccent();
+  applyMotion(); applyAccent(); applyBg();
   $('#themeBtn').addEventListener('click', () => {
     const t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     state.theme = t; save(); applyTheme(t);

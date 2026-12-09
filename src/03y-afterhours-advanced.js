@@ -84,7 +84,7 @@ const AFTERHOURS_ADV = {
           ] },
           check: [
             { t: 'mc', q: 'Your usual vendor is closed. Where do you look first?', o: ['The top search engine result for repair near the truck', 'Your company\'s approved vendor list or road service network', 'A number the driver found on a sign at the truck stop', 'Whichever vendor answers the phone fastest tonight'], a: 1, e: 'Approved vendors are already vetted and priced.' },
-            { t: 'mc', q: 'Why ask what the estimate includes?', o: ['So the vendor works faster', 'To avoid surprises when the invoice arrives', 'Because the driver pays part of it', 'To get a discount on parts'], a: 1, e: 'Call-out, labor, parts and mileage: the invoice is checked against it.' },
+            { t: 'mc', q: 'Why ask what the estimate includes?', o: ['So the vendor works faster', 'To avoid surprises when the invoice arrives', 'Because the driver pays part of it', 'To get a discount on parts'], a: 1, e: 'Knowing what the estimate covers (call-out fee, labor, parts and mileage) lets the morning team check the invoice against it. Without it, extra charges show up later with nothing to compare them to. It doesn\'t speed the vendor up or get a discount.' },
             { t: 'tf', q: 'It is fine to give load details to a vendor who texted you first, if they sound professional.', a: false, e: 'Confirm the business through a number you looked up yourself.' }
           ],
           takeaways: ['Approved vendors and networks first; new vendors need your leader.', 'Brief: equipment, location, problem, size, where they meet.', 'Get ETA, written estimate and what it includes.', 'Confirm unknown vendors through your own lookup.'],
@@ -156,7 +156,7 @@ const AFTERHOURS_ADV = {
           check: [
             { t: 'mc', q: 'Why tell the tow company the load weight and position?', o: ['So they can quote a lower price for a lighter tow', 'So they send the right equipment, like a heavy-duty wrecker or rotator', 'Because the customer asks for it on every tow', 'So police can decide who was at fault in the crash'], a: 1, e: 'Equipment depends on weight and position.' },
             { t: 'mc', q: 'Police ordered a tow after a crash. What do you record?', o: ['Only the time of the crash and the police report number', 'The tow company, where the truck and load go, and the release contact', 'The driver\'s opinion of the tow company and its prices', 'Nothing: the details arrive with the tow invoice'], a: 1, e: 'You need these to recover the truck and load and limit storage fees.' },
-            { t: 'tf', q: 'An agent may authorize a tow when the team leader doesn\'t answer.', a: false, e: 'Follow the chain to the maintenance team leader; agents don\'t authorize tows.' }
+            { t: 'tf', q: 'An agent may authorize a tow when the team leader doesn\'t answer.', a: false, e: 'False. A tow is a spending decision. If the team leader doesn\'t answer, keep following the chain to the maintenance team leader. Agents don\'t authorize tows, even when it\'s slow.' }
           ],
           takeaways: ['Tell the tow company weight, position, damage, load and destination.', 'Give your leader a decision-ready request: why, who, estimate, destination, load plan.', 'Police tows: record company, yard and release contact; tell your leader at once.', 'Verify unexpected tow payment demands.'],
           tips: ['Ask for the storage yard\'s hours and daily fee.', 'Photos before the tow help with damage claims.'],
