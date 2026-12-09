@@ -50,7 +50,7 @@ for (const width of [375, 1366]) {
   check(/Member since/.test(await text('.prof-stats')) && /Mar 2026/.test(await text('.prof-stats')), 'member since from the account');
   check(/Google/.test(await text('.prof-methods')) && /Email & password \(not set\)/.test(await text('.prof-methods')), 'sign-in methods: Google linked, no password yet');
   check((await overflow()).length === 0, `profile nothing cut off (${(await overflow()).join(', ')})`);
-  check(await b.evaluate(`(() => { document.querySelector('input[name=prBg][value=grid]').click(); return document.documentElement.getAttribute('data-bg') === 'grid' && JSON.parse(localStorage.getItem('mca.v1')).bg === 'grid'; })()`), 'background choice applies and saves on this device');
+  check(await b.evaluate(`(() => { document.querySelector('input[name=prBg][value=topo]').click(); return document.documentElement.getAttribute('data-bg') === 'topo' && JSON.parse(localStorage.getItem('mca.v1')).bg === 'topo' && document.querySelectorAll('input[name=prBg]').length >= 10; })()`), 'background choice applies and saves on this device');
   check(await b.evaluate(`(() => { document.querySelector('input[name=prBg][value=routes]').click(); return !document.documentElement.hasAttribute('data-bg') && !JSON.parse(localStorage.getItem('mca.v1')).bg; })()`), 'default background clears the setting');
 
   if (width === 375) continue;

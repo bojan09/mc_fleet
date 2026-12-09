@@ -4750,7 +4750,7 @@ function viewProfile() {
         </div>
         <div class="prof-row">
           <div><h3 id="bgLabel">Background</h3><p class="small">Pattern at the edges of the page. Saved on this device.</p></div>
-          <div class="bg-picker" role="radiogroup" aria-labelledby="bgLabel">${BACKGROUNDS.map(([v, l]) => `<label class="bg-opt"><input type="radio" name="prBg" value="${v}" ${(state.bg || 'routes') === v ? 'checked' : ''}><span class="bg-opt__sw" data-p="${v}" aria-hidden="true"></span><span>${l}</span></label>`).join('')}</div>
+          <div class="bg-picker" role="radiogroup" aria-labelledby="bgLabel">${BACKGROUNDS.map(([v, l]) => `<label class="bg-opt"><input type="radio" name="prBg" value="${v}" ${((state.bg === 'grid' ? 'blueprint' : state.bg) || 'routes') === v ? 'checked' : ''}><span class="bg-opt__sw" data-p="${v}" aria-hidden="true"></span><span>${l}</span></label>`).join('')}</div>
         </div>
         <div class="prof-row">
           <div><h3><label for="prGoal">Daily goal</label></h3><p class="small">Lessons to finish each day, shown on your dashboard.</p></div>
@@ -4860,9 +4860,9 @@ function applyAccent() {
   if (state.accent && ACCENTS.some(([v]) => v === state.accent)) document.documentElement.setAttribute('data-accent', state.accent);
   else document.documentElement.removeAttribute('data-accent');
 }
-const BACKGROUNDS = [['routes', 'Routes'], ['topo', 'Contours'], ['grid', 'Grid'], ['dots', 'Dots'], ['plain', 'Plain']];
+const BACKGROUNDS = [['routes', 'Routes'], ['highway', 'Highways'], ['topo', 'Contours'], ['blueprint', 'Blueprint'], ['hex', 'Hexagons'], ['iso', 'Containers'], ['waves', 'Waves'], ['tread', 'Tire tread'], ['network', 'Network'], ['stars', 'Night sky'], ['pins', 'Map pins'], ['aurora', 'Aurora'], ['dots', 'Dots'], ['plain', 'Plain']];
 function applyBg() {
-  if (state.bg && BACKGROUNDS.some(([v]) => v === state.bg)) document.documentElement.setAttribute('data-bg', state.bg);
+  if (state.bg && (state.bg === 'grid' || BACKGROUNDS.some(([v]) => v === state.bg))) document.documentElement.setAttribute('data-bg', state.bg);
   else document.documentElement.removeAttribute('data-bg');
 }
 function applyMotion() {
