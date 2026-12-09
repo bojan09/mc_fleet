@@ -66,7 +66,7 @@ EXAMS.beginner.variants = [
           { text: '"14:12 T-208/TR-1142 trailer RR outer tire blowout, I-35 SB MM 212. Driver safe, triangles out. 14:30 Prairie Line dispatched, ETA 15:05. 15:50 tire replaced, inside tire inspected OK. Load on time for Laredo. Invoice 55120 on hold: extra tire, labor and fee queried."', correct: true, why: 'Times, unit, position, location, safety, vendor, result, load impact and the open invoice question are all there. Anyone can pick this up tomorrow.' },
           { text: '"Tire blew on 208, fixed by road service. Invoice looks high."', correct: false, why: 'No times, no position, no location, and "looks high" does not say which lines are wrong.' },
           { text: '"Driver had tire problem. Vendor came. All good."', correct: false, why: 'Nobody could follow up from this. It has no facts.' },
-          { text: '"Driver Luis should have checked his tires better at pre-trip."', correct: false, why: 'Blame is not a fact. Notes record what happened; root cause comes from inspection, not guesses.' }
+          { text: '"Driver Luis should have checked the tires better at pre-trip."', correct: false, why: 'Blame is not a fact. Notes record what happened; root cause comes from inspection, not guesses.' }
         ] } }
     ]
   },

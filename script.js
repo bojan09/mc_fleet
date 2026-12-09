@@ -8992,7 +8992,7 @@ EXAMS.beginner.variants = [
           { text: '"14:12 T-208/TR-1142 trailer RR outer tire blowout, I-35 SB MM 212. Driver safe, triangles out. 14:30 Prairie Line dispatched, ETA 15:05. 15:50 tire replaced, inside tire inspected OK. Load on time for Laredo. Invoice 55120 on hold: extra tire, labor and fee queried."', correct: true, why: 'Times, unit, position, location, safety, vendor, result, load impact and the open invoice question are all there. Anyone can pick this up tomorrow.' },
           { text: '"Tire blew on 208, fixed by road service. Invoice looks high."', correct: false, why: 'No times, no position, no location, and "looks high" does not say which lines are wrong.' },
           { text: '"Driver had tire problem. Vendor came. All good."', correct: false, why: 'Nobody could follow up from this. It has no facts.' },
-          { text: '"Driver Luis should have checked his tires better at pre-trip."', correct: false, why: 'Blame is not a fact. Notes record what happened; root cause comes from inspection, not guesses.' }
+          { text: '"Driver Luis should have checked the tires better at pre-trip."', correct: false, why: 'Blame is not a fact. Notes record what happened; root cause comes from inspection, not guesses.' }
         ] } }
     ]
   },
@@ -9314,6 +9314,1211 @@ SIM.variants = [
           { text: '"Everything is ready."', pts: 1, fx: { trust: -5 }, result: 'The safety manager has to check every file again.' },
           { text: 'Nothing; the auditor will see the files anyway.', pts: 0, fx: { trust: -15 }, result: 'The safety manager goes into the audit blind.' }
         ] }
+    ]
+  }
+];
+/* ===========================================================================
+   FINAL EXAM VARIANTS — Operations (Beginner, Advanced, Expert).
+   Picked at random per attempt by the engine (see runExam). Every case has
+   one fictional document step. Companies, people and numbers are invented;
+   rates and terms are examples, real ones come from each contract.
+   =========================================================================== */
+EXAMS.operations.variants = [
+  {
+    caseTitle: 'The short count',
+    intro: 'A dry van load of bottled water picks up Monday and delivers Wednesday. Follow it from the paperwork to the invoice. 75% is required to pass.',
+    caseFile: [['Load', '#L-77310'], ['Equipment', '53 ft dry van'], ['Customer', 'Broker: Ridgeway Logistics (fictional)']],
+    steps: [
+      { label: 'BOL', title: 'Read the bill of lading',
+        blocks: [{ doc: { kind: 'Straight bill of lading', vendor: 'Clearbrook Beverage Co.', vendorSub: 'Shipper · fictional', no: 'BOL 410-2218',
+          meta: [['Ship from', 'Clearbrook Beverage, Ocala FL'], ['Ship to', 'Harbor Grocers DC, Savannah GA'], ['Carrier', 'Your fleet, T-512 / TR-6620'], ['Seal', 'CB 0081774']],
+          table: { head: ['Description', 'Pieces', 'Weight'], rows: [
+            { cells: ['Bottled water, 24-pack cases, on pallets', '24 pallets', '41,280 lb'] }
+          ] },
+          foot: [['Loaded by', 'Shipper load and count (SLC)'], ['Driver signature', 'Signed, seal applied by shipper']] } }],
+        exercise: { type: 'extract', sourceLabel: 'BOL 410-2218', source: 'Shipper: Clearbrook Beverage, Ocala FL\nConsignee: Harbor Grocers DC, Savannah GA\nPieces: 24 pallets, 41,280 lb\nSeal: CB 0081774\nLoaded: shipper load and count',
+          fields: [
+            { label: 'Consignee (who receives)', accept: ['harbor', 'savannah'] },
+            { label: 'Pallet count', accept: ['24'] },
+            { label: 'Seal number', accept: ['0081774', 'cb0081774'] },
+            { label: 'Weight (lb)', accept: ['41280'] }
+          ] },
+        reveal: [['Pieces', '24 pallets'], ['Seal', 'CB 0081774'], ['Loading', 'Shipper load and count']] },
+      { label: 'Delivery', title: 'The count is short',
+        blocks: [{ dialog: [['Driver', `Seal was intact when they cut it, number matched. Now the receiver counted 22 pallets, not 24. They want me to sign the delivery receipt clean so I can go.`]] }],
+        exercise: { type: 'choose', prompt: 'What do you tell the driver?', options: [
+          { text: 'Do not sign clean. Write the exception on the receipt: "22 of 24 pallets received, seal CB 0081774 intact on arrival, SLC", take photos, and get the receiver to sign it', correct: true, why: 'A clean signature says everything arrived. Noting the shortage and the intact seal protects the carrier: the shipper loaded and counted it, and the seal was never broken.' },
+          { text: 'Sign clean; the receiver will sort it out with the shipper', correct: false, why: 'A clean receipt is proof of full delivery. The claim then lands on the carrier with no defense.' },
+          { text: 'Refuse to unload until the shipper sends two more pallets', correct: false, why: 'Holding a delivery hostage helps nobody. Record the shortage and deliver what you have.' },
+          { text: 'Write "22 pallets" but leave out the seal and SLC details', correct: false, why: 'The intact seal and shipper count are the facts that show the shortage likely happened at loading, not in transit.' }
+        ] },
+        reveal: [['Delivered', '22 of 24, exception noted'], ['Photos', '6 taken']] },
+      { label: 'Tell', title: 'Report the shortage',
+        exercise: { type: 'multi', prompt: 'Who do you notify and what do you send? Select all that apply.', options: [
+          { text: 'The broker, right away, with the signed receipt and photos', correct: true, why: 'The broker is your customer on this load and must hear about the shortage from you first, with the proof.' },
+          { text: 'Your claims or OS&D team with the BOL, seal number and receipt', correct: true, why: 'Over, short and damaged records start with these three documents.' },
+          { text: 'The driver log of times on site, in case questions come up', correct: true, why: 'Arrival, seal cut and departure times help show the load was never left open.' },
+          { text: 'A post on a load board about the shipper', correct: false, why: 'Public posts about a dispute are unprofessional and can create legal problems.' }
+        ] },
+        reveal: [['Broker', 'Notified 11:42 with POD + photos']] },
+      { label: 'Invoice', title: 'Bill the load',
+        blocks: [{ p: 'The rate confirmation pays $1,840 flat. The broker writes: "Receiver claims 2 pallets short, we will deduct $430 from your invoice."' }],
+        exercise: { type: 'choose', prompt: 'How do you respond?', options: [
+          { text: 'Invoice $1,840 with the POD showing the exception, and reply that the seal was intact and the load was SLC, asking the broker to take the shortage up with the shipper', correct: true, why: 'Your documents show the carrier was not responsible. A polite, fact-based reply keeps the relationship and the money.' },
+          { text: 'Accept the $430 deduction to keep the broker happy', correct: false, why: 'Paying for a loss your documents show you did not cause trains the customer to deduct next time too.' },
+          { text: 'Invoice $2,270 to cover your trouble', correct: false, why: 'You bill what the rate confirmation says, plus agreed extras. There is no extra here.' },
+          { text: 'Hold the invoice until the claim is settled', correct: false, why: 'The delivery is done; bill it now. Delaying hurts your cash flow, not theirs.' }
+        ] } },
+      { label: 'Lesson', title: 'Learn from it',
+        exercise: { type: 'choose', prompt: 'Which habit protects the fleet most on future SLC loads?', options: [
+          { text: 'Drivers check the seal number against the BOL at pickup and delivery, and photograph the seal both times', correct: true, why: 'On a sealed, shipper-counted load, a matching intact seal is the carrier\'s strongest evidence. Photos make it hard to argue with.' },
+          { text: 'Drivers count every case at pickup on every load', correct: false, why: 'Often impossible on sealed loads, and the shipper does not let drivers in the trailer. SLC exists for this reason.' },
+          { text: 'Never accept SLC loads', correct: false, why: 'SLC is normal practice. The fix is documenting the seal, not refusing freight.' },
+          { text: 'Ask the receiver to sign clean before counting', correct: false, why: 'That asks the receiver to sign something they have not checked.' }
+        ] } }
+    ]
+  },
+  {
+    caseTitle: 'The long wait',
+    intro: 'A load picks up at a busy food plant. The plant runs late and the driver waits. Work it from the rate confirmation to the invoice. 75% is required to pass.',
+    caseFile: [['Load', '#L-77452'], ['Equipment', 'Reefer, 34°F'], ['Customer', 'Broker: Lakeline Freight (fictional)']],
+    steps: [
+      { label: 'Rate con', title: 'Read the rate confirmation',
+        blocks: [{ doc: { kind: 'Rate confirmation', vendor: 'Lakeline Freight', vendorSub: 'Broker · fictional', no: 'RC 66-1904',
+          meta: [['Pickup', 'Tuesday 08:00 appt, Garden Row Foods, Fresno CA'], ['Delivery', 'Wednesday 14:00, Sunvale Market DC, Phoenix AZ'], ['Equipment', 'Reefer, continuous 34°F']],
+          table: { head: ['Charge', 'Amount'], rows: [
+            { cells: ['Line haul (all-in)', '$2,300.00'] }
+          ] },
+          blocks: [{ t: 'Detention', text: '$50 per hour after 2 free hours, from appointment time or arrival (whichever is later). Carrier must notify broker before free time ends. In and out times must be on the signed BOL.' },
+            { t: 'Lumper', text: 'Reimbursed with receipt only.' }] } }],
+        exercise: { type: 'extract', sourceLabel: 'RC 66-1904', source: 'Line haul: $2,300 all-in\nDetention: $50/hour after 2 free hours; notify broker before free time ends; in/out times on signed BOL\nReefer: continuous 34°F\nLumper: receipt required',
+          fields: [
+            { label: 'Line haul ($)', accept: ['2300'] },
+            { label: 'Detention rate per hour ($)', accept: ['50'] },
+            { label: 'Free hours', accept: ['2'] },
+            { label: 'Reefer setting (°F)', accept: ['34'] }
+          ] },
+        reveal: [['Rate', '$2,300 all-in'], ['Detention', '$50/h after 2 h']] },
+      { label: 'Notice', title: 'Protect the detention claim',
+        blocks: [{ p: 'The driver checked in at 07:45 for the 08:00 appointment. At 09:40 the plant says "maybe two more hours".' }],
+        exercise: { type: 'choose', prompt: 'What do you do now?', options: [
+          { text: 'Email the broker now, before 10:00, with the check-in time and the plant\'s estimate, and remind the driver to get in and out times on the BOL', correct: true, why: 'The rate confirmation requires notice before free time ends and times on the BOL. Miss either one and the detention can be refused.' },
+          { text: 'Wait until the truck is loaded, then send one email with the total time', correct: false, why: 'Notice after free time has ended breaks the rate confirmation rule. The claim can be denied.' },
+          { text: 'Tell the driver to leave empty if not loaded by 10:00', correct: false, why: 'Leaving without the broker agreeing can cost you the load and a cancellation fight.' },
+          { text: 'Call the plant manager and complain', correct: false, why: 'Your contract is with the broker. They manage the shipper.' }
+        ] },
+        reveal: [['Broker notice', 'Sent 09:44']] },
+      { label: 'Hours', title: 'Count the detention',
+        blocks: [{ p: 'Loading finishes and the driver leaves at 12:30. The BOL shows in 07:45, out 12:30.' }],
+        exercise: { type: 'choose', prompt: 'How much detention do you bill?', options: [
+          { text: '$125: the clock starts at the 08:00 appointment, free time ends 10:00, and 2.5 hours at $50 follow', correct: true, why: 'The rate confirmation starts the clock at the later of arrival or appointment, so 08:00. Two free hours to 10:00, then 10:00 to 12:30 is 2.5 hours.' },
+          { text: '$137.50: from 07:45 arrival, minus 2 hours', correct: false, why: 'Arriving early does not start the clock. The later of the two times counts, which is the 08:00 appointment.' },
+          { text: '$225: all 4.5 hours on site', correct: false, why: 'The first two hours are free under the rate confirmation.' },
+          { text: '$0: detention only applies at delivery', correct: false, why: 'This rate confirmation pays detention at any stop with the right notice and times.' }
+        ] },
+        reveal: [['Detention', '2.5 h = $125']] },
+      { label: 'Clock', title: 'Mind the driver\'s day',
+        blocks: [{ p: 'The driver came on duty at 06:30. Phoenix is about 9 hours of driving away.' }],
+        exercise: { type: 'choose', prompt: 'What does the long wait mean for the trip?', options: [
+          { text: 'The 14-hour window ends at 20:30, so the driver cannot finish 9 hours of driving today; plan a 10-hour break on the way and check the 14:00 Wednesday delivery still works', correct: true, why: 'Waiting at the shipper is on-duty time and the 14-hour window keeps running. 12:30 plus 9 hours of driving plus a 30-minute break goes past 20:30.' },
+          { text: 'Waiting time does not count, so the driver still has the full day', correct: false, why: 'Time waiting at a shipper is on duty. The 14-hour window never stops for it.' },
+          { text: 'The driver can log the wait as off duty to save hours', correct: false, why: 'Logging on-duty time as off duty is falsifying a record of duty status.' },
+          { text: 'Drive straight through; the delivery is tomorrow', correct: false, why: 'The hours limits apply whatever the delivery time is.' }
+        ] },
+        reveal: [['Plan', '10-h break near Blythe, deliver Wed on time']] },
+      { label: 'Invoice', title: 'Build the invoice package',
+        exercise: { type: 'multi', prompt: 'What goes with the invoice? Select all that apply.', options: [
+          { text: 'The signed BOL or POD showing in and out times', correct: true, why: 'The rate confirmation makes these times the proof for detention.' },
+          { text: 'Your 09:44 email notifying the broker', correct: true, why: 'Shows the notice was sent before free time ended.' },
+          { text: 'An invoice for $2,300 line haul plus $125 detention, with the load number', correct: true, why: 'Matches the rate confirmation and makes it easy for the broker to approve.' },
+          { text: 'A charge for the driver\'s 10-hour break', correct: false, why: 'Rest breaks are part of running the load, not a billable extra.' },
+          { text: 'A lumper charge with no receipt', correct: false, why: 'The rate confirmation pays lumper only with a receipt, and there was no lumper here.' }
+        ] } }
+    ]
+  }
+];
+
+EXAMS.opsadvanced.variants = [
+  {
+    caseTitle: 'The warm reefer',
+    intro: 'A reefer load of fresh produce is refused at delivery for temperature. Work the recovery as the operations lead. 75% is required to pass.',
+    caseFile: [['Load', '#L-80115'], ['Commodity', 'Fresh berries, set point 34°F'], ['Unit', 'T-640 / RF-221']],
+    steps: [
+      { label: 'Download', title: 'Read the reefer temperature record',
+        blocks: [{ doc: { kind: 'Reefer temperature download', vendor: 'RF-221 unit record', vendorSub: 'Printed summary · fictional', no: 'Trip 80115',
+          meta: [['Set point', '34°F'], ['Mode', 'Continuous'], ['Pickup', 'Mon 16:00'], ['Delivery', 'Tue 09:30']],
+          table: { head: ['Time', 'Return air', 'Event'], rows: [
+            { cells: ['Mon 16:00', '34°F', 'Doors closed, unit on'] },
+            { cells: ['Mon 22:10', '35°F', 'Fuel stop'] },
+            { cells: ['Tue 01:40', '34°F', 'Mode changed to cycle-sentry'] },
+            { cells: ['Tue 05:00', '41°F', 'Unit off between cycles'] },
+            { cells: ['Tue 09:30', '43°F', 'Arrival, doors opened'] }
+          ] } } }],
+        exercise: { type: 'choose', prompt: 'What does the record show?', options: [
+          { text: 'The unit was switched from continuous to cycle-sentry at 01:40, and the box warmed after that', correct: true, why: 'The rate confirmation and shipper asked for continuous. Cycle mode lets the box drift between cycles; the warming starts right after the change.' },
+          { text: 'The produce was loaded warm at pickup', correct: false, why: 'Return air read 34°F at pickup and stayed there for nine hours.' },
+          { text: 'The fuel stop caused the problem', correct: false, why: 'The box was 34-35°F after the fuel stop. The rise starts after 01:40.' },
+          { text: 'The reefer unit failed mechanically', correct: false, why: 'The record shows a mode change, not a fault code or shutdown alarm.' }
+        ] },
+        reveal: [['Cause (likely)', 'Mode changed to cycle-sentry 01:40'], ['Arrival temp', '43°F']] },
+      { label: 'First hour', title: 'Put the first actions in order',
+        exercise: { type: 'order', prompt: 'Put these steps in order.', items: [
+          'Tell the driver to set continuous 34°F now and not leave the receiver yet',
+          'Call the broker or customer with the facts and the temperature record',
+          'Ask the receiver to write the refusal reason and pulp temperatures on the delivery paper',
+          'Agree on where the load goes: another receiver, a salvage buyer or back to the shipper',
+          'Open the cargo claim file with all documents'
+        ] },
+        reveal: [['Refusal', 'In writing, pulp temps 42-44°F']] },
+      { label: 'Options', title: 'Decide what happens to the produce',
+        blocks: [{ p: 'The customer agrees the load is refused. A produce buyer 40 miles away will take it as "salvage" for $6,200. The full value was $19,500.' }],
+        exercise: { type: 'choose', prompt: 'What do you recommend?', options: [
+          { text: 'Take the salvage offer with the customer\'s written approval, so the claim drops from $19,500 to about $13,300 plus costs', correct: true, why: 'A carrier must reduce the loss when it reasonably can. Selling refused produce before it spoils cuts the claim, and written approval avoids a later dispute.' },
+          { text: 'Haul it back to the shipper 600 miles away', correct: false, why: 'Berries keep losing value every hour. A day of driving likely leaves nothing to sell.' },
+          { text: 'Dump it; it is the shipper\'s problem now', correct: false, why: 'The record points at the carrier\'s mode change. Dumping the load throws away $6,200 that would have reduced your own claim.' },
+          { text: 'Store it in the trailer until the insurer decides', correct: false, why: 'Produce spoils in days. Waiting turns a partial loss into a total loss.' }
+        ] },
+        reveal: [['Salvage', '$6,200 agreed, approval in writing']] },
+      { label: 'Claim', title: 'Build the claim file',
+        exercise: { type: 'multi', prompt: 'Which documents go in the claim file? Select all that apply.', options: [
+          { text: 'The full reefer temperature download', correct: true, why: 'The key evidence of what happened and when.' },
+          { text: 'BOL with set point, and the rate confirmation instructions', correct: true, why: 'Shows what temperature and mode were required.' },
+          { text: 'Refusal paperwork with pulp temperatures and the salvage receipt', correct: true, why: 'Proves the condition at delivery and how much the loss was reduced.' },
+          { text: 'A statement that the driver is new and made a mistake', correct: false, why: 'Stick to facts in the claim file. Coaching the driver is a separate, internal matter.' }
+        ] } },
+      { label: 'Fix', title: 'Stop it happening again',
+        exercise: { type: 'choose', prompt: 'What is the best fix?', options: [
+          { text: 'Put the mode (continuous or cycle) on every reefer dispatch message, have drivers confirm it at pickup with a photo of the display, and set alerts if the mode changes mid-trip', correct: true, why: 'The failure was a mode change nobody caught. Clear instructions, confirmation and an alert close the gap.' },
+          { text: 'Ban cycle-sentry mode on all loads', correct: false, why: 'Cycle mode saves fuel and is fine for many frozen loads. The problem was using it when continuous was required.' },
+          { text: 'Fire the driver', correct: false, why: 'Without clear instructions the same mistake can happen with anyone. Fix the process first.' },
+          { text: 'Stop hauling produce', correct: false, why: 'Gives up good freight instead of fixing a process gap.' }
+        ] } }
+    ]
+  },
+  {
+    caseTitle: 'The heavy load',
+    intro: 'A loaded truck crosses a certified scale before its first weigh station. The numbers are wrong. Work it as the operations lead. 75% is required to pass.',
+    caseFile: [['Load', '#L-80340'], ['Commodity', 'Canned goods, 40 pallets'], ['Unit', 'T-655 / TR-7031, 5 axles']],
+    steps: [
+      { label: 'Ticket', title: 'Read the scale ticket',
+        blocks: [{ doc: { kind: 'Certified scale ticket', vendor: 'Truck stop certified scale', vendorSub: 'Sample ticket · fictional', no: 'Ticket 0044817',
+          table: { head: ['Axle group', 'Weight'], rows: [
+            { cells: ['Steer axle', '11,900 lb'] },
+            { cells: ['Drive tandem', '35,400 lb'] },
+            { cells: ['Trailer tandem', '33,700 lb'] }
+          ] },
+          totals: [['Gross weight', '81,000 lb']] } }],
+        exercise: { type: 'extract', sourceLabel: 'Ticket 0044817', source: 'Steer: 11,900 lb\nDrive tandem: 35,400 lb\nTrailer tandem: 33,700 lb\nGross: 81,000 lb\nFederal interstate limits: 80,000 gross, 34,000 per tandem, 20,000 single axle',
+          fields: [
+            { label: 'Gross over the limit by (lb)', accept: ['1000'] },
+            { label: 'Drive tandem over by (lb)', accept: ['1400'] },
+            { label: 'Is the trailer tandem legal? (yes/no)', accept: ['yes'] }
+          ] },
+        reveal: [['Over', 'Gross +1,000 lb, drives +1,400 lb']] },
+      { label: 'Fix', title: 'Choose the fix',
+        exercise: { type: 'choose', prompt: 'What makes this load legal?', options: [
+          { text: 'Go back to the shipper and remove at least 1,000 lb, then reweigh and adjust the trailer tandems so no axle group is over 34,000', correct: true, why: 'Sliding tandems moves weight between axle groups but does not change the gross. Only removing weight fixes the 81,000 lb.' },
+          { text: 'Slide the trailer tandems; that fixes both problems', correct: false, why: 'It can move weight off the drives, but the gross stays 81,000 lb, still over 80,000.' },
+          { text: 'Run around the weigh stations on back roads', correct: false, why: 'Still overweight and illegal, harder on roads and bridges, and a bigger fine if caught.' },
+          { text: 'Burn fuel to get under the limit', correct: false, why: 'Diesel weighs about 7 lb a gallon; burning 1,000 lb takes many hours of illegal driving.' }
+        ] },
+        reveal: [['Plan', 'Return to shipper, remove 2 pallets']] },
+      { label: 'Talk', title: 'Make the calls',
+        exercise: { type: 'multi', prompt: 'Who do you contact? Select all that apply.', options: [
+          { text: 'The broker or customer, with the scale ticket, before the truck turns around', correct: true, why: 'They need to approve the rework and update the delivery. The ticket is the proof.' },
+          { text: 'The shipper, to arrange the rework and a corrected BOL', correct: true, why: 'They must remove the weight and issue paperwork that matches what is on the truck.' },
+          { text: 'The receiver, through the broker, with a new delivery time', correct: true, why: 'They plan dock labor around your appointment.' },
+          { text: 'Nobody. The driver can sort it out at the shipper', correct: false, why: 'Rework affects the delivery and the bill. The office must manage it.' }
+        ] },
+        reveal: [['Rework', 'Approved 13:10, corrected BOL 38 pallets']] },
+      { label: 'Charges', title: 'Bill the extra time and miles',
+        blocks: [{ p: 'The return trip was 22 miles each way and the rework took 2 hours. The rate confirmation has no rework clause.' }],
+        exercise: { type: 'choose', prompt: 'How do you handle the extra cost?', options: [
+          { text: 'Ask the broker in writing to approve a charge for the miles and time before invoicing, attaching the scale ticket that shows the shipper overloaded the trailer', correct: true, why: 'Extras not on the rate confirmation need agreement. The ticket shows the shipper caused the cost.' },
+          { text: 'Add $400 to the invoice and hope it is paid', correct: false, why: 'Unapproved charges get short-paid and slow the whole invoice.' },
+          { text: 'Absorb it; asking for money looks bad', correct: false, why: 'Asking with evidence is normal business. Absorbing it hides a shipper problem that will repeat.' },
+          { text: 'Charge the driver for not checking the weight', correct: false, why: 'The driver did check it, at the first certified scale. That is how the problem was caught.' }
+        ] } },
+      { label: 'Prevent', title: 'Prevent the next one',
+        exercise: { type: 'choose', prompt: 'What change helps most?', options: [
+          { text: 'Ask the shipper for the load weight before pickup and have drivers scale heavy loads near the shipper before the highway', correct: true, why: 'Knowing the weight early and scaling close to the shipper turns an expensive return trip into a quick fix at the dock.' },
+          { text: 'Only take light loads from this shipper', correct: false, why: 'Losing freight over a fixable process issue.' },
+          { text: 'Trust the BOL weight from now on', correct: false, why: 'The BOL said 40 pallets but the truck was still over. Only a scale tells the truth.' },
+          { text: 'Buy lighter trucks', correct: false, why: 'Expensive and slow, and a heavy load can still go over gross.' }
+        ] } }
+    ]
+  }
+];
+
+EXAMS.opsexpert.variants = [
+  {
+    caseTitle: 'The lane that loses money',
+    intro: 'Quarterly review. One dedicated lane looks busy but finance says it barely pays. Work it with the numbers. 75% is required to pass.',
+    caseFile: [['Lane', 'Dallas TX to Memphis TN'], ['Volume', '5 loads a week'], ['Review', 'Q3']],
+    steps: [
+      { label: 'Numbers', title: 'Read the lane report',
+        blocks: [{ doc: { kind: 'Lane profit report', vendor: 'Fleet finance', vendorSub: 'Internal report · fictional numbers', no: 'Q3 · Lane 14',
+          meta: [['Loaded miles', '450 per trip'], ['Empty return', '180 miles'], ['Trip time', '1.5 days']],
+          table: { head: ['Item', 'Per trip'], rows: [
+            { cells: ['Revenue (line haul + fuel surcharge)', '$1,150.00'] },
+            { cells: ['Variable cost: $1.25 x 630 total miles', '$787.50'] },
+            { cells: ['Fixed cost: $220 per day x 1.5 days', '$330.00'] }
+          ] },
+          totals: [['Total cost', '$1,117.50'], ['Margin per trip', '$32.50']] } }],
+        exercise: { type: 'extract', sourceLabel: 'Lane 14 report', source: 'Revenue per trip: $1,150\nTotal miles: 630 (450 loaded + 180 empty)\nTotal cost: $1,117.50\nMargin: $32.50',
+          fields: [
+            { label: 'Empty miles share (%)', accept: ['28.6', '28.57', '29'] },
+            { label: 'Revenue per total mile ($)', accept: ['1.83', '1.82', '1.825'] },
+            { label: 'Margin as % of revenue', accept: ['2.8', '2.83', '3'] }
+          ] },
+        reveal: [['Deadhead', '28.6%'], ['Margin', '2.8%']] },
+      { label: 'Why', title: 'Find the real problem',
+        exercise: { type: 'choose', prompt: 'What hurts this lane most?', options: [
+          { text: 'The 180 empty miles back: you pay for 630 miles but are paid for 450', correct: true, why: 'Nearly 29% of the miles earn nothing. Cut the empty miles and the margin changes far more than any small rate move.' },
+          { text: 'The fuel surcharge is too low', correct: false, why: 'It may be worth checking, but the report shows the empty return as the biggest cost gap.' },
+          { text: 'The drivers are too slow', correct: false, why: '1.5 days for 630 miles is normal. Nothing points at driver speed.' },
+          { text: 'Fixed costs are too high', correct: false, why: '$220 a day is spread across all freight. Cutting it is not a lane decision.' }
+        ] } },
+      { label: 'Options', title: 'Compare the options',
+        blocks: [{ p: 'Option A: a Memphis shipper offers a return load to Texarkana: 330 paid miles for $790, then 180 empty miles home to Dallas. Option B: ask the Dallas customer for 8% more. Option C: drop the lane.' }],
+        exercise: { type: 'classify', prompt: 'Sort each option.', categories: ['Try first', 'Use as backup', 'Last resort'], items: [
+          { text: 'A: add a paid return load from Memphis', answer: 'Try first', why: 'Turns empty miles into paid miles without asking the customer for more money.' },
+          { text: 'B: ask the Dallas customer for a rate increase, with the lane data', answer: 'Use as backup', why: 'Reasonable with evidence, but risks the relationship. Better after fixing what you control.' },
+          { text: 'C: drop the lane', answer: 'Last resort', why: 'Five loads a week cover fixed costs. Dropping it may make the fleet worse off unless the trucks have better work.' }
+        ] } },
+      { label: 'Check', title: 'Check the return-load math',
+        blocks: [{ p: 'With the return load: revenue $1,150 + $790 = $1,940. Miles: 450 + 330 loaded + 180 empty = 960. Variable cost $1.25 x 960 = $1,200. Trip time 2.5 days, fixed $550.' }],
+        exercise: { type: 'choose', prompt: 'What is the new margin per round trip?', options: [
+          { text: '$190, about 9.8% of revenue', correct: true, why: '$1,940 minus $1,200 minus $550 is $190. Up from $32.50, even though the trip is a day longer.' },
+          { text: '$740, because the return load is almost all profit', correct: false, why: 'That ignores the extra fixed cost of the longer trip and the extra miles.' },
+          { text: '$32.50, nothing changes', correct: false, why: 'The return load adds $790 revenue for $412.50 more variable cost and $220 more fixed cost.' },
+          { text: 'A loss of $100', correct: false, why: 'Check the sum: $1,940 - $1,200 - $550 = $190 profit.' }
+        ] } },
+      { label: 'Present', title: 'Present the decision',
+        exercise: { type: 'choose', prompt: 'What do you send leadership?', options: [
+          { text: 'One page: the lane makes 2.8% because 29% of miles are empty; a Memphis return load lifts the round trip to $190 (9.8%); start it next month and review in 60 days; rate talk with Dallas only if the return load falls through', correct: true, why: 'Problem, cause, numbers, a decision, a check date and a fallback. Leaders can approve it in one read.' },
+          { text: 'The full spreadsheet with every load from the quarter', correct: false, why: 'Data without a recommendation pushes the work back to leadership.' },
+          { text: '"Lane 14 is bad, we should drop it."', correct: false, why: 'Skips a cheaper fix and gives no numbers.' },
+          { text: '"We should ask Dallas for 20% more."', correct: false, why: 'A big ask with no data risks losing five loads a week.' }
+        ] } }
+    ]
+  },
+  {
+    caseTitle: 'The bid',
+    intro: 'A shipper sends a request for proposal (RFP) for a new weekly lane. Price it, check the risks and answer. 75% is required to pass.',
+    caseFile: [['Shipper', 'Northfield Paper (fictional)'], ['Lane', 'Atlanta GA to Charlotte NC'], ['Volume', '6 loads a week']],
+    steps: [
+      { label: 'RFP', title: 'Read the RFP terms',
+        blocks: [{ doc: { kind: 'Request for proposal', vendor: 'Northfield Paper', vendorSub: 'Transportation RFP · fictional', no: 'RFP 2027-03',
+          meta: [['Lane', 'Atlanta GA to Charlotte NC, 245 miles'], ['Volume', '6 loads per week, 52 weeks'], ['Equipment', '53 ft dry van, drop trailer at shipper']],
+          blocks: [
+            { t: 'Pricing', text: 'Line haul per load plus fuel surcharge on the shipper\'s table: base diesel $1.25/gal, 6.5 MPG.' },
+            { t: 'Payment', text: 'Net 60 days from invoice.' },
+            { t: 'Service', text: '98% on-time. Two late loads in a month may lead to removal from the lane.' },
+            { t: 'Trailers', text: 'Carrier keeps 3 empty trailers at the shipper at all times.' }
+          ] } }],
+        exercise: { type: 'multi', prompt: 'Which terms change your cost or risk? Select all that apply.', options: [
+          { text: 'Net 60 payment terms', correct: true, why: 'You pay drivers and fuel weekly but get paid two months later. That is working capital you must fund.' },
+          { text: '3 empty trailers kept at the shipper', correct: true, why: 'Three trailers tied up full-time cost money and must be priced in.' },
+          { text: 'The 98% on-time rule with removal after two late loads', correct: true, why: 'A strict service rule means you need spare capacity, which has a cost.' },
+          { text: 'The lane length of 245 miles', correct: false, why: 'Distance sets the cost build, but it is not a hidden risk. You price it directly.' }
+        ] } },
+      { label: 'Fuel', title: 'Work out the fuel surcharge',
+        blocks: [{ p: 'Diesel this week averages $3.85/gal. The shipper table uses (current price - base price) / MPG per mile.' }],
+        exercise: { type: 'extract', sourceLabel: 'Fuel surcharge', source: 'Current diesel: $3.85\nBase: $1.25\nMPG: 6.5\nLoaded miles: 245',
+          fields: [
+            { label: 'Surcharge per mile ($)', accept: ['0.40', '0.4', '.40'] },
+            { label: 'Surcharge per load ($)', accept: ['98', '98.00'] }
+          ] },
+        reveal: [['FSC', '$0.40/mi, $98/load']] },
+      { label: 'Price', title: 'Set the line haul',
+        blocks: [{ p: 'Your cost per load (without fuel above base): $640 including the empty return and trailer cost. Market line haul on this lane: $680-$760.' }],
+        exercise: { type: 'choose', prompt: 'What line haul do you bid?', options: [
+          { text: '$735: inside the market, about a 13% margin, enough to cover the net 60 and service risk', correct: true, why: 'Competitive, covers your full cost and leaves room for the slow payment and spare capacity the terms require.' },
+          { text: '$650: just above cost, to be sure you win', correct: false, why: 'A 1.5% margin cannot carry net 60 payment and spare trucks. Winning a lane that loses money is losing.' },
+          { text: '$900: they can negotiate down', correct: false, why: 'Far above market; the shipper will screen you out in the first round.' },
+          { text: 'Bid only the fuel surcharge and no line haul', correct: false, why: 'The surcharge only covers fuel above the base price. It does not pay for the truck or driver.' }
+        ] } },
+      { label: 'Capacity', title: 'Check you can run it',
+        exercise: { type: 'choose', prompt: 'Before you send the bid, what do you check?', options: [
+          { text: 'That you have drivers who can make the 490-mile round trip daily within hours rules, plus a backup truck for the on-time rule', correct: true, why: 'A daily round trip is about 8 hours of driving plus loading. Without a backup, one breakdown is a late load.' },
+          { text: 'Only that the price is right', correct: false, why: 'Winning a lane you cannot run on time gets you removed and hurts your reputation.' },
+          { text: 'Nothing; you can hire after you win', correct: false, why: 'Hiring takes weeks. The first loads start soon after the award.' },
+          { text: 'Whether competitors are bidding', correct: false, why: 'You will not know, and it does not change whether you can run it.' }
+        ] } },
+      { label: 'Answer', title: 'Send the bid',
+        exercise: { type: 'choose', prompt: 'Which cover note do you send with the bid?', options: [
+          { text: '"Line haul $735 plus your fuel table. We can supply 3 trailers and a backup truck for the 98% target. We ask for net 30 terms; at net 60 our line haul would be $750."', correct: true, why: 'Clear price, shows you read their terms, and puts a fair price on the payment term instead of hiding it.' },
+          { text: '"Our best price is $735. Please choose us."', correct: false, why: 'Says nothing about service or terms, which the shipper weighs as much as price.' },
+          { text: '"We will beat any other bid by 5%."', correct: false, why: 'A promise you cannot price. You have no idea what others bid.' },
+          { text: 'No note, just the price', correct: false, why: 'Misses the chance to show service plans and to negotiate terms.' }
+        ] } }
+    ]
+  }
+];
+/* ===========================================================================
+   FINAL EXAM VARIANTS — Dispatch (Beginner, Expert).
+   Picked at random per attempt. Every case has one fictional document step.
+   Hours-of-service numbers follow the US property-carrying rules (11 hours
+   driving, 14-hour window, 30-minute break after 8 hours driving, 60/70 hours).
+   =========================================================================== */
+EXAMS.dispatch.variants = [
+  {
+    caseTitle: 'The Monday plan',
+    intro: 'Monday, 06:00. Two loads need a driver and one driver is nearly out of weekly hours. Plan the day. 75% is required to pass.',
+    caseFile: [['Desk', 'Southeast board'], ['Driver', 'Ana, T-720'], ['Cycle', '70 hours / 8 days']],
+    steps: [
+      { label: 'Hours', title: 'Read the driver\'s hours',
+        blocks: [{ doc: { kind: 'Driver hours summary', vendor: 'ELD recap for T-720', vendorSub: 'Printed recap · fictional', no: 'Driver: Ana',
+          table: { head: ['Day', 'On duty (h)'], rows: [
+            { cells: ['7 days ago', '10'] }, { cells: ['6 days ago', '11'] }, { cells: ['5 days ago', '9.5'] },
+            { cells: ['4 days ago', '0'] }, { cells: ['3 days ago', '10'] }, { cells: ['2 days ago', '11'] }, { cells: ['Yesterday', '10'] }
+          ] },
+          totals: [['Total last 7 days', '61.5 h'], ['Cycle', '70 h in 8 days']],
+          foot: [['Last 10-hour break ended', 'Today 05:30']] } }],
+        exercise: { type: 'extract', sourceLabel: 'ELD recap', source: 'On duty last 7 days: 61.5 h\nCycle limit: 70 h in 8 days\nFresh 10-hour break ended 05:30 today',
+          fields: [
+            { label: 'Hours left in the cycle today', accept: ['8.5'] },
+            { label: 'Driving hours allowed today by the 11-hour rule', accept: ['11'] }
+          ] },
+        reveal: [['Cycle left', '8.5 h today']] },
+      { label: 'Assign', title: 'Pick the load that fits',
+        blocks: [{ p: '**Load A**: 7 hours driving plus 1 hour unloading. **Load B**: 9 hours driving plus 1.5 hours loading and unloading.' }],
+        exercise: { type: 'choose', prompt: 'Which load do you give Ana?', options: [
+          { text: 'Load A: 8 hours on duty fits inside Ana\'s 8.5 hours left', correct: true, why: 'The 70-hour cycle is the tightest limit today. Load B needs 10.5 hours on duty, which would put Ana over 70.' },
+          { text: 'Load B: Ana has 11 hours of driving available today', correct: false, why: 'The 11-hour limit is not the only rule. Ana\'s 70-hour cycle leaves only 8.5 hours of any on-duty time.' },
+          { text: 'Either load; the 70-hour rule only counts driving', correct: false, why: 'The 60/70-hour limits count all on-duty time, loading and unloading included.' },
+          { text: 'Load B, and Ana can log the unloading as off duty', correct: false, why: 'That would be a false log. Unloading is on duty.' }
+        ] },
+        reveal: [['T-720', 'Load A']] },
+      { label: 'Break', title: 'Plan the break',
+        exercise: { type: 'choose', prompt: 'Ana starts driving at 06:30. Road work adds about 2 hours, so the trip now needs 9 hours of driving. When is the 30-minute break due?', options: [
+          { text: 'Before 8 hours of driving add up, so by about 14:30 if Ana drives without stopping', correct: true, why: 'The break is required once 8 hours of driving time have built up without a 30-minute interruption. With 9 hours of driving it can no longer be skipped, so plan where to stop before 14:30.' },
+          { text: 'After 8 hours on duty, counting from 05:30', correct: false, why: 'The break rule counts driving time, not on-duty time.' },
+          { text: 'Not needed, because the load was planned as a 7-hour drive', correct: false, why: 'The rule counts the driving that really happens, not the plan. With 9 hours of driving the break is required.' },
+          { text: 'Every 4 hours', correct: false, why: 'That is not the US rule for property carriers.' }
+        ] } },
+      { label: 'Check call', title: 'Make a useful check call',
+        exercise: { type: 'multi', prompt: 'What do you confirm on the midday check call? Select all that apply.', options: [
+          { text: 'Current location and ETA to the receiver', correct: true, why: 'Lets you warn the receiver early if the truck is running late.' },
+          { text: 'Hours left on the driver\'s clock', correct: true, why: 'With only 8.5 hours in the cycle, delays at the receiver could push the driver over.' },
+          { text: 'Any truck or trailer problems', correct: true, why: 'Small problems reported early get fixed before they become breakdowns.' },
+          { text: 'Whether Ana can take one more load tonight', correct: false, why: 'There are no cycle hours left for it today. Asking adds pressure for no reason.' }
+        ] } },
+      { label: 'Late', title: 'Handle a late delivery',
+        blocks: [{ dialog: [['Ana', 'Wreck on I-85, traffic stopped. I will be about 90 minutes late for the 13:00 appointment.']] }],
+        exercise: { type: 'choose', prompt: 'What do you do first?', options: [
+          { text: 'Call the receiver now with the new ETA and ask if they can still take her today; tell the customer too', correct: true, why: 'Receivers plan dock labor. A call before the appointment time often saves the slot; silence often loses it.' },
+          { text: 'Tell Ana to make up time once traffic clears', correct: false, why: 'Pressing a driver to speed is unsafe and can count as coercion.' },
+          { text: 'Wait to see if she makes it', correct: false, why: 'Once the appointment is missed, the receiver may send her to the back of the line or to tomorrow.' },
+          { text: 'Cancel the load', correct: false, why: 'A 90-minute delay is a normal problem to manage, not a reason to cancel.' }
+        ] } }
+    ]
+  },
+  {
+    caseTitle: 'The wind warning',
+    intro: 'Thursday. A new load tender arrives, the weather turns and a truck breaks down. Work the desk. 75% is required to pass.',
+    caseFile: [['Desk', 'Mountain board'], ['Trucks', 'T-731, T-744, T-752'], ['Weather', 'High wind watch']],
+    steps: [
+      { label: 'Tender', title: 'Read the load tender',
+        blocks: [{ doc: { kind: 'Load tender', vendor: 'Basin Supply Co.', vendorSub: 'Shipper · fictional', no: 'Tender 5531',
+          meta: [['Pickup', 'Thursday 10:00, Salt Lake City UT'], ['Delivery', 'Friday 08:00, Boise ID'], ['Equipment', '53 ft dry van']],
+          table: { head: ['Commodity', 'Weight', 'Notes'], rows: [
+            { cells: ['Pool chemicals (Class 5.1 oxidizer), placarded', '38,000 lb', 'Hazmat, placards required'] }
+          ] } } }],
+        exercise: { type: 'extract', sourceLabel: 'Tender 5531', source: 'Pickup: Thu 10:00 Salt Lake City\nDelivery: Fri 08:00 Boise\nCommodity: pool chemicals, Class 5.1 oxidizer, placarded\nWeight: 38,000 lb',
+          fields: [
+            { label: 'Hazard class', accept: ['5.1'] },
+            { label: 'Delivery city', accept: ['boise'] },
+            { label: 'Weight (lb)', accept: ['38000'] }
+          ] },
+        reveal: [['Load', 'Placarded hazmat, 5.1']] },
+      { label: 'Fit', title: 'Check the driver fits the load',
+        blocks: [{ p: 'T-731: driver has a CDL with no hazmat (H) endorsement. T-744: driver has the H endorsement and 9 hours of driving left. T-752: driver has the H endorsement but is on a 34-hour restart until Friday.' }],
+        exercise: { type: 'choose', prompt: 'Who takes the load?', options: [
+          { text: 'T-744: has the hazmat endorsement and enough hours', correct: true, why: 'A placarded hazmat load needs a driver with the H endorsement. T-744 is the only one who has it and is available.' },
+          { text: 'T-731: closest to the shipper', correct: false, why: 'Without the H endorsement the driver cannot legally haul placarded hazmat.' },
+          { text: 'T-752: ask the driver to cut the restart short', correct: false, why: 'A restart broken early does not count, and pressing a driver to skip rest is coercion.' },
+          { text: 'Any of them; the shipper handles hazmat rules', correct: false, why: 'The carrier and driver carry their own hazmat duties, including endorsements and placards.' }
+        ] },
+        reveal: [['Assigned', 'T-744']] },
+      { label: 'Wind', title: 'Respond to the wind warning',
+        blocks: [{ p: 'The state posts a high wind warning on the I-84 corridor: gusts to 65 mph, light and empty high-profile vehicles warned off. T-731 is running empty on that road.' }],
+        exercise: { type: 'choose', prompt: 'What do you tell T-731?', options: [
+          { text: 'Park at the next safe place until the warning drops, and update the next customer on the delay', correct: true, why: 'Empty trailers are the most likely to blow over in strong side winds. A few hours parked is far cheaper than a rollover.' },
+          { text: 'Keep going but slow down', correct: false, why: 'Speed helps a little, but an empty high-profile trailer can still blow over at 65 mph gusts.' },
+          { text: 'Let the driver decide and do not mention the warning', correct: false, why: 'Drivers decide when to stop for safety, but dispatch must share warnings they know about.' },
+          { text: 'Take a shortcut on a mountain pass to avoid the corridor', correct: false, why: 'Passes are often windier and have their own warnings. Check, do not guess.' }
+        ] },
+        reveal: [['T-731', 'Parked at rest area, delay 4 h']] },
+      { label: 'Breakdown', title: 'A breakdown on the road',
+        blocks: [{ dialog: [['T-752 driver', 'Restart is done Friday morning, but the truck will not start. Battery light and nothing.']] }],
+        exercise: { type: 'order', prompt: 'Put your steps in order.', items: [
+          'Confirm the driver is safe and where the truck is',
+          'Open a breakdown case with maintenance or road service',
+          'Check which loads T-752 was planned for',
+          'Tell those customers about any delay, or swap in another truck',
+          'Update the board with the new ETA'
+        ] } },
+      { label: 'Home', title: 'Keep a home-time promise',
+        blocks: [{ p: 'T-744 was promised home time Saturday. The Boise delivery is Friday 08:00, and a broker offers a high-paying Friday load going away from home.' }],
+        exercise: { type: 'choose', prompt: 'What do you do?', options: [
+          { text: 'Find a load heading toward home for Friday, or bring T-744 home empty if none pays enough; keep the Saturday promise', correct: true, why: 'Broken home-time promises are a top reason drivers quit. Replacing a driver costs far more than one good load.' },
+          { text: 'Take the high-paying load and promise home time next week', correct: false, why: 'Moving the promise breaks trust. Drivers remember who keeps their word.' },
+          { text: 'Ask the driver, but make it clear the company needs the load', correct: false, why: 'That pressures the driver while pretending to give a choice.' },
+          { text: 'Let the driver get home on their own from Boise', correct: false, why: 'The company promised home time; getting the driver there is dispatch\'s job.' }
+        ] } }
+    ]
+  }
+];
+
+EXAMS.dspexpert.variants = [
+  {
+    caseTitle: 'The log review',
+    intro: 'As the dispatch lead you review the week\'s logs and coach a new dispatcher. Each step is scored; 75% is required to pass.',
+    caseFile: [['Team', '6 dispatchers, 70 trucks'], ['New dispatcher', 'Jordan, 3 weeks in'], ['Week', '41']],
+    steps: [
+      { label: 'ELD', title: 'Read the unassigned driving report',
+        blocks: [{ doc: { kind: 'Unassigned driving report', vendor: 'ELD system export', vendorSub: 'Weekly report · fictional', no: 'Week 41',
+          table: { head: ['Unit', 'Date', 'Time', 'Miles', 'Status'], rows: [
+            { cells: ['T-801', 'Mon', '02:10-02:24', '0.4', 'Unassigned'] },
+            { cells: ['T-815', 'Tue', '13:00-16:05', '182', 'Unassigned'] },
+            { cells: ['T-822', 'Thu', '07:40-07:44', '0.1', 'Unassigned'] }
+          ] } } }],
+        exercise: { type: 'classify', prompt: 'How do you handle each event?', categories: ['Likely a yard move; confirm and annotate', 'Must be assigned to the driver who drove'], items: [
+          { text: 'T-801: 0.4 miles at 02:10', answer: 'Likely a yard move; confirm and annotate', why: 'A short move in the yard. Confirm with the shop or yard team, then annotate who moved it and why.' },
+          { text: 'T-815: 182 miles over 3 hours', answer: 'Must be assigned to the driver who drove', why: '182 miles is a real trip. Someone drove it, and that time must be on their log. Leaving it unassigned hides hours.' },
+          { text: 'T-822: 0.1 miles at 07:40', answer: 'Likely a yard move; confirm and annotate', why: 'Tiny distance, likely a move at the fuel island or shop. Confirm and annotate.' }
+        ] },
+        reveal: [['T-815', 'Driver drove without logging in']] },
+      { label: 'Talk', title: 'Address the T-815 driving',
+        blocks: [{ p: 'The T-815 driver says Jordan said: "Just drive, do not log in, you are close to your 11 hours."' }],
+        exercise: { type: 'choose', prompt: 'What do you do?', options: [
+          { text: 'Have the driver accept the 3 hours onto their log, check if it caused an hours violation, and meet Jordan the same day: asking a driver to drive off the log is coercion and is not allowed', correct: true, why: 'The record must be corrected, and the cause fixed. Federal rules ban carriers and their staff from pressing drivers to break hours rules.' },
+          { text: 'Delete the event so it does not show in an audit', correct: false, why: 'Hiding driving time is falsifying records. It turns a coaching issue into a serious violation.' },
+          { text: 'Warn the driver for not logging in', correct: false, why: 'The driver should have logged in, but did not because the dispatcher asked. Fix the cause first.' },
+          { text: 'Let it go; Jordan is new', correct: false, why: 'New people learn from what is allowed. Letting it go teaches that hiding hours is fine.' }
+        ] },
+        reveal: [['Correction', 'Hours added, 1 violation found and reported to safety']] },
+      { label: 'Coach', title: 'Coach the new dispatcher',
+        exercise: { type: 'multi', prompt: 'What goes into Jordan\'s coaching? Select all that apply.', options: [
+          { text: 'How to read each driver\'s hours before offering a load', correct: true, why: 'The problem started with a load planned for a driver without enough hours.' },
+          { text: 'What to say when a load cannot fit: tell the customer early and offer options', correct: true, why: 'Jordan felt trapped. Giving them words and options takes the pressure away.' },
+          { text: 'That coercion can cost the company fines and the dispatcher their job', correct: true, why: 'Clear consequences help people take a rule seriously.' },
+          { text: 'A tip to text drivers instead of calling so nothing is on record', correct: false, why: 'Texts are records too, and hiding instructions is exactly the wrong lesson.' }
+        ] } },
+      { label: 'Board', title: 'Fix the board process',
+        exercise: { type: 'choose', prompt: 'Which process change helps most?', options: [
+          { text: 'Show each driver\'s hours left on the dispatch board next to each load offer, and flag any load that does not fit', correct: true, why: 'Puts the right fact in front of the dispatcher at the moment of the decision. Mistakes become hard to make.' },
+          { text: 'A monthly reminder email about hours rules', correct: false, why: 'Easy to ignore and arrives long after decisions are made.' },
+          { text: 'Ban all loads over 8 hours of driving', correct: false, why: 'Turns away good freight that fits most drivers fine.' },
+          { text: 'Let drivers pick their own loads', correct: false, why: 'Interesting idea, but it does not solve hours checks and breaks customer planning.' }
+        ] } },
+      { label: 'Report', title: 'Report to leadership',
+        exercise: { type: 'choose', prompt: 'What do you send the director?', options: [
+          { text: 'Facts: one unassigned 182-mile trip, caused by a dispatcher request; log corrected; one violation reported to safety; coaching done; hours now shown on the board', correct: true, why: 'Honest, short, and shows the fix. Leaders need to know about coercion risk even when it is handled.' },
+          { text: 'Nothing; it is handled', correct: false, why: 'Coercion and a violation are risks leadership must know about.' },
+          { text: 'A note blaming the new dispatcher', correct: false, why: 'The report should show cause and fix, not blame.' },
+          { text: 'Only the yard moves, since those were easy', correct: false, why: 'Leaves out the event that matters.' }
+        ] } }
+    ]
+  },
+  {
+    caseTitle: 'Peak week',
+    intro: 'The week before a holiday. More loads than trucks, tired drivers and pushy customers. Lead the desk. 75% is required to pass.',
+    caseFile: [['Fleet', '70 trucks, 66 drivers available'], ['Tendered', '410 loads this week'], ['Capacity', 'about 360 loads']],
+    steps: [
+      { label: 'Tenders', title: 'Choose which loads to accept',
+        blocks: [{ doc: { kind: 'Weekly tender summary', vendor: 'Customer tenders', vendorSub: 'Internal board · fictional', no: 'Week 47',
+          table: { head: ['Customer', 'Loads', 'Contract', 'Rate vs normal'], rows: [
+            { cells: ['A: grocery, dedicated contract', '120', 'Yes, 95% acceptance promised', 'Normal'] },
+            { cells: ['B: retail, regular customer', '150', 'Yes, 85% acceptance promised', 'Normal'] },
+            { cells: ['C: spot broker loads', '90', 'No', '+40%'] },
+            { cells: ['D: new customer trial', '50', 'No', '+10%'] }
+          ] } } }],
+        exercise: { type: 'classify', prompt: 'How do you treat each customer this week?', categories: ['Cover first', 'Cover what is left', 'Decline most'], items: [
+          { text: 'A: grocery, dedicated contract, 95% promised', answer: 'Cover first', why: 'A contract promise. Breaking it risks the whole account.' },
+          { text: 'B: retail, regular, 85% promised', answer: 'Cover first', why: 'Also a contract promise; meet the 85% at least.' },
+          { text: 'C: spot loads at +40%', answer: 'Cover what is left', why: 'Profitable, but only after promises are kept.' },
+          { text: 'D: new trial customer', answer: 'Decline most', why: 'A poor first experience from an overloaded week hurts more than a polite "not this week, next week yes".' }
+        ] } },
+      { label: 'Math', title: 'Check the plan fits',
+        blocks: [{ p: 'Capacity about 360. Customer A: 120 x 95% = 114. Customer B: 150 x 85% = 128 (rounded up).' }],
+        exercise: { type: 'extract', sourceLabel: 'Capacity plan', source: 'Capacity: 360 loads\nA promised: 114\nB promised: 128',
+          fields: [
+            { label: 'Loads left for spot (C) after A and B', accept: ['118'] }
+          ] } },
+      { label: 'Fatigue', title: 'Handle a tired driver',
+        blocks: [{ dialog: [['Driver', 'I have 3 hours left on my clock but I am really tired. I need to stop now.']] }],
+        exercise: { type: 'choose', prompt: 'What do you say?', options: [
+          { text: '"Stop now. Thanks for telling me. I will move your delivery." Then re-plan the load', correct: true, why: 'Driving while too tired is unsafe and banned, whatever the clock says. Supporting the driver keeps everyone safe and builds trust.' },
+          { text: '"You have 3 hours, push through, it is peak week"', correct: false, why: 'Pressing a fatigued driver to drive is dangerous and against federal rules.' },
+          { text: '"Drink a coffee and take 15 minutes"', correct: false, why: 'Coffee does not fix real fatigue. The driver asked to stop.' },
+          { text: '"Your call, but the customer will be upset"', correct: false, why: 'Adds pressure while pretending to give a choice.' }
+        ] } },
+      { label: 'Customer', title: 'Push back on a customer',
+        blocks: [{ p: 'Customer B calls: "We need 20 more loads this week or we go to another carrier."' }],
+        exercise: { type: 'choose', prompt: 'How do you answer?', options: [
+          { text: 'Explain you will meet the 85% promised and can add 5 more by moving spot loads; offer the other 15 early next week with a date', correct: true, why: 'Honest, keeps the promise and offers real options. Over-promising would break more loads later.' },
+          { text: 'Promise all 20 and figure it out later', correct: false, why: 'You do not have the trucks. Broken promises in peak week hurt the account more than a clear no.' },
+          { text: 'Tell them it is not your problem', correct: false, why: 'Rude and risks the account.' },
+          { text: 'Ask drivers to skip their breaks to make room', correct: false, why: 'Unsafe and illegal.' }
+        ] } },
+      { label: 'After', title: 'Review the week',
+        exercise: { type: 'choose', prompt: 'What do you do after the peak?', options: [
+          { text: 'Measure promises kept per customer, driver hours and fatigue calls, and spot revenue; set next year\'s peak plan from the data', correct: true, why: 'Turns a hard week into better planning, with numbers to back requests for more trucks or drivers.' },
+          { text: 'Nothing; peak is over', correct: false, why: 'The same week comes back next year.' },
+          { text: 'Reward the dispatcher who moved the most loads', correct: false, why: 'Rewards volume alone and can encourage pressure on drivers.' },
+          { text: 'Plan to accept every load next year', correct: false, why: 'Capacity limits did not change.' }
+        ] } }
+    ]
+  }
+];
+/* ===========================================================================
+   FINAL EXAM VARIANTS — Security Operations (Beginner, Advanced, Expert).
+   Picked at random per attempt. Every case has one fictional document step.
+   Companies, carriers, people, numbers and email addresses are invented;
+   the .example domain is reserved for documentation and never resolves.
+   =========================================================================== */
+EXAMS.security.variants = [
+  {
+    caseTitle: 'The new bank details',
+    intro: 'Tuesday afternoon. A repair vendor you pay every month emails new bank details just before a big payment run. Work it from the inbox to the report. 75% is required to pass.',
+    caseFile: [['Desk', 'Accounts payable support'], ['Vendor', 'Copperline Truck Repair (fictional)'], ['Payment run', 'Today 16:00']],
+    steps: [
+      { label: 'Email', title: 'Read the message',
+        blocks: [{ doc: { kind: 'Email', vendor: 'From: billing@copperline-repairs.example', vendorSub: 'Received 13:52 · fictional', no: 'Subject: URGENT bank update before today\'s payment',
+          blocks: [
+            { t: 'Message', text: 'Hello, our bank has changed due to an audit. Please send today\'s payment of $18,640 to the new account below, not the old one. This must be done before 4 PM or we will put your trucks on hold. Do not call our office, the lines are down today. Thanks, Dana, Billing.' },
+            { t: 'Usual sender', text: 'Your vendor file shows billing@copperlinerepair.example' }
+          ],
+          table: { head: ['New details', 'Value'], rows: [
+            { cells: ['Bank', 'A different bank in another state'] },
+            { cells: ['Account', 'Ending 4471'] }
+          ] } } }],
+        exercise: { type: 'multi', prompt: 'Which signs point to fraud? Select all that apply.', options: [
+          { text: 'The sender address is slightly different from the one in the vendor file', correct: true, why: '"copperline-repairs" is not "copperlinerepair". Look-alike domains are the classic sign of business email compromise.' },
+          { text: 'Urgency and a threat: pay before 4 PM or trucks go on hold', correct: true, why: 'Pressure is used to stop you from checking.' },
+          { text: '"Do not call our office"', correct: true, why: 'A request to skip the call-back is a big red flag. Real vendors expect you to verify.' },
+          { text: 'The email is polite and signed by a name', correct: false, why: 'Fraud emails are often polite and signed. A name proves nothing.' },
+          { text: 'It mentions the amount you really owe', correct: false, why: 'A hacked or watched mailbox can know real amounts. Correct details do not make it safe.' }
+        ] },
+        reveal: [['Status', 'Suspected fraud, payment on hold']] },
+      { label: 'Verify', title: 'Verify the request',
+        exercise: { type: 'choose', prompt: 'How do you check if the change is real?', options: [
+          { text: 'Call the vendor on the phone number already in your vendor file, not any number in the email, and ask', correct: true, why: 'A known number reaches the real vendor. Anything in the email may lead to the fraudster.' },
+          { text: 'Reply to the email and ask them to confirm', correct: false, why: 'You would be asking the fraudster to confirm their own story.' },
+          { text: 'Call the number in the email signature', correct: false, why: 'The fraudster controls that number.' },
+          { text: 'Pay half to the new account to be safe', correct: false, why: 'Half of $18,640 is still lost money if it is fraud.' }
+        ] },
+        reveal: [['Call-back', 'Vendor confirms no bank change']] },
+      { label: 'Data', title: 'Sort the information',
+        exercise: { type: 'classify', prompt: 'How sensitive is each item?', categories: ['Restricted', 'Internal', 'Public'], items: [
+          { text: 'The vendor\'s bank account number', answer: 'Restricted', why: 'Payment data. If it leaks, money can be stolen.' },
+          { text: 'This month\'s payment run list', answer: 'Internal', why: 'Business information for staff who need it; not secret like bank numbers, but not for outsiders.' },
+          { text: 'The vendor\'s shop address on its website', answer: 'Public', why: 'Already published by the vendor.' }
+        ] } },
+      { label: 'Report', title: 'Report it',
+        exercise: { type: 'multi', prompt: 'Who do you tell? Select all that apply.', options: [
+          { text: 'Your security or IT team, forwarding the email as an attachment', correct: true, why: 'They can block the domain, warn others and check whether any mailbox was hacked.' },
+          { text: 'Your manager and accounts payable lead', correct: true, why: 'Other staff may get the same email; the payment run must use the old details.' },
+          { text: 'The real vendor, so they can check their own mail system', correct: true, why: 'The fraudster may have watched their mailbox to learn your invoices.' },
+          { text: 'Everyone in the company by reply-all with the email attached', correct: false, why: 'Spreads a possibly dangerous email. Security sends warnings.' }
+        ] } },
+      { label: 'If paid', title: 'If money had gone out',
+        exercise: { type: 'order', prompt: 'If a colleague had already paid the new account, put the steps in order.', items: [
+          'Call your bank right away and ask them to recall or freeze the payment',
+          'Tell security and management',
+          'Report it to law enforcement (in the US, the FBI internet crime center)',
+          'Keep every email and record for the investigation',
+          'Review how the change got through and fix the process'
+        ] } }
+    ]
+  },
+  {
+    caseTitle: 'The wrong truck',
+    intro: 'Friday, 15:30. A truck arrives at your warehouse to pick up a load of electronics. Something does not match. 75% is required to pass.',
+    caseFile: [['Site', 'Your warehouse dock 4'], ['Load', '#WH-2290, laptops'], ['Booked carrier', 'Stonebridge Freight (fictional)']],
+    steps: [
+      { label: 'Compare', title: 'Compare the booking to the truck',
+        blocks: [{ doc: { kind: 'Pickup authorization', vendor: 'Your warehouse', vendorSub: 'Load release sheet · fictional', no: 'WH-2290',
+          meta: [['Carrier booked', 'Stonebridge Freight, MC 900111'], ['Truck booked', 'Unit 47, plate ending 2KD'], ['Driver booked', 'Name sent by broker'], ['Pickup no.', 'PU-55810']],
+          table: { head: ['Arrived at the gate', 'Value'], rows: [
+            { cells: ['Carrier on door', 'Stone Bridge Transport, MC 900877'] },
+            { cells: ['Truck plate', 'Ending 7LM'] },
+            { cells: ['Pickup no. given', 'PU-55810'] }
+          ] } } }],
+        exercise: { type: 'extract', sourceLabel: 'Release sheet vs gate', source: 'Booked: Stonebridge Freight, MC 900111, plate ending 2KD\nArrived: Stone Bridge Transport, MC 900877, plate ending 7LM\nPickup number given: PU-55810 (correct)',
+          fields: [
+            { label: 'MC number booked', accept: ['900111'] },
+            { label: 'MC number on the truck', accept: ['900877'] },
+            { label: 'Does the plate match? (yes/no)', accept: ['no'] }
+          ] },
+        reveal: [['Mismatch', 'Carrier name, MC and plate']] },
+      { label: 'Decide', title: 'Decide what happens at the dock',
+        exercise: { type: 'choose', prompt: 'The driver has the right pickup number. What do you do?', options: [
+          { text: 'Do not load. Call the broker on the number in your system to confirm who they booked, and keep the driver waiting outside the gate', correct: true, why: 'A pickup number can be stolen or passed on. Different MC and plate are the signs of a fictitious pickup. Confirm before releasing anything.' },
+          { text: 'Load it; the pickup number is correct', correct: false, why: 'The number alone proves little. Thieves get pickup numbers by hacking emails or posing as carriers.' },
+          { text: 'Ask the driver to call their dispatcher and put you on speaker', correct: false, why: 'If this is a thief, the "dispatcher" is part of it.' },
+          { text: 'Confront the driver and make a theft accusation', correct: false, why: 'Unsafe and may be wrong. Verify calmly; let police handle anything criminal.' }
+        ] },
+        reveal: [['Broker', 'Booked Stonebridge, not this truck']] },
+      { label: 'Act', title: 'The broker says it is not their truck',
+        exercise: { type: 'multi', prompt: 'What do you do now? Select all that apply.', options: [
+          { text: 'Keep the freight inside and refuse release', correct: true, why: 'The load stays safe whatever happens next.' },
+          { text: 'Write down the plate, truck description and driver details without any confrontation', correct: true, why: 'Facts for the police and the broker.' },
+          { text: 'Call the police if the driver stays or acts suspiciously, and tell security', correct: true, why: 'Fictitious pickups are cargo theft attempts, a crime.' },
+          { text: 'Block the truck in with a forklift', correct: false, why: 'Physical confrontation risks injury. Leave stopping people to police.' }
+        ] } },
+      { label: 'Seal', title: 'When the right truck arrives',
+        exercise: { type: 'order', prompt: 'The real Stonebridge truck arrives at 17:00. Put the release steps in order.', items: [
+          'Check MC, plate and driver against the booking',
+          'Load the trailer and count the pieces',
+          'Apply a high-security seal and write its number on the BOL',
+          'Photograph the seal and the closed doors',
+          'Release the truck and send the seal number to the broker'
+        ] } },
+      { label: 'Report', title: 'Write it up',
+        exercise: { type: 'choose', prompt: 'Which report do you file?', options: [
+          { text: '"15:30 truck arrived for WH-2290 with correct pickup no. but wrong carrier (MC 900877 vs 900111) and plate. Broker confirmed not booked. Freight not released. Driver left 15:50, plate ending 7LM. Police report #. Real carrier loaded 17:00, seal applied."', correct: true, why: 'Times, the mismatches, who confirmed, the outcome and the plate. Useful for police, insurers and the broker.' },
+          { text: '"A suspicious truck came. We did not load it."', correct: false, why: 'No details anyone can use.' },
+          { text: '"The broker leaked our pickup number again."', correct: false, why: 'A guess, not a fact. The leak could be anywhere.' },
+          { text: 'No report, nothing was stolen', correct: false, why: 'Attempts show your site is targeted. Reports help stop the next one.' }
+        ] } }
+    ]
+  }
+];
+
+EXAMS.secadvanced.variants = [
+  {
+    caseTitle: 'The empty drop yard',
+    intro: 'Saturday, 06:10. A loaded trailer is missing from a drop yard. Lead the response as the security coordinator. 75% is required to pass.',
+    caseFile: [['Trailer', 'TR-9014, loaded with tools'], ['Value', 'about $310,000'], ['Yard', 'Third-party drop lot, fenced']],
+    steps: [
+      { label: 'Gate log', title: 'Read the gate log',
+        blocks: [{ doc: { kind: 'Gate log', vendor: 'Drop lot gate', vendorSub: 'Printed log · fictional', no: 'Lot 3, Friday night',
+          table: { head: ['Time', 'Direction', 'Truck plate', 'Trailer', 'Guard note'], rows: [
+            { cells: ['Fri 19:40', 'In', 'Your T-912', 'TR-9014', 'Dropped, sealed'] },
+            { cells: ['Sat 02:15', 'Out', 'Plate ending 88R', 'TR-9014', 'Driver showed paperwork'] },
+            { cells: ['Sat 05:50', 'In', 'Your T-930', '-', 'Came to pick up TR-9014'] }
+          ] } } }],
+        exercise: { type: 'choose', prompt: 'What does the log tell you?', options: [
+          { text: 'An unknown truck took TR-9014 at 02:15 with paperwork; your own driver arrived at 05:50 to find it gone', correct: true, why: 'The trailer left with a plate that is not yours, about four hours before your pickup. That is the time and vehicle police need.' },
+          { text: 'T-912 took the trailer back out at 02:15', correct: false, why: 'T-912 dropped it at 19:40. The 02:15 truck had a different plate.' },
+          { text: 'The trailer is still in the yard', correct: false, why: 'The log shows it leaving at 02:15.' },
+          { text: 'Nothing can be learned from the log', correct: false, why: 'It gives the time, direction and plate of the truck that took it.' }
+        ] },
+        reveal: [['Taken', 'Sat 02:15, plate ending 88R']] },
+      { label: 'Calls', title: 'Make the first calls',
+        exercise: { type: 'order', prompt: 'Put these calls in order.', items: [
+          'Police: report the theft with the trailer and the 02:15 truck details',
+          'Check the trailer GPS tracker and share the live position with police',
+          'Your manager and the on-call security lead',
+          'The customer and your cargo insurer',
+          'The drop lot operator for camera footage and their guard\'s report'
+        ] } },
+      { label: 'Facts', title: 'Give police the right facts',
+        exercise: { type: 'multi', prompt: 'What do you give the police? Select all that apply.', options: [
+          { text: 'Trailer number, plate, VIN and color', correct: true, why: 'Lets officers spot and confirm the trailer.' },
+          { text: 'Seal number and what the load is', correct: true, why: 'Helps confirm the cargo if found and lets police warn likely buyers.' },
+          { text: 'The latest GPS position and a contact who can share updates', correct: true, why: 'Live location is the fastest way to recover a trailer.' },
+          { text: 'Your guess about which employee helped the thieves', correct: false, why: 'Speculation can harm an innocent person. Share facts; police investigate.' }
+        ] } },
+      { label: 'GPS', title: 'The tracker shows the trailer',
+        blocks: [{ p: 'GPS shows TR-9014 parked behind a closed warehouse 40 miles away. A colleague says: "Let us drive there and get it back before it is unloaded."' }],
+        exercise: { type: 'choose', prompt: 'What do you do?', options: [
+          { text: 'Give the location to police and keep watching the GPS; do not send staff', correct: true, why: 'Thieves may be armed. Recovery is a police job; your job is accurate, live information.' },
+          { text: 'Send two staff to watch from a distance', correct: false, why: 'Still puts people near criminals and can tip them off.' },
+          { text: 'Send a driver to hook it and bring it back', correct: false, why: 'Very dangerous, and evidence could be lost.' },
+          { text: 'Wait until Monday to decide', correct: false, why: 'Stolen loads are often unloaded within hours.' }
+        ] },
+        reveal: [['Recovered', '07:20 by police, seal broken, 60% of load still on']] },
+      { label: 'Prevent', title: 'Close the gap',
+        exercise: { type: 'choose', prompt: 'Which change fixes the gap that let it happen?', options: [
+          { text: 'Agree with the lot that trailers leave only with a release code you send for each pickup, and add kingpin locks on high-value trailers', correct: true, why: 'The guard let a stranger leave with "paperwork". A one-time code from you plus a physical lock means paperwork alone is not enough.' },
+          { text: 'Ask the guards to be more careful', correct: false, why: 'Vague. Nothing changes in what the guard checks.' },
+          { text: 'Stop using drop yards', correct: false, why: 'Drop yards are needed for many operations. Fix the release process.' },
+          { text: 'Put a sign on the fence', correct: false, why: 'Does not stop anyone with fake paperwork.' }
+        ] } }
+    ]
+  },
+  {
+    caseTitle: 'The re-brokered load',
+    intro: 'Wednesday. A load you gave to a carrier shows signs of being passed to someone else without your OK. Work it as the security coordinator. 75% is required to pass.',
+    caseFile: [['Load', '#L-90455, frozen meat'], ['Booked carrier', 'Kestrel Haulers, MC 700222 (fictional)'], ['Value', 'about $95,000']],
+    steps: [
+      { label: 'Document', title: 'Read what the shipper sent',
+        blocks: [{ p: 'The shipper forwards the pickup paperwork. The signed BOL shows a different carrier from the one you booked.' },
+          { doc: { kind: 'Bill of lading (signed at pickup)', vendor: 'Prairie Cold Storage', vendorSub: 'Shipper · fictional', no: 'BOL 33-8810',
+            meta: [['Carrier signed', 'Redhaw Express, MC 811450'], ['Truck plate', 'Ending 3QF'], ['Seal', 'PC 551203'], ['Pickup', 'Wed 09:10']] } }],
+        exercise: { type: 'multi', prompt: 'What are the warning signs? Select all that apply.', options: [
+          { text: 'The carrier on the BOL is not the carrier you booked', correct: true, why: 'Your contract was with Kestrel. Someone else picked up.' },
+          { text: 'You never approved a change of carrier', correct: true, why: 'Re-brokering without permission (double brokering) breaks most carrier agreements and is a common fraud.' },
+          { text: 'The load is high-value frozen meat', correct: true, why: 'Food loads are frequent theft targets and easy to resell.' },
+          { text: 'There is a seal number on the BOL', correct: false, why: 'A seal is normal and good. It does not show fraud.' }
+        ] } },
+      { label: 'Verify', title: 'Verify both carriers',
+        exercise: { type: 'choose', prompt: 'What do you do first?', options: [
+          { text: 'Call Kestrel on the number in your carrier file and ask who has the load; check Redhaw\'s authority on the public FMCSA records', correct: true, why: 'Known contacts and public records show whether Kestrel passed the load on and whether Redhaw is a real, active carrier.' },
+          { text: 'Email the address Kestrel used last time', correct: false, why: 'If Kestrel\'s email was hacked, that is where the fraudster sits.' },
+          { text: 'Wait for the delivery; maybe it is fine', correct: false, why: 'If it is theft, every hour lets the load get further away.' },
+          { text: 'Call Redhaw on the number they gave the shipper', correct: false, why: 'That number may belong to the people who took the load.' }
+        ] },
+        reveal: [['Kestrel', 'Says they never booked the load: email account was hacked']] },
+      { label: 'Act', title: 'Act on the result',
+        exercise: { type: 'order', prompt: 'Kestrel did not book it. Put your actions in order.', items: [
+          'Call police with the BOL, plate, seal and pickup time',
+          'Ask the shipper and receiver to report any contact from the truck',
+          'Tell the customer and your cargo insurer',
+          'Hold all payments on the load',
+          'Report the hacked email and the fraud to the broker industry watch lists your company uses'
+        ] } },
+      { label: 'Pay', title: 'Handle the invoice that arrives',
+        blocks: [{ p: 'Two days later an invoice for the load arrives from "Kestrel" asking for quick pay to a new account.' }],
+        exercise: { type: 'choose', prompt: 'What do you do?', options: [
+          { text: 'Do not pay; send it to security and police as evidence, and confirm with Kestrel by phone that it is not theirs', correct: true, why: 'Fraudsters often try to collect payment too. The invoice is evidence, not a bill.' },
+          { text: 'Pay it; the paperwork looks right', correct: false, why: 'You would pay the thieves.' },
+          { text: 'Pay half and wait', correct: false, why: 'Half is still money to criminals.' },
+          { text: 'Delete it', correct: false, why: 'It is evidence. Keep and report it.' }
+        ] } },
+      { label: 'Prevent', title: 'Tighten carrier vetting',
+        exercise: { type: 'choose', prompt: 'Which control helps most next time?', options: [
+          { text: 'Confirm the driver name, truck and plate with the booked carrier by phone before pickup, and have the shipper check them at the gate', correct: true, why: 'A mismatch at the gate stops the load before it leaves. That is where this fraud could have been caught.' },
+          { text: 'Only use carriers you have used before', correct: false, why: 'Kestrel was a known carrier. Their email was hacked.' },
+          { text: 'Ask carriers to promise not to re-broker', correct: false, why: 'A promise does not stop a fraudster using a hacked email.' },
+          { text: 'Stop hauling frozen meat', correct: false, why: 'Gives up freight instead of fixing the gap.' }
+        ] } }
+    ]
+  }
+];
+
+EXAMS.secexpert.variants = [
+  {
+    caseTitle: 'The theft trend',
+    intro: 'Quarterly review. Cargo theft is rising in your network. Build the response with evidence and a budget. 75% is required to pass.',
+    caseFile: [['Fleet', '180 trucks, 400 trailers'], ['Quarter', 'Q2'], ['Budget', '$60,000']],
+    steps: [
+      { label: 'Data', title: 'Read the incident log',
+        blocks: [{ doc: { kind: 'Quarterly incident log', vendor: 'Security department', vendorSub: 'Internal report · fictional', no: 'Q2',
+          table: { head: ['Type', 'Count', 'Where', 'Average loss'], rows: [
+            { cells: ['Full trailer stolen', '4', 'Unsecured truck stops within 150 mi of pickup', '$180,000'] },
+            { cells: ['Fictitious pickup attempt', '6', 'Shipper docks', '$0 (stopped)'] },
+            { cells: ['Fuel card skimming', '11', 'Two fuel stations', '$900'] },
+            { cells: ['Seal tampering, pilferage', '3', 'Drop yards', '$12,000'] }
+          ] } } }],
+        exercise: { type: 'classify', prompt: 'Rank each risk by impact.', categories: ['Highest priority', 'Medium', 'Lower'], items: [
+          { text: 'Full trailer theft near pickup', answer: 'Highest priority', why: '4 x $180,000 = $720,000. By far the largest loss.' },
+          { text: 'Seal tampering in drop yards', answer: 'Medium', why: '3 x $12,000 = $36,000, and it hurts customer trust.' },
+          { text: 'Fuel card skimming', answer: 'Lower', why: '11 x $900 = about $9,900. Frequent but small; easy fixes exist.' },
+          { text: 'Fictitious pickup attempts', answer: 'Medium', why: 'All six were stopped, so the current control works. Keep it strong; any miss would be a full load.' }
+        ] } },
+      { label: 'Controls', title: 'Pick controls for trailer theft',
+        exercise: { type: 'multi', prompt: 'Which controls fit the trailer-theft pattern? Select all that apply.', options: [
+          { text: 'A "red zone" rule: no stops within the first 200 miles of a high-value pickup unless at an approved secure lot', correct: true, why: 'The thefts happen at unsecured stops near pickup, where thieves follow loads from the shipper.' },
+          { text: 'Kingpin and glad-hand locks on high-value loads', correct: true, why: 'Slows thieves who try to hook and go.' },
+          { text: 'Covert GPS trackers with geofence alerts on high-value trailers', correct: true, why: 'Speeds recovery when a trailer moves without a planned dispatch.' },
+          { text: 'Ask drivers to sleep in the truck with the doors locked', correct: false, why: 'Drivers already do. The thefts happen when trucks are left unattended, and drivers should not face thieves.' }
+        ] } },
+      { label: 'Budget', title: 'Spend the budget',
+        blocks: [{ p: 'Prices (fictional): kingpin locks $150 each for 60 high-value trailers; covert trackers $300 each plus $15/month for 60 trailers; secure-lot parking $40 a night for about 300 nights a year; skimmer-proof card readers are free from the fuel card provider.' }],
+        exercise: { type: 'choose', prompt: 'Which plan fits $60,000 for the first year and targets the risk best?', options: [
+          { text: 'Locks $9,000 + trackers $18,000 + $10,800 monitoring + secure parking $12,000 = $49,800, plus the free card readers; keep $10,200 for training and audits', correct: true, why: 'Covers the biggest risk with layered controls, uses the free fuel fix and stays inside budget with room for training.' },
+          { text: 'Spend it all on cameras at your own yard', correct: false, why: 'The thefts are at truck stops near pickup, not at your yard.' },
+          { text: 'Spend it all on trackers for every trailer: 400 x $300', correct: false, why: '$120,000 before monitoring; over budget and spread on low-value trailers.' },
+          { text: 'Keep the money; insurance pays losses', correct: false, why: 'Losses raise premiums and hurt customers. $720,000 in a quarter is not sustainable.' }
+        ] } },
+      { label: 'Measure', title: 'Set the measures',
+        exercise: { type: 'choose', prompt: 'How do you measure if it works?', options: [
+          { text: 'Track thefts and losses per quarter, red-zone rule compliance from GPS, and time from alert to police contact', correct: true, why: 'Measures both results (losses) and whether people follow the controls (compliance, response speed).' },
+          { text: 'Count how many locks were bought', correct: false, why: 'Measures spending, not protection.' },
+          { text: 'Ask drivers if they feel safer', correct: false, why: 'Useful feedback but not a measure of theft.' },
+          { text: 'Wait a year and see', correct: false, why: 'Too slow to adjust a failing control.' }
+        ] } },
+      { label: 'Present', title: 'Present to leadership',
+        exercise: { type: 'choose', prompt: 'Which summary do you lead with?', options: [
+          { text: '"Q2 theft losses: $765,900, 94% from 4 trailer thefts near pickup. Plan: red-zone rule, locks, trackers and secure parking for $49,800. Target: half the losses next quarter. Measures monthly."', correct: true, why: 'The size of the problem, where it comes from, the plan, its cost and the target, in four lines.' },
+          { text: '"Theft is up. We need more security."', correct: false, why: 'No numbers, no plan.' },
+          { text: 'The full incident log', correct: false, why: 'Data without a recommendation.' },
+          { text: '"Drivers keep leaving trucks unattended."', correct: false, why: 'Blames people and ignores the real need to stop for rest and fuel.' }
+        ] } }
+    ]
+  },
+  {
+    caseTitle: 'The locked screens',
+    intro: 'Monday, 05:30. Dispatch screens show a ransom note and the transport management system is down. Lead the response. 75% is required to pass.',
+    caseFile: [['Systems down', 'TMS, file server'], ['Still working', 'ELDs on trucks, phones, email in the cloud'], ['Trucks on the road', '140']],
+    steps: [
+      { label: 'Timeline', title: 'Read the incident timeline',
+        blocks: [{ doc: { kind: 'IT incident timeline', vendor: 'IT on-call notes', vendorSub: 'Internal · fictional', no: 'INC-0417',
+          table: { head: ['Time', 'Event'], rows: [
+            { cells: ['Fri 17:12', 'A staff member opened an invoice attachment from an unknown sender'] },
+            { cells: ['Sat-Sun', 'Unusual logins to the file server at night'] },
+            { cells: ['Mon 04:50', 'Files renamed with a new extension; ransom note on screens'] },
+            { cells: ['Mon 05:10', 'Backups: last good offline copy Sunday 23:00'] }
+          ] } } }],
+        exercise: { type: 'choose', prompt: 'What is the most likely way in?', options: [
+          { text: 'The invoice attachment opened on Friday, followed by attackers moving around over the weekend', correct: true, why: 'A malicious attachment, then quiet night logins, then encryption: a common ransomware pattern.' },
+          { text: 'A driver\'s ELD', correct: false, why: 'Nothing in the timeline points at ELDs, and they are still working.' },
+          { text: 'A power cut', correct: false, why: 'Renamed files and a ransom note are signs of an attack, not a power problem.' },
+          { text: 'It cannot be known yet, so do not look', correct: false, why: 'The timeline already points at a likely start. Investigators confirm it.' }
+        ] } },
+      { label: 'First', title: 'First hour actions',
+        exercise: { type: 'order', prompt: 'Put these in order.', items: [
+          'Disconnect affected systems from the network (do not switch them off)',
+          'Call your incident response contact and cyber insurer',
+          'Switch dispatch to the paper or phone fallback plan',
+          'Tell leadership and set a regular update time',
+          'Report to law enforcement'
+        ] } },
+      { label: 'Trucks', title: 'Keep trucks moving safely',
+        exercise: { type: 'multi', prompt: 'How do you keep operations going? Select all that apply.', options: [
+          { text: 'Use the printed load list and phones to confirm each driver\'s next stop', correct: true, why: 'A paper fallback keeps freight moving while systems are down.' },
+          { text: 'Keep using ELDs; they are separate and still working', correct: true, why: 'Hours logging must continue, and the ELDs were not affected.' },
+          { text: 'Tell customers there may be delays in updates, from a known-clean email account', correct: true, why: 'Customers plan around you; honest updates keep trust.' },
+          { text: 'Ask drivers to stop logging hours until the TMS is back', correct: false, why: 'Hours rules do not pause for IT problems.' }
+        ] } },
+      { label: 'Ransom', title: 'The ransom question',
+        exercise: { type: 'choose', prompt: 'A manager asks: "Should we just pay?"', options: [
+          { text: 'Not yet and not alone: restore from the clean Sunday backup first; any payment decision goes through leadership, legal, the insurer and law enforcement advice', correct: true, why: 'A clean backup may make payment unnecessary. Paying gives no guarantee and can have legal issues, so it is a leadership decision with expert advice.' },
+          { text: 'Yes, pay quickly to get running', correct: false, why: 'No guarantee the key works, and it funds more attacks.' },
+          { text: 'Never discuss it', correct: false, why: 'It is a real business decision that leadership must make with advice.' },
+          { text: 'Let IT decide alone', correct: false, why: 'Too big for one team; it involves legal, insurance and leadership.' }
+        ] } },
+      { label: 'After', title: 'Learn from it',
+        exercise: { type: 'choose', prompt: 'Which fix matters most after recovery?', options: [
+          { text: 'Multi-factor login for remote and admin access, attachment filtering, offline backups tested monthly and staff phishing training', correct: true, why: 'Targets each step of the attack: the way in, the spread and the recovery.' },
+          { text: 'Fire the staff member who opened the attachment', correct: false, why: 'Anyone can be fooled. Blame makes people hide mistakes; controls stop the next attack.' },
+          { text: 'Buy a new TMS', correct: false, why: 'The TMS was not the cause.' },
+          { text: 'Stop using email attachments', correct: false, why: 'Not realistic in a business that runs on invoices and BOLs.' }
+        ] } }
+    ]
+  }
+];
+/* ===========================================================================
+   FINAL EXAM VARIANTS — After-Hours (Beginner, Advanced, Expert).
+   Picked at random per attempt. Every case has one fictional document step.
+   Fleets, vendors, people and numbers are invented for training.
+   =========================================================================== */
+EXAMS.afterhours.variants = [
+  {
+    caseTitle: 'The parking lot crash',
+    intro: 'Saturday, 23:20. A driver calls after backing into a parked car at a truck stop. Work the call. 75% is required to pass.',
+    caseFile: [['Case', '#AH-6120'], ['Received', '23:20'], ['Channel', 'Driver phone call']],
+    steps: [
+      { label: 'First', title: 'Ask the first questions',
+        blocks: [{ dialog: [['Driver', 'It\'s Tomas in nine-oh-four. I backed into a parked car at the truck stop. Nobody was in it. My heart is pounding.']] }],
+        exercise: { type: 'multi', prompt: 'What do you ask first? Select all that apply.', options: [
+          { text: 'Are you hurt? Is anyone else hurt?', correct: true, why: 'People first, even in a low-speed crash.' },
+          { text: 'Is the truck parked safely now, with the brakes set and hazards on?', correct: true, why: 'Prevents a second incident while the driver deals with the first.' },
+          { text: 'Is anything leaking from either vehicle?', correct: true, why: 'Fuel or fluid leaks are a fire and slip risk and change who needs to come.' },
+          { text: 'Can you just leave a note and keep going?', correct: false, why: 'Leaving a note may be allowed in some places, but company policy and the law usually need a police report or the property owner informed. Get the facts first.' },
+          { text: 'Whose fault was it?', correct: false, why: 'Fault is decided later. Drivers should not admit or argue fault at the scene.' }
+        ] },
+        reveal: [['Injuries', 'None'], ['Leaks', 'None'], ['Unit', 'T-904, parked']] },
+      { label: 'Scene', title: 'Guide the driver at the scene',
+        exercise: { type: 'choose', prompt: 'What do you tell the driver to do next?', options: [
+          { text: 'Take photos of both vehicles and the area, find the car owner through the truck stop staff, call local police for a report, and do not discuss fault', correct: true, why: 'Photos and a police report protect everyone. Staff can page the owner. Fault talk at the scene can hurt the company in a claim.' },
+          { text: 'Pull forward and leave before anyone notices', correct: false, why: 'Leaving the scene of a crash with damage can be a crime.' },
+          { text: 'Offer the owner cash to settle it', correct: false, why: 'Private deals undo the insurance process and can be seen as admitting fault.' },
+          { text: 'Wait in the cab and do nothing until morning', correct: false, why: 'The car owner and police need to be contacted while everyone is there.' }
+        ] },
+        reveal: [['Police', 'Called 23:31'], ['Photos', '12 sent']] },
+      { label: 'Form', title: 'Fill the case from the exchange form',
+        blocks: [{ p: 'The officer gives the driver an information exchange slip. The driver sends a photo.' },
+          { doc: { kind: 'Information exchange', vendor: 'Local police department (sample)', vendorSub: 'Driver exchange slip · fictional', no: 'Incident 24-118803',
+            meta: [['Date / time', 'Saturday 23:15'], ['Location', 'Truck stop lot, I-70 exit 104'], ['Officer', 'Badge 2271']],
+            table: { head: ['Party', 'Vehicle', 'Insurance'], rows: [
+              { cells: ['Your driver', 'T-904, tractor', 'Fleet policy on file'] },
+              { cells: ['Car owner', 'Gray sedan, plate ending 6TR', 'Policy ending 0912'] }
+            ] },
+            blocks: [{ t: 'Officer note', text: 'Property damage only. No injuries. No citation issued.' }] } }],
+        exercise: { type: 'extract', sourceLabel: 'Exchange slip', source: 'Incident: 24-118803\nTime: Sat 23:15\nLocation: truck stop lot, I-70 exit 104\nOther vehicle: gray sedan, plate ending 6TR\nNote: property damage only, no injuries, no citation',
+          fields: [
+            { label: 'Police incident number', accept: ['24-118803', '24118803'] },
+            { label: 'Other vehicle plate (ending)', accept: ['6tr'] },
+            { label: 'Injuries? (yes/no)', accept: ['no'] },
+            { label: 'Citation issued? (yes/no)', accept: ['no'] }
+          ] },
+        reveal: [['Police no.', '24-118803'], ['Type', 'Property damage only']] },
+      { label: 'Tell', title: 'Decide who to wake up',
+        exercise: { type: 'choose', prompt: 'Who do you notify tonight?', options: [
+          { text: 'The on-call safety contact now with the facts, and leave a full note for the day team and insurance in the morning', correct: true, why: 'Safety needs to know about any crash quickly and decides on testing and claims. Property-only damage with no injuries does not need everyone woken up.' },
+          { text: 'The company owner at home', correct: false, why: 'Skips the escalation path. Safety on call handles crashes.' },
+          { text: 'Nobody; it was minor', correct: false, why: 'All crashes must be reported. Small ones still become claims.' },
+          { text: 'The customer on tomorrow\'s load', correct: false, why: 'Only needed if the load is delayed, and that is not known yet.' }
+        ] },
+        reveal: [['Safety on call', 'Informed 23:48']] },
+      { label: 'Hand-off', title: 'Write the hand-off note',
+        exercise: { type: 'choose', prompt: 'Which hand-off note is best?', options: [
+          { text: '"23:15 T-904 (Tomas) backed into parked sedan, truck stop I-70 exit 104. No injuries, no leaks, no citation. Police incident 24-118803. 12 photos in case. Owner contacted via store staff. Safety on call informed 23:48. Day team: open insurance claim; check T-904 for damage before next dispatch."', correct: true, why: 'All the facts in time order, with the open actions for the day team. Nothing to chase.' },
+          { text: '"Tomas hit a car. Police came. Call Tomas tomorrow."', correct: false, why: 'Missing the incident number, location, photos, who was told and what to do next.' },
+          { text: '"Tomas needs more backing training."', correct: false, why: 'Maybe later, after review. It is not the hand-off.' },
+          { text: '"See photos."', correct: false, why: 'Photos do not tell the day team what happened or what is left to do.' }
+        ] } }
+    ]
+  },
+  {
+    caseTitle: 'The reefer alarm',
+    intro: 'Sunday, 02:05. The trailer tracking system flags a reefer alarm on a loaded trailer of ice cream. Work it. 75% is required to pass.',
+    caseFile: [['Case', '#AH-6188'], ['Trailer', 'RF-340, ice cream, set -10°F'], ['Delivery', 'Sunday 08:00']],
+    steps: [
+      { label: 'Alarm', title: 'Read the reefer alert',
+        blocks: [{ doc: { kind: 'Reefer alert', vendor: 'Trailer tracking portal', vendorSub: 'Alert detail · fictional', no: 'RF-340',
+          meta: [['Set point', '-10°F'], ['Return air', '2°F'], ['Unit status', 'Shut down'], ['Fuel level', '3%']],
+          table: { head: ['Time', 'Return air', 'Event'], rows: [
+            { cells: ['00:30', '-10°F', 'Running'] },
+            { cells: ['01:15', '-9°F', 'Low fuel warning'] },
+            { cells: ['01:40', '-6°F', 'Unit shut down: low fuel'] },
+            { cells: ['02:05', '2°F', 'High temp alarm'] }
+          ] } } }],
+        exercise: { type: 'extract', sourceLabel: 'RF-340 alert', source: 'Set point: -10°F\nNow: 2°F\nUnit: shut down at 01:40, low fuel\nFuel: 3%',
+          fields: [
+            { label: 'Why did the unit stop?', accept: ['fuel'] },
+            { label: 'Degrees above set point now', accept: ['12'] },
+            { label: 'Time the unit shut down', accept: ['01:40', '1:40'] }
+          ] },
+        reveal: [['Cause', 'Reefer out of fuel'], ['Temp', '2°F, rising']] },
+      { label: 'Driver', title: 'Call the driver',
+        blocks: [{ dialog: [['Driver', 'I\'m asleep at a rest area. The reefer stopped? I fueled the truck but forgot the reefer tank.']] }],
+        exercise: { type: 'choose', prompt: 'What do you ask the driver to do?', options: [
+          { text: 'Drive to the nearest open truck stop with diesel (8 miles), fuel the reefer tank, restart the unit and confirm it is cooling, then go back to rest', correct: true, why: 'The fastest fix. The driver has slept and can safely drive 8 miles. Every minute the box warms risks the load.' },
+          { text: 'Go back to sleep and fuel it in the morning', correct: false, why: 'Ice cream warming for six hours will be rejected or ruined.' },
+          { text: 'Open the doors to check the product', correct: false, why: 'Lets cold out and warm in. The temperature reading is enough for now.' },
+          { text: 'Call a mobile fuel service and wait for it at the rest area', correct: false, why: 'Usually slower and more expensive than an 8-mile drive, if the driver is rested and able.' }
+        ] },
+        reveal: [['Driver', 'Fueling, ETA 02:25']] },
+      { label: 'Check', title: 'Check the recovery',
+        blocks: [{ p: '02:40: unit running, return air 0°F and dropping.' }],
+        exercise: { type: 'choose', prompt: 'What else do you do?', options: [
+          { text: 'Keep watching the temperature until it is back near -10°F, and tell the on-call operations contact so the customer can be told before delivery if needed', correct: true, why: 'The customer may check the download at the dock. Telling them first, with the full record, keeps trust and avoids a surprise rejection.' },
+          { text: 'Close the case; it is running', correct: false, why: 'The box is still far from set point, and the customer may need to know about the excursion.' },
+          { text: 'Ask the driver to set it colder to catch up faster', correct: false, why: 'Changing the set point does not cool faster and can freeze-damage some products. Keep the set point the shipper gave.' },
+          { text: 'Delete the alert so it does not show up', correct: false, why: 'Hiding a temperature record is dishonest and can turn a small issue into a big claim.' }
+        ] } },
+      { label: 'Record', title: 'Record the facts',
+        exercise: { type: 'multi', prompt: 'What goes in the case note? Select all that apply.', options: [
+          { text: 'Times: low fuel warning, shutdown, restart', correct: true, why: 'Shows how long the product was without cooling.' },
+          { text: 'Highest temperature reached and when it returned to range', correct: true, why: 'The customer and claims team will ask for both.' },
+          { text: 'Who was told and when', correct: true, why: 'Shows the issue was handled and escalated properly.' },
+          { text: 'That the driver is careless', correct: false, why: 'An opinion. Record the fact: the reefer tank was not fueled.' }
+        ] } },
+      { label: 'Fix', title: 'Suggest a fix',
+        exercise: { type: 'choose', prompt: 'What would prevent this best?', options: [
+          { text: 'Set a low-fuel alert on reefers at 25% that goes to the driver and the night desk, and add "reefer tank" to the fueling checklist', correct: true, why: 'This alarm only came at 3%. An earlier alert gives hours to fix it instead of minutes.' },
+          { text: 'Fuel every reefer at the terminal only', correct: false, why: 'Trucks are on the road for days. Not practical.' },
+          { text: 'Tell drivers to try harder', correct: false, why: 'Not a system change. People forget; alerts help.' },
+          { text: 'Stop hauling frozen loads', correct: false, why: 'Gives up the business instead of fixing a simple gap.' }
+        ] } }
+    ]
+  }
+];
+
+EXAMS.afhadvanced.variants = [
+  {
+    caseTitle: 'The ice night',
+    intro: 'Tuesday night. Freezing rain moves across your network. Roads close and drivers need decisions. Run the night desk. 75% is required to pass.',
+    caseFile: [['Desk', 'Night operations'], ['Trucks moving', '22'], ['Weather', 'Freezing rain warning']],
+    steps: [
+      { label: 'Board', title: 'Read the road status board',
+        blocks: [{ doc: { kind: 'Road status board', vendor: 'Night desk board', vendorSub: 'Built from state travel sites · fictional', no: '22:00',
+          table: { head: ['Truck', 'Road', 'State status', 'Driver hours left'], rows: [
+            { cells: ['T-1102', 'I-40 near mile 280', 'Closed both ways', '5 h'] },
+            { cells: ['T-1110', 'US-412', 'Ice, no closure', '1.5 h'] },
+            { cells: ['T-1125', 'I-44', 'Open, wet', '8 h'] },
+            { cells: ['T-1131', 'Mountain pass, SR-9', 'Chains required', '6 h'] }
+          ] } } }],
+        exercise: { type: 'classify', prompt: 'What do you tell each driver?', categories: ['Park now in a safe place', 'Continue with care and check in'], items: [
+          { text: 'T-1102: road closed', answer: 'Park now in a safe place', why: 'A closure means no way through. Find safe parking off the highway.' },
+          { text: 'T-1110: ice and only 1.5 h left', answer: 'Park now in a safe place', why: 'Ice plus little time left means a rushed search for parking later. Stop early while spots exist.' },
+          { text: 'T-1125: road open and wet', answer: 'Continue with care and check in', why: 'Open road, plenty of hours. Slower speed and a check-in plan.' },
+          { text: 'T-1131: chains required on the pass, truck has no chains', answer: 'Park now in a safe place', why: 'Without chains the truck cannot legally or safely go over. Wait or re-route.' }
+        ] } },
+      { label: 'Cold', title: 'Keep parked drivers safe',
+        exercise: { type: 'multi', prompt: 'What do you remind drivers parked in snow and ice? Select all that apply.', options: [
+          { text: 'If idling for heat, keep snow clear of the exhaust so fumes do not enter the cab', correct: true, why: 'Blocked exhaust can push carbon monoxide into the sleeper. It is deadly and has no smell.' },
+          { text: 'Keep water, food and a charged phone ready', correct: true, why: 'Closures can last many hours.' },
+          { text: 'Check in with the desk at set times', correct: true, why: 'If a driver goes quiet, you know quickly to check on them.' },
+          { text: 'Leave the truck running in gear to stay ready', correct: false, why: 'Unsafe. Parking brake set, out of gear.' }
+        ] } },
+      { label: 'Customers', title: 'Tell customers',
+        exercise: { type: 'choose', prompt: 'Four loads will be late. What do you do tonight?', options: [
+          { text: 'Email each customer the reason, the truck\'s safe position and a new ETA window, and flag the list for the day team to call at 07:00', correct: true, why: 'Customers plan their docks. An honest early notice tonight, followed by a call, saves appointments and trust.' },
+          { text: 'Wait until morning; maybe the roads open', correct: false, why: 'Customers lose time to plan. Updates can be changed if roads open.' },
+          { text: 'Promise the original times', correct: false, why: 'You cannot control the weather. False promises hurt more later.' },
+          { text: 'Tell drivers to push through to stay on time', correct: false, why: 'Never trade safety for a delivery time.' }
+        ] } },
+      { label: 'Slide', title: 'A truck slides off',
+        blocks: [{ dialog: [['T-1125 driver', 'I slid into the ditch at low speed. I\'m okay. Truck is upright, nobody else involved. Still on I-44.']] }],
+        exercise: { type: 'order', prompt: 'Put your steps in order.', items: [
+          'Confirm the driver is not hurt and is safe from traffic',
+          'Ask the driver to put out warning devices if safe and call police if the truck blocks traffic',
+          'Call a heavy recovery service that can work in the ice',
+          'Tell the on-call safety contact',
+          'Update the customer and the board'
+        ] } },
+      { label: 'Hand-off', title: 'Hand off to the day team',
+        exercise: { type: 'choose', prompt: 'What goes at the top of your morning hand-off?', options: [
+          { text: 'Open safety items first (T-1125 in a ditch, recovery ETA), then trucks still parked and why, then late loads with customer notices sent', correct: true, why: 'The day team needs the most urgent items first, then the work they must pick up.' },
+          { text: 'A list of all 22 trucks in number order', correct: false, why: 'Buries the urgent items.' },
+          { text: 'How hard the night was', correct: false, why: 'Feelings matter, but the hand-off is for action.' },
+          { text: 'Only the trucks that are moving', correct: false, why: 'Misses the problems the day team must solve.' }
+        ] } }
+    ]
+  },
+  {
+    caseTitle: 'The dock injury',
+    intro: 'Friday, 01:30. A driver slips on ice at a customer dock and hurts a wrist. Run the night desk response. 75% is required to pass.',
+    caseFile: [['Case', '#AH-7044'], ['Driver', 'Rae, T-1208'], ['Load', 'Delivered, trailer empty']],
+    steps: [
+      { label: 'Care', title: 'Care first',
+        blocks: [{ dialog: [['Rae', 'I slipped by the dock stairs. My wrist hurts a lot and it\'s swelling. I can walk.']] }],
+        exercise: { type: 'choose', prompt: 'What do you do first?', options: [
+          { text: 'Tell Rae not to drive, and arrange medical care: urgent care or ER nearby, by taxi or ambulance if needed', correct: true, why: 'A possibly broken wrist makes driving a truck unsafe. Care comes before any load or paperwork.' },
+          { text: 'Ask Rae to drive to the next stop and see a doctor there', correct: false, why: 'Driving a heavy truck one-handed with a possible fracture is unsafe.' },
+          { text: 'Ask for a written statement first', correct: false, why: 'Statements can wait. Care cannot.' },
+          { text: 'Tell Rae to rest in the truck and see how it feels in the morning', correct: false, why: 'Swelling and strong pain need a medical check now.' }
+        ] },
+        reveal: [['Care', 'Taxi to urgent care, 01:50']] },
+      { label: 'Report', title: 'Read the incident form',
+        blocks: [{ p: 'Rae fills in the company incident form from urgent care.' },
+          { doc: { kind: 'Employee incident report', vendor: 'Your fleet', vendorSub: 'Internal form · fictional', no: 'IR-3391',
+            meta: [['Employee', 'Rae, driver, T-1208'], ['Date / time', 'Friday 01:25'], ['Location', 'Customer dock 7, Granite Foods DC']],
+            blocks: [
+              { t: 'What happened', text: 'Walking down dock stairs to the yard. Ice on the bottom step, no salt. Slipped and landed on left wrist.' },
+              { t: 'Witnesses', text: 'Customer dock worker, first name Lee.' },
+              { t: 'Treatment', text: 'Urgent care: X-ray, sprain, splint, no driving for 3 days.' }
+            ] } }],
+        exercise: { type: 'extract', sourceLabel: 'IR-3391', source: 'Time: 01:25 Friday\nLocation: Granite Foods DC, dock 7\nCause: ice on bottom step, no salt\nTreatment: sprain, splint, no driving 3 days\nWitness: dock worker Lee',
+          fields: [
+            { label: 'Where it happened', accept: ['dock 7', 'granite'] },
+            { label: 'Hazard that caused it', accept: ['ice'] },
+            { label: 'Days off driving', accept: ['3'] }
+          ] },
+        reveal: [['Injury', 'Wrist sprain, 3 days no driving']] },
+      { label: 'Notify', title: 'Notify the right people',
+        exercise: { type: 'multi', prompt: 'Who do you tell tonight or first thing? Select all that apply.', options: [
+          { text: 'On-call safety: an injury on duty', correct: true, why: 'Safety owns injury cases and the workers\' compensation report.' },
+          { text: 'The customer site contact about the icy stairs', correct: true, why: 'Their hazard could hurt the next person. They also need to record it.' },
+          { text: 'Dispatch, so Rae\'s next loads are covered', correct: true, why: 'Rae cannot drive for 3 days; loads need another driver.' },
+          { text: 'Rae\'s family, without asking Rae', correct: false, why: 'Rae is an adult who can decide who to tell. Respect privacy.' }
+        ] } },
+      { label: 'Truck', title: 'Handle the truck',
+        exercise: { type: 'choose', prompt: 'T-1208 is at the customer yard with an empty trailer. What do you do?', options: [
+          { text: 'Ask the customer if it can stay until a relief driver collects it tomorrow, and arrange the relief driver plus a ride home or hotel for Rae', correct: true, why: 'Keeps the truck safe, keeps Rae off the road and gets the equipment moving again.' },
+          { text: 'Ask Rae to drive it back carefully', correct: false, why: 'Medical advice says no driving for 3 days.' },
+          { text: 'Leave it and sort it out next week', correct: false, why: 'The customer needs the space, and the truck has work to do.' },
+          { text: 'Ask the dock worker to move it', correct: false, why: 'They are not your driver and may not be qualified or insured.' }
+        ] } },
+      { label: 'Note', title: 'Write the night note',
+        exercise: { type: 'choose', prompt: 'Which note do you leave?', options: [
+          { text: '"01:25 Rae (T-1208) slipped on ice, dock 7 stairs, Granite Foods. Wrist sprain, splint, no driving 3 days (urgent care). Incident report IR-3391, witness Lee. Safety on call told 02:10, customer told about ice 02:15. T-1208 parked at customer, relief driver needed Fri. Rae at hotel nearby."', correct: true, why: 'Everything the day team needs: what, when, care, documents, who was told and open actions.' },
+          { text: '"Rae hurt, at hotel."', correct: false, why: 'No facts for safety, dispatch or the claim.' },
+          { text: '"Customer\'s fault, icy stairs."', correct: false, why: 'Fault is decided later. Record the facts.' },
+          { text: 'No note; safety will call Rae', correct: false, why: 'The day team will not know the truck and loads need help.' }
+        ] } }
+    ]
+  }
+];
+
+EXAMS.afhexpert.variants = [
+  {
+    caseTitle: 'The 50-minute wait',
+    intro: 'Monday review. A critical call waited 50 minutes on Saturday night before anyone acted. Lead the review and fix the process. 75% is required to pass.',
+    caseFile: [['Night team', '3 coordinators'], ['Event', 'Saturday 03:10'], ['Outcome', 'Driver safe, but waited 50 min']],
+    steps: [
+      { label: 'Log', title: 'Read the call log',
+        blocks: [{ doc: { kind: 'Night desk call log', vendor: 'Phone system export', vendorSub: 'Saturday · fictional', no: 'Queue: after-hours',
+          table: { head: ['Time', 'Caller', 'Handled by', 'Note'], rows: [
+            { cells: ['02:58', 'Driver T-1302', 'Coordinator A', 'Fuel card declined, 25 min call'] },
+            { cells: ['03:10', 'Driver T-1340', 'Voicemail', '"Smoke from wheel, on shoulder"'] },
+            { cells: ['03:12', 'Customer', 'Coordinator B', 'Appointment question, 18 min'] },
+            { cells: ['03:45', 'Coordinator C', 'Back from break', 'Hears voicemail'] },
+            { cells: ['04:00', 'Driver T-1340', 'Coordinator C', 'Calls back, road service sent'] }
+          ] } } }],
+        exercise: { type: 'choose', prompt: 'What was the main failure?', options: [
+          { text: 'An emergency went to voicemail while all lines were busy with routine calls, and nothing flagged it', correct: true, why: 'The calls ahead of it were not urgent. The system treated a wheel fire risk the same as an appointment question.' },
+          { text: 'Coordinator C took a break', correct: false, why: 'Breaks are needed. The process should cover them.' },
+          { text: 'The driver should have called 911 instead', correct: false, why: 'If there were flames, yes, but the desk still failed to answer an emergency call.' },
+          { text: 'Fuel card calls take too long', correct: false, why: 'Part of the problem, but the core issue is no priority for emergencies.' }
+        ] } },
+      { label: 'Cause', title: 'Find the causes',
+        exercise: { type: 'multi', prompt: 'Which causes do you confirm? Select all that apply.', options: [
+          { text: 'No emergency option in the phone menu to jump the queue', correct: true, why: 'An "emergency, press 1" option puts safety calls first.' },
+          { text: 'Voicemail was not checked or alerted in real time', correct: true, why: 'A voicemail on a night line must trigger an alert, not wait.' },
+          { text: 'Long routine calls had no time limit or call-back option', correct: true, why: 'A 25-minute fuel card call blocks a line. Offering a call-back frees it.' },
+          { text: 'The coordinators do not care', correct: false, why: 'No evidence; the system design caused the wait.' }
+        ] } },
+      { label: 'Fix', title: 'Put the fixes in priority order',
+        exercise: { type: 'order', prompt: 'Order the fixes from most to least urgent.', items: [
+          'Add an emergency option that rings all coordinators and the on-call manager',
+          'Send every after-hours voicemail as an instant alert to all coordinators',
+          'Stagger breaks so at least two coordinators are always on the phones',
+          'Set a call-back process for routine calls longer than 10 minutes',
+          'Review the change after 30 days with the call data'
+        ] } },
+      { label: 'Measure', title: 'Set the measures',
+        exercise: { type: 'choose', prompt: 'Which measure shows the fix works?', options: [
+          { text: 'Time from an emergency call to a person answering, every week, with any over 2 minutes reviewed', correct: true, why: 'Directly measures what failed, with a clear limit and a check of every miss.' },
+          { text: 'Total calls per night', correct: false, why: 'Measures load, not how fast emergencies are answered.' },
+          { text: 'Average length of all calls', correct: false, why: 'Mixes routine and emergency calls; hides the problem.' },
+          { text: 'Coordinator happiness survey', correct: false, why: 'Useful, but not a measure of emergency response.' }
+        ] } },
+      { label: 'Tell', title: 'Tell the team',
+        exercise: { type: 'choose', prompt: 'How do you share the review with the night team?', options: [
+          { text: 'A short meeting: what happened, that the system failed not the people, the new emergency option and alert, and ask for their ideas', correct: true, why: 'Blame-free reviews get honest reports. The team knows the work best and will spot other gaps.' },
+          { text: 'An email naming who was on break', correct: false, why: 'Blame makes people hide problems next time.' },
+          { text: 'Say nothing and just change the phone menu', correct: false, why: 'The team needs to know why and how to use it.' },
+          { text: 'A written warning to everyone on shift', correct: false, why: 'Punishes people for a design gap.' }
+        ] } }
+    ]
+  },
+  {
+    caseTitle: 'The on-call roster',
+    intro: 'You are asked to fix the after-hours on-call roster. Managers are tired and some calls reach nobody. Build a better plan. 75% is required to pass.',
+    caseFile: [['On-call managers', '4'], ['Missed escalations', '6 last month'], ['Complaints', 'Same manager on call 3 weekends in a row']],
+    steps: [
+      { label: 'Matrix', title: 'Read the escalation sheet',
+        blocks: [{ doc: { kind: 'Escalation sheet', vendor: 'After-hours desk', vendorSub: 'Current version · fictional', no: 'Rev 2 (14 months old)',
+          table: { head: ['Problem', 'Call', 'Backup'], rows: [
+            { cells: ['Crash with injury', 'Safety manager (left the company)', 'None'] },
+            { cells: ['Breakdown over $2,500', 'Maintenance manager', 'Fleet manager'] },
+            { cells: ['Cargo theft', 'Security lead', 'None'] },
+            { cells: ['Customer complaint', 'Operations manager', 'Operations manager'] }
+          ] } } }],
+        exercise: { type: 'multi', prompt: 'What is wrong with this sheet? Select all that apply.', options: [
+          { text: 'It lists a manager who has left the company', correct: true, why: 'Calls for injury crashes go to nobody. The most serious event has the weakest path.' },
+          { text: 'Two problems have no backup', correct: true, why: 'If the first person does not answer, the coordinator is stuck.' },
+          { text: 'The backup for customer complaints is the same person', correct: true, why: 'That is not a backup.' },
+          { text: 'It has a dollar limit for breakdowns', correct: false, why: 'A clear limit is good; it tells coordinators when to escalate.' }
+        ] } },
+      { label: 'Fix', title: 'Fix the sheet',
+        exercise: { type: 'choose', prompt: 'What do you do with the sheet?', options: [
+          { text: 'Name a role-based contact and a different backup for every line, use the on-call phone numbers instead of personal ones, and review it monthly', correct: true, why: 'Roles and on-call numbers survive staff changes. A monthly review stops it going stale again.' },
+          { text: 'Replace the old name with the new safety manager', correct: false, why: 'Fixes one line, but the same problem will come back next time someone leaves.' },
+          { text: 'Tell coordinators to call the owner for anything serious', correct: false, why: 'Overloads one person and skips the experts.' },
+          { text: 'Remove the backups; they cause confusion', correct: false, why: 'Without backups, calls reach nobody when the first person is unavailable.' }
+        ] } },
+      { label: 'Roster', title: 'Build the rotation',
+        exercise: { type: 'choose', prompt: 'Four managers share on-call. Which rotation is fairest and safest?', options: [
+          { text: 'One week each in turn, so each manager is on call one week in four, with swaps allowed if logged', correct: true, why: 'Spreads the load evenly, gives three weeks off between turns and keeps a clear record of who is on.' },
+          { text: 'Whoever volunteers', correct: false, why: 'Leads to the same willing person doing most weekends, which is what happened.' },
+          { text: 'The newest manager takes all weekends', correct: false, why: 'Unfair and burns people out.' },
+          { text: 'Everyone on call all the time', correct: false, why: 'Means nobody is clearly responsible and nobody gets rest.' }
+        ] } },
+      { label: 'Rest', title: 'Protect rest',
+        exercise: { type: 'choose', prompt: 'A manager is woken three times on a Sunday night. What does the plan say?', options: [
+          { text: 'They may start late on Monday, and the week\'s calls are reviewed to find which could have been handled by the desk', correct: true, why: 'Tired managers make poor decisions. Reviewing calls also cuts future wake-ups.' },
+          { text: 'Nothing; it is part of the job', correct: false, why: 'Repeated broken sleep leads to mistakes and people leaving.' },
+          { text: 'Pay extra and expect a full Monday', correct: false, why: 'Money does not fix fatigue.' },
+          { text: 'Turn off the on-call phone after midnight', correct: false, why: 'Emergencies happen at night; that is why on-call exists.' }
+        ] } },
+      { label: 'Measure', title: 'Measure it',
+        exercise: { type: 'choose', prompt: 'Which measures do you report each month?', options: [
+          { text: 'Missed escalations, time to reach the on-call manager, calls per on-call night, and how many could have been solved at the desk', correct: true, why: 'Shows if people are reached, how heavy the load is, and where training can reduce wake-ups.' },
+          { text: 'Number of managers', correct: false, why: 'Does not show if the roster works.' },
+          { text: 'Only the number of calls', correct: false, why: 'Misses whether calls reached someone.' },
+          { text: 'Nothing; no complaints means it works', correct: false, why: 'Silence can hide missed calls.' }
+        ] } }
     ]
   }
 ];
