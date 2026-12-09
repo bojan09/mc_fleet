@@ -51,9 +51,9 @@ const lessonHref = (x) => `#/lesson/${x.t.id}/${x.m.id}/${x.l.id}`;
 
 /* ---------- State (localStorage) ---------- */
 const STORE_KEY = 'mca.v1';
-const DEFAULT_STATE = { completed: {}, checks: {}, quizzes: {}, finals: {}, bookmarks: [], last: null, flash: { known: {} }, scen: {}, trees: {}, glossaryViewed: {}, exercises: {}, calcUsed: {}, achievements: {}, theme: null, name: '', days: [], missed: {}, certIds: {}, edits: {}, resetAt: 0, profile: { role: '', company: '', city: '' }, avatar: { src: '', url: '', color: '' }, goal: 1, motion: null, prepost: {} };
+const DEFAULT_STATE = { completed: {}, checks: {}, quizzes: {}, finals: {}, bookmarks: [], last: null, flash: { known: {} }, scen: {}, trees: {}, glossaryViewed: {}, exercises: {}, calcUsed: {}, achievements: {}, theme: null, name: '', days: [], missed: {}, certIds: {}, edits: {}, resetAt: 0, profile: { role: '', company: '', city: '' }, avatar: { src: '', url: '', color: '' }, goal: 1, motion: null, accent: null, prepost: {} };
 /* Who the learner is and how they like the app: kept when progress is reset. */
-const PROFILE_KEYS = ['name', 'profile', 'avatar', 'goal', 'theme', 'motion'];
+const PROFILE_KEYS = ['name', 'profile', 'avatar', 'goal', 'theme', 'motion', 'accent'];
 let storageOk = true;
 let state = migrateState(loadState());
 /* Lessons that moved between tracks keep their saved progress (LESSON_MOVES). */
@@ -629,7 +629,7 @@ function router() {
         if (location.hash !== hash) return;
         view.innerHTML = `<div class="page">${stateBlock({ ic: 'alert', title: 'This lesson couldn’t load', text: navigator.onLine ? 'Please try again in a moment.' : 'You’re offline and this lesson hasn’t been saved on this device yet. Connect to the internet to open it.', error: true, action: '<button type="button" class="btn btn--primary" data-retry-content>Try again</button>' })}</div>`;
         const b = $('[data-retry-content]', view); if (b) b.addEventListener('click', () => router());
-        document.title = 'Couldn’t load · MC Academy';
+        document.title = 'Couldn’t load · FleetOps Academy';
       });
     return;
   }
@@ -642,7 +642,7 @@ function router() {
   $$('.stagger', view).forEach(staggerChildren);
   setCrumbs(out.crumbs || []);
   setNav(out.nav, out.bottom);
-  document.title = `${out.title ? out.title + ' · ' : ''}MC Academy`;
+  document.title = `${out.title ? out.title + ' · ' : ''}FleetOps Academy`;
   $('#announcer').textContent = out.title || 'Dashboard';
   mountWidgets(view);
   mountExercises(view);
@@ -732,7 +732,7 @@ function applyTheme(t) {
   document.documentElement.setAttribute('data-theme', t);
   $('#themeBtn').innerHTML = icon(t === 'dark' ? 'sun' : 'moon');
   $('#themeBtn').setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-  const meta = $('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', t === 'dark' ? '#060e19' : '#0b1a2e');
+  const meta = $('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', t === 'dark' ? '#060e19' : '#0a2240');
 }
 
 /* ---------- Name editor ---------- */
@@ -837,7 +837,7 @@ function viewDashboard() {
           <a class="dash-top__avatar" href="#/profile" aria-label="Your profile">${avatarHTML(56)}</a>
           <div class="grow">
             <span class="eyebrow">${greet}</span>
-            <h1 id="dashTitle">${first ? esc(first) : 'Welcome to MC Academy'}</h1>
+            <h1 id="dashTitle">${first ? esc(first) : 'Welcome to FleetOps Academy'}</h1>
             <p class="dash-top__role">${roleLine || `<a href="#/profile">Add your role and company</a>`}</p>
           </div>
         </div>
@@ -1420,14 +1420,14 @@ function certificateHTML(t) {
   const date = f && f.at ? new Date(f.at).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
   return `<div class="certificate">
     <div class="cert-seal">${icon('award', 'icon--lg')}</div>
-    <p class="cert-eyebrow mt-4">MC Academy · Fleet Operations Training · Certificate of Completion</p>
+    <p class="cert-eyebrow mt-4">FleetOps Academy · Fleet Operations Training · Certificate of Completion</p>
     <h2>${esc(t.title)}</h2>
     <p>This certifies that</p>
     <div class="cert-name">${esc(state.name || 'Your Name')}</div>
     <p>has completed the ${t.level} curriculum and passed the final ${t.final.kind === 'sim' ? 'simulation' : 'assessment'}<br>with a score of <strong style="color:#0b1a2e">${f ? pct(f.score) : 0}%</strong>.</p>
     <div class="cert-meta"><div><strong>${date}</strong>Date awarded</div><div><strong>${t.modules.length} modules · ${t.modules.reduce((a, m) => a + m.lessons.length, 0)} lessons</strong>Curriculum</div>${(state.certIds || {})[t.id] ? `<div><strong>${esc(state.certIds[t.id])}</strong>Verification code</div>` : `<div><strong>MCA-${t.id.slice(0, 3).toUpperCase()}-${(f && f.at ? f.at : 0).toString(36).toUpperCase().slice(-6)}</strong>Record ID</div>`}</div>
     ${(state.certIds || {})[t.id] ? `<div class="cert-check">${qrSVG(VERIFY_BASE + state.certIds[t.id], 'QR code: check this certificate online')}<p class="cert-verify">Scan or visit<br>${esc(VERIFY_BASE.replace(/^https:\/\//, ''))}${esc(state.certIds[t.id])}</p></div>` : ''}
-    <p class="cert-note">A self-paced training record from MC Academy; the final assessment is unsupervised. It is not a CDL, government license or third-party industry certification.</p>
+    <p class="cert-note">A self-paced training record from FleetOps Academy; the final assessment is unsupervised. It is not a CDL, government license or third-party industry certification.</p>
   </div>`;
 }
 function showCertificate(t) {
@@ -2371,7 +2371,7 @@ function askInstallOnce() {
   installAskTimer = setTimeout(() => {
     if (installAnswer() || isStandalone()) return;
     setInstallAnswer('asked'); // shown once, even if it is closed without an answer
-    toast({ kind: 'info', icon: 'download', title: 'Is MC Academy installed on this device?', text: 'We\'ll only ask once.', timeout: 0, actions: [
+    toast({ kind: 'info', icon: 'download', title: 'Is FleetOps Academy installed on this device?', text: 'We\'ll only ask once.', timeout: 0, actions: [
       { label: 'Yes', onClick: () => { setInstallAnswer('installed'); toast({ kind: 'success', title: 'Got it, we won\'t ask again', text: `If you need it later, it\'s in ${INSTALL_WHERE}.`, timeout: 8000 }); } },
       { label: 'No', quiet: true, onClick: () => { setInstallAnswer('no'); toast({ title: 'No problem', text: `You can install it any time from ${INSTALL_WHERE}.`, timeout: 8000 }); } }
     ] });
@@ -2383,7 +2383,7 @@ async function promptInstall() {
   const ev = deferredInstall; deferredInstall = null;
   ev.prompt();
   const { outcome } = await ev.userChoice;
-  if (outcome === 'accepted') { setInstallAnswer('installed'); toast({ kind: 'success', title: 'Installing MC Academy', text: 'Open it from your home screen or app list.', icon: 'download' }); }
+  if (outcome === 'accepted') { setInstallAnswer('installed'); toast({ kind: 'success', title: 'Installing FleetOps Academy', text: 'Open it from your home screen or app list.', icon: 'download' }); }
   return true;
 }
 function setupPWA() {
@@ -2416,7 +2416,7 @@ function setupPWA() {
 /* ---------- Boot ---------- */
 function boot() {
   applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
-  applyMotion();
+  applyMotion(); applyAccent();
   $('#themeBtn').addEventListener('click', () => {
     const t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     state.theme = t; save(); applyTheme(t);

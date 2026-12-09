@@ -15,7 +15,7 @@ const CLOUD = {
   sdkIntegrity: 'sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok',
   client: null, user: null, status: 'off', timer: null, ready: false
 };
-const CLOUD_LOCAL_ONLY = ['theme', 'motion']; // per-device preferences that never sync
+const CLOUD_LOCAL_ONLY = ['theme', 'motion', 'accent']; // per-device preferences that never sync
 
 function cloudLoadSdk() {
   if (window.supabase) return Promise.resolve();
@@ -37,7 +37,7 @@ function cloudLoadSdk() {
 function mergeProgress(a, b) {
   const fresh = () => JSON.parse(JSON.stringify(DEFAULT_STATE));
   const ra = a.resetAt || 0, rb = b.resetAt || 0;
-  if (ra !== rb) return Object.assign(fresh(), JSON.parse(JSON.stringify(rb > ra ? b : a)), { theme: a.theme, motion: a.motion });
+  if (ra !== rb) return Object.assign(fresh(), JSON.parse(JSON.stringify(rb > ra ? b : a)), { theme: a.theme, motion: a.motion, accent: a.accent });
   const out = fresh();
   const union = (x, y) => Object.assign({}, y || {}, x || {});
   const ea = a.edits || {}, eb = b.edits || {};
@@ -87,6 +87,7 @@ function mergeProgress(a, b) {
   });
   out.theme = a.theme;
   out.motion = a.motion;
+  out.accent = a.accent;
   return out;
 }
 function cloudSnapshot() {

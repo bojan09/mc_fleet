@@ -1,4 +1,4 @@
-/* MC Academy — service worker
+/* FleetOps Academy — service worker
    - App shell precached so the academy works offline.
    - Page navigations: network-first (fresh HTML when online), cached copy offline.
    - script.js, styles.css and content/<track>.json (lesson text) are
@@ -11,13 +11,13 @@
    - Visual Library thumbnails: precached; full photos cached once viewed (stale-while-revalidate).
    VERSION is stamped by tools/build.mjs; a new release gets a new cache and
    the old one is cleared on activate. */
-const VERSION = 'mca-8e51d1efce';
+const VERSION = 'mca-36b62c50c7';
 const APP_CACHE = `${VERSION}-app`;
 const APP_SHELL = [
   './',
   'index.html',
-  'styles.css?v=c7d69f3a2f',
-  'script.js?v=accf7e8daa',
+  'styles.css?v=19fc216625',
+  'script.js?v=dd56d8b853',
   'manifest.webmanifest',
   'theme.js',
   // Lesson text per track (tools/build.mjs fills this list).

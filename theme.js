@@ -6,5 +6,6 @@
     var t = s.theme || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme', t);
     if (s.motion === 'reduce') document.documentElement.setAttribute('data-motion', 'reduce');
+    if (s.accent && /^[a-z]{3,10}$/.test(s.accent)) document.documentElement.setAttribute('data-accent', s.accent);
   } catch (e) {}
 })();

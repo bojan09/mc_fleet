@@ -123,7 +123,7 @@ function moduleTerms(m) {
 function cheatSheetHTML(t, m) {
   const terms = moduleTerms(m);
   return `<article class="cs">
-    <header class="cs__head"><span class="cs__brand">MC Academy · ${esc(t.level)} · Module ${m.num}</span><h1>${esc(m.title)}</h1><p>${esc(m.summary)}</p></header>
+    <header class="cs__head"><span class="cs__brand">FleetOps Academy · ${esc(t.level)} · Module ${m.num}</span><h1>${esc(m.title)}</h1><p>${esc(m.summary)}</p></header>
     <div class="cs__lessons">${m.lessons.map((l) => `<section class="cs__lesson"><h2>${esc(l.title)}</h2>
       <ul class="cs__keys">${(l.takeaways || []).map((k) => `<li>${inline(k)}</li>`).join('')}</ul>
       ${(l.mistakes || []).length ? `<p class="cs__watch"><strong>Avoid:</strong> ${l.mistakes.slice(0, 2).map((x) => inline(x)).join(' ')}</p>` : ''}</section>`).join('')}</div>

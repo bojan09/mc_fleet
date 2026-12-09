@@ -1,14 +1,14 @@
 {
-  "name": "MC Academy · Fleet Operations Training",
-  "short_name": "MC Academy",
+  "name": "FleetOps Academy · Fleet Operations Training",
+  "short_name": "FleetOps Academy",
   "description": "Fleet operations training: maintenance, operations and dispatch, after-hours, safety and compliance, and security, from your first day in trucking to expert.",
   "id": "./",
   "start_url": "./#/dashboard",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0b1a2e",
-  "theme_color": "#0b1a2e",
+  "background_color": "#0a2240",
+  "theme_color": "#0a2240",
   "lang": "en",
   "categories": ["education", "productivity", "business"],
   "icons": [

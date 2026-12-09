@@ -43,8 +43,9 @@ const A11Y = `(() => {
 })()`;
 
 /* Text contrast (WCAG AA: 4.5:1, or 3:1 for large text) for text in the
-   current view. Text over images or gradients is skipped (can't be judged
-   from styles), as is text inside disabled controls. */
+   current view. Text over a gradient is checked against every colour stop
+   of it and must pass on the worst one; text over an image (url) is skipped
+   (can't be judged from styles), as is text inside disabled controls. */
 const CONTRAST = `(() => {
   const parse = (c) => {
     // rgb()/rgba() with commas (older Chrome) or spaces and "/ alpha" (newer Chrome); alpha may be a percentage
@@ -64,18 +65,28 @@ const CONTRAST = `(() => {
     const cs = getComputedStyle(el); if (cs.visibility === 'hidden') continue;
     let fg = parse(cs.color); if (!fg) continue;
     // background: composite every ancestor layer from the root down
+    // Each layer is a list of possible colours: one for a flat background, one per stop for a gradient.
     const layers = []; let p = el, skip = false, opacity = 1;
     while (p && p.nodeType === 1) {
       const s = getComputedStyle(p);
       opacity *= +s.opacity;
-      if (s.backgroundImage !== 'none') { skip = true; break; }
-      const bg = parse(s.backgroundColor); if (bg && bg[3] > 0) layers.push(bg);
+      // A label positioned outside its parent's box (e.g. a value above a bar) isn't drawn on that parent's background.
+      const pr = p.getBoundingClientRect();
+      if (p !== el && (r.bottom <= pr.top + 1 || r.top >= pr.bottom - 1 || r.right <= pr.left + 1 || r.left >= pr.right - 1)) { p = p.parentElement; continue; }
+      const bg = parse(s.backgroundColor);
+      if (s.backgroundImage !== 'none') {
+        if (/url\\(/.test(s.backgroundImage)) { skip = true; break; }
+        const stops = (s.backgroundImage.match(/rgba?\\([^)]*\\)|color\\(srgb[^)]*\\)/g) || []).map(parse).filter(Boolean);
+        layers.push(stops);
+      }
+      if (bg && bg[3] > 0) { layers.push([bg]); if (bg[3] >= 1 && s.backgroundImage === 'none') break; }
       p = p.parentElement;
     }
     if (skip || opacity < 0.99) continue;
-    let bg = [255, 255, 255, 1]; for (const l of layers.reverse()) bg = over(l, bg);
-    fg = over(fg, bg);
-    const [L1, L2] = [lum(fg), lum(bg)].sort((a, b) => b - a); const ratio = (L1 + 0.05) / (L2 + 0.05);
+    let bgs = [[255, 255, 255, 1]];
+    for (const opts of layers.reverse()) if (opts.length) bgs = opts.length === 1 ? bgs.map((b) => over(opts[0], b)) : opts.flatMap((o) => bgs.map((b) => over(o, b)));
+    const fg0 = fg; let ratio = Infinity;
+    for (const bg of bgs) { const f = over(fg0, bg); const [L1, L2] = [lum(f), lum(bg)].sort((a, b) => b - a); ratio = Math.min(ratio, (L1 + 0.05) / (L2 + 0.05)); }
     const size = parseFloat(cs.fontSize); const bold = +cs.fontWeight >= 700;
     const need = size >= 24 || (bold && size >= 18.66) ? 3 : 4.5;
     if (ratio + 0.005 < need) {

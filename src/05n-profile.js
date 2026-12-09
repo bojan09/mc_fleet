@@ -193,7 +193,7 @@ async function authClient() {
 
 function openAuth(mode = 'in') {
   openModal({
-    title: 'Sign in to MC Academy', size: 'modal--auth',
+    title: 'Sign in to FleetOps Academy', size: 'modal--auth',
     body: '<div class="auth" id="authBox"></div>',
     onOpen: (m, close) => {
       const box = $('#authBox', m);
@@ -390,6 +390,10 @@ function viewProfile() {
           <div class="seg" role="radiogroup" aria-labelledby="thLabel">${[['light', 'Light', 'sun'], ['dark', 'Dark', 'moon'], ['system', 'System', 'monitor']].map(([v, l, ic]) => `<label class="seg__opt"><input type="radio" name="prTheme" value="${v}" ${theme === v ? 'checked' : ''}><span>${icon(ic, 'icon--sm')} ${l}</span></label>`).join('')}</div>
         </div>
         <div class="prof-row">
+          <div><h3 id="acLabel">Colour</h3><p class="small">Main colour for buttons and links. Saved on this device.</p></div>
+          <div class="accent-picker" role="radiogroup" aria-labelledby="acLabel">${ACCENTS.map(([v, l, c]) => `<label class="accent-opt" style="--sw:${c}"><input type="radio" name="prAccent" value="${v}" ${(state.accent || 'ocean') === v ? 'checked' : ''}><span class="accent-opt__dot">${icon('check')}</span><span>${l}</span></label>`).join('')}</div>
+        </div>
+        <div class="prof-row">
           <div><h3><label for="prGoal">Daily goal</label></h3><p class="small">Lessons to finish each day, shown on your dashboard.</p></div>
           <select class="select" id="prGoal">${GOAL_OPTIONS.map((n) => opt(n, `${n} lesson${n === 1 ? '' : 's'} a day`, state.goal || 1)).join('')}</select>
         </div>
@@ -473,6 +477,7 @@ function viewProfile() {
         state.theme = r.value === 'system' ? null : r.value; save();
         applyTheme(state.theme || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
       }));
+      $$('input[name="prAccent"]', v).forEach((r) => r.addEventListener('change', () => { state.accent = r.value === 'ocean' ? null : r.value; applyAccent(); save(); }));
       $('#prGoal', v).addEventListener('change', (e) => { state.goal = Number(e.target.value) || 1; touch('goal'); save(); toast({ kind: 'success', title: `Daily goal: ${state.goal} lesson${state.goal === 1 ? '' : 's'}`, timeout: 2000 }); });
       refreshInstallRow();
       $('#prMotion', v).addEventListener('change', (e) => { state.motion = e.target.checked ? 'reduce' : null; applyMotion(); save(); });
@@ -490,14 +495,19 @@ function viewProfile() {
   };
 }
 
+const ACCENTS = [['ocean', 'Ocean', '#1570b0'], ['navy', 'Navy', '#1d5a96'], ['teal', 'Teal', '#0d7471'], ['indigo', 'Indigo', '#4a4fc0'], ['violet', 'Violet', '#7a3fb8'], ['ember', 'Ember', '#ad4d0a']];
+function applyAccent() {
+  if (state.accent && ACCENTS.some(([v]) => v === state.accent)) document.documentElement.setAttribute('data-accent', state.accent);
+  else document.documentElement.removeAttribute('data-accent');
+}
 function applyMotion() {
   if (state.motion === 'reduce') document.documentElement.setAttribute('data-motion', 'reduce');
   else document.documentElement.removeAttribute('data-motion');
 }
 function exportProgress() {
-  const data = { app: 'MC Academy', exported: new Date().toISOString(), account: CLOUD.user ? { email: CLOUD.user.email, id: CLOUD.user.id } : null, progress: cloudSnapshot() };
+  const data = { app: 'FleetOps Academy', exported: new Date().toISOString(), account: CLOUD.user ? { email: CLOUD.user.email, id: CLOUD.user.id } : null, progress: cloudSnapshot() };
   const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
-  const a = document.createElement('a'); a.href = url; a.download = `mc-academy-progress-${todayStr()}.json`;
+  const a = document.createElement('a'); a.href = url; a.download = `fleetops-academy-progress-${todayStr()}.json`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   toast({ kind: 'success', title: 'Progress exported', icon: 'download', timeout: 2500 });

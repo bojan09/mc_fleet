@@ -64,7 +64,7 @@ for (const [id, c] of Object.entries(content)) {
 
 // 3. script.js = generated outline module + every other module.
 const generated = `/* =========================================================================
-   MAINTENANCE COORDINATOR ACADEMY — script.js (built by tools/build.mjs)
+   FLEETOPS ACADEMY — script.js (built by tools/build.mjs)
    GENERATED: the track outline below comes from src/${CONTENT[0]}…${CONTENT[CONTENT.length - 1]}.
    Lesson text is in content/<track>.json and loaded on demand (05l-content).
    Edit the src/ modules, not this file.
