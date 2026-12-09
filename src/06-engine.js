@@ -1207,10 +1207,13 @@ function viewLesson(tid, mid, lid) {
 function viewQuiz(tid, mid) {
   const t = TRACK_BY_ID[tid]; const m = t && t.modules.find((mm) => mm.id === mid);
   if (!m) return viewNotFound();
-  const pool = [];
-  m.lessons.forEach((l) => (l.check || []).forEach((q) => pool.push(q)));
+  const lessonQs = [];
+  m.lessons.forEach((l) => (l.check || []).forEach((q) => lessonQs.push(q)));
+  const bank = m.quiz || [];
+  // With a bank: every applied question plus a fresh random half of the lesson questions each attempt.
+  const pool = bank.length ? bank.concat(shuffle(lessonQs).slice(0, Math.ceil(lessonQs.length / 2))) : lessonQs;
   const html = `<div class="page page--narrow">
-    ${pageHead({ eyebrow: `<span class="badge badge--track" style="--c:${t.color}">${t.level}</span> Module ${m.num} quiz`, title: esc(m.title), text: `${pool.length} questions drawn from this module's lessons, in random order. Score 80% or higher to pass the module.` })}
+    ${pageHead({ eyebrow: `<span class="badge badge--track" style="--c:${t.color}">${t.level}</span> Module ${m.num} quiz`, title: esc(m.title), text: bank.length ? `${pool.length} questions in random order: ${bank.length} new on-the-job cases you haven't seen in the lessons, plus ${pool.length - bank.length} picked from the lessons. Score 80% or higher to pass the module.` : `${pool.length} questions drawn from this module's lessons, in random order. Score 80% or higher to pass the module.` })}
     <div id="quizRoot"></div>
   </div>`;
   return {

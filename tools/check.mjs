@@ -42,8 +42,8 @@ function walk(v, where) {
     }
     // Rewritten questions (marked "since") are held to a stricter standard: no length cue at all,
     // no careless-behaviour options anyone can rule out, and a valid go-live date.
-    if (v.since) {
-      if (Number.isNaN(Date.parse(v.since))) err(where, `question "since" is not a date: "${v.q.slice(0, 50)}"`);
+    if (v.since || v.bank) {
+      if (v.since && Number.isNaN(Date.parse(v.since))) err(where, `question "since" is not a date: "${v.q.slice(0, 50)}"`);
       if (v.t === 'tf') err(where, `rewritten question is true/false; use four options: "${v.q.slice(0, 50)}"`);
       else if (Array.isArray(v.o) && Number.isInteger(v.a)) {
         const len = v.o.map((x) => String(x).length); const other = Math.max(...len.filter((_, i) => i !== v.a));
@@ -84,6 +84,31 @@ A.TRACKS.forEach((t) => t.modules.forEach((m) => m.lessons.forEach((l) => {
   if ((l.check || []).length < (l.objectives || []).length) err(key, `${(l.check || []).length} questions for ${l.objectives.length} objectives: add one per objective`);
   walk(l, key);
 })));
+/* Module quiz banks: new applied questions, held to the rewrite standard plus
+   four options, a full explanation, no repeat of a lesson question, and the
+   right answer spread over the four positions. */
+const LESSON_STEMS = new Set();
+A.TRACKS.forEach((t) => t.modules.forEach((m) => m.lessons.forEach((l) => (l.check || []).forEach((q) => LESSON_STEMS.add(q.q.toLowerCase().replace(/\W+/g, ' ').trim())))));
+let bankTotal = 0; const BANK_LONGEST = {};
+A.TRACKS.forEach((t) => t.modules.forEach((m) => {
+  if (!m.quiz) return;
+  const w = `${t.id}.${m.id}.quiz`; bankTotal += m.quiz.length;
+  m.quiz.forEach((q) => {
+    const s = String(q.q || '').slice(0, 50);
+    if (!q.bank) err(w, `bank question needs bank: true: "${s}"`);
+    if (!['mc', 'scenario', 'wwyd'].includes(q.t)) err(w, `bank question type must be mc, scenario or wwyd: "${s}"`);
+    if (!Array.isArray(q.o) || q.o.length !== 4) err(w, `bank question needs exactly four options: "${s}"`);
+    if (String(q.e || '').length < 140) err(w, `bank explanation too short (${String(q.e || '').length} chars; say why the answer is right and why the most tempting wrong one is wrong): "${s}"`);
+    if (LESSON_STEMS.has(String(q.q).toLowerCase().replace(/\W+/g, ' ').trim())) err(w, `bank question repeats a lesson question: "${s}"`);
+    if (Array.isArray(q.o) && new Set(q.o.map((o) => o.toLowerCase())).size !== q.o.length) err(w, `duplicate options: "${s}"`);
+  });
+  const pos = [0, 0, 0, 0]; m.quiz.forEach((q) => { if (Number.isInteger(q.a) && q.a < 4) pos[q.a]++; });
+  if (m.quiz.length >= 4 && Math.max(...pos) > Math.ceil(m.quiz.length / 2)) err(w, `right answer sits in the same position too often (${pos.join('/')}); spread it`);
+  walk(m.quiz, w);
+  const bl = (BANK_LONGEST[t.id] ||= { n: 0, longest: 0 });
+  m.quiz.forEach((q) => { if (!Array.isArray(q.o)) return; const len = q.o.map((o) => o.length); bl.n++; if (len[q.a] > Math.max(...len.filter((_, i) => i !== q.a))) bl.longest++; });
+}));
+Object.entries(BANK_LONGEST).forEach(([t, r]) => { if (r.longest / r.n > 0.3) err(`${t} quiz bank`, `the right answer is the longest option in ${r.longest} of ${r.n} questions (keep it at 30% or less)`); });
 ['SCENARIOS', 'TREES', 'EXERCISES', 'FLASHCARDS', 'EXAMS', 'REF', 'GLOSSARY', 'PREPOST'].forEach((n) => A[n] && walk(A[n], n));
 
 /* Glossary */
@@ -158,7 +183,7 @@ const lessons = A.TRACKS.reduce((n, t) => n + t.modules.reduce((a, m) => a + m.l
 console.log(`Checked ${A.TRACKS.length} tracks, ${lessons} lessons, ${A.GLOSSARY.length} glossary terms, ${A.LIBRARY.length} library items, ${A.SOFTWARE.length} platforms.`);
 // In each track's rewritten questions the right answer may be the longest no more often than chance plus a margin.
 Object.entries(rewritten).forEach(([t, r]) => { if (r.longest / r.n > 0.3) err(`${t} rewritten questions`, `the right answer is the longest option in ${Math.round(100 * r.longest / r.n)}% of them (keep it at 30% or less)`); });
-console.log(`Validated ${count.questions} questions, ${count.exercises} exercises, ${count.links} glossary links.`);
+console.log(`Validated ${count.questions} questions, ${count.exercises} exercises, ${count.links} glossary links, ${bankTotal} module-quiz bank questions.`);
 if (warnings.length) console.log(`\n${warnings.length} warning(s):\n  ` + [...new Set(warnings)].join('\n  '));
 if (errors.length) { console.log(`\n${errors.length} error(s):\n  ` + errors.join('\n  ')); process.exit(1); }
 console.log('\nNo errors.');

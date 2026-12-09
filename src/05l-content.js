@@ -14,7 +14,7 @@ const CONTENT_PENDING = new Map();
 function applyContent(tid, data) {
   if (tid === 'software') { SOFTWARE.forEach((p) => Object.assign(p, data[p.id] || {})); CONTENT_LOADED.add(tid); return; }
   const t = TRACK_BY_ID[tid]; if (!t) return;
-  t.modules.forEach((m) => m.lessons.forEach((l) => Object.assign(l, data[`${m.id}.${l.id}`] || {})));
+  t.modules.forEach((m) => { m.lessons.forEach((l) => Object.assign(l, data[`${m.id}.${l.id}`] || {})); if (data[`${m.id}._quiz`]) m.quiz = data[`${m.id}._quiz`]; });
   CONTENT_LOADED.add(tid);
   Q_BANK = null; Q_BY_ID = null; // the review question bank includes lesson checks
 }

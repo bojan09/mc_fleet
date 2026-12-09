@@ -13,6 +13,7 @@ function qBank() {
   if (Q_BANK) return Q_BANK;
   Q_BANK = new Map();
   LESSONS.forEach((x) => (x.l.check || []).forEach((q, i) => Q_BANK.set(q, { id: `${x.key}#${i}`, q, label: x.l.title, sub: `${x.t.level} · Module ${x.m.num}: ${x.m.title}`, href: lessonHref(x), t: x.t, m: x.m })));
+  TRACKS.forEach((t) => t.modules.forEach((m) => (m.quiz || []).forEach((q, i) => Q_BANK.set(q, { id: `qz.${t.id}.${m.id}#${i}`, q, label: `Module ${m.num} quiz`, sub: `${t.level} · Module ${m.num}: ${m.title}`, href: `#/quiz/${t.id}/${m.id}`, t, m }))));
   SOFTWARE.forEach((s) => s.quiz.forEach((q, i) => Q_BANK.set(q, { id: `sw.${s.id}#${i}`, q, label: s.name, sub: 'Software & Platforms', href: swHref(s) })));
   Object.entries(PREPOST).forEach(([tid, qs]) => qs.forEach((q, i) => Q_BANK.set(q, { id: `pp.${tid}#${i}`, q, label: `Before/after check · ${TRACK_BY_ID[tid].level}`, sub: 'Before and after check', href: `#/pretest/${tid}` })));
   return Q_BANK;
