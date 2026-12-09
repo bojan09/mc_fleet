@@ -54,6 +54,7 @@ jobs:
           node tools/update-test.mjs
           node tools/review-test.mjs
           node tools/sims-test.mjs
+          node tools/finals-test.mjs
           node tools/merge-test.mjs
           node tools/trainer-test.mjs
           node tools/profile-test.mjs

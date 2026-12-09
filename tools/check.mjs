@@ -111,6 +111,27 @@ A.TRACKS.forEach((t) => t.modules.forEach((m) => {
 Object.entries(BANK_LONGEST).forEach(([t, r]) => { if (r.longest / r.n > 0.3) err(`${t} quiz bank`, `the right answer is the longest option in ${r.longest} of ${r.n} questions (keep it at 30% or less)`); });
 ['SCENARIOS', 'TREES', 'EXERCISES', 'FLASHCARDS', 'EXAMS', 'REF', 'GLOSSARY', 'PREPOST'].forEach((n) => A[n] && walk(A[n], n));
 
+/* Final exam cases: each variant needs a title, steps with exercises and one
+   fictional document step; simulation days need exactly one best option per stage. */
+let finalCases = 0;
+Object.entries(A.EXAMS || {}).forEach(([tid, E]) => [E, ...(E.variants || [])].forEach((c, k) => {
+  const where = `EXAMS.${tid}${k ? `.variants[${k - 1}]` : ''}`; finalCases++;
+  if (!Array.isArray(c.steps) || c.steps.length < 4) err(where, 'a final case needs 4+ steps');
+  (c.steps || []).forEach((s, i) => { if (!s.exercise || !s.title || !s.label) err(`${where}.steps[${i}]`, 'step needs label, title and exercise'); });
+  if (k) {
+    if (!c.caseTitle || !c.intro) err(where, 'a variant needs caseTitle and intro');
+    if (!JSON.stringify(c.steps).includes('"doc":')) err(where, 'a variant needs one document step ({doc} block)');
+  }
+}));
+if (A.SIM) [A.SIM, ...(A.SIM.variants || [])].forEach((S, k) => {
+  const where = `SIM${k ? `.variants[${k - 1}]` : ''}`; finalCases++;
+  if (!S.intro || !Array.isArray(S.stages) || S.stages.length < 5) err(where, 'a simulation day needs an intro and 5+ stages');
+  (S.stages || []).forEach((st, i) => {
+    if (st.options.filter((o) => o.pts === 3).length !== 1) err(`${where}.stages[${i}]`, 'needs exactly one best (pts 3) option');
+    st.options.forEach((o) => { if (!o.text || !o.result || typeof o.pts !== 'number') err(`${where}.stages[${i}]`, 'option needs text, pts and result'); });
+  });
+});
+
 /* Glossary */
 const terms = new Map();
 A.GLOSSARY.forEach((g) => {
@@ -183,7 +204,7 @@ const lessons = A.TRACKS.reduce((n, t) => n + t.modules.reduce((a, m) => a + m.l
 console.log(`Checked ${A.TRACKS.length} tracks, ${lessons} lessons, ${A.GLOSSARY.length} glossary terms, ${A.LIBRARY.length} library items, ${A.SOFTWARE.length} platforms.`);
 // In each track's rewritten questions the right answer may be the longest no more often than chance plus a margin.
 Object.entries(rewritten).forEach(([t, r]) => { if (r.longest / r.n > 0.3) err(`${t} rewritten questions`, `the right answer is the longest option in ${Math.round(100 * r.longest / r.n)}% of them (keep it at 30% or less)`); });
-console.log(`Validated ${count.questions} questions, ${count.exercises} exercises, ${count.links} glossary links, ${bankTotal} module-quiz bank questions.`);
+console.log(`Validated ${count.questions} questions, ${count.exercises} exercises, ${count.links} glossary links, ${bankTotal} module-quiz bank questions, ${finalCases} final-exam cases.`);
 if (warnings.length) console.log(`\n${warnings.length} warning(s):\n  ` + [...new Set(warnings)].join('\n  '));
 if (errors.length) { console.log(`\n${errors.length} error(s):\n  ` + errors.join('\n  ')); process.exit(1); }
 console.log('\nNo errors.');

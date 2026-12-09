@@ -312,6 +312,7 @@ function renderBlocks(blocks) {
 function renderBlock(b) {
   if (typeof b === 'string') return `<p>${inline(b)}</p>`;
   if (b.shot) return shotBlockHTML(b.shot);
+  if (b.p) return `<p>${inline(b.p)}</p>`;
   if (b.h) return `<h3>${inline(b.h)}</h3>`;
   if (b.ul) return `<ul>${b.ul.map((i) => `<li>${inline(i)}</li>`).join('')}</ul>`;
   if (b.ol) return `<ol>${b.ol.map((i) => `<li>${inline(i)}</li>`).join('')}</ol>`;
@@ -454,7 +455,8 @@ function exerciseHTML(ex, opts = {}, fixedId) {
       <div class="fields">${ex.fields.map((f, i) => `<div class="field ${f.full ? 'field--full' : ''}"><label for="${id}-f${i}">${esc(f.label)}</label><input class="input" id="${id}-f${i}" autocomplete="off" placeholder="${esc(f.placeholder || '')}"><span class="field__result" data-fr aria-live="polite"></span></div>`).join('')}</div>`;
   } else if (ex.type === 'choose' || ex.type === 'multi') {
     const type = ex.type === 'choose' ? 'radio' : 'checkbox';
-    body = `<fieldset><legend class="sr-only">${esc(stripTags(ex.prompt))}</legend><div class="opts">${ex.options.map((o, i) => `<label class="opt" data-oi="${i}"><input type="${type}" name="${id}-o" value="${i}"><span class="opt__box"><span class="opt__key" aria-hidden="true">${String.fromCharCode(65 + i)}</span><span>${inline(o.text)}<span class="opt__why" hidden></span></span></span></label>`).join('')}</div></fieldset>`;
+    const ord = opts.shuffle ? shuffle(ex.options.map((_, i) => i)) : ex.options.map((_, i) => i);
+    body = `<fieldset><legend class="sr-only">${esc(stripTags(ex.prompt))}</legend><div class="opts">${ord.map((i, pos) => [ex.options[i], i, pos]).map(([o, i, pos]) => `<label class="opt" data-oi="${i}"><input type="${type}" name="${id}-o" value="${i}"><span class="opt__box"><span class="opt__key" aria-hidden="true">${String.fromCharCode(65 + pos)}</span><span>${inline(o.text)}<span class="opt__why" hidden></span></span></span></label>`).join('')}</div></fieldset>`;
   }
   return `<div class="exercise" data-ex="${id}">
     <div class="exercise__head"><h3>${icon(ic)} ${esc(opts.title || defTitle)}</h3>${ex.prompt ? `<p class="small mt-2">${inline(ex.prompt)}</p>` : ''}</div>
@@ -1294,10 +1296,44 @@ function saveFinal(t, score, passed, extra = {}) {
 }
 
 /* Beginner + Advanced step exams */
+/* Each final has a main case plus optional variants. One is picked at random per
+   attempt, never the case started last time (stored per track, per device). */
+const FINAL_LAST_KEY = 'mca-final-last';
+function finalPool(main) { return [main, ...((main && main.variants) || [])]; }
+function pickFinal(tid, pool) {
+  let map = {}; try { map = JSON.parse(localStorage.getItem(FINAL_LAST_KEY) || '{}') || {}; } catch (e) { map = {}; }
+  const last = map[tid];
+  const ks = pool.map((_, k) => k).filter((k) => pool.length < 2 || k !== last);
+  return ks[Math.floor(Math.random() * ks.length)];
+}
+function markFinalStarted(tid, k) {
+  try { const map = JSON.parse(localStorage.getItem(FINAL_LAST_KEY) || '{}') || {}; map[tid] = k; localStorage.setItem(FINAL_LAST_KEY, JSON.stringify(map)); } catch (e) { /* storage blocked: picks stay random */ }
+}
+/* Freeze a graded exercise as static HTML for the step-by-step review. */
+function snapshotExercise(el) {
+  if (!el) return '';
+  $$('input', el).forEach((i) => { if (i.checked) i.setAttribute('checked', ''); if (i.classList.contains('input')) i.setAttribute('value', i.value); });
+  $$('select', el).forEach((sel) => { $$('option', sel).forEach((o) => { if (o.selected && o.value) o.setAttribute('selected', ''); }); });
+  const c = el.cloneNode(true);
+  c.removeAttribute('data-ex'); c.removeAttribute('data-mounted');
+  $$('.q__actions, [data-mv]', c).forEach((x) => x.parentNode.removeChild(x));
+  $$('[id]', c).forEach((x) => x.removeAttribute('id'));
+  $$('[for]', c).forEach((x) => x.removeAttribute('for'));
+  $$('input, select', c).forEach((x) => { x.disabled = true; x.setAttribute('disabled', ''); if (x.name) x.name = 'rv-' + x.name; });
+  return c.outerHTML;
+}
+function reviewHTML(items) {
+  if (!items.length) return '';
+  return `<h3 class="mt-8 mb-4">Step-by-step review</h3><p class="small muted mb-4">Open a step to see your answer, the correct answer and the reason behind it.</p>
+    <div class="final-review">${items.map((r, k) => `<details class="card card--pad final-review__step"${r.score < 0.999 ? ' open' : ''}><summary><span class="mono">${k + 1}.</span> <strong>${esc(r.title)}</strong> <span class="badge ${r.score >= 0.999 ? 'badge--success' : r.score >= 0.5 ? 'badge--warning' : 'badge--critical'}">${pct(r.score)}%</span></summary><div class="mt-4">${r.html}</div></details>`).join('')}</div>`;
+}
 function runExam(root, t) {
-  const E = EXAMS[t.id];
-  finalIntro(root, t, E.intro, E.steps.map((s) => s.title), () => {
-    const st = { i: 0, scores: [], file: E.caseFile.map((r) => r.slice()), fresh: [] };
+  const pool = finalPool(EXAMS[t.id]);
+  const vi = pickFinal(t.id, pool);
+  const E = { passing: EXAMS[t.id].passing, intro: EXAMS[t.id].intro, ...pool[vi] };
+  finalIntro(root, t, (E.caseTitle ? `Case: ${E.caseTitle}. ` : '') + E.intro, E.steps.map((s) => s.title), () => {
+    markFinalStarted(t.id, vi);
+    const st = { i: 0, scores: [], file: (E.caseFile || []).map((r) => r.slice()), fresh: [], review: [] };
     const fileHTML = () => st.file.map(([k, v]) => `<dt>${esc(k)}</dt><dd class="${st.fresh.includes(k) ? 'is-new' : ''}">${esc(v)}</dd>`).join('');
     const drawStep = () => {
       const s = E.steps[st.i];
@@ -1317,8 +1353,9 @@ function runExam(root, t) {
           <p class="small muted mt-3">${icon('info', 'icon--sm')} Each step can be answered once. Read carefully.</p></aside>
       </div>`;
       const exWrap = $('#stepEx', root);
-      exWrap.innerHTML = exerciseHTML(s.exercise, { noRetry: true, onDone: (score) => {
+      exWrap.innerHTML = exerciseHTML(s.exercise, { noRetry: true, shuffle: true, onDone: (score) => {
         st.scores[st.i] = score;
+        st.review[st.i] = { title: s.title, score, html: snapshotExercise($('.exercise', exWrap)) };
         (s.reveal || []).forEach(([k, v]) => { const f = st.file.find((r) => r[0] === k); if (f) f[1] = v; else st.file.push([k, v]); st.fresh.push(k); });
         $('.case-file dl', root).innerHTML = fileHTML();
         st.fresh = [];
@@ -1338,8 +1375,8 @@ function runExam(root, t) {
         <h2>${passed ? 'Assessment passed' : 'Keep practicing'}</h2>
         <p>${passed ? `You've demonstrated the skills of the ${t.level} track. Your certificate is ready.` : `You need ${pct(E.passing)}% to pass. Review the weaker steps below and try again.`}</p>
         <div class="score-bars">${E.steps.map((s, k) => `<div class="score-bars__row"><span>${k + 1}. ${esc(s.label)}</span>${progressBar(st.scores[k], { color: st.scores[k] >= 0.8 ? 'var(--success)' : st.scores[k] >= 0.5 ? 'var(--warning-strong)' : 'var(--critical)', label: s.label })}<span class="num">${pct(st.scores[k])}%</span></div>`).join('')}</div>
-        <div class="result__actions"><button class="btn" data-again>${icon('rotate')} Retake</button><a class="btn" href="#/track/${t.id}">Back to track</a>${passed ? `<button class="btn btn--primary" data-cert>${icon('award')} View certificate</button>` : ''}</div>
-      </div></div>`;
+        <div class="result__actions"><button class="btn" data-again>${icon('rotate')} Retake${pool.length > 1 ? ' (new case)' : ''}</button><a class="btn" href="#/track/${t.id}">Back to track</a>${passed ? `<button class="btn btn--primary" data-cert>${icon('award')} View certificate</button>` : ''}</div>
+      </div>${reviewHTML(st.review.filter(Boolean))}</div>`;
       window.scrollTo({ top: 0 });
       $('[data-again]', root).addEventListener('click', () => runExam(root, t));
       const c = $('[data-cert]', root); if (c) c.addEventListener('click', () => showCertificate(t));
@@ -1351,9 +1388,13 @@ function runExam(root, t) {
 
 /* Expert simulation with metrics + consequences */
 function runSim(root, t) {
-  finalIntro(root, t, SIM.intro, SIM.stages.map((s) => `${s.clock} — ${s.title}`), () => {
-    const st = { i: 0, m: { ...SIM.start }, pts: 0, log: [] };
-    const avail = (m) => ((SIM.fleetHours - SIM.baseDown - m.downtime) / SIM.fleetHours) * 100;
+  const pool = finalPool(SIM);
+  const vi = pickFinal(t.id, pool);
+  const S = { passing: SIM.passing, fleetHours: SIM.fleetHours, baseDown: SIM.baseDown, start: SIM.start, ...pool[vi] };
+  finalIntro(root, t, S.intro, S.stages.map((s) => `${s.clock} — ${s.title}`), () => {
+    markFinalStarted(t.id, vi);
+    const st = { i: 0, m: { ...S.start }, pts: 0, log: [] };
+    const avail = (m) => ((S.fleetHours - S.baseDown - m.downtime) / S.fleetHours) * 100;
     // fx = the effects of the last decision, shown as deltas (green = better, red = worse)
     const metricsHTML = (m, fx = {}) => {
       const score = (n) => (n ? [(n > 0 ? '+' : '') + n, n > 0] : null);
@@ -1361,40 +1402,40 @@ function runSim(root, t) {
         { label: 'Safety', val: m.safety, unit: '/100', d: score(fx.safety), bar: m.safety / 100, col: m.safety >= 85 ? 'var(--success)' : m.safety >= 70 ? 'var(--warning-strong)' : 'var(--critical)' },
         { label: 'Customer service', val: m.service, unit: '/100', d: score(fx.service), bar: m.service / 100, col: 'var(--primary)' },
         { label: 'Stakeholder trust', val: m.trust, unit: '/100', d: score(fx.trust), bar: m.trust / 100, col: 'var(--primary)' },
-        { label: 'Fleet availability', val: avail(m).toFixed(1), unit: '%', d: fx.downtime ? ['−' + (fx.downtime / SIM.fleetHours * 100).toFixed(1), false] : null, bar: avail(m) / 100, col: 'var(--primary)' },
+        { label: 'Fleet availability', val: avail(m).toFixed(1), unit: '%', d: fx.downtime ? ['−' + (fx.downtime / S.fleetHours * 100).toFixed(1), false] : null, bar: avail(m) / 100, col: 'var(--primary)' },
         { label: 'Cost today', val: fmtMoney(m.cost), unit: '', d: fx.cost ? ['+' + fmtMoney(fx.cost), false] : null },
         { label: 'Downtime added', val: m.downtime, unit: 'h', d: fx.downtime ? ['+' + fx.downtime + 'h', false] : null }
       ];
       return `<div class="sim-metrics">${cards.map((c) => `<div class="sim-metric"><div class="sim-metric__label">${c.label}</div><div class="sim-metric__value">${c.val}<small class="muted" style="font-size:12px"> ${c.unit}</small>${c.d ? `<span class="sim-metric__delta ${c.d[1] ? 'pos' : 'neg'}">${c.d[0]}</span>` : ''}</div>${c.bar != null ? progressBar(c.bar, { color: c.col, label: c.label }) : ''}</div>`).join('')}</div>`;
     };
     const draw = (picked) => {
-      const s = SIM.stages[st.i];
-      root.innerHTML = `<div class="row row--between row--wrap mb-4"><div><span class="eyebrow">Stage ${st.i + 1} of ${SIM.stages.length}</span><h2 style="margin-top:4px">${esc(s.title)}</h2></div><span class="sim-clock">${icon('clock')} ${s.clock}</span></div>
+      const s = S.stages[st.i];
+      root.innerHTML = `<div class="row row--between row--wrap mb-4"><div><span class="eyebrow">Stage ${st.i + 1} of ${S.stages.length}</span><h2 style="margin-top:4px">${esc(s.title)}</h2></div><span class="sim-clock">${icon('clock')} ${s.clock}</span></div>
         <div id="metrics">${metricsHTML(st.m)}</div>
         <div class="grid grid--2" style="align-items:start;gap:var(--sp-6)">
           <section aria-labelledby="evTitle"><h3 id="evTitle" class="mb-4">Incoming</h3><ul class="event-feed">${s.events.map(([k, txt], n) => `<li class="event event--${k}" style="animation-delay:${n * 90}ms"><span class="event__icon">${icon(k === 'critical' ? 'alert' : k === 'warning' ? 'zap' : 'info')}</span><div><time>${s.clock}</time><p>${esc(txt)}</p></div></li>`).join('')}</ul></section>
-          <section aria-labelledby="decTitle"><h3 id="decTitle" class="mb-4">${esc(s.prompt)}</h3><div class="resp" id="simResp">${s.options.map((o, k) => `<button type="button" data-k="${k}"><span class="opt__key" aria-hidden="true">${String.fromCharCode(65 + k)}</span><span>${esc(o.text)}</span></button>`).join('')}</div><div id="simOut" aria-live="polite"></div></section>
+          <section aria-labelledby="decTitle"><h3 id="decTitle" class="mb-4">${esc(s.prompt)}</h3><div class="resp" id="simResp">${shuffle(s.options.map((o, k) => [o, k])).map(([o, k], pos) => `<button type="button" data-k="${k}"><span class="opt__key" aria-hidden="true">${String.fromCharCode(65 + pos)}</span><span>${esc(o.text)}</span></button>`).join('')}</div><div id="simOut" aria-live="polite"></div></section>
         </div>`;
       $$('#simResp button', root).forEach((b) => b.addEventListener('click', () => choose(+b.dataset.k)));
     };
     const choose = (k) => {
-      const s = SIM.stages[st.i]; const o = s.options[k];
+      const s = S.stages[st.i]; const o = s.options[k];
       Object.entries(o.fx || {}).forEach(([key, val]) => { st.m[key] = key === 'cost' || key === 'downtime' ? st.m[key] + val : clamp(st.m[key] + val, 0, 100); });
       st.pts += o.pts; st.log.push({ stage: s, o });
       $('#metrics', root).innerHTML = metricsHTML(st.m, o.fx || {});
       const grade = o.pts === 3 ? 'best' : o.pts >= 1 ? 'ok' : 'poor';
       $$('#simResp button', root).forEach((b) => { b.disabled = true; if (+b.dataset.k === k) b.classList.add('is-picked', grade); });
       $('#simResp', root).classList.add('is-answered');
-      const last = st.i === SIM.stages.length - 1;
+      const last = st.i === S.stages.length - 1;
       $('#simOut', root).innerHTML = `<div class="consequence mt-4"><h4>${icon(grade === 'best' ? 'check-circle' : grade === 'ok' ? 'info' : 'alert')} Consequence</h4><p>${esc(o.result)}</p>
         <button class="btn btn--primary mt-4" data-next>${last ? 'See debrief' : 'Next stage'} ${icon('arrow-r', 'icon--nudge')}</button></div>`;
       const nb = $('[data-next]', root); nb.focus();
-      nb.addEventListener('click', () => { st.i++; window.scrollTo({ top: 0 }); if (st.i < SIM.stages.length) draw(); else debrief(); });
+      nb.addEventListener('click', () => { st.i++; window.scrollTo({ top: 0 }); if (st.i < S.stages.length) draw(); else debrief(); });
     };
     const debrief = () => {
-      const score = st.pts / (SIM.stages.length * 3);
+      const score = st.pts / (S.stages.length * 3);
       const safe = st.m.safety >= 70;
-      const passed = score >= SIM.passing && safe;
+      const passed = score >= S.passing && safe;
       saveFinal(t, score, passed, { safety: st.m.safety });
       root.innerHTML = `<div class="page--narrow" style="margin:0 auto">
         <div class="card result anim-scale-in">
@@ -1405,9 +1446,9 @@ function runSim(root, t) {
         <h3 class="mt-8 mb-4">End-of-day metrics</h3>${metricsHTML(st.m)}
         <h3 class="mt-8 mb-4">Decision log</h3>
         <div class="table-wrap"><table class="table"><thead><tr><th>Time</th><th>Stage</th><th>Your decision</th><th>Quality</th></tr></thead><tbody>
-          ${st.log.map(({ stage, o }) => `<tr><td class="mono">${stage.clock}</td><td><strong>${esc(stage.title)}</strong></td><td>${esc(o.text)}</td><td>${o.pts === 3 ? '<span class="badge badge--success">Strong</span>' : o.pts >= 1 ? '<span class="badge badge--warning">Partial</span>' : '<span class="badge badge--critical">Poor</span>'}</td></tr>`).join('')}
+          ${st.log.map(({ stage, o }) => { const best = stage.options.find((x) => x.pts === 3); return `<tr><td class="mono">${stage.clock}</td><td><strong>${esc(stage.title)}</strong></td><td>${esc(o.text)}${o.pts < 3 && best ? `<div class="small mt-2"><strong>Stronger call:</strong> ${esc(best.text)}<br><span class="muted">${esc(best.result)}</span></div>` : ''}</td><td>${o.pts === 3 ? '<span class="badge badge--success">Strong</span>' : o.pts >= 1 ? '<span class="badge badge--warning">Partial</span>' : '<span class="badge badge--critical">Poor</span>'}</td></tr>`; }).join('')}
         </tbody></table></div>
-        <div class="result__actions"><button class="btn" data-again>${icon('rotate')} Run the day again</button><a class="btn" href="#/track/${t.id}">Back to track</a>${passed ? `<button class="btn btn--primary" data-cert>${icon('award')} View certificate</button>` : ''}</div>
+        <div class="result__actions"><button class="btn" data-again>${icon('rotate')} Run ${pool.length > 1 ? 'a new day' : 'the day again'}</button><a class="btn" href="#/track/${t.id}">Back to track</a>${passed ? `<button class="btn btn--primary" data-cert>${icon('award')} View certificate</button>` : ''}</div>
       </div>`;
       $('[data-again]', root).addEventListener('click', () => runSim(root, t));
       const c = $('[data-cert]', root); if (c) c.addEventListener('click', () => showCertificate(t));
