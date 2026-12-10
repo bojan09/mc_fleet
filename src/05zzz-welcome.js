@@ -175,7 +175,7 @@ function viewWelcome() {
           ['Learn', [['#/curriculum', 'All departments'], [demoHref, 'Free first lesson'], ['#/glossary', 'Glossary'], ['#/library', 'Equipment library'], ['#/software', 'Software &amp; platforms']]],
           ['Practise', [['#/calldesk', 'Call Desk'], ['#/scenarios', 'Scenario simulator'], ['#/drill', 'Daily drill'], ['#/tools', 'Desk tools'], ['#/flashcards', 'Flashcards']]],
           ['For teams', [['#/trainer', 'Trainer groups'], ['#/escalations', 'Escalation matrix'], ['#/verify', 'Verify a certificate'], ['#/reference', 'Quick reference']]],
-          ['About', [['#/privacy', 'Privacy'], ['#/dashboard', 'Open the app'], ['#/profile', 'Your profile']]]
+          ['About', [['#/contact', 'Contact'], ['#/privacy', 'Privacy'], ['#/terms', 'Terms of use'], ['#/dashboard', 'Open the app'], ['#/profile', 'Your profile']]]
         ].map(([h, links]) => `<div><h2>${h}</h2><ul>${links.map(([href, t]) => `<li><a href="${href}">${t}</a></li>`).join('')}</ul></div>`).join('')}</nav>
       </div>
       <div class="welcome-footer__bottom">

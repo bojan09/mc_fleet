@@ -53,7 +53,7 @@ function viewPrivacy() {
     </section>
 
     <section class="pv-sec"><h2>Contact</h2>
-      ${row('message', 'Questions or requests', `For questions about your data, or if you can't delete it yourself, email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.`)}
+      ${row('message', 'Questions or requests', `For questions about your data, or if you can't delete it yourself, email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> or use the <a href="#/contact">Contact</a> page. See also the <a href="#/terms">Terms of use</a>.`)}
     </section>
   </div>`;
   return {
