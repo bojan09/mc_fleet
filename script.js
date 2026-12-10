@@ -10307,12 +10307,12 @@ const WELCOME_CALL = [
    landing page always promotes it. Each entry links to the real thing; an
    entry whose target is missing is dropped rather than shown broken. */
 const WELCOME_NEW = [
-  { icon: 'moon', title: 'Deeper Maintenance & Safety After-Hours lessons', text: '18 lessons rewritten: real calls, weak and strong examples side by side, Call Desk practice and four exercises each, from the words you hear on your first call to ranking a night of mixed cases.', href: '#/lesson/msah/m1/l2', ok: () => LESSON_MAP.has('msah.m1.l2') },
-  { icon: 'wrench', title: 'Call Desk for Maintenance, Safety and the night desk', text: () => `${CALLDESK.filter((x) => x.dept && x.dept !== 'msah').length} new calls: a shop pushing a $3,840 estimate, an ignored DVIR, an out-of-service inspection, a crash with a refused test, a fake manager asking for fuel codes, a reefer alarm and two emergencies at once.`, href: '#/calldesk', ok: () => typeof CALLDESK !== 'undefined' && CALLDESK.some((x) => x.dept === 'safety') },
-  { icon: 'phone', title: 'Call Desk: practice calls you can hear', text: () => `${CALLDESK.length} calls with AI-generated voices: stressed drivers, missing facts, blame. Listen, calm the caller, write the report, then handle the vendor and work-order updates.`, href: '#/calldesk', ok: () => typeof CALLDESK !== 'undefined' && CALLDESK.length > 0 },
-  { icon: 'clipboard', title: 'Report it, then follow it', text: 'Two new beginner lessons: the issue report a shop can act on, and what to do when a work order gets an update or a comment.', href: '#/lesson/msah/m6/l1', ok: () => LESSON_MAP.has('msah.m6.l1') },
-  { icon: 'message', title: 'Winter, deer, tires and warning lights', text: () => `${SCENARIOS.filter((s) => s.id.startsWith('msah-win-')).length} winter cases (frozen brakes, gelled fuel, chain laws, black ice), plus deer strikes, tires and check-engine lights in the Scenario Simulator.`, href: '#/scenarios/msah-win-brakes', ok: () => SCENARIOS.some((s) => s.id === 'msah-win-brakes') },
-  { icon: 'phone', title: 'Your first call', text: 'A branching practice call: choose what you say to a driver after a blowout and see what each choice causes.', href: '#welcomeTry', scroll: 'welcomeTry', ok: () => !!SIMS['sim:firstcall'] }
+  { icon: 'moon', kind: 'Lessons', title: 'Deeper M&S After-Hours lessons', text: 'Real calls, weak and strong examples side by side, and four exercises in every lesson: from the words on your first call to ranking a night of mixed cases.', stat: '18 lessons rewritten', cta: 'Start reading', href: '#/lesson/msah/m1/l2', ok: () => LESSON_MAP.has('msah.m1.l2') },
+  { icon: 'wrench', kind: 'Call Desk', title: 'Maintenance, Safety and night-desk calls', text: 'A shop pushing a $3,840 estimate, an out-of-service inspection, a crash with a refused test, a fake manager asking for fuel codes, two emergencies at once.', stat: () => `${CALLDESK.filter((x) => x.dept && x.dept !== 'msah').length} new calls`, cta: 'Take a call', href: '#/calldesk', ok: () => typeof CALLDESK !== 'undefined' && CALLDESK.some((x) => x.dept === 'safety') },
+  { icon: 'phone', kind: 'Call Desk', title: 'Practice calls you can hear', text: 'Stressed drivers, missing facts, blame. Calm the caller, write the report, then handle the vendor and work-order updates as they arrive.', stat: () => `${CALLDESK.length} calls · AI voices`, cta: 'Open the Call Desk', href: '#/calldesk', ok: () => typeof CALLDESK !== 'undefined' && CALLDESK.length > 0 },
+  { icon: 'clipboard', kind: 'Lessons', title: 'Report it, then follow it', text: 'The issue report a shop can act on, and what to do when a work order gets an update or a comment.', stat: '2 new lessons', cta: 'Start reading', href: '#/lesson/msah/m6/l1', ok: () => LESSON_MAP.has('msah.m6.l1') },
+  { icon: 'message', kind: 'Scenarios', title: 'Winter, deer, tires and warning lights', text: 'Frozen brakes, gelled fuel, chain laws and black ice, plus deer strikes, tires and check-engine lights.', stat: () => `${SCENARIOS.filter((s) => s.id.startsWith('msah-win-')).length} winter cases`, cta: 'Try a scenario', href: '#/scenarios/msah-win-brakes', ok: () => SCENARIOS.some((s) => s.id === 'msah-win-brakes') },
+  { icon: 'phone', kind: 'Simulation', title: 'Your first call', text: 'A branching practice call: choose what you say to a driver after a blowout and see what each choice causes.', stat: '1 call', cta: 'Take the call', href: '#welcomeTry', scroll: 'welcomeTry', ok: () => !!SIMS['sim:firstcall'] }
 ];
 const WELCOME_NEW_MAX = 3; // newest first; older items drop off the landing page
 function viewWelcome() {
@@ -10366,7 +10366,10 @@ function viewWelcome() {
 
     ${(() => { const items = WELCOME_NEW.filter((n) => n.ok()).slice(0, WELCOME_NEW_MAX); return items.length ? `<section class="welcome-sec" aria-labelledby="welcomeNewTitle">
       <div class="welcome-sec__head"><span class="eyebrow">Just added</span><h2 id="welcomeNewTitle" class="welcome-h2">New in T Academy</h2></div>
-      <div class="grid grid--3 welcome-new">${items.map((n) => `<a class="card card--hover welcome-new__item" href="${n.href}"${n.scroll ? ` data-welcome-scroll="${n.scroll}"` : ''}><span class="welcome-new__tag">New</span><span class="stat__icon">${icon(n.icon)}</span><h3>${esc(n.title)}</h3><p class="small">${esc(typeof n.text === 'function' ? n.text() : n.text)}</p><span class="welcome-new__go">Open ${icon('arrow-r', 'icon--sm')}</span></a>`).join('')}</div>
+      <div class="grid grid--3 welcome-new">${items.map((n) => { const v = (x) => (typeof x === 'function' ? x() : x); return `<a class="card welcome-new__item" href="${n.href}"${n.scroll ? ` data-welcome-scroll="${n.scroll}"` : ''}>
+        <div class="welcome-new__top"><span class="welcome-new__icon">${icon(n.icon)}</span><span class="welcome-new__kind">${esc(n.kind)}</span><span class="welcome-new__tag">New</span></div>
+        <h3>${esc(n.title)}</h3><p>${esc(v(n.text))}</p>
+        <div class="welcome-new__foot"><span class="welcome-new__stat">${esc(v(n.stat))}</span><span class="welcome-new__go">${esc(n.cta)} ${icon('arrow-r', 'icon--sm')}</span></div></a>`; }).join('')}</div>
     </section>` : ''; })()}
 
     ${hasSim ? `<section class="welcome-sec welcome-try" id="welcomeTry" aria-labelledby="welcomeTryTitle" tabindex="-1">
@@ -10428,10 +10431,31 @@ function viewWelcome() {
       <p>Start with the free lesson, or open the app and pick your department.</p>
       <div class="welcome-hero__cta"><a class="btn btn--primary btn--lg" href="${demoHref}">${icon('play')} Start the free lesson</a><a class="btn btn--lg" href="#/dashboard">${icon('grid')} Open the app</a></div>
     </section>
+
+    <footer class="welcome-footer" aria-label="Site footer">
+      <div class="welcome-footer__top">
+        <div class="welcome-footer__brand">
+          <a href="#/welcome" class="brand" aria-label="T Academy"><span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 32 32"><defs><linearGradient id="bsf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d6c9d"/><stop offset="1" stop-color="#1a4670"/></linearGradient></defs><rect class="brand__bg" width="32" height="32" rx="7" style="fill:url(#bsf)"/><path class="brand__s" d="M11.5 5.25 24.5 5.25 24.5 9.75 19 9.75 19 23.5 15.75 26.75 13 26.75 13 9.75 7.5 9.75Z"/></svg></span><span class="brand__text"><strong>T Academy</strong><small>Fleet Operations Training</small></span></a>
+          <p>Be ready for the call before it comes. Fleet operations training, from your first night shift to team lead.</p>
+          <a class="btn btn--primary btn--sm" href="${demoHref}">${icon('play', 'icon--sm')} Start the free lesson</a>
+        </div>
+        <nav class="welcome-footer__nav" aria-label="Footer">${[
+          ['Learn', [['#/curriculum', 'All departments'], [demoHref, 'Free first lesson'], ['#/glossary', 'Glossary'], ['#/library', 'Equipment library'], ['#/software', 'Software &amp; platforms']]],
+          ['Practise', [['#/calldesk', 'Call Desk'], ['#/scenarios', 'Scenario simulator'], ['#/drill', 'Daily drill'], ['#/tools', 'Desk tools'], ['#/flashcards', 'Flashcards']]],
+          ['For teams', [['#/trainer', 'Trainer groups'], ['#/escalations', 'Escalation matrix'], ['#/verify', 'Verify a certificate'], ['#/reference', 'Quick reference']]],
+          ['About', [['#/privacy', 'Privacy'], ['#/dashboard', 'Open the app'], ['#/profile', 'Your profile']]]
+        ].map(([h, links]) => `<div><h2>${h}</h2><ul>${links.map(([href, t]) => `<li><a href="${href}">${t}</a></li>`).join('')}</ul></div>`).join('')}</nav>
+      </div>
+      <div class="welcome-footer__bottom">
+        <p>© ${new Date().getFullYear()} T Academy. Training material only: companies and people in lessons are fictional, U.S. rules are summarised from 49 CFR, and your company's procedures come first.${typeof CALLDESK_VOICE_NOTE !== 'undefined' ? ' ' + esc(CALLDESK_VOICE_NOTE) : ''}</p>
+        <button type="button" class="btn btn--ghost btn--sm" data-welcome-top>${icon('chev-u', 'icon--sm')} Back to top</button>
+      </div>
+    </footer>
   </div>`;
   return {
     html, title: 'Welcome', nav: 'welcome', bottom: 'dashboard', landing: true,
     after(view) {
+      const top = $('[data-welcome-top]', view); if (top) top.addEventListener('click', () => { (view.firstElementChild || view).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
       $$('[data-welcome-scroll]', view).forEach((b) => b.addEventListener('click', (e) => {
         e.preventDefault();
         const el = document.getElementById(b.dataset.welcomeScroll);
