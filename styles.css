@@ -3736,3 +3736,10 @@ body::before {
   .welcome-team { grid-template-columns: minmax(0, 1fr); }
   .is-landing .navbar .brand__text small { display: none; }
 }
+
+.welcome-new__item { position: relative; display: flex; flex-direction: column; gap: 8px; padding: var(--sp-5); color: inherit; }
+.welcome-new__item:hover { text-decoration: none; }
+.welcome-new__item h3 { font-size: var(--fs-base); margin: 0; }
+.welcome-new__item p { color: var(--text-2); margin: 0; flex: 1; }
+.welcome-new__tag { position: absolute; top: 14px; right: 14px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; background: var(--brand-orange); border-radius: var(--r-full); padding: 2px 8px; }
+.welcome-new__go { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-sm); font-weight: 600; color: var(--primary); }

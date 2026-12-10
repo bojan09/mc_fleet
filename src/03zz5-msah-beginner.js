@@ -466,6 +466,175 @@ const MSAH = {
         }
       ]
     },
+    /* ---------------- M6: reporting and follow-up (placed before M5) ----------------
+       Rules cited, checked against eCFR on 2026-12-10: 49 CFR 396.7 (unsafe
+       operation forbidden), 390.5 (accident). Fleetio concepts (issues, work
+       orders, service entries, comments) as described on fleetio.com and in the
+       Software & Platforms page; no screens or menu names are reproduced. */
+    {
+      id: 'm6', title: 'Report It, Then Follow It', summary: 'Send reports a shop can act on, and act on the updates that come back.',
+      lessons: [
+        {
+          id: 'l1', title: 'Reporting a Driver Issue: What the Shop Needs', minutes: 18,
+          objectives: ['List the facts every issue report needs', 'Turn a driver\'s words into a report a shop can act on', 'Keep facts apart from guesses', 'Know when a report must also go to safety'],
+          body: [
+            `When a driver reports a problem, your report is often the only thing the road-service tech, the shop and the day team will ever see. They can't call the driver at 03:00 to ask which tire it was. **A report that answers their questions before they ask saves hours, and a vague one costs them.**`,
+            { h: 'Who reads your report' },
+            { accordion: [
+              { title: 'Road-service tech', text: '**Needs:** exact location, which tire or part, loaded or empty, anything unsafe at the scene. **If it\'s missing:** searches the wrong stretch of road, or arrives with the wrong tire.' },
+              { title: 'Shop or service writer', text: '**Needs:** the symptom in the driver\'s words, warning lights and codes, when it started, what changed. **If it\'s missing:** starts diagnosing from zero; the truck sits longer.' },
+              { title: 'Day maintenance team', text: '**Needs:** what was done overnight, what was approved and by whom, what is still open. **If it\'s missing:** calls the driver and the vendor again for facts you already had.' },
+              { title: 'Safety team', text: '**Needs:** injuries, crashes, inspections, a truck that must not move, hours problems. **If it\'s missing:** a deadline in the rules passes before anyone knows.' }
+            ] },
+            { h: 'The issue report checklist' },
+            `Use the same order every time. After a few weeks you won't need the list, but you will still use the order.`,
+            { ol: [
+              '**Units.** Tractor and trailer numbers. "The truck" means nothing when dozens are on the road.',
+              '**Where.** Road, direction and mile marker, or a full address. Is the truck somewhere safe?',
+              '**What the driver sees, hears and smells**, in the driver\'s own words, in quotation marks.',
+              '**Warning lights.** Color, any message on the dash, and fault codes if the driver can read them or send a photo.',
+              '**When it started and what changed.** Power, temperature, noise, smoke, leaks, handling.',
+              '**Can it move?** What the driver reports, and what your procedure says. A truck likely to cause a crash or a breakdown must not be driven (49 CFR 396.7), so never write "probably fine".',
+              '**Load.** Loaded or empty, what it is, temperature-controlled or not, and the delivery time.',
+              '**Driver.** Safe? Driving hours left?',
+              '**Photos** when they help: tires, damage, the dash, a leak.',
+              '**What you did and what happens next.** Vendor, quote, arrival time, who approved, when you will check in.'
+            ] },
+            { callout: { kind: 'tip', title: 'Quote the driver, then add your own line', text: 'Write what the driver said in quotes: "grinding noise when I brake". Don\'t turn it into a diagnosis such as "brakes failing": you can\'t know that, and the shop will read it as fact. If you add your own view, label it: "Coordinator: driver sounded unsure whether the noise is the brakes or the wheel."' } },
+            { h: 'The same issue, reported two ways' },
+            { tabs: [
+              { label: 'Weak report', body: [
+                { msg: { kind: 'bad', title: 'Issue report', text: 'T-2210 CEL on. Driver says running rough. Pls check.' } },
+                { ul: ['No trailer, no location, no time.', '"Running rough" without the driver\'s words or what changed.', 'Nothing about the load, which is frozen food due at 08:00.', 'No decision recorded: can it move, who was told, what happens next?'] }
+              ] },
+              { label: 'Strong report', body: [
+                { msg: { kind: 'good', title: 'Issue report', text: '01:15 T-2210 / TR-6614. Loaded, frozen food, set point -10°F, due 08:00.\nLocation: I-90 eastbound, truck stop at exit 78, parked safely.\nDriver: "Check engine light came on about 00:50, and it\'s losing power on the hills." Amber light; dash also shows a power-reduced message. No smoke, temperatures normal, no leaks. Driver sent a photo of the dash with the fault code.\nDriver OK, about 6 h driving left. Reefer running normally.\nAction: per procedure the truck stays parked until diagnosed. Mobile tech from the vendor list, arrival about 02:30, quote $185 (inside my $500 limit, approved). Dispatch told the delivery may be late. Check-in 02:45.' } },
+                { p: 'Anyone can pick this up and act, without calling the driver again.' }
+              ] }
+            ] },
+            { h: 'When a report also goes to safety' },
+            `Some reports go to the safety team straight away, whatever the hour, through the route your procedure names:`,
+            { ul: [
+              '**Any injury**, or a crash that may be an "accident" under 49 CFR 390.5: someone killed, someone treated away from the scene, or a vehicle towed away because it can\'t be driven.',
+              '**A roadside inspection**, especially one that puts the driver or the truck out of service.',
+              '**A truck that must not move** because of brakes, steering, tires, lights at night or a leak.',
+              '**An hours problem:** a driver who will run out of hours before reaching a safe place.',
+              '**Anything involving hazardous materials.**'
+            ] },
+            `**Practise reporting:** [Trailer blowout on the interstate](#/scenarios/msah-tire-blowout), [Light and losing power](#/scenarios/msah-cel-derate), [Deer strike with a leak](#/scenarios/msah-deer-leak) and [Slid into the ditch](#/scenarios/msah-win-ditch) in the Scenario Simulator.`,
+            `**Go deeper:** [Gathering Everything in One Call](#/lesson/afterhours/m2/l2), [Case Notes That Stand on Their Own](#/lesson/afterhours/m5/l1), and issues and work orders in the [Fleetio](#/software/fleetio) page.`
+          ],
+          example: { title: 'A tire report the vendor could act on', text: '"T-1918 / TR-5520, I-80 WB MM 212, right shoulder, flashers and triangles out. Trailer right rear axle, outer tire shredded, wheel looks undamaged, no smoke. Loaded, paper, 38,000 lb. Tire size on the sidewall: driver sent a photo." The vendor brought the right tire on the first trip, and the truck was rolling 70 minutes after the call.' },
+          practical: { title: 'Build a report a shop can use', blocks: [
+            { h: '1. Fact, or guess?' },
+            { exercise: { type: 'classify', prompt: 'For each line, decide whether it belongs in your report as written, or is a guess you should ask about or leave out.', categories: ['Fact to report', 'Guess: ask or leave out'], items: [
+              { text: 'Driver: "grinding noise when I brake"', answer: 'Fact to report', why: 'The driver\'s own words, quoted.' },
+              { text: 'Brakes are failing', answer: 'Guess: ask or leave out', why: 'A diagnosis nobody has made. Quote the driver instead.' },
+              { text: 'Amber light on the dash, message says CHECK ENGINE', answer: 'Fact to report', why: 'Color and wording are exactly what the shop needs.' },
+              { text: 'Probably just a bad sensor', answer: 'Guess: ask or leave out', why: 'Guesses lead the shop the wrong way and can make an unsafe truck sound safe.' },
+              { text: 'Losing power on hills since about 00:50', answer: 'Fact to report', why: 'What changed and when.' },
+              { text: 'Truck is fine to drive', answer: 'Guess: ask or leave out', why: 'Whether it may move is a decision, made under your procedure, not a fact you write down on a hunch.' }
+            ] } },
+            { h: '2. Hear the facts' },
+            { exercise: { type: 'extract', sourceLabel: 'What the driver said', source: 'Hey, it\'s T-2210, I\'m pulling the reefer, TR-6614. So the check engine light came on maybe 12:50, it\'s amber, and now it says something about reduced power. I\'m at the truck stop at exit 78 on 90 eastbound. Load is frozen, set at minus ten, it\'s due at 8 in the morning. No smoke or anything.', fields: [
+              { label: 'Trailer unit number', accept: ['TR-6614', 'TR6614', 'tr-6614', '6614'] },
+              { label: 'Exit number', accept: ['78', 'exit 78'] },
+              { label: 'Color of the warning light', accept: ['amber', 'yellow', 'orange'] },
+              { label: 'Reefer set point (°F)', accept: ['-10', 'minus 10', 'minus ten', '-10°F', '-10 f'] }
+            ] } },
+            { h: '3. What the vendor needs' },
+            { exercise: { type: 'multi', prompt: 'A road-service vendor is about to drive out to a flat trailer tire. Which facts should your report give them? Select all that apply.', options: [
+              { text: 'Highway, direction and mile marker', correct: true, why: 'Without it the tech searches the road.' },
+              { text: 'Which axle and side, and inner or outer tire', correct: true, why: 'Decides what the tech brings and where to work.' },
+              { text: 'Tire size from the sidewall, or a photo of it', correct: true, why: 'The right tire on the first trip.' },
+              { text: 'The driver\'s home address', correct: false, why: 'Personal data the vendor doesn\'t need. Never share it.' },
+              { text: 'Loaded or empty', correct: true, why: 'Affects the equipment needed to lift and change it safely.' },
+              { text: 'The company\'s payment code', correct: false, why: 'Payment details go through the channel your procedure names, never in a report or case note.' }
+            ] } }
+          ] },
+          check: [
+            { t: 'scenario', q: 'A driver says, "It\'s making a grinding noise when I brake." What goes in your report?', o: ['The driver\'s words, in quotes', '"Brakes failing"', '"Brake noise, probably pads"', '"Minor brake issue"'], a: 0, e: 'Quote the driver. "Brakes failing" or "probably pads" is a diagnosis nobody has made, and the shop may read it as fact. Your report records what was seen and heard; the tech decides what it means.' },
+            { t: 'mc', q: 'Which detail most helps a road-service tech find the truck?', o: ['Highway, direction and mile marker', 'The name of the nearest town', '"Past the big truck stop"', 'The time the driver stopped'], a: 0, e: 'Road, direction and mile marker (or a GPS pin or full address) is the minimum to find a truck. A town name or a landmark can cover miles of road.' },
+            { t: 'scenario', q: 'A driver reports a warning light and asks, "It\'s probably fine, right?" What do you write about whether the truck can move?', o: ['What your procedure decides, not "probably fine"', '"Probably fine" since the driver thinks so', 'Nothing until the shop opens', '"Fine to drive", to reassure the driver'], a: 0, e: 'A truck likely to cause a crash or a breakdown must not be driven (49 CFR 396.7). Whether it may move is decided under your procedure, and the report records that decision and who made it. "Probably fine" is a guess that can put a driver on the road in an unsafe truck.' },
+            { t: 'scenario', q: 'At 02:00 a driver reports a scrape at a customer\'s dock. Nobody is hurt and the truck drives normally. Where does the report go?', o: ['Into the case note, flagged per procedure', 'Straight to 911', 'To the on-call manager by phone at once', 'Nowhere, since nobody was hurt'], a: 0, e: 'With no injury and no tow it is not an "accident" under 49 CFR 390.5, so it doesn\'t need a call at 02:00. Your procedure still wants it recorded, usually with photos, and flagged for safety to review in the morning.' }
+          ],
+          takeaways: ['Your report is often the only thing the shop, vendor and day team will see.', 'Same order every time: units, where, what, lights, when, can it move, load, driver, photos, next steps.', 'Quote the driver; label your own view; never write a guess as a fact.', 'Injuries, possible accidents, inspections, trucks that must not move and hours problems also go to safety, at once.'],
+          tips: ['Ask for a photo of the dash and the tire sidewall: it removes most guessing.', 'Read your report back as if you were the shop at 07:00. Could you act on it without calling anyone?'],
+          mistakes: ['Writing "the truck" instead of the unit numbers.', 'Turning the driver\'s words into a diagnosis.', 'Leaving out the load and delivery time on a temperature-controlled trailer.', 'Writing "fine to drive" without a decision behind it.']
+        },
+        {
+          id: 'l2', title: 'When the Work Order Changes: Updates and Comments', minutes: 18,
+          objectives: ['Spot what an update changes: price, time, scope or status', 'Decide who must hear about it and what you may approve', 'Write a comment back that the next person can act on', 'Know which updates can\'t wait for morning'],
+          body: [
+            `Reporting an issue opens a case; it doesn't close it. Overnight, the shop or vendor adds to the **work order**: a new price, a later finish time, a part that isn't in stock, a second problem they found. In maintenance software such as Fleetio, an update can show up as a **status change**, a **new line** on the work order, or a **comment**. Your job is to notice it, understand what changed, and make sure the right person acts.`,
+            { note: 'This course doesn\'t teach any program\'s exact screens. Your company shows you where updates appear, who is notified and what you may change. The examples below use a simplified practice layout.' },
+            { h: 'Four things an update can change' },
+            { accordion: [
+              { title: 'Price', text: '**Example:** "Wheel seal is leaking too. Adding $380, total $1,020." **What you do:** check the new total against your limit. Over it: call the person your procedure names before the vendor goes ahead. Within it: approve and record it.' },
+              { title: 'Time', text: '**Example:** "Part arrives 14:00, truck ready about 17:00." **What you do:** tell dispatch (the delivery may need to move) and the driver (rest, hours, a hotel if your procedure allows). Record the new time.' },
+              { title: 'Scope or safety', text: '**Example:** "Brake drum is cracked. Truck must not leave the shop." **What you do:** the truck stays down (49 CFR 396.7). Tell the on-call manager or safety per procedure, and dispatch so they can re-plan the load.' },
+              { title: 'Status', text: '**Example:** "Repair complete, road-tested, OK to go." **What you do:** tell the driver and dispatch, confirm the truck is moving, record it, and make sure the work order is closed by whoever your procedure names.' }
+            ] },
+            { flow: ['Read the update', 'What changed?', 'Who must know?', 'Can I approve it?', 'Act', 'Comment back'], hl: [1] },
+            { h: 'A night of updates on one work order' },
+            { dialog: [
+              ['note', '23:58 · Work order opened for T-1918 / TR-5520: trailer tire, road service, $640 approved by the on-call manager.'],
+              ['Vendor', '00:55 · On site. Tire is off. Wheel seal on the same hub is leaking oil. Can replace now: $380 more.'],
+              ['You', '01:02 · Total would be $1,020, over my $500 limit and over what was approved. Calling the on-call manager now. Please hold the extra work.'],
+              ['You', '01:09 · Extra $380 for the wheel seal approved by the on-call manager (call 01:06). New total $1,020. Please go ahead; send the finish time.'],
+              ['Vendor', '01:40 · Done. Tire and seal replaced, road-tested. Truck released.'],
+              ['You', '01:44 · Driver told and rolling at 01:43. Dispatch told: new arrival about 07:40, customer informed by dispatch. Left open for the day team to attach the invoice.']
+            ] },
+            { h: 'Writing a comment back' },
+            { compare: {
+              yes: { title: 'A good comment', items: ['Starts with the time', 'Says what you decided, or who decided it and when', 'Gives the new total, time or status in numbers', 'Says who you told', 'Asks a clear question with a deadline if you need something'] },
+              no: { title: 'Avoid', items: ['"ok", "thx", "noted"', 'Approving inside a comment without saying who approved', 'Payment card numbers or codes', 'Personal details about the driver', 'Opinions about the vendor or the driver'] }
+            } },
+            { callout: { kind: 'warning', title: 'No update is also an update', text: 'If the vendor said "arrival 01:05" and it is 01:20 with nothing in the work order, don\'t wait. Call the vendor, then the driver, and comment what you learned. A silent work order at night usually means a driver waiting in the dark.' } },
+            { h: 'Updates that can\'t wait for morning' },
+            { ul: [
+              '**A safety finding:** the truck must not move, a leak, brakes, tires, lights needed for night driving.',
+              '**A price over your limit** while the vendor waits on site.',
+              '**A new time** that breaks a delivery or the driver\'s hours.',
+              '**Driver welfare:** a driver stuck without heat, food or a safe place to rest, especially in winter.'
+            ] },
+            `Everything else (a part due tomorrow, an invoice to attach, a warranty question) goes in your handover for the day team.`,
+            `**Practise updates:** [The road-service update](#/scenarios/msah-tire-update) and [Same light, after the repair](#/scenarios/msah-cel-repeat) in the Scenario Simulator.`,
+            `**Go deeper:** [Road Service Requests and Approvals](#/lesson/afterhours/m3/l2), [The Morning Handoff](#/lesson/afterhours/m5/l2), and work orders in the [Fleetio](#/software/fleetio) page.`
+          ],
+          example: { title: 'The update nobody read', text: 'At 03:10 a shop added a comment: "Air leak found in the trailer brake chamber, trailer must not move." The night coordinator was busy on another call and didn\'t see it. At 05:00 the driver, told earlier that the repair was "just a tire", hooked up and left. A roadside inspector found the leak two hours later and put the trailer out of service. Checking open work orders every hour, and after every call, would have caught it.' },
+          practical: { title: 'Act on the updates', blocks: [
+            { h: '1. Now, or in the handover?' },
+            { exercise: { type: 'classify', prompt: 'Your limit is $500. For each work-order update, decide whether it needs action tonight or goes in the morning handover.', categories: ['Act tonight', 'Morning handover'], items: [
+              { text: '"Found a cracked brake drum. Truck must not leave."', answer: 'Act tonight', why: 'A safety finding: the truck stays down and people must know now.' },
+              { text: '"Invoice attached for last night\'s tow."', answer: 'Morning handover', why: 'Paperwork for the day team.' },
+              { text: '"Extra $420 for a wheel seal, tech waiting on site. Total $1,060."', answer: 'Act tonight', why: 'Over your limit with the tech on site: call the person your procedure names now.' },
+              { text: '"Part arrives tomorrow at 10:00. Truck already parked at the shop, driver at home."', answer: 'Morning handover', why: 'Nothing changes tonight and nobody is waiting.' },
+              { text: '"Repair will take until 09:00." The load is due at 06:00.', answer: 'Act tonight', why: 'Dispatch needs to know now to move the delivery or send another truck.' },
+              { text: '"Warranty may cover this, please check."', answer: 'Morning handover', why: 'A day-team task, with the details in your handover.' }
+            ] } },
+            { h: '2. Pick the comment' },
+            { exercise: { type: 'choose', prompt: 'The vendor comments: "Second tire on the same axle is cut. Replace both? $310 more, total $950." The on-call manager approves on the phone at 02:15. Which comment do you add?', options: [
+              { text: '02:17 Second tire approved by the on-call manager (call 02:15). New total $950. Please replace both and send the finish time. Driver told.', correct: true, why: 'Time, who approved and when, the new total, the instruction and who was told: the day team needs nothing else.' },
+              { text: 'ok go ahead', correct: false, why: 'No time, no total, no record of who approved spending above your limit.' },
+              { text: 'Approved. Charge it to code 4471-22.', correct: false, why: 'Says nothing about who approved it, and payment codes never go in a comment.' },
+              { text: 'Why are both tires bad? This vendor always finds extra work.', correct: false, why: 'Opinions about the vendor don\'t belong in the record and don\'t move the repair forward.' }
+            ] } },
+            { h: '3. In order' },
+            { exercise: { type: 'order', prompt: 'A work-order comment says: "Brake chamber leaking, trailer must not move." Put your steps in order.', items: ['Read it and confirm what changed: a safety finding', 'Tell the driver the trailer must not move', 'Call the on-call manager or safety, per procedure', 'Tell dispatch so they can re-plan the load', 'Comment back: time, who was told, what happens next'] } }
+          ] },
+          check: [
+            { t: 'scenario', q: 'At 01:00 the vendor comments: "Extra $300 needed, total $800." Your limit is $500 and the tech is waiting. You:', o: ['Call the person your procedure names before approving', 'Approve it, since the tech is waiting', 'Leave it for the day team at 08:00', 'Tell the vendor to do half the work'], a: 0, e: 'The new total is over your limit, so the decision goes up, now, because the tech and the driver are waiting. Then comment who approved it and when. Approving it yourself breaks your authority; waiting until 08:00 leaves a truck and a driver stuck all night.' },
+            { t: 'mc', q: 'Which comment would the day team find most useful?', o: ['"03:12 Part ETA now 14:00. Dispatch told 03:15; delivery moved."', '"Noted, thanks, will keep an eye on it overnight"', '"Part is late again, typical for this shop"', '"See phone call with the vendor earlier tonight"'], a: 0, e: 'A useful comment has the time, what changed, and who was told. "Noted" and "see phone call" force someone to chase the facts again; opinions add nothing.' },
+            { t: 'scenario', q: 'A vendor promised an arrival at 01:05. At 01:25 there is nothing new on the work order. You:', o: ['Call the vendor, then the driver, then comment', 'Wait: no news is good news', 'Open a second work order with another vendor', 'Note it for the morning handover'], a: 0, e: 'A missed time with no update usually means a driver still waiting. Find out, tell the driver, and record what you learned. A second vendor may be the answer, but only after you know what happened to the first, and with the approval your procedure needs.' },
+            { t: 'scenario', q: 'The shop comments that a trailer has a brake problem and has to stay parked. The driver wants to leave anyway. What applies?', o: ['It stays: unsafe trucks must not be driven', 'The driver decides, since the driver is there', 'It may leave if it is driven slowly', 'It may leave if the load is urgent'], a: 0, e: 'A vehicle must not be operated in a condition likely to cause an accident or a breakdown (49 CFR 396.7). Tell the driver it must not move, tell the person your procedure names, and record it. An urgent load is dispatch\'s problem to solve another way.' }
+          ],
+          takeaways: ['An update changes price, time, scope or status. Name which one first.', 'Over your limit: call before the vendor goes ahead. Within it: approve and record.', 'Safety findings, money with a tech waiting, broken deliveries and driver welfare can\'t wait for morning.', 'Comment back with the time, the decision, who decided, the numbers and who you told.', 'A missed time with no update is an update: chase it.'],
+          tips: ['Check open work orders every hour and after every call, not only when a notification arrives.', 'Keep your limit and the on-call contact on a card next to your phone.'],
+          mistakes: ['Reading an update and acting on it, but not commenting back.', 'Approving extra work above your limit because the tech is waiting.', 'Missing a safety comment because you only check notifications.', 'Putting payment codes or personal details in a comment.']
+        }
+      ]
+    },
     /* ---------------- M5 ---------------- */
     {
       id: 'm5', title: 'Your First 30 Days', summary: 'A plan for learning the job, and where each topic goes deeper.',

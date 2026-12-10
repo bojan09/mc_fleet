@@ -35,6 +35,14 @@ const WELCOME_CALL = [
   { dialog: [['Driver', 'My trailer tire just blew.'], ['You', 'Are you hurt, and where are you stopped?'], ['Driver', 'I\'m fine. Right shoulder, I-80 west.'], ['You', 'Flashers on and triangles out, please, and stay off the traffic side. What\'s the nearest mile marker?'], ['Driver', '212. Triangles are out.']] },
   { msg: { kind: 'good', title: 'Case note', text: '23:40 T-1918 / TR-5520. Trailer tire blowout. Driver unhurt, right shoulder I-80 WB MM 212, flashers on, triangles out. Road service ETA 01:05, approved by on-call manager (over limit). Check-in 01:15.' } }
 ];
+/* Just added: anything new and worth showing goes here, newest first, so the
+   landing page always promotes it. Each entry links to the real thing; an
+   entry whose target is missing is dropped rather than shown broken. */
+const WELCOME_NEW = [
+  { icon: 'clipboard', title: 'Report it, then follow it', text: 'Two new beginner lessons: the issue report a shop can act on, and what to do when a work order gets an update or a comment.', href: '#/lesson/msah/m6/l1', ok: () => LESSON_MAP.has('msah.m6.l1') },
+  { icon: 'message', title: 'Winter, deer, tires and warning lights', text: () => `${SCENARIOS.filter((s) => s.id.startsWith('msah-win-')).length} winter cases (frozen brakes, gelled fuel, chain laws, black ice), plus deer strikes, tires and check-engine lights in the Scenario Simulator.`, href: '#/scenarios/msah-win-brakes', ok: () => SCENARIOS.some((s) => s.id === 'msah-win-brakes') },
+  { icon: 'phone', title: 'Your first call', text: 'A branching practice call: choose what you say to a driver after a blowout and see what each choice causes.', href: '#welcomeTry', scroll: 'welcomeTry', ok: () => !!SIMS['sim:firstcall'] }
+];
 function viewWelcome() {
   markWelcomeSeen();
   const demo = demoLesson();
@@ -83,6 +91,11 @@ function viewWelcome() {
     </section>
 
     <ul class="welcome-stats mt-6" aria-label="What's inside">${stats.map(([n, l]) => `<li><strong class="num">${n}</strong><span>${l}</span></li>`).join('')}</ul>
+
+    ${(() => { const items = WELCOME_NEW.filter((n) => n.ok()); return items.length ? `<section class="welcome-sec" aria-labelledby="welcomeNewTitle">
+      <div class="welcome-sec__head"><span class="eyebrow">Just added</span><h2 id="welcomeNewTitle" class="welcome-h2">New in T Academy</h2></div>
+      <div class="grid grid--3 welcome-new">${items.map((n) => `<a class="card card--hover welcome-new__item" href="${n.href}"${n.scroll ? ` data-welcome-scroll="${n.scroll}"` : ''}><span class="welcome-new__tag">New</span><span class="stat__icon">${icon(n.icon)}</span><h3>${esc(n.title)}</h3><p class="small">${esc(typeof n.text === 'function' ? n.text() : n.text)}</p><span class="welcome-new__go">Open ${icon('arrow-r', 'icon--sm')}</span></a>`).join('')}</div>
+    </section>` : ''; })()}
 
     ${hasSim ? `<section class="welcome-sec welcome-try" id="welcomeTry" aria-labelledby="welcomeTryTitle" tabindex="-1">
       <div class="welcome-sec__head"><span class="eyebrow">Try it now</span><h2 id="welcomeTryTitle" class="welcome-h2">Take a real call, right here</h2>
