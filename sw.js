@@ -11,7 +11,7 @@
    - Visual Library thumbnails: precached; full photos cached once viewed (stale-while-revalidate).
    VERSION is stamped by tools/build.mjs; a new release gets a new cache and
    the old one is cleared on activate. */
-const VERSION = 'mca-365165ba4e';
+const VERSION = 'mca-c97d0d07ff';
 const APP_CACHE = `${VERSION}-app`;
 const APP_SHELL = [
   './',
