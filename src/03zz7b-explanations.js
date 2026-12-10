@@ -16,50 +16,6 @@ const EXPLANATIONS = {
   },
 
   /* ---------- M&S After-Hours Advanced ---------- */
-  'msahadvanced.m1.l1': {
-    0: ['Which defect family', 'Brakes, tires, steering and lights decide whether the truck can be driven safely, so they are almost always safety questions. Comfort items, paint and body panels, and cab cleanliness can usually wait for the shop.'],
-    1: ['A driver wrote a brake defect', 'Under 396.11, a defect that affects safe operation is repaired, and the repair certified, before the truck is driven again. Waiting for the next service, leaving it to the next driver or letting dispatch approve the trip all skip the repair.'],
-    2: ['You can\'t tell whether a defect', 'When you aren\'t sure, the truck stays parked safely while someone qualified decides. The driver isn\'t the decision-maker on a defect, "should be fine" is a guess, and driving slowly is still driving it.']
-  },
-  'msahadvanced.m1.l2': {
-    0: ['Which repair must safety hear', 'Repairs of out-of-service defects feed the roadside report, which must be certified and returned within 15 days (396.9). A heater fan, a radio or a resealed door are ordinary repairs with no deadline.'],
-    1: ['What proof should you collect', 'Before the mechanic leaves, get the invoice or work order number and a photo of the repair: records, payment and safety all need them. A personal phone number, the driver\'s signature or a promise of email next week aren\'t proof.'],
-    2: ['A vendor says "I\'ll send', 'Get the minimum proof now, the invoice number and a photo, then let the paperwork follow. Closing the case without it leaves no record, you can\'t hold a vendor on site, and the driver isn\'t the one to chase paperwork.']
-  },
-  'msahadvanced.m2.l1': {
-    0: ['The truck is fixed but the driver', 'A driver too tired to drive safely must not drive (392.3), however good the truck is now. He rests and dispatch is told the load will be late. Driving slowly is still driving tired, and he doesn\'t need a call from safety to stop.'],
-    1: ['A driver asks how to log', 'Hours-of-service log questions go to safety or the contact your procedure names. What seems fair to you, the mechanic\'s view or the customer\'s wishes aren\'t a rule, and a wrong log is the driver\'s and the company\'s problem.'],
-    2: ['A driver on the phone sounds', 'Confusion and slurred speech can be a stroke or another medical emergency: call 911 for him, or have him call, then tell safety. Resting, waiting for a call back or only telling dispatch can lose the minutes that matter.']
-  },
-  'msahadvanced.m2.l2': {
-    0: ['Who can overrule a safety decision', 'Only the people your procedure names can decide that an unsafe truck may move. Dispatch owns the load, the driver reports what he sees and the customer wants the freight, but none of them can overrule safety under pressure.'],
-    1: ['A manager tells a driver', 'Threatening a driver\'s job or truck to make him break the hours rules is coercion, prohibited by 390.6. It isn\'t normal pressure, a load decision or the driver\'s call to make.'],
-    2: ['A driver and a dispatcher are arguing', 'Stay neutral, keep the truck parked and escalate with the facts to the person allowed to decide. Taking a side makes you the decision-maker, and ending the call leaves the truck question open.']
-  },
-  'msahadvanced.m3.l1': {
-    0: ['Why does the exact time of a crash', 'Post-accident testing limits run from the crash time: alcohol within 8 hours and drugs within 32 hours (382.303). The time doesn\'t decide who pays, the handover time or the vendor.'],
-    1: ['Which fact can make a crash', 'A crash is recordable if someone dies, someone is treated away from the scene, or a vehicle needs a tow because it can\'t be driven (390.5). Experience, weather and delivery time don\'t change that.'],
-    2: ['A driver says "it\'s just a scratch', 'You ask the questions and pass the facts to safety; safety decides whether it counts. A note for the morning loses time, telling him it doesn\'t count is a decision you can\'t make, and waiting for photos delays the report.']
-  },
-  'msahadvanced.m3.l2': {
-    0: ['Which team looks first for the police', 'Safety needs the police report number and any citation to decide recordability and testing. Maintenance looks at damage and repairs, dispatch at the load, and billing at costs.'],
-    1: ['Why write "driver says', 'Case notes can be read later in claims and reviews, so write what people said as theirs, not your opinion. It isn\'t about length, what drivers like, or moving opinions to the handover.'],
-    2: ['Maintenance and safety both need', 'Write one note with a section for each team, so there is one version of the facts. Different versions for each team contradict each other later, a call leaves no record, and the morning is too late for testing limits.']
-  },
-  'msahadvanced.m4.l1': {
-    1: ['Why send safety a photo of a clean', 'Inspections with no violations count in the company\'s favor in its safety data, so safety wants the record. Safety doesn\'t approve each result, it doesn\'t replace the annual inspection, and drivers aren\'t paid per clean inspection.'],
-    2: ['The driver thinks the inspector', 'Note why he thinks it is wrong and pass it to safety, who can challenge real errors through DataQs later. Arguing at the roadside doesn\'t help, an out-of-service truck may not move, and reports can be corrected.']
-  },
-  'msahadvanced.m5.l1': {
-    0: ['Which case comes first', 'Danger to people comes first: chest pain is a medical emergency. The crash has testing clocks running, the reefer has cargo at risk and the parked air leak is safe for now, so they follow in that order.'],
-    1: ['Why does a crash rank above', 'Legal clocks come before loads at risk: post-accident testing limits are already running. Cost, a morning fix or short calls aren\'t the reason.'],
-    2: ['You have three cases for the same', 'Call once: give your ranking first, then the details. Three calls or three messages take the team leader longer, and starting with the easiest case puts the most urgent one last.']
-  },
-  'msahadvanced.m5.l2': {
-    0: ['What is the purpose of reviewing', 'Review is for learning: find your own habits to fix before they cause a problem. It isn\'t to prove effort, to blame drivers or to delete notes.'],
-    1: ['The procedure doesn\'t cover', 'Handle it safely now, escalate to your team leader, and suggest a fix to the procedure afterwards. You can\'t write your own rule, the next shift needs it handled now, and an old job\'s procedure doesn\'t apply here.'],
-    2: ['Your review finds a mistake you made', 'Tell your team leader and fix the habit: sharing it improves the procedure. Keeping quiet or waiting to be found out repeats the mistake, and changing an old note to look correct falsifies the record.']
-  },
   /* ---------- Maintenance Beginner ---------- */
   'beginner.m9.l2': {
     0: ["A Level II inspection writes up", "A defect on the truck, such as a stop lamp out, counts toward the Vehicle Maintenance BASIC. Unsafe Driving is for things like speeding, Hours-of-Service Compliance for log violations, and Driver Fitness for license and medical problems."]
