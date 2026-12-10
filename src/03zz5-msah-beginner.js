@@ -494,11 +494,18 @@ const MSAH = {
       id: 'm3', title: 'Your Shift, Hour by Hour', summary: 'Starting, working and ending a shift.',
       lessons: [
         {
-          id: 'l1', title: 'Starting the Shift', minutes: 11,
-          objectives: ['Read the incoming handover and spot what needs action', 'Check open cases and promised call-backs', 'Prepare your contacts and tools before the first call'],
+          id: 'l1', title: 'Starting the Shift', minutes: 16,
+          objectives: ['Read the incoming handover and spot what needs action first', 'Build a shift list of open cases, call-backs and watch items', 'Prepare your contacts, tools and sign-ins before the first call', 'Ask the right questions before the outgoing person leaves'],
           body: [
-            `The first 15 minutes of a shift decide how the rest goes. You start by learning what is already happening.`,
-            { ol: ['Read the handover from the day team or the previous night coordinator', 'List every **open case** (a problem not yet finished) and its next step', 'Note every **promised call-back** and its time ("driver will call at 23:30 when the shop opens")', 'Check tonight\'s on-call contacts and any changes', 'Check weather and road warnings on the main routes', 'Open your systems and check you can sign in to each'] },
+            `The first 15 minutes of a shift decide how the rest goes. If you answer the first ringing phone before you know what is already open, you will promise things that clash with what the last shift promised, and you will miss the driver who has been waiting since 21:00. You start by learning what is already happening.`,
+            { h: 'The first 15 minutes' },
+            { timeline: [
+              { title: 'Minutes 0-5 · Read the handover', text: 'Read it all once, without acting. Mark anything unclear.', owner: 'Before the outgoing person leaves' },
+              { title: 'Minutes 5-8 · Ask your questions', text: 'Unclear lines, missing times, "who approved this?". Ten seconds now saves an hour at 03:00.', owner: 'Face to face or by phone' },
+              { title: 'Minutes 8-11 · Build your shift list', text: 'Every open case with its next step and due time; every promised call-back; every watch item.', owner: 'Your own list' },
+              { title: 'Minutes 11-13 · Check contacts', text: 'Who is on call tonight for maintenance and safety? Any changes, backups, people on leave?', owner: 'Contact list' },
+              { title: 'Minutes 13-15 · Sign in and look out', text: 'Sign in to each system; check weather and road warnings on the main routes; set reminders for every due time.', owner: 'Your desk' }
+            ] },
             { h: 'What a good handover tells you' },
             { table: { head: ['Item', 'Example'], rows: [
               ['Trucks down (not able to run)', 'T-221 at Smith Diesel, waiting on a part, ETA tomorrow 10:00'],
@@ -507,89 +514,236 @@ const MSAH = {
               ['Decisions already made', 'Team leader approved tow up to $900 for T-118'],
               ['Watch items', 'Snow expected on I-80 in Wyoming after midnight']
             ] } },
-            { callout: { kind: 'tip', title: 'Ask before they leave', text: 'If anything in the handover is unclear, ask the person handing over before they go home. Ten seconds now saves an hour at 03:00.' } },
+            { h: 'Sort it: now, tonight, morning' },
+            `Read every handover line with one question: **when does this need me?** Then sort it.`,
+            { compare: {
+              yes: { title: 'Needs you now', items: ['A driver waiting on a roadside, especially past the vendor\'s ETA', 'A call-back promised for a time that has passed or is close', 'A decision someone is waiting for (an approval, a "can I go?")', 'Anything with a safety condition: a truck that must not move, an injured driver'] },
+              no: { title: 'Can wait for its time', items: ['A truck in a shop with a part due tomorrow', 'A call-back due at 04:00 (set a reminder)', 'A repair already booked for next week', 'A weather warning for later tonight (check again at the set time)'] }
+            } },
+            { h: 'Your shift list' },
+            `A handover is written for you; your shift list is written by you. Keep it simple: one line per item, with a time. Update it after every call.`,
+            { msg: { kind: 'good', title: 'Shift list, 22:10', text: '22:15 TR-610 tire service: ETA 22:00 passed, call vendor, then driver 52\n23:30 Call driver 88 with Smith Diesel answer on T-305\n00:00 Check I-80 WY snow; trucks on route: T-412, T-509\n04:00 T-118 tow (approved to $900): confirm truck at shop\n06:00 T-221: part ETA 10:00, nothing tonight, hand over' } },
+            { h: 'Ask before they leave' },
+            `The person handing over knows things that never made it into the handover. Ask while they are still there.`,
+            { dialog: [['You', 'For T-118, the tow is approved up to $900. Who approved it, and is there a quote yet?'], ['Day coordinator', 'Pat on maintenance, at 19:40. Quote was $780 from Valley Towing, they said by 23:00.'], ['You', 'And driver 88: what exactly did you promise?'], ['Day coordinator', 'That we\'d call by 23:30 with Smith Diesel\'s answer on whether they can do the brake job tonight.'], ['You', 'Got it. Anything you\'re worried about that isn\'t written down?'], ['Day coordinator', 'Driver 52 was pretty upset. Call them first.']] },
+            { callout: { kind: 'tip', title: 'The last question', text: '"Anything you\'re worried about that isn\'t written down?" is the best question you can ask at a handover. It turns up the upset driver, the vendor who sounded unsure, the manager who asked to be called.' } },
+            { h: 'When the handover is missing or thin' },
+            `Sometimes there is no handover, or one line: "all quiet". Don't take it on trust. Check the open cases in the fleet system, the last few hours of messages from drivers, and the trucks stopped on the GPS map in places they shouldn't be. Then tell your team leader the handover was missing, so it gets fixed.`,
+            { callout: { kind: 'warning', title: 'A missed call is an open case', text: 'If the handover or the call log shows a driver called and nobody called back, that driver is your first call, whatever else is on the list. A driver who feels ignored at night may start making their own decisions, like driving a doubtful truck to the next town.' } },
+            { h: 'Practise with sound' },
+            `In the Call Desk, take [a driver at -18°F whose earlier call went unanswered](#/calldesk/win-gel): you have just started your shift and the driver is already angry. Then try [a driver stranded at a closed customer](#/calldesk/ah-stranded), the kind of case a handover often leaves open.`,
             `**Go deeper:** writing the handover at the other end of the shift is taught in [The Morning Handoff](#/lesson/afterhours/m5/l2).`
           ],
-          example: { title: 'The promise nobody kept', text: 'A day coordinator told a driver "night shift will call you at 23:00 when the shop confirms." It wasn\'t in the handover. The driver waited, called at midnight, angry. The next night the coordinator started each shift by listing every promised call-back with a time, and set a reminder for each.' },
-          practical: { title: 'What needs you first?', blocks: [
+          example: { title: 'The promise nobody kept', text: 'A day coordinator told a driver "night shift will call you at 23:00 when the shop confirms." It wasn\'t in the handover. The driver waited, called at midnight, angry, and had nearly decided to drive the truck to the shop with a brake warning on. The next night the coordinator started each shift by listing every promised call-back with a time, set a reminder for each, and asked "did you promise anyone anything?" at every handover.' },
+          practical: { title: 'Start the shift', blocks: [
+            { h: '1. What needs you first?' },
             { exercise: { type: 'choose', prompt: 'It is 22:05 and you have just read the handover. Which item needs your attention first?', options: [
               { text: 'Tire service for TR-610 was due at 22:00; check whether it arrived', correct: true, why: 'A driver is waiting on the roadside and the ETA has passed.' },
               { text: 'T-221 is at a shop waiting for a part due tomorrow at 10:00', correct: false, why: 'Nothing changes tonight; follow up in the morning.' },
               { text: 'A cracked mirror on T-404 is booked for repair next week', correct: false, why: 'Already planned; no action tonight.' },
               { text: 'Snow is forecast in Wyoming after midnight; check later tonight', correct: false, why: 'Worth watching later, but no one is waiting on it now.' }
-            ] } }
+            ] } },
+            { h: '2. Read the handover' },
+            { exercise: { type: 'extract', sourceLabel: 'Handover from the evening shift, 21:55', source: 'Busy evening. T-305 at Smith Diesel for air brakes, they\'re checking if they can do it tonight, I told driver 88 we\'d call by 23:30. TR-610 flat on I-29 NB MM 61, Quick Tire ordered 20:40 ETA 22:00, driver 52 waiting, pretty upset. T-118 tow approved up to $900 by Pat at 19:40, Valley Towing quote $780. T-221 waiting on a part, nothing until 10:00 tomorrow.', fields: [
+              { label: 'Time you promised to call driver 88', accept: ['23:30', '2330'] },
+              { label: 'Vendor ETA for TR-610', accept: ['22:00', '2200'] },
+              { label: 'Tow approval limit for T-118 (dollars)', accept: ['900', '$900'] },
+              { label: 'Who approved the T-118 tow', accept: ['Pat'] },
+              { label: 'Truck with nothing to do tonight', accept: ['T-221', '221'] }
+            ] } },
+            { h: '3. Before the first call' },
+            { exercise: { type: 'multi', prompt: 'Which of these belong in your first 15 minutes, before you take new calls? Select all that apply.', options: [
+              { text: 'List every promised call-back with its time and set reminders', correct: true, why: 'Missed call-backs are the fastest way to lose a driver\'s trust.' },
+              { text: 'Check who is on call tonight for maintenance and safety', correct: true, why: 'On-call people change; you need the right number before a crash call, not during it.' },
+              { text: 'Sign in to each system and check it works', correct: true, why: 'Finding out your login has expired during a breakdown call wastes minutes you don\'t have.' },
+              { text: 'Re-read all of last week\'s closed cases', correct: false, why: 'Useful for learning on a quiet night, not in the first 15 minutes.' },
+              { text: 'Check weather and road warnings on the main routes', correct: true, why: 'Snow, closures and storms tell you which trucks may call later.' },
+              { text: 'Call every driver on the road to say you\'re on shift', correct: false, why: 'Many are resting. Call the ones waiting on you; message others only if your procedure asks.' }
+            ] } },
+            { h: '4. In what order?' },
+            { exercise: { type: 'order', prompt: 'Put the start-of-shift steps in order.', items: ['Read the whole handover once', 'Ask the outgoing person about anything unclear', 'Build your shift list with times', 'Check tonight\'s on-call contacts', 'Sign in and check weather and roads', 'Make your first call: the most urgent item on the list'] } }
           ] },
           check: [
-            { t: 'scenario', q: 'What is an "open case"?', o: ['A problem that isn\'t finished yet', 'A case any coordinator is allowed to read', 'A case with an invoice still unpaid', 'A repair booked in for next week'], a: 0, e: 'Open = not finished; it has a next step.' },
-            { t: 'scenario', q: 'Why list promised call-backs at the start of a shift?', o: ['So no driver is left waiting for a call', 'So the day team knows you were working', 'So the vendors are paid on time', 'So the calls can be recorded for training'], a: 0, e: 'Missed call-backs break trust fast.' },
-            { t: 'wwyd', q: 'A line in the handover makes no sense to you. The day coordinator is packing up. You:', o: ['Ask now, before they leave', 'Work it out yourself later', 'Leave it for the next day shift', 'Message their personal phone at night'], a: 0, e: 'Clarify while the person is still there.' }
+            { t: 'scenario', q: 'What is an "open case"?', o: ['A problem that isn\'t finished yet', 'A case any coordinator is allowed to read', 'A case with an invoice still unpaid', 'A repair booked in for next week'], a: 0, e: 'An open case is a problem that isn\'t finished: it still has a next step. Who can read it, an unpaid invoice or a repair booked for next week describe other things.' },
+            { t: 'scenario', q: 'Why list promised call-backs at the start of a shift?', o: ['So no driver is left waiting for a call', 'So the day team knows you were working', 'So the vendors are paid on time', 'So the calls can be recorded for training'], a: 0, e: 'A driver waiting for a promised call loses trust fast, so the list makes sure every promise is kept. It isn\'t there to prove you worked, to pay vendors or for training recordings.' },
+            { t: 'wwyd', q: 'A line in the handover makes no sense to you. The day coordinator is packing up. You:', o: ['Ask now, before they leave', 'Work it out yourself later', 'Leave it for the next day shift', 'Message their personal phone at night'], a: 0, e: 'Ask now, while the person who wrote it is still there. Working it out later is a guess, leaving it passes the problem on, and messaging someone\'s personal phone at night isn\'t the way.' },
+            { t: 'scenario', q: 'The call log shows a driver called at 21:40 and nobody called back. Your shift starts at 22:00. When do you call?', o: ['First, before the other items', 'After you have built your shift list', 'When the driver calls again', 'At the next planned check-in time'], a: 0, e: 'A missed call is an open case, and the driver may already be deciding alone. Call first. Building your list can wait two minutes; waiting for the driver to call again leaves them feeling ignored.' },
+            { t: 'wwyd', q: 'The handover says only "all quiet". You:', o: ['Check open cases, messages and the map', 'Accept it and wait for the first call', 'Call the day coordinator at home to ask', 'Write "all quiet" in your own handover'], a: 0, e: 'A thin handover isn\'t proof of a quiet night. Check the open cases, recent driver messages and stopped trucks yourself, then tell your team leader the handover was missing. Calling someone at home is a last resort for a real gap, not a first step.' }
           ],
-          takeaways: ['Read the handover, list open cases and promised call-backs.', 'Check contacts, weather and your logins before the first call.', 'Ask about unclear items before the other person leaves.'],
-          tips: ['Keep a simple list for the shift: case, next step, time due.'],
-          mistakes: ['Starting with the first ringing phone before knowing what is already open.']
+          takeaways: ['Read the handover before you take the first call.', 'Sort every line: needs you now, or can wait for its time.', 'Build your own shift list with times, and set reminders.', 'Ask before they leave, including "anything you\'re worried about that isn\'t written down?"', 'A missed call is an open case: call that driver first.'],
+          tips: ['Keep a simple list for the shift: case, next step, time due.', 'Set a phone or desk reminder for every promised time, five minutes early.', 'Check the on-call list every shift, even when you think you know it.'],
+          mistakes: ['Starting with the first ringing phone before knowing what is already open.', 'Trusting "all quiet" without checking.', 'Letting the outgoing person leave before your questions are answered.', 'Keeping the shift list in your head.']
         },
         {
-          id: 'l2', title: 'Quiet Hours Are Working Hours', minutes: 10,
-          objectives: ['Use quiet time to move open cases forward', 'Update ETAs before people have to ask', 'Keep records finished as you go'],
+          id: 'l2', title: 'Quiet Hours Are Working Hours', minutes: 15,
+          objectives: ['Use quiet time to move open cases forward', 'Update drivers and dispatch before they have to ask', 'Chase a late vendor and decide when to try another', 'Keep records finished as you go, and protect drivers\' rest'],
           body: [
-            `Many nights have quiet stretches. Good coordinators use them; the next busy hour is easier because of it.`,
-            { table: { head: ['Task', 'Why it matters'], rows: [
-              ['Check on vendors past their ETA', 'A driver waiting on a dark shoulder is a safety risk'],
-              ['Call drivers before they call you', 'An update every 30-60 minutes (or as your procedure says) keeps them calm and informed'],
-              ['Finish case notes now, not at 05:45', 'Details are fresh; the handover writes itself'],
-              ['Check shops that open early for morning repairs', 'Trucks get booked in before the day team arrives'],
-              ['Review your own notes for missing facts', 'Unit numbers, times and decisions are easy to miss on a busy call']
+            `Many nights have quiet stretches, often between 02:00 and 04:00. Good coordinators use them: the next busy hour is easier because of it. A quiet phone doesn't mean nothing is happening; it means nobody is asking yet.`,
+            { h: 'Five jobs for a quiet hour' },
+            { accordion: [
+              { title: '1. Check on vendors past their ETA', text: 'A driver waiting on a dark shoulder is a safety risk, and every minute past the ETA they wonder whether anyone is coming. Call the vendor for a new ETA, then pass it on.' },
+              { title: '2. Call drivers before they call you', text: 'An update every 30-60 minutes (or as your procedure says) keeps a waiting driver calm and stops them making their own plans, like walking along the highway or driving a doubtful truck.' },
+              { title: '3. Finish case notes now, not at 05:45', text: 'Details are fresh: the unit numbers, the quotes, who approved what at which time. Notes finished as you go make the handover write itself.' },
+              { title: '4. Set up the morning', text: 'Check which shops open early, line up repairs for trucks that are down, and prepare the questions the day team will need answered first.' },
+              { title: '5. Review your own notes', text: 'Unit numbers, times and decisions are easy to miss on a busy call. Read each open case as if you were the day coordinator: could you act on it without calling anyone?' }
+            ] },
+            { h: 'Chasing a late vendor' },
+            `Vendors run late for real reasons: another job ran long, a part wasn't on the truck, the road is closed. Your job is to find out, set a new time, and decide whether waiting is still the right plan.`,
+            { dialog: [['You', 'Hi, it\'s the night desk for the company, calling about T-114 on I-35 northbound, mile 88. You gave us an ETA of 01:30. Where is your tech?'], ['Vendor', 'Yeah, sorry, he got held up on a job in town. He\'s leaving now.'], ['You', 'What\'s the new ETA?'], ['Vendor', 'Forty-five minutes. 02:15.'], ['You', 'Thanks. If that changes by more than 15 minutes, please call me on this number. The driver is on the shoulder with flashers on.'], ['note', 'The coordinator writes the new ETA in the case note, sets a reminder for 02:15, and calls the driver straight away.']] },
+            { callout: { kind: 'info', title: 'When to try another vendor', text: 'If a vendor has slipped twice, can\'t give a firm time, or the driver is somewhere unsafe, ask your procedure and your on-call manager whether to call a second vendor. Calling two vendors without telling either can mean paying two call-out fees.' } },
+            { h: 'Update before they ask' },
+            `A two-line update takes 30 seconds and saves a ten-minute angry call later. Tell the driver what changed, the new time, and what to do meanwhile.`,
+            { compare: {
+              yes: { title: 'A useful update', items: ['"Road service is running late: new ETA 02:15. Stay in the cab with flashers on. I\'ll call again at 02:20 if they\'re not there."', '"Shop says the part arrives at 07:00, so no repair tonight. Get your rest; I\'ve told dispatch the delivery will be late."'] },
+              no: { title: 'Not an update', items: ['"Still waiting."', '"They should be there soon, I think."'] }
+            } },
+            `Dispatch needs updates too: a repair that slips can make a delivery late. Tell them when the ETA moves, not when the customer calls them.`,
+            { h: 'Protect the driver\'s rest' },
+            { callout: { kind: 'info', title: 'Driver rest', text: 'Don\'t call a driver who is off duty and sleeping unless it can\'t wait. Drivers need their rest by law (they need 10 hours off before driving again) and for safety; send a message they can read when they wake.' } },
+            { table: { head: ['Wake the driver?', 'Example'], rows: [
+              ['**Yes, call**', 'The vendor is at the truck and needs keys or the driver; the truck is parked somewhere that just became unsafe; a severe weather warning for their location'],
+              ['**No, message**', 'A repair time moved; tomorrow\'s shop is booked; nothing has changed']
             ] } },
-            { callout: { kind: 'info', title: 'Driver rest', text: 'Don\'t call a driver who is off duty and sleeping unless it can\'t wait. Drivers need their rest by law and for safety; send a message they can read when they wake.' } },
+            { h: 'One quiet hour, done well' },
+            { timeline: [
+              { title: '02:05 · Vendor check', text: 'Road service for T-114 is 35 minutes past its ETA. Call: new ETA 02:15. Reminder set.', owner: 'Open case' },
+              { title: '02:08 · Driver update', text: 'Call the T-114 driver with the new time and "stay in the cab, flashers on".', owner: 'Open case' },
+              { title: '02:12 · Dispatch', text: 'Message the T-114 dispatcher: the 06:00 delivery may be 30 minutes late.', owner: 'Open case' },
+              { title: '02:15 · Notes', text: 'Finish the 23:40 crash note: add the safety on-call\'s decision and the time it was made.', owner: 'Record' },
+              { title: '02:35 · Morning setup', text: 'Smith Diesel opens at 06:00: send the T-221 details so they can start first thing.', owner: 'Morning' },
+              { title: '02:50 · Self-check', text: 'Read every open case as the day team would. One note is missing the trailer number: fixed.', owner: 'Record' }
+            ] },
+            { h: 'Practise with sound' },
+            `In the Call Desk, [a reefer alarm with a loaded trailer](#/calldesk/ah-reefer) and [a tire case where the shop's updates keep arriving](#/calldesk/tire-blowout) both need follow-ups after the first call: listen for what you promised and when. For text practice, try [the tire update scenario](#/scenarios/msah-tire-update).`,
             `**Go deeper:** writing notes that stand on their own is taught in [Case Notes That Stand on Their Own](#/lesson/afterhours/m5/l1).`
           ],
-          example: { title: 'The update that prevented a call', text: 'At 01:30 the road service truck for T-114 was 40 minutes late. The coordinator called the vendor (new ETA 02:15), then called the driver before he had to ask. The driver stayed in the cab with hazards on and didn\'t start walking along the highway to look for help.' },
-          practical: { title: 'Good use of a quiet hour?', blocks: [
+          example: { title: 'The update that prevented a call', text: 'At 01:30 the road service truck for T-114 was 40 minutes late. The coordinator called the vendor (new ETA 02:15), then called the driver before the driver had to ask. The driver stayed in the cab with hazards on and didn\'t start walking along the highway to look for help. The coordinator also told dispatch, who moved the delivery appointment before the customer\'s receiving team arrived.' },
+          practical: { title: 'Use the quiet hour', blocks: [
+            { h: '1. Good use of a quiet hour?' },
             { exercise: { type: 'classify', prompt: 'Is each activity a good use of a quiet hour?', categories: ['Good use', 'Poor use'], items: [
               { text: 'Calling a vendor whose ETA passed 20 minutes ago', answer: 'Good use', why: 'Someone may be waiting in an unsafe place.' },
-              { text: 'Waking an off-duty driver to tell him nothing has changed', answer: 'Poor use', why: 'Send a message; let him rest.' },
+              { text: 'Waking an off-duty driver to say nothing has changed', answer: 'Poor use', why: 'Send a message; let the driver rest.' },
               { text: 'Finishing the case note for a call you took an hour ago', answer: 'Good use', why: 'Details are still fresh.' },
-              { text: 'Leaving all the notes for the last 15 minutes of the shift', answer: 'Poor use', why: 'Notes get rushed and facts get lost.' }
-            ] } }
+              { text: 'Leaving all the notes for the last 15 minutes of the shift', answer: 'Poor use', why: 'Notes get rushed and facts get lost.' },
+              { text: 'Telling dispatch that a repair ETA slipped by an hour', answer: 'Good use', why: 'Dispatch can move the delivery before the customer is waiting.' },
+              { text: 'Sending shop details for a down truck to a shop that opens at 06:00', answer: 'Good use', why: 'The repair starts first thing instead of mid-morning.' },
+              { text: 'Calling two more vendors "just in case" without telling anyone', answer: 'Poor use', why: 'You may pay two call-out fees. Check your procedure and the on-call manager first.' }
+            ] } },
+            { h: '2. Write the update' },
+            { exercise: { type: 'choose', prompt: 'The vendor for T-509 just told you the new ETA is 03:40, an hour late. The driver is at a truck stop, awake. Which message do you send?', options: [
+              { text: '"Road service is running late: new ETA 03:40. You\'re fine to stay at the truck stop. I\'ll call you at 03:45 if they\'re not there."', correct: true, why: 'What changed, the new time, what to do and when you\'ll call.' },
+              { text: '"Vendor is late, sorry."', correct: false, why: 'No new time and no plan: the driver will call you back within minutes.' },
+              { text: '"Should be there soon."', correct: false, why: 'A guess. When "soon" passes, the driver trusts you less.' },
+              { text: 'No message: tell the driver when the tech arrives', correct: false, why: 'The driver is awake and waiting. Silence for an hour invites them to make their own plans.' }
+            ] } },
+            { h: '3. Wake or message?' },
+            { exercise: { type: 'classify', prompt: 'The driver is off duty and asleep in the cab. Do you call, or send a message?', categories: ['Call now', 'Message for later'], items: [
+              { text: 'The tech has arrived and needs the driver to unlock the cab', answer: 'Call now', why: 'The repair can\'t start without the driver.' },
+              { text: 'Tomorrow\'s shop appointment moved from 08:00 to 09:00', answer: 'Message for later', why: 'Nothing changes before the driver wakes.' },
+              { text: 'The truck stop says the truck must move: it is blocking a fuel lane', answer: 'Call now', why: 'The parking has become a problem that can\'t wait.' },
+              { text: 'The part for the repair is confirmed for 07:00', answer: 'Message for later', why: 'Good news that can wait until morning.' },
+              { text: 'A tornado warning has just been issued for that county', answer: 'Call now', why: 'Severe weather is a danger question. The driver needs to know now.' }
+            ] } },
+            { h: '4. Chase the vendor' },
+            { exercise: { type: 'order', prompt: 'Road service is 30 minutes past its ETA. Put your steps in order.', items: ['Call the vendor and ask where the tech is', 'Get a new, specific ETA', 'Ask them to call you if it changes again', 'Write the new ETA in the case note and set a reminder', 'Call the driver with the new time and what to do meanwhile', 'Tell dispatch if the delivery is now at risk'] } }
           ] },
           check: [
-            { t: 'scenario', q: 'A vendor is 30 minutes past their ETA. What do you do?', o: ['Call the vendor, then update the driver', 'Wait a while longer, since vendors are often late', 'Call a second vendor to come out straight away', 'Wait for the driver to call you first'], a: 0, e: 'Get a new ETA and pass it on before anyone has to ask.' },
-            { t: 'scenario', q: 'When is the best time to write a case note?', o: ['During or right after the call', 'At the end of the shift, in one go', 'When the next shift asks for the details', 'Once the case is fully closed'], a: 0, e: 'Fresh details are accurate details.' },
-            { t: 'wwyd', q: 'A driver is off duty and asleep. You have a small update. You:', o: ['Send a message he can read on waking', 'Call him so he knows about it straight away', 'Ask his dispatcher to call him instead', 'Wait until he calls you in the morning'], a: 0, e: 'Protect driver rest unless it can\'t wait.' }
+            { t: 'scenario', q: 'A vendor is 30 minutes past their ETA. What do you do?', o: ['Call the vendor, then update the driver', 'Wait a while longer, since vendors are often late', 'Call a second vendor to come out straight away', 'Wait for the driver to call you first'], a: 0, e: 'Call the vendor for a new ETA, then update the driver before they have to ask. Waiting leaves the driver in the dark, a second vendor may be wasted money, and waiting for the driver to call means they chased you.' },
+            { t: 'scenario', q: 'When is the best time to write a case note?', o: ['During or right after the call', 'At the end of the shift, in one go', 'When the next shift asks for the details', 'Once the case is fully closed'], a: 0, e: 'Write the note during or right after the call, while the details are fresh. At the end of the shift, when someone asks or once the case closes, you are working from memory and the details that matter get lost.' },
+            { t: 'wwyd', q: 'A driver is off duty and asleep. You have a small update. You:', o: ['Send a message they can read on waking', 'Call so they know about it straight away', 'Ask their dispatcher to call them instead', 'Wait until they call you in the morning'], a: 0, e: 'Driver rest is protected. A small update can be a message read on waking. Calling, or having dispatch call, breaks their rest for nothing urgent; waiting for them to call means they may not get it in time.' },
+            { t: 'scenario', q: 'A repair ETA slipped from 03:00 to 05:00 and the delivery is at 07:00. Who else needs to know, besides the driver?', o: ['The driver\'s dispatcher', 'The safety on-call contact', 'The customer\'s receiving team', 'The vendor\'s other customers'], a: 0, e: 'A slipped repair can make the delivery late, and dispatch owns the delivery. Tell them when the ETA moves so they can replan. Dispatch, not you, contacts the customer; safety isn\'t involved in a late repair.' },
+            { t: 'wwyd', q: 'A vendor has slipped twice and can\'t give a firm time. The driver is on a dark shoulder. You:', o: ['Ask your on-call manager about a second vendor', 'Keep waiting, since a second vendor costs more', 'Call two more vendors without telling anyone', 'Tell the driver to drive to the next exit'], a: 0, e: 'A vendor who can\'t commit, with a driver somewhere unsafe, is the time to look for another option, but through your procedure and on-call manager so you don\'t pay two call-out fees. Driving a broken truck to an exit isn\'t yours to suggest.' }
           ],
-          takeaways: ['Quiet time is for follow-ups, updates and notes.', 'Update people before they have to ask.', 'Protect drivers\' rest.'],
-          tips: ['Set a timer for each ETA you are waiting on.'],
-          mistakes: ['Treating quiet as finished.']
+          takeaways: ['Quiet time is for follow-ups, updates, notes and setting up the morning.', 'Chase late vendors for a specific new ETA, and pass it on.', 'Update drivers and dispatch before they have to ask.', 'Protect drivers\' rest: message unless it can\'t wait.', 'Read your own notes as the day team would.'],
+          tips: ['Set a timer for each ETA you are waiting on.', 'Give every update a next time: "I\'ll call again at 02:20."', 'Ask vendors to call you if the ETA changes by more than 15 minutes.'],
+          mistakes: ['Treating quiet as finished.', 'Saying "soon" instead of a time.', 'Calling a second vendor without approval.', 'Waking a resting driver for news that can wait.']
         },
         {
-          id: 'l3', title: 'Ending the Shift', minutes: 9,
-          objectives: ['Close or hand over every open case', 'Pass on decisions and promises clearly', 'Leave nothing only in your head'],
+          id: 'l3', title: 'Ending the Shift', minutes: 15,
+          objectives: ['Close or hand over every open case', 'Pass on decisions, money and promises clearly', 'Write handover lines the next person can act on without calling you', 'Put the most urgent items first'],
           body: [
-            `The end of your shift is the start of someone else's. They should be able to carry on without calling you.`,
-            { ol: ['Go through your shift list: every case is either **closed** or **handed over** with a next step and time', 'Check every promise made tonight is written down', 'Write which decisions were made and who made them', 'Flag anything that needs the day team first thing (a shop opening at 07:00, a safety report)', 'Walk the next person through it if they are there; answer their questions'] },
+            `The end of your shift is the start of someone else's. They should be able to carry on without calling you. A handover that makes the day coordinator ring you at home at 07:15 has failed, however hard the night was.`,
+            { h: 'The last hour' },
+            { ol: [
+              'Go through your shift list: every case is either **closed** or **handed over** with a next step and time',
+              'Check every promise made tonight is written down, with its time',
+              'Write which decisions were made, who made them and when, and any money approved',
+              'Flag anything that needs the day team first thing (a shop opening at 07:00, a safety report)',
+              'Walk the next person through it if they are there; answer their questions'
+            ] },
+            { callout: { kind: 'tip', title: 'Start at 05:00, not 05:50', text: 'Write the handover an hour before the end of the shift, then update it as things change. A handover written in the last ten minutes, while a phone is ringing, is where facts get lost.' } },
+            { h: 'The order of a handover' },
+            `Put the most urgent items first. The day coordinator will read the top of the handover carefully and skim the rest.`,
+            { flow: ['Safety items', 'Open cases', 'Decisions waiting', 'Promises', 'Closed cases', 'Watch items'], hl: [0] },
+            { accordion: [
+              { title: '1. Safety items', text: 'A truck that must not move, an injured driver, a crash still being handled, an out-of-service order. These go at the very top, even if they are also open cases.' },
+              { title: '2. Open cases', text: 'Every case still moving: unit, where it is, what is happening, the next step and when.' },
+              { title: '3. Decisions waiting for the day team', text: 'Approvals you asked for that haven\'t come back, a manager who needs to decide by a time, a safety review.' },
+              { title: '4. Promises', text: 'Every call-back promised to a driver, a vendor or dispatch, with its time: "Call driver 88 at 07:30 with Smith Diesel\'s answer."' },
+              { title: '5. Closed cases', text: 'Briefly: what happened, who approved any money, and that it is finished. The day team needs to know about money and safety events even when they are closed.' },
+              { title: '6. Watch items', text: 'Weather, a vendor who was unreliable, a truck with a repeat problem.' }
+            ] },
+            { h: 'A line that works' },
+            `Every handover line should answer five things: **unit, problem, decision (and who made it), current status, next step with a time.**`,
             { compare: {
               yes: { title: 'Handover line that works', items: ['"T-114: road service fixed fuel line 02:40, driver back on the road 03:05. Closed."', '"TR-610: tire shop opens 07:00, quote $480 pending approval, team leader asked to decide by 07:30."'] },
               no: { title: 'Handover line that fails', items: ['"Truck in Texas still broken."', '"Driver called again, sorted."'] }
             } },
+            { h: 'A whole handover' },
+            { tabs: [
+              { label: 'Weak', body: [
+                { msg: { kind: 'bad', title: 'Handover 05:55', text: 'Busy night. The tire thing on 80 got sorted. Truck in Texas still broken, shop will call. Had a crash but it\'s fine. Driver 52 wants a call. Snow.' } },
+                { ul: ['No unit numbers, so the day team has to search for every case.', '"It\'s fine" on a crash: what did safety decide? Was there a test?', 'When does driver 52 want the call, and about what?', 'Nothing on money approved overnight.'] }
+              ] },
+              { label: 'Strong', body: [
+                { msg: { kind: 'good', title: 'Handover 05:55', text: 'SAFETY FIRST\nT-3355 crash I-65 NB MM 41 at 01:05: reported to safety on-call (R. Kim) 01:20; R. Kim arranged testing, driver tested 02:40. Truck towed to Valley Body. Safety to follow up 08:00.\n\nOPEN\nTR-610 flat I-29 NB MM 61: tire shop opens 07:00, quote $480 over my limit, Pat (maint on-call) texted 05:10, no reply yet. Driver 52 parked safely, on rest until 09:00.\nT-221 at Smith Diesel: part ETA 10:00. Nothing before then.\n\nPROMISES\nCall driver 88 at 07:30 with Smith Diesel\'s answer on the T-305 brake job.\n\nCLOSED\nT-1918 trailer tire I-80 WB MM 212: fixed 01:30, $640 approved by Pat 23:58.\n\nWATCH\nSnow I-80 Wyoming until 10:00; T-412 and T-509 on that route.' } },
+                { ul: ['Safety first, with who decided and when.', 'Every open case has a status and a next step.', 'Money approvals named, with the approver and time.', 'The day team can start without calling anyone.'] }
+              ] }
+            ] },
+            { h: 'Closed or open?' },
+            `A case is **closed** only when nothing more needs to happen: the truck is fixed and moving, the money is approved and recorded, the report is made. If anything is still waiting (an invoice, a photo, a safety follow-up), it is open, and it goes in the handover with its next step.`,
+            { callout: { kind: 'warning', title: 'Never close to tidy up', text: 'Closing a case that isn\'t finished makes your list look neat and hides the work. The next person won\'t know it exists until a driver or a vendor calls them about it.' } },
+            { h: 'Practise' },
+            `Many Call Desk calls end with something still open. After [the multi-incident night](#/calldesk/ah-multi), write the handover lines for each case as if your shift ended now. Use the [call intake and case note](#/tools/intake) desk tool to draft them.`,
             `**Go deeper:** the full handoff method is in [The Morning Handoff](#/lesson/afterhours/m5/l2).`
           ],
-          example: { title: 'The handover that needed no phone call', text: 'At 06:00 the day coordinator read: "Three closed, two open. T-221: shop waiting for part, ETA 10:00, nothing to do before then. TR-610: tire quote $480 needs approval; maintenance team leader asked by text at 05:10, no reply yet; driver 52 parked safely, on rest until 09:00." She knew exactly what to do and didn\'t need to call anyone.' },
-          practical: { title: 'Fix the handover line', blocks: [
+          example: { title: 'The handover that needed no phone call', text: 'At 06:00 the day coordinator read: "Three closed, two open. T-221: shop waiting for part, ETA 10:00, nothing to do before then. TR-610: tire quote $480 needs approval; maintenance team leader asked by text at 05:10, no reply yet; driver 52 parked safely, on rest until 09:00." The day coordinator knew exactly what to do, called the team leader at 07:00 for the approval, and didn\'t need to call anyone from the night shift.' },
+          practical: { title: 'Hand it over', blocks: [
+            { h: '1. Fix the handover line' },
             { exercise: { type: 'choose', prompt: 'Which handover line is ready to send?', options: [
               { text: 'T-309: amber light, safe to run per team leader 03:10; shop booked 09:00 Tulsa', correct: true, why: 'Unit, problem, decision, who, next step.' },
-              { text: 'T-309 had a light on, told him it was probably fine to keep going', correct: false, why: 'No decision maker, no next step, and "probably" is a guess.' },
+              { text: 'T-309 had a light on, told the driver it was probably fine to keep going', correct: false, why: 'No decision maker, no next step, and "probably" is a guess.' },
               { text: 'Truck with the light is sorted now, see my earlier notes', correct: false, why: 'No unit number and no detail.' },
               { text: 'Driver called about a light again, will need a call back', correct: false, why: 'Which driver, which truck, when?' }
+            ] } },
+            { h: '2. Put the handover in order' },
+            { exercise: { type: 'order', prompt: 'Put these handover sections in the order the day team should read them.', items: ['A truck that must not move until inspected', 'A tire repair still waiting for a vendor', 'A $480 quote waiting for the manager\'s approval', 'A call-back promised to a driver at 07:30', 'A breakdown fixed at 02:40, truck rolling', 'Snow on I-80 until 10:00'] } },
+            { h: '3. Closed or handed over?' },
+            { exercise: { type: 'classify', prompt: 'At 05:50, is each case closed or does it go in the handover as open?', categories: ['Closed', 'Open: hand it over'], items: [
+              { text: 'Tire replaced, truck rolling, $320 approved and recorded', answer: 'Closed', why: 'Nothing more needs to happen.' },
+              { text: 'Truck fixed, but the vendor\'s invoice number hasn\'t arrived', answer: 'Open: hand it over', why: 'The record isn\'t complete; someone must get the invoice.' },
+              { text: 'Crash reported to safety, who will follow up at 08:00', answer: 'Open: hand it over', why: 'Safety\'s follow-up is still to come. It goes at the top.' },
+              { text: 'Amber light, safe to run per procedure, shop booked 09:00', answer: 'Open: hand it over', why: 'The shop visit is the next step. Hand it over so it isn\'t missed.' },
+              { text: 'Driver asked about tomorrow\'s route; dispatch answered at 01:00', answer: 'Closed', why: 'Answered by the owner; nothing more for anyone.' }
+            ] } },
+            { h: '4. Write the line' },
+            { exercise: { type: 'extract', sourceLabel: 'Your case note', source: '03:40 T-2564 / TR-9012, reefer loaded with produce, due 08:00. Reefer alarm, box temp rising. Reefer vendor Cold Chain Services, $420 within limit, ETA 05:30. Driver on 10-hour rest from 04:00. Dispatch told 03:50. Vendor not yet arrived at 05:50.', fields: [
+              { label: 'Trailer unit number', accept: ['TR-9012', '9012'] },
+              { label: 'Vendor ETA', accept: ['05:30', '0530', '5:30'] },
+              { label: 'Approved amount (dollars)', accept: ['420', '$420'] },
+              { label: 'Delivery time', accept: ['08:00', '0800', '8:00'] }
             ] } }
           ] },
           check: [
-            { t: 'scenario', q: 'At the end of a shift, every case should be:', o: ['Closed, or handed over with a next step', 'Closed, even if some work is still pending', 'Left for whoever answers the phone next', 'Sent to the team leader to decide on'], a: 0, e: 'Nothing is left without an owner and a next step.' },
-            { t: 'scenario', q: 'What makes a handover line complete?', o: ['Unit, problem, decision, who, next step', 'The driver\'s name and personal phone number', 'A copy of each message sent tonight', 'The vendor\'s full invoice and price list'], a: 0, e: 'The next person needs facts and the next step.' },
-            { t: 'wwyd', q: 'You promised a driver a call at 07:30, after your shift ends. You:', o: ['Write the promise and time in the handover', 'Call him at 07:30 from home after your shift', 'Hope he remembers to call in himself', 'Call him at 05:00 instead, even if not ready'], a: 0, e: 'Promises transfer with the handover.' }
+            { t: 'scenario', q: 'At the end of a shift, every case should be:', o: ['Closed, or handed over with a next step', 'Closed, even if some work is still pending', 'Left for whoever answers the phone next', 'Sent to the team leader to decide on'], a: 0, e: 'Every case ends the shift closed, or handed over with a next step. Closing unfinished work hides it, and leaving it for whoever answers next or sending everything to the team leader leaves no clear owner.' },
+            { t: 'scenario', q: 'What makes a handover line complete?', o: ['Unit, problem, decision, who, next step', 'The driver\'s name and personal phone number', 'A copy of each message sent tonight', 'The vendor\'s full invoice and price list'], a: 0, e: 'A complete line has the unit, the problem, the decision, who owns it and the next step. Personal phone numbers don\'t belong in notes, and copies of every message or full price lists bury what matters.' },
+            { t: 'wwyd', q: 'You promised a driver a call at 07:30, after your shift ends. You:', o: ['Write the promise and time in the handover', 'Call at 07:30 from home after your shift', 'Hope the driver remembers to call in', 'Call at 05:00 instead, even if not ready'], a: 0, e: 'Promises transfer with the handover: write the promise and the time so the next shift keeps it. Calling from home after your shift, hoping the driver calls, or calling early before you have news all break the plan.' },
+            { t: 'scenario', q: 'What goes at the very top of a handover?', o: ['Safety items, such as a truck that must not move', 'Closed cases, so the night looks finished', 'Watch items, such as weather on main routes', 'Promised call-backs, sorted by their time'], a: 0, e: 'The day team reads the top carefully and skims the rest, so safety items come first: a truck that must not move, a crash still being handled. Closed cases and weather go near the end; promises come after open cases and decisions.' },
+            { t: 'wwyd', q: 'A truck is fixed but the invoice number hasn\'t arrived. It is 05:50. You:', o: ['Hand it over as open, with the next step', 'Close it, since the truck is moving again', 'Leave it off the handover as minor', 'Stay late until the invoice arrives'], a: 0, e: 'The case isn\'t finished until the record is complete. Hand it over as open with the next step ("get invoice number from Quick Tire"). Closing it hides the work, and staying late isn\'t needed when the handover carries it.' }
           ],
-          takeaways: ['Every case: closed or handed over with a next step.', 'Write down every promise and decision.', 'The next person shouldn\'t need to call you.'],
-          tips: ['Start writing the handover an hour before the end, then update it.'],
-          mistakes: ['Leaving a case "in your head" because you meant to finish it.']
+          takeaways: ['Every case: closed, or handed over with a next step.', 'Safety items first, then open cases, decisions, promises, closed cases, watch items.', 'Each line: unit, problem, decision and who, status, next step with a time.', 'Write down every promise and every money approval.', 'The next person shouldn\'t need to call you.'],
+          tips: ['Start writing the handover an hour before the end, then update it.', 'Read your handover as the day coordinator: could you act on every line?', 'Use the same section headings every night so the day team knows where to look.'],
+          mistakes: ['Leaving a case "in your head" because you meant to finish it.', 'Closing a case to tidy up while something is still waiting.', 'Burying a safety item in the middle of the handover.', 'Leaving out who approved money and when.']
         }
       ]
     },
@@ -598,71 +752,173 @@ const MSAH = {
       id: 'm4', title: 'Tools and Permissions', summary: 'The kinds of systems you will use, and what you may do in them.',
       lessons: [
         {
-          id: 'l1', title: 'The Systems on Your Desk', minutes: 12,
-          objectives: ['Name the kinds of systems a night coordinator uses', 'Say what each one is for', 'Know where to find your company\'s own instructions'],
+          id: 'l1', title: 'The Systems on Your Desk', minutes: 15,
+          objectives: ['Name the kinds of systems a night coordinator uses', 'Say which system answers which question on a call', 'Check what a driver says against what the systems show', 'Know what to do when a system is down or you lack access'],
           body: [
             `Every company uses its own software. This course doesn't teach buttons or menus; it explains the **kinds** of systems you will meet and what each is for. Your company trains you on its own screens.`,
-            { table: { head: ['Kind of system', 'What it does for you'], rows: [
-              ['**Phone and call system**', 'Takes driver calls; may record calls or show who is calling'],
-              ['**Maintenance or fleet system**', 'Holds each truck\'s details, open repairs, case notes and history'],
-              ['**ELD and GPS (telematics) portal**', 'Shows where a truck is, its speed, fault codes and the driver\'s remaining hours (if your role may see them)'],
-              ['**Messaging**', 'Messages to drivers\' in-cab devices, or company chat with team leaders'],
-              ['**Maps**', 'Finding mile markers, truck stops, shops and road closures'],
-              ['**Vendor list**', 'Approved repair shops, road service and tow companies by area'],
-              ['**Desk Tools in this academy**', 'Practice versions of a call intake form, time zones and a unit converter (Practice Lab → Tools)']
-            ] } },
+            { h: 'The kinds of systems' },
+            { accordion: [
+              { title: 'Phone and call system', text: '**For:** taking driver calls. May record calls or show who is calling. **On a call:** note the time the call came in; it starts the clock on every promise you make.' },
+              { title: 'Maintenance or fleet system', text: '**For:** each truck\'s details, open repairs, case notes and history. **On a call:** check for an open repair on the same unit before you send anyone, and look for repeat problems.' },
+              { title: 'ELD and GPS (telematics) portal', text: '**For:** where a truck is, its speed, engine fault codes and the driver\'s remaining hours (if your role may see them). **On a call:** check the location the driver gives against the map.' },
+              { title: 'Messaging', text: '**For:** messages to drivers\' in-cab devices, or company chat with team leaders. **On a call:** send a written summary to the driver after a long call, so they have the plan in front of them.' },
+              { title: 'Maps', text: '**For:** finding mile markers, truck stops, shops and road closures. **On a call:** find the nearest safe parking or truck stop if the driver must move a short way.' },
+              { title: 'Vendor list', text: '**For:** approved repair shops, road service and tow companies by area, with their phone numbers. **On a call:** use only listed vendors, and call them on the listed number.' },
+              { title: 'Desk Tools in this academy', text: 'Practice versions of a [call intake form](#/tools/intake), time zones and a unit converter (Practice Lab → Tools). They are for practice, not company records.' }
+            ] },
             { callout: { kind: 'warning', title: 'Use only what you are given', text: 'Use your own sign-in, never a colleague\'s. If a system shows something you were not meant to see, tell your team leader. If you need access you don\'t have, ask; don\'t borrow.' } },
+            { h: 'Which system answers which question?' },
+            `On a live call you don't have time to open everything. Know where each answer lives.`,
+            { tiles: [
+              { icon: 'pin', title: 'Where is it?', text: 'GPS portal and maps' },
+              { icon: 'wrench', title: 'Has this happened before?', text: 'Fleet or maintenance system: repair history' },
+              { icon: 'clock', title: 'How long can the driver drive?', text: 'ELD portal, if your role may see hours' },
+              { icon: 'zap', title: 'What fault is the engine showing?', text: 'Telematics portal: fault codes' },
+              { icon: 'phone', title: 'Who can come tonight?', text: 'Vendor list for the area' },
+              { icon: 'users', title: 'Who decides?', text: 'On-call contact list' }
+            ] },
+            { h: 'Check what you hear' },
+            `Drivers are stressed and sometimes wrong about where they are or what happened. The systems help you check, kindly. If the GPS shows the truck 20 miles from where the driver says, ask again before you send road service to the wrong place.`,
+            { dialog: [['Driver', 'I\'m on I-35 north, about mile 90.'], ['note', 'The GPS shows T-2304 stopped on I-35 southbound at mile 88.'], ['You', 'Thanks. My map shows you on the southbound side near mile 88. Can you check the last sign you passed?'], ['Driver', 'Oh… yeah, you\'re right, I\'m heading south. 88.'], ['note', 'Road service is sent to the right side of the highway. Without the check, it would have driven to the northbound side and lost 30 minutes turning around.']] },
+            { callout: { kind: 'info', title: 'Systems can be wrong too', text: 'GPS can lag, a tracking unit can be unplugged, and a fault code can be old. When the driver and the system disagree, ask more questions; don\'t simply believe one or the other.' } },
+            { h: 'One call, three systems' },
+            { flow: ['Fleet system: open repair?', 'GPS: where exactly?', 'Vendor list: who covers it?', 'Case note'], hl: [3] },
+            `A driver reports a warning light. The coordinator opens the truck in the fleet system (is there an open repair already?), checks its location on the GPS map (I-35 north, mile 88, matches what the driver said) and looks up the nearest approved road service in the vendor list. All three feed one case note.`,
+            { h: 'When a system is down' },
+            `Systems go down at night: updates, outages, an expired password. Your procedure should have a fallback. Usually it looks like this:`,
+            { ul: [
+              '**Write it on paper or in a plain document** with times, and enter it in the system when it is back. Don\'t lose a case because the screen is down.',
+              '**Ask the driver for what the system would show**: location from signs, the warning message on the dash.',
+              '**Keep a printed or offline copy** of tonight\'s on-call list and the main vendor numbers.',
+              '**Tell your team leader or IT support** per procedure, with the time it went down.'
+            ] },
+            { h: 'Practise' },
+            `In the Call Desk, [the deer strike call](#/calldesk/deer) and [the slide off an icy ramp](#/calldesk/win-ditch) both need you to pin the location before anything else. Practise turning a call into a clean record with the [call intake and case note](#/tools/intake) desk tool.`,
             `**Go deeper:** fleet systems used in the industry are introduced in the Software & Platforms pages (left menu). Tracking trucks with a fleet dashboard is in [Using the Fleet Dashboard](#/lesson/advanced/m7/l2).`
           ],
-          example: { title: 'Three systems, one call', text: 'A driver reports a warning light. The coordinator opens the truck in the fleet system (is there an open repair already?), checks its location on the GPS map (I-35 north, mile 88, matches what the driver said) and looks up the nearest approved road service in the vendor list. All three feed one case note.' },
-          practical: { title: 'Which system?', blocks: [
+          example: { title: 'The repeat repair', text: 'A driver reports a coolant leak on T-1402. Before calling road service, the coordinator opens the truck in the fleet system and sees the same leak was repaired four days ago, under warranty, at a dealer 40 miles away. The note says so, and the on-call manager decides to tow the truck back to the dealer instead of paying a road service for a second repair. One look at the history saved money and kept the warranty claim clean.' },
+          practical: { title: 'Use the systems', blocks: [
+            { h: '1. Which system?' },
             { exercise: { type: 'classify', prompt: 'Which kind of system would you open first for each question?', categories: ['Fleet or maintenance system', 'ELD/GPS portal', 'Vendor list'], items: [
               { text: 'Was this truck repaired for the same problem last month?', answer: 'Fleet or maintenance system', why: 'Repair history lives there.' },
               { text: 'Where is the truck right now?', answer: 'ELD/GPS portal', why: 'Live location.' },
               { text: 'Which approved road service covers this area?', answer: 'Vendor list', why: 'Approved vendors by area.' },
-              { text: 'How many driving hours does the driver have left?', answer: 'ELD/GPS portal', why: 'Hours come from the ELD, if your role may see them.' }
-            ] } }
+              { text: 'How many driving hours does the driver have left?', answer: 'ELD/GPS portal', why: 'Hours come from the ELD, if your role may see them.' },
+              { text: 'Is there already an open work order for this trailer?', answer: 'Fleet or maintenance system', why: 'Open repairs are kept with the unit.' },
+              { text: 'What is the phone number of the tow company near exit 62?', answer: 'Vendor list', why: 'Call vendors on the listed number.' },
+              { text: 'What fault code did the engine send ten minutes ago?', answer: 'ELD/GPS portal', why: 'Telematics sends engine fault codes.' }
+            ] } },
+            { h: '2. The driver and the map disagree' },
+            { exercise: { type: 'choose', prompt: 'A driver says they are at mile 140 eastbound. The GPS shows the truck at mile 112 westbound, last updated 3 minutes ago. What do you do?', options: [
+              { text: 'Tell the driver what the map shows and ask them to check the next sign', correct: true, why: 'Kind, quick, and it settles the place before you send anyone.' },
+              { text: 'Send road service to mile 140 eastbound; the driver is there', correct: false, why: 'If the driver is wrong, road service loses half an hour on the wrong side of the highway.' },
+              { text: 'Send road service to the GPS location; the system is right', correct: false, why: 'The GPS can be wrong or lagging too. Ask before you send.' },
+              { text: 'Ask the driver to send a photo of the truck', correct: false, why: 'A photo of a truck doesn\'t show where it is. A mile marker or exit sign does.' }
+            ] } },
+            { h: '3. The system is down' },
+            { exercise: { type: 'multi', prompt: 'The fleet system goes down at 02:00 during a breakdown call. Which of these are right? Select all that apply.', options: [
+              { text: 'Write the case on paper or a plain document with times', correct: true, why: 'The case goes into the system when it is back; nothing is lost.' },
+              { text: 'Use your offline copy of the on-call list and vendor numbers', correct: true, why: 'This is why you keep one.' },
+              { text: 'Tell the driver to call back when the system is up', correct: false, why: 'The driver\'s problem doesn\'t wait for your system.' },
+              { text: 'Tell your team leader or IT support, with the time it went down', correct: true, why: 'They can fix it or warn others, and the gap in records is explained.' },
+              { text: 'Log in with a colleague\'s account that still works', correct: false, why: 'Never use someone else\'s login, even in an outage.' }
+            ] } },
+            { h: '4. In what order?' },
+            { exercise: { type: 'order', prompt: 'A driver reports a warning light. Put your system checks in order.', items: ['Check the driver is safe and get the unit number', 'Fleet system: is there an open repair or a repeat problem?', 'GPS: confirm the exact location', 'Vendor list: find approved road service for that area', 'Write the case note with what each system showed'] } }
           ] },
           check: [
-            { t: 'scenario', q: 'Where would you check a truck\'s repair history?', o: ['The maintenance or fleet system', 'The phone and call recording system', 'The map application', 'The company chat channel'], a: 0, e: 'History, open repairs and notes live in the fleet system.' },
-            { t: 'scenario', q: 'Why doesn\'t this course teach exact buttons and menus?', o: ['Each company uses its own systems', 'Buttons are easy to guess on the job', 'Systems look alike at most trucking companies', 'Menus are taught in the Expert level'], a: 0, e: 'Your company trains you on its own screens.' },
-            { t: 'wwyd', q: 'A colleague offers you their login because yours can\'t see driver hours. You:', o: ['Decline, and ask your team leader for access', 'Use it for tonight and stop using it tomorrow', 'Use it, since you work for the same company', 'Ask the driver to read the hours out instead'], a: 0, e: 'Use only your own access; ask for what you need.' }
+            { t: 'scenario', q: 'Where would you check a truck\'s repair history?', o: ['The maintenance or fleet system', 'The phone and call recording system', 'The map application', 'The company chat channel'], a: 0, e: 'Repair history, open repairs and notes live in the maintenance or fleet system. The phone system records calls, the map shows where trucks are, and chat is for messages, not records.' },
+            { t: 'scenario', q: 'Why doesn\'t this course teach exact buttons and menus?', o: ['Each company uses its own systems', 'Buttons are easy to guess on the job', 'Systems look alike at most trucking companies', 'Menus are taught in the Expert level'], a: 0, e: 'Each company uses its own systems and setup, so your company trains you on its own screens. Buttons aren\'t safe to guess, systems differ between companies, and no level of this course teaches menus.' },
+            { t: 'wwyd', q: 'A colleague offers you their login because yours can\'t see driver hours. You:', o: ['Decline, and ask your team leader for access', 'Use it for tonight and stop using it tomorrow', 'Use it, since you work for the same company', 'Ask the driver to read the hours out instead'], a: 0, e: 'Use only your own access and ask your team leader for what you need. Sharing a login is a security breach even for one night or inside the same company, and asking the driver to read their hours isn\'t a fix for missing access.' },
+            { t: 'wwyd', q: 'The driver\'s location and the GPS disagree by 25 miles. You:', o: ['Ask the driver to check the next sign', 'Send road service to the driver\'s location', 'Send road service to the GPS location', 'Wait for the GPS to update itself'], a: 0, e: 'Either one can be wrong: drivers misread signs when stressed, and GPS can lag. Ask the driver to check a sign before you send anyone, so road service goes to the right place first time.' },
+            { t: 'scenario', q: 'Why check the fleet system before sending road service for a leak?', o: ['There may be an open or recent repair', 'The fleet system sets the vendor\'s price', 'Road service needs your system login', 'It shows the driver\'s home address'], a: 0, e: 'A recent repair on the same problem may be under warranty, or a work order may already be open. Paying a second vendor can cost money and spoil a warranty claim. The fleet system doesn\'t set prices, and vendors don\'t use your login.' }
           ],
-          takeaways: ['Know the kinds of systems and what each is for.', 'Your company teaches its own screens.', 'Your own login only; ask for access you need.'],
-          tips: ['On your first shifts, write down where each piece of information lives.'],
-          mistakes: ['Guessing at a screen you haven\'t been trained on during a live call.']
+          takeaways: ['Know the kinds of systems and which question each one answers.', 'Check what the driver says against the systems, and ask when they disagree.', 'Look for open and recent repairs before sending anyone.', 'When a system is down, write it down and use your offline lists.', 'Your own login only; ask for access you need.'],
+          tips: ['On your first shifts, write down where each piece of information lives.', 'Keep an offline copy of tonight\'s on-call list and main vendor numbers.', 'Open the fleet system and the map at the start of every call.'],
+          mistakes: ['Guessing at a screen you haven\'t been trained on during a live call.', 'Sending road service without checking for an open repair.', 'Trusting the driver or the GPS blindly when they disagree.', 'Stopping work when a system goes down.']
         },
         {
-          id: 'l2', title: 'Permissions, Privacy and Payment Codes', minutes: 11,
-          objectives: ['Explain why roles have different permissions', 'Protect driver and company information', 'Handle payment requests safely'],
+          id: 'l2', title: 'Permissions, Privacy and Payment Codes', minutes: 16,
+          objectives: ['Explain why roles have different permissions', 'Keep personal and sensitive information out of case notes', 'Verify a caller before sharing anything', 'Handle payment requests through the approved process only'],
           body: [
-            `Not everyone can see or do the same things. A night coordinator may see a truck's location but not a driver's personal file; may request a repair but not approve it. That is on purpose.`,
-            { table: { head: ['Information', 'Typical rule'], rows: [
-              ['Driver\'s home address, personal phone, license number', 'Don\'t write in case notes or share; use the driver ID number'],
-              ['Truck location and load details', 'Share only with people who need it for the job, after checking who they are'],
-              ['Payment codes (for example fuel card or repair payment codes)', 'Never written in notes; given out only by people allowed to, through the approved process'],
-              ['Medical or drug test information', 'Belongs to safety; not discussed on the desk']
-            ] } },
-            { callout: { kind: 'warning', title: 'Callers are not always who they say', text: 'Thieves call trucking companies pretending to be drivers, shops or police to get load locations or payment codes. Check who is calling using your company\'s process before you share anything.' } },
+            `Not everyone can see or do the same things. A night coordinator may see a truck's location but not a driver's personal file; may request a repair but not approve it above a limit. That is on purpose: each role gets what its work needs, which protects drivers' private data, the company's money and the loads on the road.`,
+            { h: 'What you share, and with whom' },
+            { accordion: [
+              { title: 'Driver\'s home address, personal phone, license number', text: '**Rule:** don\'t write in case notes or share. Use the driver ID number. **Why:** case notes are read by many people and kept for years.' },
+              { title: 'Truck location and load details', text: '**Rule:** share only with people who need it for the job, after checking who they are. **Why:** a load\'s location is exactly what cargo thieves want.' },
+              { title: 'Payment codes (fuel card, repair payment, check codes)', text: '**Rule:** never written in notes; given out only by people allowed to, through the approved process. **Why:** a code is money. Anyone who has it can spend it.' },
+              { title: 'Medical or drug test information', text: '**Rule:** belongs to safety; not discussed on the desk or written in maintenance notes. **Why:** it is private by law and by company policy.' },
+              { title: 'Crash details', text: '**Rule:** to safety, through the crash procedure. Don\'t discuss fault with other drivers, vendors or callers. **Why:** what is said after a crash can matter in a claim.' }
+            ] },
+            { h: 'What a case note should and shouldn\'t hold' },
+            { compare: {
+              yes: { title: 'Belongs in the note', items: ['Driver ID and unit numbers', 'Where the truck is, what happened, what the driver saw', 'Vendor name, quote, ETA, invoice number', 'Who approved what, and when', 'Next step and time'] },
+              no: { title: 'Keep it out', items: ['Home address, personal phone, license number', 'Payment codes or card numbers', 'Medical details or test results', 'Opinions about the driver ("seemed lazy")', 'Guesses about fault in a crash'] }
+            } },
+            { h: 'Callers are not always who they say' },
+            `Thieves and fraudsters call trucking companies at night, when fewer people are around to check. They pretend to be drivers, managers, shops or police to get load locations, payment codes, or a load sent to a different address. They often sound confident, know a manager's first name and create urgency: "the driver's stuck, I need it now".`,
+            { ig: 'process', icon: 'shield', title: 'Verify before you share', items: [
+              { icon: 'phone', t: '1. Pause', d: 'A new voice asking for codes, money, locations or load changes' },
+              { icon: 'search', t: '2. Check the case', d: 'Is there an open case that matches what they say?' },
+              { icon: 'users', t: '3. Call back', d: 'On the number in your directory or vendor list, never one they give' },
+              { icon: 'alert', t: '4. Report', d: 'Tell your team leader about any call that didn\'t check out' }
+            ], note: 'Real shops, managers and police don\'t mind being called back. Pressure to skip the check is itself a warning sign.' },
+            { h: 'A real-sounding scam' },
+            { dialog: [['Caller', 'Hey, this is Mike from Interstate Tire, we\'ve got a tech on your truck T-214 on the 40. He needs the payment code to start, the driver\'s been waiting an hour.'], ['You', 'Thanks, Mike. I\'ll call you straight back on the number in our vendor list.'], ['Caller', 'Come on, we\'re in the middle of the job, just give it to me now.'], ['You', 'It\'ll take a minute. That\'s our process for everyone.'], ['note', 'The coordinator checks: T-214 has no open tire case, and the GPS shows it parked at a truck stop with the engine off. The vendor list number for Interstate Tire is answered by a sleepy owner who has no tech out. The coordinator reports the call to the team leader.']] },
+            { callout: { kind: 'warning', title: 'Warning signs', text: 'Urgency ("right now"), a number you don\'t recognise, a request to change where a load goes, a payment to a new account, someone who won\'t be called back, and a case you can\'t find in the system. Any one of them is a reason to check; two or more is a reason to stop.' } },
+            { h: 'Payment requests' },
+            `When a real vendor needs paying, follow your company's approved process: the right person issues payment, through the approved channel, after the work or quote is confirmed. Your part is usually to check the case, confirm the amount is within the approval, and record who approved it.`,
+            { ul: [
+              '**Never** read a payment code over the phone to someone you haven\'t verified.',
+              '**Never** write a code in a case note, a chat or a text.',
+              '**Never** approve a payment to a new bank account or a new vendor because the caller asks. New vendors and changed bank details are checked by the day team.',
+              '**Always** record the amount, the vendor, the approver and the time.'
+            ] },
+            { h: 'Practise with sound' },
+            `In the Call Desk, take [the caller who says they're the new manager](#/calldesk/ah-unverified): a confident voice, a manager's name, and pressure to skip the check.`,
             `**Go deeper:** checking callers is taught in [Verify Before You Share](#/lesson/security/m1/l1) and protecting information in [Protecting Driver and Company Information](#/lesson/security/m1/l3). Payment approvals are covered in [Road Service Requests and Approvals](#/lesson/afterhours/m3/l2).`
           ],
-          example: { title: 'The friendly "shop" call', text: 'At 03:10 a caller says he is from a tire shop working on T-214 and needs the payment code to start. T-214 has no open tire case. The coordinator says she will call the shop back on the number in the vendor list, checks the GPS (T-214 is parked at a truck stop, the driver asleep), and reports the call to her team leader. It was a scam.' },
-          practical: { title: 'Share it or not?', blocks: [
+          example: { title: 'The friendly "shop" call', text: 'At 03:10 a caller says they are from a tire shop working on T-214 and need the payment code to start. T-214 has no open tire case. The coordinator says they will call the shop back on the number in the vendor list, checks the GPS (T-214 is parked at a truck stop, the driver asleep), and reports the call to the team leader. It was a scam. The next week, the same caller tried another company; that company paid $1,900 to a shop that had never sent anyone.' },
+          practical: { title: 'Protect it', blocks: [
+            { h: '1. Share it or not?' },
             { exercise: { type: 'classify', prompt: 'Should this go in a case note?', categories: ['Fine to write', 'Keep it out'], items: [
               { text: 'Driver ID 52 and the unit number', answer: 'Fine to write', why: 'IDs identify without exposing personal data.' },
               { text: 'The driver\'s home address', answer: 'Keep it out', why: 'Personal data has no place in a case note.' },
               { text: 'The payment code given to the shop', answer: 'Keep it out', why: 'Codes are never written in notes.' },
-              { text: 'The vendor\'s name, quote and ETA', answer: 'Fine to write', why: 'Facts the next person needs.' }
-            ] } }
+              { text: 'The vendor\'s name, quote and ETA', answer: 'Fine to write', why: 'Facts the next person needs.' },
+              { text: 'Who approved the $640 and at what time', answer: 'Fine to write', why: 'Approvals must be traceable.' },
+              { text: 'The driver\'s drug test result', answer: 'Keep it out', why: 'Test results belong to safety, not the desk.' },
+              { text: '"Driver seemed lazy and was probably speeding"', answer: 'Keep it out', why: 'Opinions and guesses about fault don\'t belong in a record.' },
+              { text: 'The invoice number from the road service', answer: 'Fine to write', why: 'It links the case to the payment.' }
+            ] } },
+            { h: '2. Spot the warning signs' },
+            { exercise: { type: 'multi', prompt: 'A caller at 02:40 says they are a dispatcher at your company and asks you to send a load to a new address "because the customer moved". Which are warning signs? Select all that apply.', options: [
+              { text: 'A change to where a load goes', correct: true, why: 'Redirecting loads is a classic cargo theft trick.' },
+              { text: 'It is the middle of the night', correct: true, why: 'Fraudsters call when fewer people can check.' },
+              { text: 'They ask you to call them back on the directory number', correct: false, why: 'That is what a real colleague does. It is a good sign, not a warning.' },
+              { text: 'They say the customer will cancel if it isn\'t done now', correct: true, why: 'Urgency is used to make you skip the check.' },
+              { text: 'You can\'t find them in the company directory', correct: true, why: 'Check with your on-call manager before acting.' }
+            ] } },
+            { h: '3. What do you say?' },
+            { exercise: { type: 'choose', prompt: 'A caller says they are state police and asks where truck T-2210 is right now. What do you say?', options: [
+              { text: '"I\'ll call you back through your station\'s public number, and let my manager know."', correct: true, why: 'Real police can be called back. Locations are what thieves want.' },
+              { text: '"It\'s at the truck stop at exit 62."', correct: false, why: 'You haven\'t checked who is calling.' },
+              { text: '"I can\'t tell you anything." (and hang up)', correct: false, why: 'If it is real police, you\'ve blocked them. Verify instead of refusing.' },
+              { text: '"Give me your badge number and I\'ll tell you."', correct: false, why: 'A badge number can be invented. Call back through a number you can check.' }
+            ] } },
+            { h: '4. Verify the caller' },
+            { exercise: { type: 'order', prompt: 'A caller who says they are a shop asks for a payment code. Put your steps in order.', items: ['Say you will call them back, calmly', 'Check for an open case on that unit', 'Find the shop\'s number in the vendor list', 'Call the shop on the listed number', 'If it doesn\'t check out, tell your team leader'] } }
           ] },
           check: [
-            { t: 'scenario', q: 'Why do roles have different permissions?', o: ['So each person has what their job needs', 'So the night shift has less work to do on calls', 'Because the software can\'t be changed', 'So managers can check on staff quietly'], a: 0, e: 'Access follows the job, to protect people and the company.' },
-            { t: 'scenario', q: 'How do you refer to a driver in a case note?', o: ['By driver ID number', 'By full name and home address', 'By personal phone number', 'By license number'], a: 0, e: 'Use IDs, not personal data.' },
-            { t: 'wwyd', q: 'A caller says he is a shop working on your truck and needs a payment code now. You:', o: ['Verify him through your company\'s process', 'Give it, since the driver may be waiting for it', 'Give half of it now and the other half later', 'Ask him to email the request instead'], a: 0, e: 'Check who is calling before sharing anything.' }
+            { t: 'scenario', q: 'Why do roles have different permissions?', o: ['So each person has what their job needs', 'So the night shift has less work to do on calls', 'Because the software can\'t be changed', 'So managers can check on staff quietly'], a: 0, e: 'Access follows the job: each person gets what their work needs, which protects people\'s private data and the company. It isn\'t about workload, software limits or watching staff.' },
+            { t: 'scenario', q: 'How do you refer to a driver in a case note?', o: ['By driver ID number', 'By full name and home address', 'By personal phone number', 'By license number'], a: 0, e: 'Use the driver ID number. Full names with home addresses, personal phone numbers and license numbers are personal data that stays out of case notes.' },
+            { t: 'wwyd', q: 'A caller says they are a shop working on your truck and need a payment code now. You:', o: ['Verify them through your company\'s process', 'Give it, since the driver may be waiting for it', 'Give half of it now and the other half later', 'Ask them to email the request instead'], a: 0, e: 'Verify the caller through your company\'s process before sharing anything: payment codes are a target for fraud. Giving it because someone is waiting, or giving half of it, still hands it to a possible thief, and an email can be faked as easily as a call.' },
+            { t: 'scenario', q: 'A caller gives you a callback number and says, "call me on this to check". Is that a check?', o: ['No: use a number from your own list', 'Yes: calling any number back is a check', 'Yes, if the number has a local area code', 'Yes, if the caller knows a manager\'s name'], a: 0, e: 'A number the caller gives you reaches the caller, so it proves nothing. Only a number from your directory or vendor list checks who they are. Local area codes and known names are easy to fake.' },
+            { t: 'mc', q: 'Where does a driver\'s drug test result belong?', o: ['With the safety team, not the desk', 'In the case note for that shift', 'In the morning handover', 'In the driver\'s messages'], a: 0, e: 'Test results are private and belong to safety. They don\'t go in case notes, handovers or messages, where many people can read them.' }
           ],
-          takeaways: ['Permissions match the job.', 'Use IDs, not personal data, in notes.', 'Payment codes never go in notes; verify callers first.'],
-          tips: ['Call vendors back on the number in your vendor list, not the number they called from.'],
-          mistakes: ['Sharing a load\'s location with an unverified caller "because he sounded genuine".']
+          takeaways: ['Permissions match the job.', 'Use IDs, not personal data, in notes; keep opinions and fault guesses out.', 'Payment codes never go in notes, chats or texts.', 'Verify new voices by calling back on a number from your own list.', 'Urgency and load changes are warning signs; report calls that don\'t check out.'],
+          tips: ['Call vendors back on the number in your vendor list, not the number they called from.', 'Keep a calm line ready: "I\'ll call you straight back. That\'s our process for everyone."', 'When unsure who is calling, check the case and the GPS before saying anything.'],
+          mistakes: ['Sharing a load\'s location with an unverified caller "because they sounded genuine".', 'Treating a callback to the caller\'s own number as a check.', 'Writing a payment code in a note "so the day team has it".', 'Refusing to talk to real police instead of verifying them.']
         }
       ]
     },
@@ -840,35 +1096,69 @@ const MSAH = {
       id: 'm5', title: 'Your First 30 Days', summary: 'A plan for learning the job, and where each topic goes deeper.',
       lessons: [
         {
-          id: 'l1', title: 'A 30-Day Learning Plan', minutes: 12,
-          objectives: ['Follow a week-by-week plan for your first month', 'Know which standalone lessons to take and when', 'Know when you are ready to work alone'],
+          id: 'l1', title: 'A 30-Day Learning Plan', minutes: 16,
+          objectives: ['Follow a week-by-week plan for your first month', 'Know which lessons and practice calls to take each week', 'Use a learning log and coach feedback to fix gaps', 'Know the signs that you are ready to work alone'],
           body: [
-            `You won't learn this job in one course. This plan joins your training here with real shifts. Your team leader may change it; follow theirs.`,
-            { table: { head: ['Week', 'On shift', 'In this academy'], rows: [
-              ['**1**', 'Listen in on calls (shadowing); read handovers; learn the systems', 'Finish this level, then two After-Hours lessons'],
-              ['**2**', 'Take simple calls with a coach listening', 'After-Hours Beginner modules 3 to 5, and two Maintenance lessons'],
-              ['**3**', 'Take most calls; your coach checks your notes', 'Two Safety lessons and Security Beginner module 1'],
-              ['**4**', 'Work a shift with a coach on call, not beside you', 'This level\'s final exam, then this department\'s Advanced level']
-            ] } },
-            `**Week 1 lessons:** [Safety First on Every Call](#/lesson/afterhours/m2/l1) and [Gathering Everything in One Call](#/lesson/afterhours/m2/l2).`,
-            `**Week 2 lessons:** [Reading the Dashboard](#/lesson/beginner/m3/l3) and [Breakdowns, Safety-Critical Issues and Stop Decisions](#/lesson/beginner/m5/l1).`,
-            `**Week 3 lessons:** [When a Crash Happens](#/lesson/safety/m5/l1), [Roadside Inspections and Out-of-Service Orders](#/lesson/safety/m4/l2) and [Verify Before You Share](#/lesson/security/m1/l1).`,
+            `You won't learn this job in one course. This plan joins your training here with real shifts: each week you do a little more on the desk, and the academy gives you the lessons and practice calls for what you will meet next. Your team leader may change it; follow theirs.`,
+            { h: 'Week by week' },
+            `Open each week to see what you do on shift, what to study, and how to check yourself.`,
+            { accordion: [
+              { title: 'Week 1 · Watch and learn', text: '**On shift:** listen in on calls (shadowing); read every handover; learn where each system keeps what. **Study:** finish this level, then [Safety First on Every Call](#/lesson/afterhours/m2/l1) and [Gathering Everything in One Call](#/lesson/afterhours/m2/l2). **Practise:** [Your first call](#/lesson/msah/m1/l1) simulation and two Beginner calls in the [Call Desk](#/calldesk). **Check yourself:** can you say the call order (danger, place, truck, who decides, next, record) without looking?' },
+              { title: 'Week 2 · Simple calls, coach listening', text: '**On shift:** take simple calls (warning lights, tire calls) with a coach listening in. **Study:** After-Hours Beginner modules 3 to 5, [Reading the Dashboard](#/lesson/beginner/m3/l3) and [Breakdowns, Safety-Critical Issues and Stop Decisions](#/lesson/beginner/m5/l1). **Practise:** [the amber light](#/scenarios/msah-cel-amber) and [the 02:00 tire](#/scenarios/msah-tire-call) scenarios. **Check yourself:** does your coach have to ask any follow-up questions about your case notes?' },
+              { title: 'Week 3 · Most calls, coach checks notes', text: '**On shift:** take most calls; your coach reads your notes and handovers. **Study:** [When a Crash Happens](#/lesson/safety/m5/l1), [Roadside Inspections and Out-of-Service Orders](#/lesson/safety/m4/l2) and [Verify Before You Share](#/lesson/security/m1/l1). **Practise:** [a crash call](#/calldesk/safety-crash) and [an unverified caller](#/calldesk/ah-unverified) in the Call Desk. **Check yourself:** do you know who to call for each kind of problem without opening the contact list?' },
+              { title: 'Week 4 · Coach on call, not beside you', text: '**On shift:** work a shift alone with your coach on call by phone. **Study:** this level\'s final exam, then this department\'s Advanced level. **Practise:** [two calls at once](#/calldesk/ah-multi) in the Call Desk. **Check yourself:** go through the readiness list below with your coach.' }
+            ] },
+            { h: 'Your learning log' },
+            `After each shift, write one thing you learned and one question. Bring the questions to your coach. It takes two minutes and it turns every shift into a lesson.`,
+            { msg: { kind: 'note', title: 'Learning log, week 2', text: 'Mon: Learned: a "derate" means the truck cuts its own power. Question: does procedure let a derated truck drive to a shop 5 miles away?\nTue: Learned: ask for the direction with the mile marker; road service went to the wrong side. Question: none.\nWed: Learned: drivers say "clipped" or "touched" for a crash. Question: does a mirror strike on a parked truck count as a crash for safety?\nThu: Forgot to ask "loaded?" twice. Adding it to my call card.' } },
+            { h: 'Using feedback' },
+            `Your coach will point out gaps. The useful response is to ask exactly what to change, then practise that one thing until it is a habit.`,
+            { dialog: [['Coach', 'Your notes are good, but twice this week you forgot to ask whether the truck was loaded.'], ['You', 'OK. Which calls?'], ['Coach', 'The T-1402 light and the tire on 29. Dispatch had to call the driver back to find out.'], ['You', 'I\'ll add "loaded? due when?" to my call card, and redo the Gathering Everything lesson tonight. Can you check my next three notes for it?'], ['Coach', 'Deal.']] },
             { h: 'Ready to work alone?' },
-            { ul: ['You ask the three questions without thinking about it', 'Your case notes need no follow-up questions', 'You know who to call for each kind of problem', 'You have handled at least one crash, one breakdown and one vendor delay with a coach', 'Your team leader signs you off'] },
+            { ul: ['You ask the three questions without thinking about it', 'Your case notes need no follow-up questions', 'You know who to call for each kind of problem', 'You have handled at least one crash, one breakdown and one vendor delay with a coach', 'You have verified at least one caller before sharing anything', 'Your handovers let the day team start without calling you', 'Your team leader signs you off'] },
+            { callout: { kind: 'warning', title: 'Don\'t rush the sign-off', text: 'Feeling confident after two good weeks is normal. But the calls you haven\'t met yet (a crash, an injury, a caller who isn\'t who they say) are the ones that go wrong alone. Meet them with a coach first.' } },
             { callout: { kind: 'tip', title: 'Keep a learning log', text: 'After each shift, write one thing you learned and one question. Bring the questions to your coach.' } }
           ],
-          example: { title: 'Week three', text: 'By week three a new coordinator was taking most calls. Her coach noticed she still forgot to ask whether trucks were loaded. They added "loaded?" to her call card, she took the Gathering Everything in One Call lesson again, and by the end of the week it was a habit.' },
-          practical: { title: 'Order the first month', blocks: [
-            { exercise: { type: 'order', prompt: 'Put the steps of your first month in order.', items: ['Shadow calls and learn the systems', 'Take simple calls with a coach listening', 'Take most calls while the coach checks your notes', 'Work a shift with the coach on call', 'Be signed off to work alone'] } }
+          example: { title: 'Week three', text: 'By week three a new coordinator was taking most calls. The coach noticed they still forgot to ask whether trucks were loaded. They added "loaded? due when?" to the call card, took the Gathering Everything in One Call lesson again, and practised three Call Desk calls that night. By the end of the week it was a habit, and the coach stopped checking for it.' },
+          practical: { title: 'Plan your month', blocks: [
+            { h: '1. Order the first month' },
+            { exercise: { type: 'order', prompt: 'Put the steps of your first month in order.', items: ['Shadow calls and learn the systems', 'Take simple calls with a coach listening', 'Take most calls while the coach checks your notes', 'Work a shift with the coach on call', 'Be signed off to work alone'] } },
+            { h: '2. Which week?' },
+            { exercise: { type: 'classify', prompt: 'In which week of the plan does each activity belong?', categories: ['Week 1', 'Week 2', 'Week 3', 'Week 4'], items: [
+              { text: 'Listening in while an experienced coordinator takes calls', answer: 'Week 1', why: 'Shadowing comes first.' },
+              { text: 'Taking warning-light and tire calls with a coach listening', answer: 'Week 2', why: 'Simple calls, with support.' },
+              { text: 'Taking most calls while your coach reads your notes', answer: 'Week 3', why: 'More calls, and feedback on records.' },
+              { text: 'Working a shift alone with your coach reachable by phone', answer: 'Week 4', why: 'The last step before sign-off.' },
+              { text: 'Taking this level\'s final exam', answer: 'Week 4', why: 'After the lessons and practice of weeks 1 to 3.' },
+              { text: 'Learning where each system keeps what', answer: 'Week 1', why: 'You need the systems before you take calls.' }
+            ] } },
+            { h: '3. Ready or not?' },
+            { exercise: { type: 'multi', prompt: 'Which of these show you are ready to work alone? Select all that apply.', options: [
+              { text: 'Your notes need no follow-up questions from the day team', correct: true, why: 'Clean records are a core skill.' },
+              { text: 'You have handled a crash call with a coach', correct: true, why: 'The rare, high-stakes calls must be met with support first.' },
+              { text: 'You feel confident after two good weeks', correct: false, why: 'Confidence is good, but it isn\'t a sign-off. Some call types may not have come up yet.' },
+              { text: 'You verified a caller before sharing anything', correct: true, why: 'Fraud calls come at night; you need the habit.' },
+              { text: 'Drivers say you\'re friendly on the phone', correct: false, why: 'Nice to hear, but it doesn\'t show you know the procedure.' },
+              { text: 'Your team leader has signed you off', correct: true, why: 'Sign-off comes from your team leader.' }
+            ] } },
+            { h: '4. Use the feedback' },
+            { exercise: { type: 'choose', prompt: 'Your coach says your handovers bury safety items in the middle. What do you do?', options: [
+              { text: 'Ask for an example, then use fixed headings with safety first every night', correct: true, why: 'A specific fix, practised until it is a habit.' },
+              { text: 'Explain that the night was busy and you ran out of time', correct: false, why: 'True, maybe, but it doesn\'t change the next handover.' },
+              { text: 'Write longer handovers so nothing is missed', correct: false, why: 'Longer isn\'t clearer. The order is the problem.' },
+              { text: 'Wait for the team leader to raise it too', correct: false, why: 'The coach has told you; fix it now.' }
+            ] } }
           ] },
           check: [
-            { t: 'scenario', q: 'What does "shadowing" mean?', o: ['Listening in while an experienced person works', 'Working a night shift alone, before any training', 'Checking a colleague\'s notes in secret', 'Following a truck on the GPS map'], a: 0, e: 'You learn by watching and listening first.' },
-            { t: 'scenario', q: 'Who decides when you are ready to work alone?', o: ['Your team leader, after the plan', 'You, as soon as you feel confident', 'The drivers you have helped so far', 'The last person to hand over to you'], a: 0, e: 'Sign-off comes from your team leader.' },
-            { t: 'wwyd', q: 'In week three you keep forgetting one question on calls. You:', o: ['Add it to your call card and practice it', 'Leave it for your coach to spot in your notes', 'Skip it when calls are busy', 'Ask drivers to remind you of it'], a: 0, e: 'Small tools build habits.' }
+            { t: 'scenario', q: 'What does "shadowing" mean?', o: ['Listening in while an experienced person works', 'Working a night shift alone, before any training', 'Checking a colleague\'s notes in secret', 'Following a truck on the GPS map'], a: 0, e: 'Shadowing means listening in while an experienced person works, so you learn by watching first. Working alone comes later, reading someone\'s notes in secret isn\'t training, and following a truck on the map is a different task.' },
+            { t: 'scenario', q: 'Who decides when you are ready to work alone?', o: ['Your team leader, after the plan', 'You, as soon as you feel confident', 'The drivers you have helped so far', 'The last person to hand over to you'], a: 0, e: 'Your team leader signs you off after the 30-day plan. Feeling confident, drivers\' opinions or the last person who handed over to you aren\'t a sign-off.' },
+            { t: 'wwyd', q: 'In week three you keep forgetting one question on calls. You:', o: ['Add it to your call card and practice it', 'Leave it for your coach to spot in your notes', 'Skip it when calls are busy', 'Ask drivers to remind you of it'], a: 0, e: 'Add the question to your call card and practice it: small tools build habits. Waiting for your coach, skipping it on busy calls or relying on drivers to remind you leaves the gap open.' },
+            { t: 'scenario', q: 'Why handle a crash call with a coach before working alone?', o: ['Rare calls go wrong most when met alone', 'Crash calls are the most common at night', 'Coaches must sign the crash reports', 'Crash calls are kept for week four'], a: 0, e: 'Crashes are rare but high-stakes: testing deadlines, reports, injuries. Meeting one first with support means you know the steps when it happens alone. They aren\'t the most common calls, and coaches don\'t sign reports.' },
+            { t: 'mc', q: 'What goes in a learning log after each shift?', o: ['One thing learned and one question', 'A full copy of every case note', 'The names of drivers you spoke to', 'A score for how the shift went'], a: 0, e: 'One thing learned and one question: short enough to keep doing, and the questions go to your coach. Case notes live in the fleet system, and driver names don\'t belong in a personal log.' }
           ],
-          takeaways: ['Shadow, take simple calls, take most calls, work with a coach on call.', 'Use the linked lessons each week.', 'Your team leader signs you off.'],
-          tips: ['Bookmark the lessons you open most often.'],
-          mistakes: ['Rushing to work alone before handling a crash and a breakdown with a coach.']
+          takeaways: ['Shadow, take simple calls, take most calls, work with a coach on call.', 'Each week: lessons for what you will meet next, and practice calls.', 'Keep a learning log: one thing learned, one question.', 'Turn feedback into one specific habit.', 'Meet a crash, a breakdown and a vendor delay with a coach before working alone; your team leader signs you off.'],
+          tips: ['Bookmark the lessons you open most often.', 'Take one Call Desk call before each shift in your first month.', 'Bring your learning log questions to every coach check-in.'],
+          mistakes: ['Rushing to work alone before handling a crash and a breakdown with a coach.', 'Hearing feedback without changing a specific habit.', 'Studying only what is easy instead of what is coming next week.']
         }
       ]
     }

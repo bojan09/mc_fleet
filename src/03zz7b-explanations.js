@@ -14,36 +14,6 @@ const EXPLANATIONS = {
     1: ['A flat tire on a highway', 'One call usually touches all three: the tire is a repair (maintenance), a truck on a shoulder is a danger to the driver and traffic (safety), and it happens when the office is closed (after-hours). Treating it as only one of them misses the others.'],
     2: ['Your company\'s procedure', 'The course teaches the general job; your company\'s procedure is the rule where you work. Follow it and ask your team leader about the difference. Speed is no reason to pick a rule, and leaving a case until morning can leave a driver stuck.']
   },
-  'msah.m3.l1': {
-    0: ['What is an "open case"', 'An open case is a problem that isn\'t finished: it still has a next step. Who can read it, an unpaid invoice or a repair booked for next week describe other things.'],
-    1: ['Why list promised call-backs', 'A driver waiting for a promised call loses trust fast, so the list makes sure every promise is kept. It isn\'t there to prove you worked, to pay vendors or for training recordings.'],
-    2: ['A line in the handover makes', 'Ask now, while the person who wrote it is still there. Working it out later is a guess, leaving it passes the problem on, and messaging someone\'s personal phone at night isn\'t the way.']
-  },
-  'msah.m3.l2': {
-    0: ['A vendor is 30 minutes', 'Call the vendor for a new ETA, then update the driver before he has to ask. Waiting leaves the driver in the dark, a second vendor may be wasted money, and waiting for the driver to call means he chased you.'],
-    1: ['When is the best time to write', 'Write the note during or right after the call, while the details are fresh. At the end of the shift, when someone asks or once the case closes, you are working from memory and the details that matter get lost.'],
-    2: ['A driver is off duty and asleep', 'Driver rest is protected. A small update can be a message he reads on waking. Calling him, or having dispatch call him, breaks his rest for nothing urgent; waiting for him to call means he may not get it in time.']
-  },
-  'msah.m3.l3': {
-    0: ['At the end of a shift, every case', 'Every case ends the shift closed, or handed over with a next step. Closing unfinished work hides it, and leaving it for whoever answers next or sending everything to the team leader leaves no clear owner.'],
-    1: ['What makes a handover line', 'A complete line has the unit, the problem, the decision, who owns it and the next step. Personal phone numbers don\'t belong in notes, and copies of every message or full price lists bury what matters.'],
-    2: ['You promised a driver a call', 'Promises transfer with the handover: write the promise and the time so the next shift keeps it. Calling from home after your shift, hoping he calls, or calling early before you have news all break the plan.']
-  },
-  'msah.m4.l1': {
-    0: ['Where would you check a truck', 'Repair history, open repairs and notes live in the maintenance or fleet system. The phone system records calls, the map shows where trucks are, and chat is for messages, not records.'],
-    1: ['Why doesn\'t this course teach', 'Each company uses its own systems and setup, so your company trains you on its own screens. Buttons aren\'t safe to guess, systems differ between companies, and no level of this course teaches menus.'],
-    2: ['A colleague offers you their login', 'Use only your own access and ask your team leader for what you need. Sharing a login is a security breach even for one night or inside the same company, and asking the driver to read his hours isn\'t a fix for missing access.']
-  },
-  'msah.m4.l2': {
-    0: ['Why do roles have different', 'Access follows the job: each person gets what their work needs, which protects people\'s private data and the company. It isn\'t about workload, software limits or watching staff.'],
-    1: ['How do you refer to a driver', 'Use the driver ID number. Full names with home addresses, personal phone numbers and license numbers are personal data that stays out of case notes.'],
-    2: ['A caller says he is a shop', 'Verify the caller through your company\'s process before sharing anything: payment codes are a target for fraud. Giving it because someone is waiting, or giving half of it, still hands it to a possible thief, and an email can be faked as easily as a call.']
-  },
-  'msah.m5.l1': {
-    0: ['What does "shadowing" mean', 'Shadowing means listening in while an experienced person works, so you learn by watching first. Working alone comes later, reading someone\'s notes in secret isn\'t training, and following a truck on GPS is tracking.'],
-    1: ['Who decides when you are ready', 'Your team leader signs you off after the 30-day plan. Feeling confident, drivers\' opinions or the last person who handed over to you aren\'t a sign-off.'],
-    2: ['In week three you keep forgetting', 'Add the question to your call card and practice it: small tools build habits. Waiting for your coach, skipping it on busy calls or relying on drivers to remind you leaves the gap in place.']
-  },
 
   /* ---------- M&S After-Hours Advanced ---------- */
   'msahadvanced.m1.l1': {
