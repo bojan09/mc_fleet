@@ -45,6 +45,27 @@ for (const [id, answers] of Object.entries(RIGHT)) {
   check(right.startsWith(total.split(' ')[0] + '/'), `${id}: right answers score full marks (${right})`);
   check(await b.evaluate(`JSON.parse(localStorage.getItem('mca.v1')).exercises['${id}'] === 1`), `${id}: completion recorded`);
 }
+// Your first call (branching): wrong picks show a consequence and stay on the step;
+// the call ends with a score, a case note and a recorded completion.
+await b.cdp('Page.navigate', { url: server.base + '#/lesson/msah/m1/l1' });
+await new Promise((r) => setTimeout(r, 1500));
+const fc = await b.evaluate(`(async () => {
+  const w = document.querySelector('[data-widget="sim:firstcall"]'); const out = { wrongStayed: 0, wrong: 0 };
+  for (let guard = 0; guard < 40 && !w.querySelector('.sim-result'); guard++) {
+    const label = w.querySelector('.fc__step .eyebrow').textContent;
+    const btn = w.querySelector('.fc__choice:not([disabled])'); btn.click(); await new Promise((r) => setTimeout(r, 20));
+    if (btn.disabled) { out.wrong++; if (w.querySelector('.fc__step .eyebrow').textContent === label && /Choose again/.test(w.querySelector('[data-fc-fb]').textContent)) out.wrongStayed++; }
+  }
+  out.result = w.querySelector('.sim-result strong') && w.querySelector('.sim-result strong').textContent;
+  out.note = (w.querySelector('.fc__note .msg__body') || {}).textContent || '';
+  w.querySelector('[data-fc-again]').click(); out.restart = w.querySelectorAll('.fc__choice').length;
+  return out;
+})()`);
+check(fc.wrong > 0 && fc.wrong === fc.wrongStayed, `sim:firstcall: each wrong choice shows its consequence and stays on the step (${fc.wrongStayed}/${fc.wrong})`);
+check(/^[0-6]\/6 right first time$/.test(fc.result || ''), `sim:firstcall: ends with a first-try score (${fc.result})`);
+check(/MM 212|mile marker 212/.test(fc.note) && /approved at 23:58/.test(fc.note) && /Check-in call set for 01:15/.test(fc.note), 'sim:firstcall: case note carries location, approval and check-in');
+check(fc.restart > 0, 'sim:firstcall: the call can be taken again');
+check(await b.evaluate(`JSON.parse(localStorage.getItem('mca.v1')).exercises['sim:firstcall'] === 1`), 'sim:firstcall: completion recorded');
 check(b.exceptions.length === 0, `no script errors${b.exceptions.length ? ': ' + b.exceptions.join(' | ') : ''}`);
 await b.close(); server.close();
 if (fail.length) { console.log(`\n${fail.length} failed.`); process.exit(1); }

@@ -31,11 +31,19 @@ const MSAH = {
       id: 'm1', title: 'Welcome to the Job', summary: 'What the job is, and the words you will hear on every call.',
       lessons: [
         {
-          id: 'l1', title: 'What a Night Coordinator Does', minutes: 10,
-          objectives: ['Describe the job in two sentences', 'Name the three areas the job covers', 'Tell what you decide from what you pass on'],
+          id: 'l1', title: 'What a Night Coordinator Does', minutes: 20,
+          objectives: ['Describe the job in two sentences', 'Name the three areas the job covers', 'Tell what you decide from what you pass on', 'Know the five federal rules behind night calls, in plain words', 'Handle a first breakdown call from hello to case note'],
           body: [
             `A trucking company runs day and night, but most of its office staff work days. A **maintenance and safety after-hours coordinator** (in this course, the **night coordinator**) looks after the company's trucks and drivers while the office is closed.`,
             `Your job in two sentences: **when a driver or a truck has a problem at night, you make sure everyone is safe, gather the facts, get help moving, and pass anything you can't decide to the right person.** In the morning, the day team picks up exactly where you left off.`,
+            { h: 'Why the night desk matters' },
+            `At 02:00 you may be the only person at the company who is awake and reachable. A driver stopped on a dark shoulder can't walk into an office for help, and a repair shop can't start work until someone confirms who pays. If the night desk is slow or vague, three things go wrong:`,
+            { ul: [
+              '**People stay in danger longer.** A truck on a highway shoulder is a crash risk for the driver and for every car that passes.',
+              '**Trucks stand still.** A truck waiting for a decision earns nothing, and the load on it may miss its delivery, or spoil if it needs cooling.',
+              '**Deadlines in the rules pass.** Some steps after a crash must happen within hours, not "first thing tomorrow" (more on that below).'
+            ] },
+            `None of this needs you to be a mechanic or a lawyer. It needs you to be calm, ask the right questions in the right order, write things down, and know who decides what.`,
             { h: 'Three areas, one desk' },
             { table: { head: ['Area', 'What it means at night', 'Example call'], rows: [
               ['**Maintenance**', 'Keeping trucks and trailers working: breakdowns, warning lights, tires, repairs on the road', '"My truck lost power on the highway."'],
@@ -43,30 +51,106 @@ const MSAH = {
               ['**After-hours**', 'Covering the desk when the office is closed: calls, decisions about what can wait, escalation, the morning handoff', '"Who do I call? Nobody is answering."']
             ] } },
             `Most calls touch all three. A flat tire (maintenance) on a dark highway shoulder (safety) at 02:00 (after-hours) is one call, not three.`,
+            { h: 'The shape of every call' },
+            `Every call, from a warning light to a crash, follows the same order. Learn the order before you learn the details: it keeps you calm when the caller isn't.`,
+            { flow: ['Is anyone in danger?', 'Where exactly?', 'What happened to the truck?', 'Who decides?', 'What happens next?', 'Write it down'], hl: [0] },
+            { ol: [
+              '**Danger first.** Is anyone hurt? Is the truck in traffic, on fire, smoking or leaking? If yes: 911 first, everything else after.',
+              '**Place.** Road, direction and mile marker, or an address, or a GPS pin. "Near the truck stop" is not a place.',
+              '**The truck and the load.** Unit numbers, what the driver sees, hears and smells, loaded or empty, and when the delivery is due.',
+              '**Who decides.** Is this inside your procedure and your limits, or does it go to a manager or the safety team?',
+              '**Next steps.** Tell the driver what happens next and when you will call back.',
+              '**Record.** Write the case note while the call is fresh, so the next person can act without calling anyone.'
+            ] },
+            { h: 'Five rules behind night calls' },
+            `Trucking in the U.S. is regulated by the Federal Motor Carrier Safety Administration (FMCSA). You don't apply these rules alone (your safety team does), but you will hear about them from your first night, and each one changes what you say on a call. Open each rule to see what it means on the phone.`,
+            { accordion: [
+              { title: '49 CFR 396.7: Unsafe operation', text: '**In plain words:** A truck in a condition likely to cause a crash or a breakdown must not be driven. **On your calls:** Never tell a driver to "just keep going" on an unknown problem. If in doubt, it stops and the decision goes up.' },
+              { title: '49 CFR 392.22: Stopped on the road', text: '**In plain words:** A truck stopped on the road or shoulder turns its hazard flashers on at once and puts out warning devices (triangles) within 10 minutes. **On your calls:** On a breakdown call, ask about flashers and triangles straight after "are you hurt?"' },
+              { title: '49 CFR 395.3: Driving hours', text: '**In plain words:** A truck driver may drive up to 11 hours, within a 14-hour window, after 10 hours off duty, with a 30-minute break after 8 hours of driving. **On your calls:** Always note how many driving hours the driver has left. A long repair can use them up, and you can\'t ask anyone to drive past them.' },
+              { title: '49 CFR 390.5: What counts as an accident', text: '**In plain words:** A crash is an "accident" when someone dies, someone is injured and treated away from the scene, or a vehicle is towed away because it can\'t be driven. **On your calls:** These crashes are reported to the safety team at once, whatever the hour, per your procedure.' },
+              { title: '49 CFR 382.303: Testing after a crash', text: '**In plain words:** After some accidents the driver must be tested for alcohol and drugs. Alcohol testing stops after 8 hours and drug testing after 32 hours. **On your calls:** The safety team decides whether a test is needed, so a crash call that waits until morning can make a required test impossible.' }
+            ] },
+            { note: 'Rules summarized from Title 49 of the Code of Federal Regulations. Your safety department decides how they apply. Go deeper: [DVIRs and the Annual Inspection](#/lesson/safety/m4/l1), [Safety First on Every Call](#/lesson/afterhours/m2/l1), [Hours of Service: The Compliance View](#/lesson/safety/m3/l1) and [When a Crash Happens](#/lesson/safety/m5/l1).' },
+            { h: 'What you decide, and what you pass on' },
             { compare: {
-              yes: { title: 'You do', items: ['Answer, calm the caller, check everyone is safe', 'Ask the questions and write everything down', 'Find help (repair shops, road service) and get prices and times', 'Decide what can wait until morning, using your company\'s rules', 'Call the right team leader when a decision is above you', 'Hand over a clear written record'] },
-              no: { title: 'You pass on', items: ['Approving money (repairs, tows) unless your company gives you a limit', 'Deciding whether a driver may legally drive (that\'s safety)', 'Telling anyone to drive a truck that may be unsafe', 'Anything your written procedure doesn\'t cover'] }
+              yes: { title: 'You do', items: ['Answer, calm the caller, check everyone is safe', 'Ask the questions and write everything down', 'Find help (repair shops, road service) and get prices and times', 'Decide what can wait until morning, using your company\'s rules', 'Approve costs up to the limit your procedure gives you, if it gives you one', 'Call the right manager when a decision is above you', 'Hand over a clear written record'] },
+              no: { title: 'You pass on', items: ['Approving money above your limit, or any money if you have no limit', 'Deciding whether a driver may legally drive (that\'s safety)', 'Telling anyone to drive a truck that may be unsafe', 'Deciding whether a drug or alcohol test is needed after a crash', 'Promising a customer a delivery time (that\'s dispatch)', 'Anything your written procedure doesn\'t cover'] }
             } },
-            { callout: { kind: 'warning', title: 'Every company is different', text: 'Who decides what, and what you can see in each system, is set by your company and your role. When this course and your company\'s procedure differ, follow your procedure and ask your team leader.' } },
-            `**This department is your starting point.** It shows how the job fits together. Each lesson ends with links to the standalone academies (Maintenance, Safety, After-Hours) where each topic goes deeper.`
+            { callout: { kind: 'tip', title: 'Passing on is not failing', text: 'New coordinators often feel they should solve everything themselves. The job is the opposite: solve what is yours quickly, and hand the rest up quickly, with the facts ready. A manager woken at 03:00 with a clear two-line summary will thank you; one woken with "I don\'t know, the driver said something about a tire" won\'t.' } },
+            { h: 'One night, six calls' },
+            `Here is a realistic shift, shortened. Open each call to see what the coordinator did and why.`,
+            { timeline: [
+              { title: '22:05 · Warning light on T-1402', text: 'Amber engine light, truck driving normally, no change in power or temperature. The coordinator records the unit, the light, any message on the dash and the location, and checks the procedure: it can wait for the shop in the morning. The driver is told to call back if anything changes.', owner: 'You handle · Maintenance' },
+              { title: '23:40 · Trailer tire blowout on I-80', text: 'Driver unhurt, on the shoulder. Flashers and triangles first, then the exact mile marker, then the tire details. Road service quotes $640, over the coordinator\'s $500 limit, so the on-call manager approves it. You will take this call yourself in the simulation below.', owner: 'You handle, manager approves · All three' },
+              { title: '01:20 · Yard bump at a customer', text: 'A driver backed into a post at a customer\'s dock. Nobody hurt, the truck drives normally, a dented bumper. Not an "accident" under 390.5 (no injury, no tow), but company procedure still wants it reported. The coordinator takes photos from the driver, writes the note and flags it for safety in the morning.', owner: 'You record, safety reviews · Safety' },
+              { title: '02:45 · Repair done, hours nearly gone', text: 'A driver\'s repair finished, but the delivery is 70 minutes away and only 50 minutes of driving time are left. The driver wants to "just push it". The coordinator doesn\'t decide the hours question: the case goes to the on-call dispatcher and the driver is told not to drive past the limit.', owner: 'You pass on · Safety and dispatch' },
+              { title: '04:10 · Smoke from a trailer wheel', text: 'Smoke and a burning smell from a trailer wheel on the shoulder. Danger first: the driver moves away from the truck, and the coordinator tells the driver to call 911 if there are flames or the smoke grows. Then road service, and a note that the trailer must not move until it is inspected (396.7).', owner: 'You handle, emergency first · Safety and maintenance' },
+              { title: '05:40 · The morning handover', text: 'The coordinator writes the handover: open cases first (the tire on I-80 is fixed and the truck is rolling; the trailer with the hot wheel is waiting for a tech), then decisions waiting for the day team, then closed cases. The day team starts work without calling anyone.', owner: 'You handle · After-hours' }
+            ] },
+            { h: 'The same call, done two ways' },
+            `Both coordinators below got the same call. Only one of them left the driver safe and the day team able to act.`,
+            { tabs: [
+              { label: 'Weak call', body: [
+                { dialog: [['Driver', 'My trailer tire just blew.'], ['You', 'OK, where are you?'], ['Driver', 'Past the big truck stop on 80.'], ['You', 'I\'ll get someone out. Can you limp it to the next exit?'], ['Driver', 'I guess…'], ['note', 'The coordinator approves the first quote, $640, without calling anyone.']] },
+                { msg: { kind: 'bad', title: 'Case note', text: 'Tire blew on 80. Sent road service.' } },
+                { ul: ['Never asked if the driver was hurt, or about flashers and triangles.', 'Told the driver to drive on a blown tire (396.7).', 'No mile marker, so road service had to search.', 'Approved money above the limit.', 'The note has no unit, no time, no price and no next step.'] }
+              ] },
+              { label: 'Strong call', body: [
+                { dialog: [['Driver', 'My trailer tire just blew.'], ['You', 'Are you hurt, and where are you stopped?'], ['Driver', 'I\'m fine. Right shoulder, I-80 west.'], ['You', 'Flashers on and triangles out, please, and stay off the traffic side. What\'s the nearest mile marker?'], ['Driver', '212. Triangles are out.'], ['You', 'Which tire, any smoke or leaks, and are you loaded?'], ['note', 'The coordinator gets a quote, calls the on-call manager because it is over the limit, then tells the driver the arrival time and a check-in time.']] },
+                { msg: { kind: 'good', title: 'Case note', text: '23:40 T-1918 / TR-5520. Trailer tire blowout. Driver unhurt, right shoulder I-80 WB MM 212, flashers on, triangles out. Right rear outer trailer tire shredded, wheel OK, no smoke or leaks. Loaded, paper, due 07:00. Road service $640, ETA 01:05; over $500 limit, approved by on-call manager 23:58. Driver has about 3 h driving left. Check-in 01:15. Dispatch told the delivery may be late.' } }
+              ] }
+            ] },
+            { h: 'Take the call yourself' },
+            `Now it's your turn. This is the 23:40 call from the night above. Choose what you say at each step; if a choice would go wrong, you'll see what it would cause and can choose again.`,
+            { widget: 'sim:firstcall' },
+            { callout: { kind: 'warning', title: 'Every company is different', text: 'Who decides what, spending limits, and what you can see in each system are set by your company and your role. When this course and your company\'s procedure differ, follow your procedure and ask your team leader.' } },
+            `**This department is your starting point.** It shows how the job fits together. Each lesson ends with links to the standalone academies (Maintenance, Safety, After-Hours) where each topic goes deeper. To keep practising, try the night-desk calls in the [Scenario Simulator](#/scenarios/msah-tire-call), and use the [call intake and case note](#/tools/intake) desk tool on real shifts.`
           ],
-          example: { title: 'Your first hour, seen from above', text: 'At 22:00 you read the evening handover: two trucks are in repair shops, one driver is waiting for a tire. At 22:40 a driver calls: a warning light came on. You check he is parked safely, write down the truck number, the light and where he is, and look up what your procedure says. It can wait for morning, so you record it and tell the driver what happens next. Nothing dramatic, and that is the point: calm, complete, recorded.' },
-          practical: { title: 'You do it, or you pass it on?', blocks: [
-            { exercise: { type: 'classify', prompt: 'For each task, choose who normally does it: you, the night coordinator, or a team leader or the safety team.', categories: ['I do it', 'I pass it on'], items: [
+          example: { title: 'Your first hour, seen from above', text: 'At 22:00 you read the evening handover: two trucks are in repair shops, one driver is waiting for a tire. At 22:40 a driver calls: a warning light came on. You check the driver is parked safely, write down the truck number, the light and where the truck is, and look up what your procedure says. It can wait for morning, so you record it and tell the driver what happens next. Nothing dramatic, and that is the point: calm, complete, recorded.' },
+          practical: { title: 'Practise the basics', blocks: [
+            { h: '1. You do it, or you pass it on?' },
+            { exercise: { type: 'classify', prompt: 'For each task, choose who normally does it: you, the night coordinator, or someone you pass it to (a manager, dispatch or the safety team). In this practice company your spending limit is $500.', categories: ['I do it', 'I pass it on'], items: [
               { text: 'Ask a driver where exactly the truck is parked', answer: 'I do it', why: 'Gathering facts is the core of your job.' },
               { text: 'Approve a $1,800 tow when your procedure gives you no spending limit', answer: 'I pass it on', why: 'Money decisions go to whoever your procedure names.' },
               { text: 'Call three repair shops to ask who can come tonight and at what price', answer: 'I do it', why: 'Finding options and prices is your work; approving them may not be.' },
-              { text: 'Decide whether a driver who failed a drug test may drive tomorrow', answer: 'I pass it on', why: 'Whether a driver may drive is a safety decision.' }
+              { text: 'Decide whether a driver who failed a drug test may drive tomorrow', answer: 'I pass it on', why: 'Whether a driver may drive is a safety decision.' },
+              { text: 'Approve a $320 road-service call under your $500 limit', answer: 'I do it', why: 'It is inside the limit your procedure gives you. Record the approval in the case note.' },
+              { text: 'After a crash where a car was towed away, decide whether the driver needs a drug and alcohol test', answer: 'I pass it on', why: 'The safety team decides on testing. Your job is to tell them at once, because the time limits (8 hours for alcohol, 32 for drugs) are already running.' },
+              { text: 'Remind a driver stopped on a shoulder to put out warning triangles', answer: 'I do it', why: 'Checking the driver is protected is part of "danger first". The rule gives 10 minutes.' },
+              { text: 'Tell a customer the load will arrive by 09:00 for sure', answer: 'I pass it on', why: 'Delivery promises belong to dispatch or customer service. You tell them what you know.' },
+              { text: 'Decide that a truck whose brakes feel soft may be driven slowly to the shop', answer: 'I pass it on', why: 'A truck likely to be unsafe must not be driven (396.7). Whether it may move is never a quick yes from the night desk: it stops, and the decision goes up.' },
+              { text: 'Write the morning handover', answer: 'I do it', why: 'The handover is your last and most-read piece of work each shift.' }
+            ] } },
+            { h: '2. Five calls at once' },
+            { exercise: { type: 'order', prompt: 'Five calls come in within ten minutes. Put them in the order you deal with them, most urgent first: people in danger, then deadlines that are already running, then the rest.', items: ['Smoke coming from a trailer wheel on the shoulder', 'A truck stopped on a shoulder after a tire blowout, driver unhurt', 'A crash where a car was towed away, nobody hurt: safety must be told', 'A repair is finished and the driver wants to know the next step', 'An amber warning light, truck driving normally'] } },
+            { h: '3. Hear the facts in a messy call' },
+            { exercise: { type: 'extract', sourceLabel: 'What the driver said', source: 'Yeah hi, it\'s, uh, Marco, truck T-1918, sorry it\'s loud here. So I\'m on 80, going west, I just passed mile marker 212. The trailer, that\'s TR-5520, the right side back tire just went, it\'s all shredded. I\'m fine, I\'m on the shoulder, I put the triangles out. I\'ve got paper on, due at 07:00, and I think I\'ve got about three hours left on my clock.', fields: [
+              { label: 'Tractor unit number', accept: ['T-1918', 't1918', 'T1918', '1918'] },
+              { label: 'Trailer unit number', accept: ['TR-5520', 'tr5520', 'TR5520', '5520'] },
+              { label: 'Mile marker', accept: ['212', 'mm 212', 'MM212', 'mile marker 212'] },
+              { label: 'Driving hours left (number)', accept: ['3', 'three', '3 hours', 'about 3'] },
+              { label: 'Delivery time', accept: ['07:00', '7:00', '0700', '7', '7am', '7 am', '07:00 am'] }
+            ] } },
+            { h: '4. The morning handover' },
+            { exercise: { type: 'multi', prompt: 'Your shift ends at 06:00. Which of these belong in your handover to the day team? Select all that apply.', options: [
+              { text: 'Trailer TR-5520 still waiting for a tech after a hot wheel, must not move until inspected', correct: true, why: 'An open case with a safety condition: the first thing the day team needs.' },
+              { text: 'The yard bump at the customer: photos taken, flagged for safety review', correct: true, why: 'A decision waiting for the day team, with the evidence ready.' },
+              { text: 'The tire on I-80: fixed at 01:30, truck rolling, $640 approved by the on-call manager', correct: true, why: 'Closed cases still go in, briefly, with who approved what money.' },
+              { text: 'That the night was tiring and the coffee machine is broken', correct: false, why: 'Useful in a chat, not in a handover. Keep it to cases, decisions and actions.' },
+              { text: 'The driver who wanted to drive past the hours limit, and that dispatch took the decision', correct: true, why: 'Hours issues go to the day team so safety can follow up.' }
             ] } }
           ] },
           check: [
             { t: 'scenario', q: 'A friend asks what your new job is. Which answer is closest?', o: ['I keep trucks and drivers safe at night and hand over cleanly', 'I repair trucks at night in the company\'s own workshop', 'I plan which loads each driver takes on the following day', 'I check new drivers\' paperwork before they are hired'], a: 0, e: 'You keep things safe and moving at night, and you hand over cleanly.' },
             { t: 'scenario', q: 'A flat tire on a highway shoulder at 02:00 touches which areas?', o: ['All three: maintenance, safety, after-hours', 'Maintenance alone, since the problem is a tire', 'Safety alone, since the truck is on a highway', 'After-hours alone, since it happens at night'], a: 0, e: 'Most calls touch all three areas at once.' },
-            { t: 'wwyd', q: 'Your company\'s procedure says something different from this course. You:', o: ['Follow the procedure and ask your team leader', 'Follow the course, since it was written for training', 'Do whichever one seems faster on the night', 'Leave the case until the office opens again'], a: 0, e: 'Your company\'s procedure and your team leader come first.' }
+            { t: 'wwyd', q: 'Your company\'s procedure says something different from this course. You:', o: ['Follow the procedure and ask your team leader', 'Follow the course, since it was written for training', 'Do whichever one seems faster on the night', 'Leave the case until the office opens again'], a: 0, e: 'Your company\'s procedure and your team leader come first.' },
+            { t: 'mc', q: 'A driver stops on a highway shoulder at night. Within how long must warning triangles be out?', o: ['Within 10 minutes', 'Within 30 minutes', 'Within 1 hour', 'Only once road service arrives'], a: 0, e: 'Hazard flashers go on at once, and warning devices must be placed within 10 minutes (49 CFR 392.22). That is why flashers and triangles come straight after "are you hurt?" on a breakdown call.' },
+            { t: 'scenario', q: 'At 01:00 a driver crashes and the other car is towed away. Nobody is hurt. Why can\'t this wait for the safety team at 08:00?', o: ['Testing deadlines may already be running', 'The insurer closes the claim at 08:00', 'Police reports are only kept for one night', 'The driver must be fired before morning'], a: 0, e: 'A tow-away crash can be an accident under 49 CFR 390.5, and the safety team may need a drug and alcohol test. Alcohol testing stops at 8 hours and drug testing at 32 (382.303), so 08:00 could be too late for alcohol. Your job is to tell safety now; they decide on testing.' }
           ],
-          takeaways: ['You keep trucks and drivers safe and moving while the office is closed.', 'Maintenance, safety and after-hours meet on almost every call.', 'You gather facts and find help; money and driver eligibility usually go up.', 'Your company\'s procedure comes first.'],
-          tips: ['Keep your procedure and contact list open at the start of every shift.'],
-          mistakes: ['Thinking a quiet night means nothing to do: follow-ups and records are work too.']
+          takeaways: ['You keep trucks and drivers safe and moving while the office is closed.', 'Every call runs in the same order: danger, place, truck, who decides, next steps, record.', 'Five rules shape night calls: unsafe trucks don\'t move, flashers and triangles, driving hours, what counts as an accident, and testing deadlines.', 'You gather facts and find help; money above your limit, driver eligibility and testing go up, quickly and with the facts ready.', 'Your company\'s procedure beats this course.'],
+          tips: ['Keep your procedure and contact list open at the start of every shift.', 'Write the call order (danger, place, truck, who decides, next, record) on a card next to your phone for your first month.', 'Ask for the mile marker on every road call, even when the driver sounds sure of the place.'],
+          mistakes: ['Thinking a quiet night means nothing to do: follow-ups and records are work too.', 'Jumping to the repair before checking the driver is safe and the truck is protected.', 'Telling a driver to "just make it to the exit" on an unknown problem.', 'Approving money "just a little" over your limit instead of making a one-minute call.', 'Leaving a crash report until morning, when testing deadlines may already be running.']
         },
         {
           id: 'l2', title: 'Words You Will Hear on Every Call', minutes: 14,

@@ -3673,3 +3673,13 @@ body::before {
 .dash-drill__body p { margin: 2px 0 0; }
 .dash-drill__ic { display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--primary-soft); color: var(--primary); }
 .dash-drill__ic.is-done { background: var(--success-soft, #e6f4ea); color: var(--success); }
+
+/* Simulation: Your first call */
+.fc__log { margin: var(--sp-4) 0; max-height: 420px; overflow-y: auto; }
+.fc__log:empty { display: none; }
+.fc__step { display: grid; gap: 10px; }
+.fc__ask { margin: 0; }
+.fc__choices { display: grid; gap: 8px; }
+.fc__choice { justify-content: flex-start; text-align: left; white-space: normal; height: auto; min-height: 44px; padding: 10px 14px; line-height: 1.45; }
+.fc__choice.is-wrong { opacity: 0.55; text-decoration: line-through; }
+.fc__note { margin-top: var(--sp-4); }

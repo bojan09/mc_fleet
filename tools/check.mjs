@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadAcademy, root } from './load.mjs';
 
-const A = loadAcademy();
+const A = loadAcademy(['DESK_TOOL_MAP']);
 const errors = []; const warnings = [];
 const err = (where, msg) => errors.push(`${where}: ${msg}`);
 const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
@@ -21,6 +21,8 @@ function walk(v, where) {
     count.links += (v.match(/\[\[/g) || []).length;
     for (const m of v.matchAll(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g)) if (!A.findTerm(m[1])) warn(where, `glossary link [[${m[1]}]] has no entry (shown as bold text)`);
     for (const m of v.matchAll(/#\/lesson\/(\w+)\/(\w+)\/(\w+)/g)) if (!A.LESSON_MAP.has(`${m[1]}.${m[2]}.${m[3]}`)) err(where, `link to missing lesson ${m[0]}`);
+    for (const m of v.matchAll(/\]\(#\/scenarios\/([\w-]+)\)/g)) if (!A.SCENARIOS.some((x) => x.id === m[1])) err(where, `link to missing scenario ${m[1]}`);
+    for (const m of v.matchAll(/\]\(#\/tools\/([\w-]+)\)/g)) if (!(A.DESK_TOOL_MAP && A.DESK_TOOL_MAP.has(m[1]))) err(where, `link to missing desk tool ${m[1]}`);
     return;
   }
   if (!v || typeof v !== 'object' || seen.has(v)) return;
