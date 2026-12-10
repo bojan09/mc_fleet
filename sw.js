@@ -11,29 +11,29 @@
    - Visual Library thumbnails: precached; full photos cached once viewed (stale-while-revalidate).
    VERSION is stamped by tools/build.mjs; a new release gets a new cache and
    the old one is cleared on activate. */
-const VERSION = 'mca-efb301c14c';
+const VERSION = 'mca-d8ec4d4979';
 const APP_CACHE = `${VERSION}-app`;
 const APP_SHELL = [
   './',
   'index.html',
   'styles.css?v=e9ba661f45',
-  'script.js?v=88978eff47',
+  'script.js?v=0371bb89c2',
   'manifest.webmanifest',
   'theme.js',
   // Lesson text per track (tools/build.mjs fills this list).
   // content:start
   'content/beginner.json?v=08edf56dd1',
-  'content/advanced.json?v=fce5aad181',
-  'content/expert.json?v=eab48b13fe',
+  'content/advanced.json?v=71f9a8fab6',
+  'content/expert.json?v=53e96828a8',
   'content/operations.json?v=aa6ee96c08',
-  'content/opsadvanced.json?v=da1523c013',
-  'content/opsexpert.json?v=50dce07a66',
+  'content/opsadvanced.json?v=7ccfb02169',
+  'content/opsexpert.json?v=b8f2bb399d',
   'content/security.json?v=badddeecc2',
   'content/secadvanced.json?v=c62c3168fe',
-  'content/secexpert.json?v=8004213fe6',
-  'content/afterhours.json?v=8a4ef37610',
-  'content/afhadvanced.json?v=711c6dcf8a',
-  'content/afhexpert.json?v=cc1d523125',
+  'content/secexpert.json?v=4d5086d178',
+  'content/afterhours.json?v=e61ca1010f',
+  'content/afhadvanced.json?v=c6331d6aef',
+  'content/afhexpert.json?v=7e36322703',
   'content/dispatch.json?v=60acdd031f',
   'content/dspexpert.json?v=4f43489fe0',
   'content/safety.json?v=5cac60424c',
