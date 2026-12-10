@@ -129,11 +129,11 @@ function viewWelcome() {
       <div class="grid grid--3 stagger">${DEPARTMENTS.map((d) => {
         const n = d.tracks.reduce((a, t) => a + t.modules.reduce((b, m) => b + m.lessons.length, 0), 0);
         return `<a class="card card--hover welcome-dept" href="#/dept/${d.id}" style="--c:${d.color}">
-          <span class="track-icon">${icon(d.icon)}</span>
-          <h3>${esc(d.title)}</h3>
+          <div class="welcome-dept__head"><span class="track-icon">${icon(d.icon)}</span>
+          <div><h3>${esc(d.title)}</h3><span class="welcome-dept__stats">${n} lessons · ${d.tracks.length} certificate${d.tracks.length === 1 ? '' : 's'}</span></div></div>
           <p>${esc(WELCOME_PITCH[d.id] || firstSentence(d.summary))}</p>
-          <ol class="welcome-path">${d.tracks.map((t) => `<li><span class="badge">${esc(t.tier)}</span><span>${esc(t.title)}</span></li>`).join('')}</ol>
-          <span class="muted small">${n} lessons · ${d.tracks.length} certificate${d.tracks.length === 1 ? '' : 's'}</span>
+          <ol class="welcome-path" aria-label="Levels">${d.tracks.map((t) => `<li data-tier="${esc(String(t.tier).toLowerCase())}"><span class="welcome-path__tier">${esc(t.tier)}</span><span class="welcome-path__title">${esc(t.title)}</span></li>`).join('')}</ol>
+          <span class="welcome-dept__cta">Explore this path ${icon('arrow-r')}</span>
         </a>`; }).join('')}</div>
     </section>
 
