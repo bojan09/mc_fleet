@@ -12245,7 +12245,7 @@ function viewDashboard() {
           <span class="eyebrow">Your department</span>
           <div class="dpick" data-dpick>
             <button type="button" class="dpick__btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="dpickList" aria-label="Your department: ${esc(d.title)}. Change department">
-              <span class="dpick__ic" style="--c:${d.color}">${icon(d.icon, 'icon--sm')}</span><span class="dpick__name">${esc(d.title)}</span>${icon('chev-d', 'icon--sm dpick__chev')}
+              <span class="dpick__ic" style="--c:${d.color}">${icon(d.icon, 'icon--sm')}</span><span class="dpick__name">${esc(d.title)}</span><span class="dpick__name dpick__name--short">${esc(d.short)}</span>${icon('chev-d', 'icon--sm dpick__chev')}
             </button>
             <ul class="dpick__list" id="dpickList" role="listbox" tabindex="-1" aria-label="Departments" hidden>${DEPARTMENTS.map((x) => { const xp = overallProgress(x); return `<li role="option" class="dpick__opt" data-id="${x.id}" aria-selected="${x === d}" tabindex="-1">
               <span class="dpick__ic" style="--c:${x.color}">${icon(x.icon, 'icon--sm')}</span>
