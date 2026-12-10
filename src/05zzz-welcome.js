@@ -57,7 +57,7 @@ function viewWelcome() {
   const html = `<div class="page welcome">
     <section class="hero welcome-hero" aria-labelledby="welcomeTitle">
       <div class="welcome-hero__text">
-        <span class="eyebrow">S Academy · Fleet Operations Training</span>
+        <span class="eyebrow">T Academy · Fleet Operations Training</span>
         <h1 id="welcomeTitle">Learn the work behind every truck on the road.</h1>
         <p>Training for maintenance coordinators, dispatchers, after-hours agents, and safety and security staff. Start with no trucking experience and work up to leading the team.</p>
         <div class="welcome-hero__cta">

@@ -1,5 +1,5 @@
 /* ---------------------------------------------------------------------------
-   CONTENT — AFTER-HOURS ACADEMY: Beginner, "The Night Desk".
+   CONTENT — AFTER-HOURT ACADEMY: Beginner, "The Night Desk".
    For agents who cover evenings, nights, weekends and holidays. The company
    rule this department teaches (given by the company, not invented here):
    - The after-hours agent gathers as much information as possible and sends

@@ -1,5 +1,5 @@
 /* ---------------------------------------------------------------------------
-   CONTENT — AFTER-HOURS ACADEMY: Advanced, "Night Desk Operations".
+   CONTENT — AFTER-HOURT ACADEMY: Advanced, "Night Desk Operations".
    For experienced after-hours agents: several incidents at once, vendors at
    night, crashes and tows, weather, stranded drivers and security at night.
    Same company rule as the Beginner level: the agent gathers and escalates;

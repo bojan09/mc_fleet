@@ -1,5 +1,5 @@
 /* ---------------------------------------------------------------------------
-   CONTENT — AFTER-HOURS ACADEMY: Expert, "Leading After-Hours".
+   CONTENT — AFTER-HOURT ACADEMY: Expert, "Leading After-Hours".
    For after-hours team leaders, maintenance team leaders and the managers
    who own the after-hours operation: making the spending decision, controls
    around EFS codes, coverage and procedures, incident review and measuring

@@ -1,5 +1,5 @@
 /* ---------------------------------------------------------------------------
-   CONTENT — SECURITY OPERATIONS ACADEMY (department)
+   CONTENT — SECURITY OPERATIONT ACADEMY (department)
    Protecting drivers, cargo, vehicles and company information in day-to-day
    trucking work. Written for coordinators, dispatchers and security/safety
    staff. Every lesson separates what the employee may do from what must be

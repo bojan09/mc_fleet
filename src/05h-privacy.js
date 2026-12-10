@@ -10,14 +10,14 @@ const CONTACT_EMAIL = 'stanbdev@gmail.com';
 function reportHref(what) {
   const link = location.origin + location.pathname + location.hash;
   const body = `Page: ${what}\nLink: ${link}\n\nWhat's wrong or unclear:\n\n`;
-  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`S Academy: problem on "${what}"`)}&body=${encodeURIComponent(body)}`;
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`T Academy: problem on "${what}"`)}&body=${encodeURIComponent(body)}`;
 }
 const reportHTML = (what) => `<p class="report-line">${icon('flag', 'icon--sm')}<span>Spot a mistake or something out of date? <a href="${esc(reportHref(what))}">Report a problem</a></span></p>`;
 
 function viewPrivacy() {
   const row = (ic, t, d) => `<div class="pv-row"><span class="pv-row__ic">${icon(ic)}</span><div><h3>${t}</h3><p>${d}</p></div></div>`;
   const html = `<div class="page page--narrow pv">
-    ${pageHead({ eyebrow: `${icon('shield', 'icon--sm')} Privacy`, title: 'Your data and privacy', text: `What S Academy stores, where it is kept, and how to delete it. Last updated ${PRIVACY_UPDATED}.` })}
+    ${pageHead({ eyebrow: `${icon('shield', 'icon--sm')} Privacy`, title: 'Your data and privacy', text: `What T Academy stores, where it is kept, and how to delete it. Last updated ${PRIVACY_UPDATED}.` })}
     <div class="callout callout--info" role="note"><span class="callout__icon">${icon('info')}</span><div><h2 class="pv-short">The short version</h2><p>You can use the whole academy without an account. Your progress stays in your own browser. If you sign in (with Google or with email), a copy of your progress is kept in your account so it syncs across devices. There are no ads, no tracking cookies, and your data is never sold.</p></div></div>
 
     <section class="pv-sec"><h2>Without an account</h2>

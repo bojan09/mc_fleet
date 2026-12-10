@@ -1,4 +1,4 @@
-/* S Academy — service worker
+/* T Academy — service worker
    - App shell precached so the academy works offline.
    - Page navigations: network-first (fresh HTML when online), cached copy offline.
    - script.js, styles.css and content/<track>.json (lesson text) are
@@ -11,13 +11,13 @@
    - Visual Library thumbnails: precached; full photos cached once viewed (stale-while-revalidate).
    VERSION is stamped by tools/build.mjs; a new release gets a new cache and
    the old one is cleared on activate. */
-const VERSION = 'mca-ab3afb3ea8';
+const VERSION = 'mca-01f0c5ee7b';
 const APP_CACHE = `${VERSION}-app`;
 const APP_SHELL = [
   './',
   'index.html',
-  'styles.css?v=51286147e5',
-  'script.js?v=c8c9ed77e3',
+  'styles.css?v=34f3a5fcf7',
+  'script.js?v=70affe97e2',
   'manifest.webmanifest',
   'theme.js',
   // Lesson text per track (tools/build.mjs fills this list).
