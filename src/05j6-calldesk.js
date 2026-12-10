@@ -540,12 +540,13 @@ function viewCallDesk(id) {
       after: (v) => { const stop = mountCallDesk($('[data-cd]', v), c); viewCleanup = stop; } };
   }
   const done = CALLDESK.filter((x) => state.exercises[`calldesk:${x.id}`]).length;
-  const html = `<div class="page">${pageHead({ eyebrow: `${icon('phone', 'icon--sm')} Practice Lab`, title: 'Call Desk', text: 'Take real-sounding calls from stressed drivers and vendors. Calm the caller, spot what\'s missing, write the report, then handle the updates as they come in.' })}
+  const html = `<div class="page">${pageHead({ eyebrow: `${icon('phone', 'icon--sm')} Practice Lab`, title: 'Call Desk', text: 'Take real-sounding calls from stressed drivers, shops, dealers and techs, for the night desk, maintenance and safety. Calm the caller, spot what\'s missing, write the report, then handle the updates as they come in.' })}
     <p class="small muted cd-voice">${icon('info', 'icon--sm')} ${esc(CALLDESK_VOICE_NOTE)} Every call has a transcript.</p>
     <p class="small muted">${done}/${CALLDESK.length} calls taken</p>
-    <div class="grid grid--3 stagger">${CALLDESK.map((x) => `<a class="card card--hover cd-card" href="#/calldesk/${x.id}">
+    ${DEPARTMENTS.filter((d) => CALLDESK.some((x) => (x.dept || 'msah') === d.id)).map((d) => `<section class="cd-dept" style="--c:${d.color}" aria-labelledby="cd-${d.id}"><h2 id="cd-${d.id}" class="cd-dept__title"><span class="track-icon">${icon(d.icon)}</span>${esc(d.short || d.title)} <span class="small muted">${CALLDESK.filter((x) => (x.dept || 'msah') === d.id).length} calls</span></h2>
+    <div class="grid grid--3 stagger">${CALLDESK.filter((x) => (x.dept || 'msah') === d.id).map((x) => `<a class="card card--hover cd-card" href="#/calldesk/${x.id}">
       <div class="cd-card__top"><span class="badge badge--outline">${esc(x.cat)}</span><span class="badge badge--info">${esc(x.level)}</span>${state.exercises[`calldesk:${x.id}`] ? `<span class="badge badge--success">${icon('check', 'icon--sm')} Done</span>` : ''}</div>
-      <h2>${esc(x.title)}</h2><p class="small">${esc(cdLine(x.call.lines[0]))}</p>
-      <span class="cd-card__go">${icon('phone', 'icon--sm')} Take the call · ${x.updates.length + 2} clips</span></a>`).join('')}</div></div>`;
+      <h3>${esc(x.title)}</h3><p class="small">“${esc(((t) => (t.length > 150 ? t.slice(0, t.lastIndexOf(' ', 147)) + '…' : t))(x.call.lines.slice(0, 2).map(cdLine).join(' ')))}”</p>
+      <span class="cd-card__go">${icon('phone', 'icon--sm')} Take the call · ${x.updates.filter((u) => u.kind === 'call').length + 2} clips</span></a>`).join('')}</div></section>`).join('')}</div>`;
   return { html, title: 'Call Desk', nav: 'practice', bottom: 'practice', crumbs };
 }

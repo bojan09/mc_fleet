@@ -3794,7 +3794,10 @@ body::before {
 .cd-wo p { margin: 6px 0 0; }
 .cd-card { display: flex; flex-direction: column; gap: 8px; padding: var(--sp-5); }
 a.cd-card { display: flex; }
-.cd-card h2 { font-size: var(--fs-md); margin: 0; }
+.cd-card h3 { font-size: var(--fs-md); margin: 0; }
+.cd-dept { margin-top: var(--sp-6); }
+.cd-dept__title { display: flex; align-items: center; gap: 10px; font-size: var(--fs-lg); margin: 0 0 var(--sp-4); }
+.cd-dept__title .track-icon { width: 36px; height: 36px; }
 .cd-card p { color: var(--text-2); margin: 0; flex: 1; }
 .cd-card__top { display: flex; flex-wrap: wrap; gap: 6px; }
 .cd-card__go { display: inline-flex; gap: 6px; align-items: center; font-size: var(--fs-sm); font-weight: 600; color: var(--primary); }
