@@ -31,9 +31,16 @@ let made = 0;
 for (const k of clips(CALLDESK)) {
   const h = clipHash(k); const out = join(dir, `${k.id}.mp3`);
   if (!all && manifest[k.id] === h && existsSync(out)) continue;
-  const txt = join(tmp, `${k.id}.txt`); const raw = join(tmp, `${k.id}.wav`); const call = join(tmp, `${k.id}-call.wav`);
-  writeFileSync(txt, k.text.join('\n') + '\n');
-  execFileSync('python3', ['-m', 'piper', '-m', model, '-c', model + '.json', '-s', String(SPEAKERS[k.voice]), '--sentence-silence', '0.3', '--length-scale', String(k.rate), '--noise-scale', '0.75', '--noise-w-scale', '0.9', '-i', txt, '-f', raw], { stdio: ['ignore', 'ignore', 'inherit'] });
+  const raw = join(tmp, `${k.id}.wav`); const call = join(tmp, `${k.id}-call.wav`);
+  // Voice each phrase on its own, then join them with the planned silences.
+  const segFiles = k.parts.map((part, i) => {
+    const txt = join(tmp, `${k.id}-${i}.txt`); const wav = join(tmp, `${k.id}-${i}.wav`); const padded = join(tmp, `${k.id}-${i}p.wav`);
+    writeFileSync(txt, part.t + '\n');
+    execFileSync('python3', ['-m', 'piper', '-m', model, '-c', model + '.json', '-s', String(SPEAKERS[k.voice]), '--sentence-silence', '0.12', '--length-scale', String(part.rate), '--noise-scale', '0.8', '--noise-w-scale', '0.95', '-i', txt, '-f', wav], { stdio: ['ignore', 'ignore', 'inherit'] });
+    ff(['-i', wav, '-af', `aresample=${R},apad=pad_dur=${part.pause}`, '-ac', '1', padded]);
+    return padded;
+  });
+  ff([...segFiles.flatMap((f) => ['-i', f]), '-filter_complex', `${segFiles.map((f, i) => `[${i}]`).join('')}concat=n=${segFiles.length}:v=0:a=1`, '-ac', '1', raw]);
   const dur = parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', raw]).toString());
   // Phone line (300-3400 Hz band, light compression) over a faint road hum.
   ff(['-i', raw, '-f', 'lavfi', '-i', `anoisesrc=color=brown:amplitude=0.5:r=${R}:d=${(dur + 2).toFixed(2)}`, '-filter_complex',

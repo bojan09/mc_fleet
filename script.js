@@ -3999,11 +3999,12 @@ const CALLDESK = [
     start: '02:10  T-2304. Driver reported a trailer tire blowout.',
     brief: 'Night shift, 02:10. Your practice company lets you approve up to $500 on your own.',
     call: { id: 'tire-blowout-1', voice: 'a', who: 'Driver · T-2304', lines: [
-      'Yeah, hello? Finally. Look, I just lost a tire. Trailer tire. It blew right out.',
-      'And I\'m telling you right now, that tire was bald. I told the shop last week. Nobody listens to drivers.',
-      'I\'m on I-70, going east, just past the weigh station. On the shoulder.',
-      'It\'s shredded, there\'s rubber all over the road. I don\'t know, it\'s on the back. Somewhere on the back.',
-      'So what are you going to do? I\'ve got a delivery at nine.'
+      'Yeah, hello? Hello? Finally.',
+      'Look… look, I just lost a tire. Trailer tire. It blew, it just blew right out.',
+      'And I\'m telling you right now, that tire was bald. Bald! I told the shop last week. Nobody… nobody listens to drivers.',
+      'I\'m on I-70, going east, just past the… the weigh station. On the shoulder.',
+      'It\'s shredded, there\'s rubber all over the road. I don\'t know, it\'s on the back. Somewhere on the back, OK?',
+      'So what are you going to do? I\'ve got a delivery at nine. Nine!'
     ] },
     calm: { ask: 'The driver is angry and blaming the shop. What do you say first?', choices: [
       { t: 'That sounds rough. Are you OK, and are your flashers on and triangles out? Then we get you help, and I\'ll write down what you said about the tire.', best: true, fb: 'Safety first, and listening is not agreeing. Writing the complaint down in the driver\'s own words lets the day team check it. Arguing now only keeps the driver on a live shoulder longer.' },
@@ -4019,10 +4020,10 @@ const CALLDESK = [
       { t: 'The driver\'s home address', correct: false, why: 'Personal and never needed for road service.' }
     ] },
     answer: { id: 'tire-blowout-2', voice: 'a', who: 'Driver · T-2304', lines: [
-      'Mile marker 253. I-70 east.',
-      'The trailer is TR-7711.',
-      'It\'s the right side, the very back axle, the outside one. The wheel looks OK, I think.',
-      'Yeah, I\'m loaded. Auto parts, pretty heavy. Can we hurry this up?'
+      'Mile marker… hang on… 253. I-70 east.',
+      'The trailer is, uh… TR-7711. Yeah, seventy-seven eleven.',
+      'It\'s the right side, the very back axle, the outside one. The wheel looks OK, I think. I think.',
+      'Yeah, I\'m loaded. Auto parts, pretty heavy. Can we… can we hurry this up?'
     ] },
     report: [
       { label: 'Trailer number', need: [['7711']], show: 'TR-7711' },
@@ -4058,10 +4059,10 @@ const CALLDESK = [
     start: '03:05  T-2418. Driver reported a bulge on the left front (steer) tire at a fuel stop.',
     brief: 'Night shift, 03:05. Your limit is $500.',
     call: { id: 'tire-steer-1', voice: 'c', who: 'Driver · T-2418', lines: [
-      'Hey, it\'s T-2418. Listen, I\'m at the fuel island and I see a, like, a bubble on my front tire. Driver side.',
-      'It\'s holding air, OK? Pressure\'s fine. I\'m not stopping for this.',
-      'I\'ve got a hot load, medical supplies, and dispatch already chewed me out once tonight. If I miss this appointment, that\'s on you guys, not me.',
-      'So just put it in the system and I\'ll get it looked at when I\'m back.'
+      'Hey, it\'s T-2418. Listen… listen, I\'m at the fuel island and I see a, like, a bubble. A bubble on my front tire. Driver side.',
+      'It\'s holding air, OK? It\'s holding air. Pressure\'s fine. I\'m not stopping for this.',
+      'I\'ve got a hot load, medical supplies, and dispatch already… dispatch already chewed me out once tonight. If I miss this appointment, that\'s on you guys. Not me.',
+      'So just… just put it in the system and I\'ll get it looked at when I\'m back.'
     ] },
     calm: { ask: 'The driver wants to keep going. What do you say?', choices: [
       { t: 'I hear you, and I\'ll call dispatch about the appointment for you. But a bulge on a steer tire can blow at highway speed. Please don\'t move the truck. Can you send me a photo?', best: true, fb: 'Taking the dispatch call yourself takes the pressure off the driver. A bulge usually means the tread or sidewall is separating, and 49 CFR 393.75(a) forbids driving on a tire with a separation. A steer tire blowout can put the truck across the median.' },
@@ -4077,10 +4078,10 @@ const CALLDESK = [
       { t: 'Whether the driver has had tickets before', correct: false, why: 'Not relevant, and not something to dig into on a breakdown call.' }
     ] },
     answer: { id: 'tire-steer-2', voice: 'c', who: 'Driver · T-2418', lines: [
-      'I\'m at the truck stop at exit 145, I-40 westbound. The photo\'s in the app.',
-      ['Tire size is 295/75R22.5.', 'Tire size is two ninety-five, seventy-five, R twenty-two point five.'],
-      'The appointment\'s at six. It\'s medical stuff, not frozen.',
-      'And I\'ve got, like, four hours left on my clock. So you better hurry.'
+      'I\'m at the truck stop at, uh… exit 145. I-40 westbound. The photo\'s in the app.',
+      ['Tire size is… 295/75R22.5.', 'Tire size is… two ninety-five, seventy-five, R twenty-two point five.'],
+      'The appointment\'s at six. Six! It\'s medical stuff, not frozen.',
+      'And I\'ve got, like, four hours left on my clock. Four. So you better hurry.'
     ] },
     report: [
       { label: 'Road and direction', need: [['40']], show: 'I-40 westbound' },
@@ -4096,9 +4097,9 @@ const CALLDESK = [
     ], note: 'Tire shop at the truck stop: $495 (inside limit, approved by me), about 90 min. Truck stays parked until done. Dispatch told about the 06:00 appointment and the driver\'s 4 h left.' },
     updates: [
       { kind: 'call', time: '04:10', clip: { id: 'tire-steer-3', voice: 'c', who: 'Driver · T-2418', lines: [
-        'Hey. Dispatch says I\'m going to miss the appointment anyway.',
-        'And now I\'m burning my hours just sitting here. This is your fault.',
-        'Can I just log this as, like, off duty or something?'
+        'Hey. Hey. Dispatch says I\'m going to miss the appointment anyway.',
+        'And now I\'m… I\'m burning my hours just sitting here. This is your fault. Your fault.',
+        'Can I just log this as, like… off duty or something?'
       ] }, ask: 'The driver asks how to log the waiting time. What do you say?', choices: [
         { t: 'I can\'t tell you how to log it. Log your time the way the rules and our policy say. I\'ll tell dispatch and safety you\'re getting low on hours so they can re-plan.', best: true, fb: 'The driver is responsible for their own log, and policy questions go to safety. Suggesting an entry can make you part of a false log. Your job is to flag the hours problem early.' },
         { t: 'Sure, log it as off duty. You\'re only waiting.', fb: 'Whether waiting counts as on duty depends on the rules and the situation, and that isn\'t your call. Coaching a log entry puts you and the company at risk.' },
@@ -4116,11 +4117,11 @@ const CALLDESK = [
     start: '23:50  T-3106. Driver reported a check engine light and loss of power.',
     brief: 'Night shift, 23:50. Your procedure: an amber engine light with a power loss means the truck stays parked until a tech diagnoses it. Your limit is $500.',
     call: { id: 'cel-def-1', voice: 'a', who: 'Driver · T-3106', lines: [
-      'Hi, yeah, this is T-3106. My check engine light\'s on and the truck\'s got no power. Like, forty miles an hour, tops.',
-      'And I know exactly what it is. That last fuel stop sold me bad fuel. It\'s their fault, not mine. I want that written down.',
-      'I pulled off at a rest area.',
-      'Oh, and there was a message about, I don\'t know, emissions or something. And it smoked a bit when I started it.',
-      'Can I just keep going slow? I\'ve only got eighty miles left.'
+      'Hi, yeah, this is T-3106. My check engine light\'s on and the truck\'s got… it\'s got no power. Like, forty miles an hour, tops.',
+      'And I know exactly what it is. I know exactly. That last fuel stop sold me bad fuel. It\'s their fault, not mine. I want that written down.',
+      'I pulled off at a… a rest area.',
+      'Oh, and there was a message about, I don\'t know… emissions or something. And it smoked. It smoked a bit when I started it.',
+      'Can I just keep going slow? I\'ve only got eighty miles left. Eighty.'
     ] },
     calm: { ask: 'The driver is sure it\'s bad fuel and wants to keep going. What do you say?', choices: [
       { t: 'I\'ll write down that you think it\'s the fuel, in your words. Nobody knows the cause yet, so let\'s get the facts. Please stay parked while we sort it out.', best: true, fb: 'You record the driver\'s view without confirming it. Whether it was the fuel is for a tech to find out. Staying parked follows your procedure for a light with a power loss.' },
@@ -4136,9 +4137,9 @@ const CALLDESK = [
       { t: 'Where the driver worked before', correct: false, why: 'Not relevant.' }
     ] },
     answer: { id: 'cel-def-2', voice: 'a', who: 'Driver · T-3106', lines: [
-      'Rest area on I-35 north, mile marker 92.',
-      'The light\'s yellow. It says, uh, DEF fluid quality, engine power reduced. I sent you a picture.',
-      'The trailer\'s TR-4420. Dry van, empty. I was going to pick up in the morning.'
+      'Rest area on I-35 north… mile marker, uh, 92.',
+      'The light\'s yellow. It says… uh… DEF fluid quality, engine power reduced. I sent you a picture.',
+      'The trailer\'s TR-4420. Dry van, empty. I was going to pick up in the morning. In the morning!'
     ] },
     report: [
       { label: 'Road and direction', need: [['35']], show: 'I-35 northbound, rest area' },
@@ -4174,10 +4175,11 @@ const CALLDESK = [
     start: '23:30  T-1752. Driver reported hitting a deer.',
     brief: 'Night shift, 23:30. Your limit is $500.',
     call: { id: 'deer-1', voice: 'c', who: 'Driver · T-1752', lines: [
-      'Oh man. Oh man. I just hit a deer. A big one. It came out of nowhere, I swear. There was nothing I could do.',
-      'Please don\'t write me up for this. I was doing the speed limit.',
-      'I\'m OK, I think. The front\'s all smashed. One headlight\'s out.',
-      'There\'s something dripping under the front. Kind of a sweet smell.',
+      'Oh man. Oh man, oh man. I just hit a deer. A big one.',
+      'It came out of nowhere, I swear. I swear. There was nothing I could do.',
+      'Please… please don\'t write me up for this. I was doing the speed limit.',
+      'I\'m OK, I think. The front\'s all… it\'s all smashed. One headlight\'s out.',
+      'There\'s something dripping under the front. Kind of a… a sweet smell.',
       'I think I can still drive it, though. I just want to get to the yard. It\'s like thirty miles.'
     ] },
     calm: { ask: 'The driver is shaken and worried about blame. What do you say first?', choices: [
@@ -4194,10 +4196,10 @@ const CALLDESK = [
       { t: 'The driver\'s own insurance company', correct: false, why: 'A company truck is the company\'s matter. Not needed.' }
     ] },
     answer: { id: 'deer-2', voice: 'c', who: 'Driver · T-1752', lines: [
-      'Highway 20, eastbound, mile marker 117.',
+      'Highway 20, eastbound… mile marker 117. 117.',
       'Nobody else. Just me and the deer. The deer\'s in the ditch.',
       'I\'m pulling TR-3307. Loaded. Lumber.',
-      'The temperature gauge is going up a little. And yeah, it\'s still dripping. Green stuff.'
+      'The temperature gauge is going up… going up a little. And yeah, it\'s still dripping. Green stuff.'
     ] },
     report: [
       { label: 'Road and direction', need: [['20']], show: 'Highway 20 eastbound' },
@@ -4233,10 +4235,11 @@ const CALLDESK = [
     start: '01:45  T-2077. Driver reported sliding off an icy ramp.',
     brief: 'Night shift, 01:45. Snow and ice across the region.',
     call: { id: 'win-ditch-1', voice: 'a', who: 'Driver · T-2077', lines: [
-      'Hey! I\'m, I\'m in the ditch. I slid off the ramp. The ramp\'s a sheet of ice. They didn\'t salt anything!',
-      'And dispatch knew it was bad out here. They pushed me to go anyway. This is not on me.',
-      'The truck\'s leaning. The trailer\'s kind of sticking out.',
-      'I don\'t know. I\'m fine, I guess. My shoulder hurts a bit.'
+      'Hey! Hey! I\'m, I\'m in the ditch. I slid off the ramp.',
+      'The ramp\'s a sheet of ice. They didn\'t salt anything! Nothing!',
+      'And dispatch knew it was bad out here. They knew. They pushed me to go anyway. This is not on me.',
+      'The truck\'s leaning. The trailer\'s kind of… sticking out.',
+      'I don\'t know. I\'m fine, I guess. My shoulder… my shoulder hurts a bit.'
     ] },
     calm: { ask: 'The driver is panicking and blaming the road and dispatch. What do you say first?', choices: [
       { t: 'You\'re talking to me, that\'s good. You said your shoulder hurts: do you need an ambulance? And is the trailer in a lane of traffic?', best: true, fb: 'Injury and traffic first. The salt and dispatch complaints get written down later, in the driver\'s words, for the people who review it.' },
@@ -4252,8 +4255,8 @@ const CALLDESK = [
       { t: 'The dispatcher\'s name', correct: false, why: 'Useful in the handover later. It doesn\'t help now.' }
     ] },
     answer: { id: 'win-ditch-2', voice: 'a', who: 'Driver · T-2077', lines: [
-      'It\'s the exit ramp off I-94 westbound. Exit 201.',
-      'The engine\'s running. Heat\'s on. I\'ve got half a tank.',
+      'It\'s the exit ramp off I-94 westbound. Exit… 201.',
+      'The engine\'s running. Heat\'s on. I\'ve got, uh… half a tank.',
       'Flashers are on. The triangles are out.',
       'The trailer is TR-9025. Loaded, paper towels.'
     ] },
@@ -4291,10 +4294,11 @@ const CALLDESK = [
     start: '02:30  T-2690. Driver reported a gelled fuel breakdown at -18°F, after waiting two hours for a call back.',
     brief: 'Night shift, 02:30, -18°F outside. You just started; the driver says an earlier call went unanswered.',
     call: { id: 'win-gel-1', voice: 'c', who: 'Driver · T-2690', lines: [
-      'Finally! I called two hours ago and nobody called me back!',
-      'The truck died. The fuel\'s gelled. It\'s minus eighteen out here. Somebody at the yard didn\'t put additive in. That\'s on them.',
-      'I\'ve got no heat. The bunk heater won\'t run either.',
-      'I\'m freezing. I can\'t feel my fingers. What are you people doing?'
+      'Finally! Finally. I called two hours ago and nobody called me back! Nobody!',
+      'The truck died. The fuel\'s gelled. It\'s minus eighteen out here.',
+      'Somebody at the yard didn\'t put additive in. That\'s on them. That\'s on them.',
+      'I\'ve got no heat. The bunk heater won\'t… it won\'t run either.',
+      'I\'m freezing. I can\'t feel my fingers. What are you people… what are you doing?'
     ] },
     calm: { ask: 'The driver is cold, angry and was let down earlier. What do you say?', choices: [
       { t: 'I\'m sorry nobody called you back. I\'m on it now and I\'ll stay on it. First: can you get somewhere warm? Is there a building or truck stop near you?', best: true, fb: 'Apologise once, without blaming a colleague, and move straight to the danger: cold. Numb fingers at -18°F are a warning sign. If the driver can\'t get warm, it\'s a 911 call.' },
@@ -4310,10 +4314,10 @@ const CALLDESK = [
       { t: 'The driver\'s opinion of the fuel brand', correct: false, why: 'Not needed.' }
     ] },
     answer: { id: 'win-gel-2', voice: 'c', who: 'Driver · T-2690', lines: [
-      'US-2, eastbound, about mile marker 340.',
+      'US-2, eastbound, about… mile marker 340.',
       'The trailer\'s TR-6180. It\'s a reefer, produce, it has to stay at thirty-four degrees. The reefer\'s still running on its own tank.',
-      'I\'ve got maybe five hours left.',
-      'My fingers are just cold. I\'ve got gloves. I\'ll walk to the truck stop.'
+      'I\'ve got maybe… five hours left.',
+      'My fingers are just cold. I\'ve got gloves. I\'ll… I\'ll walk to the truck stop.'
     ] },
     report: [
       { label: 'Road and direction', need: [['2'], ['east', 'eb']], show: 'US-2 eastbound' },
@@ -4338,9 +4342,9 @@ const CALLDESK = [
         { t: 'Don\'t book it. Keep calling vendors until one can come sooner.', fb: 'You may lose the only slot. Book it, then keep looking for a faster one if you want.' }
       ], note: '03:30 Fuel service booked for 06:00, $650: on-call manager approval requested. Driver waiting at the truck stop. Dispatch told the produce load will be late.' },
       { kind: 'call', time: '07:10', clip: { id: 'win-gel-4', voice: 'c', who: 'Driver · T-2690', lines: [
-        'The truck\'s running. But man, I\'ve been up all night.',
+        'The truck\'s running. But man… I\'ve been up all night. All night.',
         'And the roads are still bad. Ice everywhere.',
-        'Dispatch wants me rolling right now. What do I do?'
+        'Dispatch wants me rolling right now. Right now. What do I… what do I do?'
       ] }, ask: 'The driver is exhausted and the roads are icy. What do you say?', choices: [
         { t: 'If you\'re too tired or the roads are too dangerous, you don\'t drive. The rules back you on that. I\'ll tell dispatch and safety right now so they can talk to you about the hours and the load.', best: true, fb: 'Nobody may drive while too tired to drive safely (49 CFR 392.3), and driving stops when conditions get too dangerous (49 CFR 392.14). The decision to drive is the driver\'s; you make sure dispatch and safety know.' },
         { t: 'Dispatch is in charge of the load. Do what they say.', fb: 'Dispatch manages loads, not fatigue or road safety. A carrier may not require a driver to drive while too tired (49 CFR 392.3).' },
