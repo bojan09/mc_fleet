@@ -1,4 +1,4 @@
--- MC Academy — profile pictures. Run after 04-assignments.sql.
+-- T Academy — profile pictures. Run after 04-assignments.sql.
 -- A public "avatars" bucket: anyone with the link can view a picture (it is
 -- shown in the app), but each signed-in user can only add, replace or delete
 -- files inside their own folder: avatars/<user id>/...

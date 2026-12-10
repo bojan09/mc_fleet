@@ -1,0 +1,100 @@
+name: Database backup
+
+# Weekly encrypted backup of the Supabase database (free tier has no
+# point-in-time restore). The dump is encrypted BEFORE upload, because
+# workflow artifacts in a public repository can be downloaded by any
+# signed-in GitHub user.
+#
+# Needs two repository secrets (Settings > Secrets and variables > Actions):
+#   SUPABASE_DB_URL     Session pooler connection string from Supabase
+#                       (Project > Connect > Session pooler). GitHub runners
+#                       have no IPv6, so the direct db.<ref>.supabase.co host
+#                       will not work. Use a URL that includes the password.
+#   BACKUP_PASSPHRASE   Long random passphrase. Store a copy in your password
+#                       manager: without it the backup cannot be opened.
+# If either is missing the job skips with a notice and stays green.
+#
+# What is saved: public schema (tables, policies, functions + data) and the
+# auth.users / auth.identities rows that progress and certificates point to.
+#
+# Restore (on your own computer):
+#   openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in backup.tar.gz.enc -out backup.tar.gz
+#   tar xzf backup.tar.gz   # then psql "<target url>" -f public.sql etc.
+on:
+  schedule:
+    - cron: '41 3 * * 0'   # Sundays 03:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check secrets
+        id: cfg
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          PASS: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          if [ -z "$DB_URL" ] || [ -z "$PASS" ]; then
+            echo "::notice::Backup skipped: add SUPABASE_DB_URL and BACKUP_PASSPHRASE secrets to enable it."
+            echo "ready=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=yes" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install pg_dump 17
+        if: steps.cfg.outputs.ready == 'yes'
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" \
+            | sudo tee /etc/apt/sources.list.d/pgdg.list >/dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-17
+          /usr/lib/postgresql/17/bin/pg_dump --version
+
+      - name: Dump
+        if: steps.cfg.outputs.ready == 'yes'
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          umask 077
+          PGD=/usr/lib/postgresql/17/bin/pg_dump
+          mkdir -p dump
+          "$PGD" "$DB_URL" --schema=public --no-owner --no-privileges -f dump/public.sql
+          "$PGD" "$DB_URL" --data-only --table=auth.users --table=auth.identities -f dump/auth-users.sql
+          for t in progress attempts certificates groups group_members assignments screenshots; do
+            n=$(/usr/lib/postgresql/17/bin/psql "$DB_URL" -Atc "select count(*) from public.$t" 2>/dev/null || echo '?')
+            echo "$t: $n rows" | tee -a dump/COUNTS.txt
+          done
+          date -u +%FT%TZ > dump/TAKEN_AT.txt
+          tar czf backup.tar.gz -C dump .
+          ls -l backup.tar.gz
+
+      - name: Encrypt
+        if: steps.cfg.outputs.ready == 'yes'
+        env:
+          PASS: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:PASS -in backup.tar.gz -out backup.tar.gz.enc
+          shred -u backup.tar.gz; rm -rf dump
+          ls -l backup.tar.gz.enc
+
+      - name: Upload encrypted backup
+        if: steps.cfg.outputs.ready == 'yes'
+        uses: actions/upload-artifact@v4
+        with:
+          name: db-backup-${{ github.run_number }}
+          path: backup.tar.gz.enc
+          retention-days: 90
+          if-no-files-found: error

@@ -1,4 +1,4 @@
--- MC Academy — company escalation and approval matrix. Run after 07-screenshots.sql.
+-- T Academy — company escalation and approval matrix. Run after 07-screenshots.sql.
 -- The app ships typical, industry-standard owners for each escalation, clearly
 -- marked "not confirmed by your company". A trainer (the group owner) confirms
 -- the real owner, any approval limit and a note for their group; the group's

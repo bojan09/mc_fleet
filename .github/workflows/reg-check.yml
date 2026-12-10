@@ -1,0 +1,47 @@
+name: Regulation check
+
+# Monthly: compares every federal rule section cited in the lessons with the
+# eCFR change history (tools/regs.json is the reviewed baseline). If a section
+# has a newer version, or a citation no longer exists, it opens an issue (or
+# comments on the open one) so the lessons can be reviewed.
+# After review: node tools/reg-check.mjs --update && commit tools/regs.json
+on:
+  schedule:
+    - cron: '23 6 3 * *'   # 3rd of each month, 06:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: reg-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check cited sections
+        id: run
+        run: |
+          set +e
+          node tools/reg-check.mjs --md report.md
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+      - name: Open or update issue
+        if: steps.run.outputs.status != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: 'Cited regulations changed: review lessons'
+        run: |
+          n=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body-file report.md
+          else
+            gh issue create --title "$TITLE" --body-file report.md
+          fi

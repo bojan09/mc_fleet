@@ -1,4 +1,4 @@
--- MC Academy — access-rule test for groups, progress, certificates,
+-- T Academy — access-rule test for groups, progress, certificates,
 -- assignments, question attempts, private screenshots and the escalation matrix. Creates a pretend trainer (T), trainee (M) and outsider (O),
 -- acts as each through row-level security, then ALWAYS rolls back: the last
 -- line raises an error on purpose, so nothing it created is kept.

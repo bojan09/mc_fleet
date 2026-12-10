@@ -1,4 +1,4 @@
--- MC Academy — verified software screenshots. Run after 06-attempts.sql.
+-- T Academy — verified software screenshots. Run after 06-attempts.sql.
 -- Screenshots of the company's own Samsara, Fleetio and other accounts are
 -- private: they belong to one trainer group. Only that group's owner (the
 -- trainer) can add, replace or remove them; only the owner and the group's

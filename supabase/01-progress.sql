@@ -1,4 +1,4 @@
--- MC Academy — cloud progress sync
+-- T Academy — cloud progress sync
 -- Run once in Supabase: Dashboard → SQL Editor → New query → paste → Run.
 -- One row per signed-in user holding their academy progress as JSON.
 -- Row-level security: each user can read and write only their own row.

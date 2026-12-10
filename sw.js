@@ -11,13 +11,13 @@
    - Visual Library thumbnails: precached; full photos cached once viewed (stale-while-revalidate).
    VERSION is stamped by tools/build.mjs; a new release gets a new cache and
    the old one is cleared on activate. */
-const VERSION = 'mca-a8faed2e64';
+const VERSION = 'mca-efb301c14c';
 const APP_CACHE = `${VERSION}-app`;
 const APP_SHELL = [
   './',
   'index.html',
   'styles.css?v=e9ba661f45',
-  'script.js?v=7b4f5269cc',
+  'script.js?v=88978eff47',
   'manifest.webmanifest',
   'theme.js',
   // Lesson text per track (tools/build.mjs fills this list).
@@ -42,6 +42,7 @@ const APP_SHELL = [
   'content/msah.json?v=0199fb0d00',
   'content/msahadvanced.json?v=ff2879c260',
   'content/software.json?v=0d40c85e71',
+  'content/finals.json?v=6af9961a22',
   // content:end
   'fonts/plex-sans-latin.woff2',
   'fonts/plex-sans-cyrillic.woff2',
@@ -159,6 +160,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   // Audio streams with range requests: let the browser fetch it directly, never cached.
   if (url.origin === self.location.origin && url.pathname.includes('/audio/')) return;
+  // Vercel Web Analytics: never cache or intercept.
+  if (url.origin === self.location.origin && url.pathname.startsWith('/_vercel/')) return;
   if (url.origin === self.location.origin) {
     if (request.mode === 'navigate') event.respondWith(networkFirst(request));
     else if (url.searchParams.has('v')) event.respondWith(cacheFirst(request));

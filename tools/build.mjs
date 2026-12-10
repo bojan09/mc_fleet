@@ -59,6 +59,24 @@ outline.forEach((t) => {
 const swOutline = JSON.parse(JSON.stringify(data.SOFTWARE));
 content.software = {};
 swOutline.forEach((p) => { content.software[p.id] = { sections: p.sections }; delete p.sections; });
+// Extra final exam cases (src/05zzz<n>-variants-*.js) are only used on a
+// final's page, so they load from content/finals.json instead of script.js.
+// Each module only assigns EXAMS.<track>.variants or SIM.variants (plain data).
+const VARIANTS = files.filter((f) => /^05zzz\d-variants-.*\.js$/.test(f));
+{
+  const exams = {}, sim = {};
+  const proxy = new Proxy(exams, { get: (o, k) => (o[k] ||= {}) });
+  for (const f of VARIANTS) new Function('EXAMS', 'SIM', `'use strict';\n${read(f)}`)(proxy, sim);
+  const plain = (v, at) => {
+    if (typeof v === 'function' || v === undefined) throw new Error(`final variants: ${at} is not plain data`);
+    if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) plain(x, `${at}.${k}`);
+  };
+  content.finals = {};
+  for (const [tid, o] of Object.entries(exams)) { if (Object.keys(o).join() !== 'variants') throw new Error(`final variants: EXAMS.${tid} sets more than variants`); content.finals[tid] = o.variants; }
+  if (sim.variants) content.finals._sim = sim.variants;
+  if (Object.keys(sim).some((k) => k !== 'variants')) throw new Error('final variants: SIM sets more than variants');
+  plain(content.finals, 'finals');
+}
 const sha = (buf) => createHash('sha256').update(buf).digest('hex').slice(0, 10);
 const dir = join(root, 'content');
 if (existsSync(dir)) rmSync(dir, { recursive: true });
@@ -92,7 +110,7 @@ const CONTENT_FILES = ${JSON.stringify(contentFiles)};
 // Questions per module quiz, so pages without lesson text loaded can show it.
 const QUIZ_SIZE = ${JSON.stringify(Object.fromEntries(data.TRACKS.flatMap((t) => t.modules.map((m) => [`${t.id}.${m.id}`, quizSize(m.lessons.reduce((a, l) => a + (l.check || []).length, 0), (m.quiz || []).length)]))))};
 `;
-const core = generated + files.filter((f) => !CONTENT.includes(f)).map(read).join('');
+const core = generated + files.filter((f) => !CONTENT.includes(f) && !VARIANTS.includes(f)).map(read).join('');
 const out = join(root, 'script.js');
 writeFileSync(out, core);
 execFileSync(process.execPath, ['--check', out], { stdio: 'inherit' });

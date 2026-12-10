@@ -3,7 +3,7 @@
    PRIVACY — what the academy stores, where, and how to delete it; account
    deletion for signed-in users; contact.
    =========================================================================== */
-const PRIVACY_UPDATED = 'November 2026';
+const PRIVACY_UPDATED = 'December 2026';
 const CONTACT_EMAIL = 'stanbdev@gmail.com';
 
 /* "Report a problem": an email with the page name and link filled in. */
@@ -18,7 +18,7 @@ function viewPrivacy() {
   const row = (ic, t, d) => `<div class="pv-row"><span class="pv-row__ic">${icon(ic)}</span><div><h3>${t}</h3><p>${d}</p></div></div>`;
   const html = `<div class="page page--narrow pv">
     ${pageHead({ eyebrow: `${icon('shield', 'icon--sm')} Privacy`, title: 'Your data and privacy', text: `What T Academy stores, where it is kept, and how to delete it. Last updated ${PRIVACY_UPDATED}.` })}
-    <div class="callout callout--info" role="note"><span class="callout__icon">${icon('info')}</span><div><h2 class="pv-short">The short version</h2><p>You can use the whole academy without an account. Your progress stays in your own browser. If you sign in (with Google or with email), a copy of your progress is kept in your account so it syncs across devices. There are no ads, no tracking cookies, and your data is never sold.</p></div></div>
+    <div class="callout callout--info" role="note"><span class="callout__icon">${icon('info')}</span><div><h2 class="pv-short">The short version</h2><p>You can use the whole academy without an account. Your progress stays in your own browser. If you sign in (with Google or with email), a copy of your progress is kept in your account so it syncs across devices. There are no ads, no tracking cookies, and your data is never sold. We count visits anonymously so we know which parts of the academy are used.</p></div></div>
 
     <section class="pv-sec"><h2>Without an account</h2>
       ${row('grid', 'Stored in your browser only', 'Completed lessons, quiz and exam scores, bookmarks, achievements, the name and profile details you type in (role, company, city), your daily goal, the days you studied, and your theme and animation preferences. It is kept in your browser\'s local storage and never leaves your device.')}
@@ -41,6 +41,7 @@ function viewPrivacy() {
     <section class="pv-sec"><h2>Services the site uses</h2>
       ${infographicHTML({ ig: 'table', icon: 'layers', title: 'Who handles what', head: ['Service', 'What for', 'What it receives'], rows: [
         ['Vercel', 'Hosts the website', 'Standard technical request data, such as your IP address and browser type, in its server logs.'],
+        ['Vercel Web Analytics', 'Anonymous visit counts', 'When a page loads: the area of the site (for example "/lesson", never codes or sign-in details), the referring site, and your country, browser, operating system and device type. No cookies. Vercel tells visitors apart with a hash of the request that is reset every day, so you are not followed across days or sites. Turned off automatically if your browser sends Global Privacy Control or Do Not Track.'],
         ['Google', 'Sign-in (optional)', 'Only if you choose to sign in with Google. Your Google profile photo is loaded from Google if you use it as your picture.'],
         ['Supabase', 'Accounts, progress sync, sign-in emails and profile pictures (optional)', 'Your account details, synced progress and any picture you upload, as described above.'],
         ['jsDelivr', 'Delivers the sign-in library', 'Only when you sign in. Your IP address and browser type.']
@@ -49,7 +50,7 @@ function viewPrivacy() {
     </section>
 
     <section class="pv-sec"><h2>What we don't do</h2>
-      <ul class="pv-list">${['No advertising and no advertising trackers', 'No tracking cookies and no usage analytics', 'No selling or sharing of your data for marketing', 'No access to your Google contacts, files or email beyond your address'].map((t) => `<li>${icon('check-circle', 'icon--sm')}<span>${t}</span></li>`).join('')}</ul>
+      <ul class="pv-list">${['No advertising and no advertising trackers', 'No tracking cookies and no profile of what you do: visits are only counted anonymously', 'No selling or sharing of your data for marketing', 'No access to your Google contacts, files or email beyond your address'].map((t) => `<li>${icon('check-circle', 'icon--sm')}<span>${t}</span></li>`).join('')}</ul>
     </section>
 
     <section class="pv-sec"><h2>Contact</h2>

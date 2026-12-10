@@ -1,0 +1,315 @@
+{
+ "checked": "2026-12-10",
+ "sections": {
+  "23:658.15": {
+   "date": "2017-01-03",
+   "removed": false,
+   "name": "§ 658.15 Width."
+  },
+  "23:658.17": {
+   "date": "2017-01-03",
+   "removed": false,
+   "name": "§ 658.17 Weight."
+  },
+  "49:172.504": {
+   "date": "2026-09-03",
+   "removed": false,
+   "name": "§ 172.504 General placarding requirements."
+  },
+  "49:172.604": {
+   "date": "2020-05-11",
+   "removed": false,
+   "name": "§ 172.604 Emergency response telephone number."
+  },
+  "49:172.704": {
+   "date": "2026-02-13",
+   "removed": false,
+   "name": "§ 172.704 Training requirements."
+  },
+  "49:177.817": {
+   "date": "2023-01-26",
+   "removed": false,
+   "name": "§ 177.817 Shipping papers."
+  },
+  "49:382.211": {
+   "date": "2016-12-12",
+   "removed": false,
+   "name": "§ 382.211 Refusal to submit to a required alcohol or controlled substances test."
+  },
+  "49:382.303": {
+   "date": "2022-09-29",
+   "removed": false,
+   "name": "§ 382.303 Post-accident testing."
+  },
+  "49:382.305": {
+   "date": "2021-10-14",
+   "removed": false,
+   "name": "§ 382.305 Random testing."
+  },
+  "49:382.307": {
+   "date": "2016-12-12",
+   "removed": false,
+   "name": "§ 382.307 Reasonable suspicion testing."
+  },
+  "49:382.401": {
+   "date": "2023-11-17",
+   "removed": false,
+   "name": "§ 382.401 Retention of records."
+  },
+  "49:382.603": {
+   "date": "2016-12-12",
+   "removed": false,
+   "name": "§ 382.603 Training for supervisors."
+  },
+  "49:382.701": {
+   "date": "2021-07-07",
+   "removed": false,
+   "name": "§ 382.701 Drug and Alcohol Clearinghouse."
+  },
+  "49:383.93": {
+   "date": "2019-10-31",
+   "removed": false,
+   "name": "§ 383.93 Endorsements."
+  },
+  "49:385.13": {
+   "date": "2019-09-30",
+   "removed": false,
+   "name": "§ 385.13 Unsatisfactory rated motor carriers; prohibition on transportation; ineligibility for Federal contracts."
+  },
+  "49:385.15": {
+   "date": "2021-10-14",
+   "removed": false,
+   "name": "§ 385.15 Administrative review."
+  },
+  "49:385.17": {
+   "date": "2016-12-12",
+   "removed": false,
+   "name": "§ 385.17 Change to safety rating based upon corrective actions."
+  },
+  "49:385.307": {
+   "date": "2024-11-18",
+   "removed": false,
+   "name": "§ 385.307 New entrant safety monitoring procedures."
+  },
+  "49:386.12": {
+   "date": "2024-11-13",
+   "removed": false,
+   "name": "§ 386.12 Complaints."
+  },
+  "49:387.9": {
+   "date": "2026-07-21",
+   "removed": false,
+   "name": "§ 387.9 Financial responsibility, minimum levels."
+  },
+  "49:387.307": {
+   "date": "2026-07-21",
+   "removed": false,
+   "name": "§ 387.307 Property broker surety bond or trust fund."
+  },
+  "49:390.5": {
+   "date": "2026-07-21",
+   "removed": false,
+   "name": "§ 390.5 Definitions."
+  },
+  "49:390.6": {
+   "date": "2017-12-06",
+   "removed": false,
+   "name": "§ 390.6 Coercion prohibited."
+  },
+  "49:390.15": {
+   "date": "2023-11-17",
+   "removed": false,
+   "name": "§ 390.15 Assistance in investigations and special studies."
+  },
+  "49:390.19": {
+   "date": "2023-11-17",
+   "removed": false,
+   "name": "§ 390.19 Motor carrier identification reports for certain Mexico-domiciled motor carriers."
+  },
+  "49:391.21": {
+   "date": "2022-05-09",
+   "removed": false,
+   "name": "§ 391.21 Application for employment."
+  },
+  "49:391.23": {
+   "date": "2026-07-21",
+   "removed": false,
+   "name": "§ 391.23 Investigation and inquiries."
+  },
+  "49:391.25": {
+   "date": "2022-09-29",
+   "removed": false,
+   "name": "§ 391.25 Annual inquiry and review of driving record."
+  },
+  "49:391.31": {
+   "date": "2022-03-22",
+   "removed": false,
+   "name": "§ 391.31 Road test."
+  },
+  "49:391.33": {
+   "date": "2016-12-12",
+   "removed": false,
+   "name": "§ 391.33 Equivalent of road test."
+  },
+  "49:391.41": {
+   "date": "2026-07-21",
+   "removed": false,
+   "name": "§ 391.41 Physical qualifications for drivers."
+  },
+  "49:391.43": {
+   "date": "2024-01-16",
+   "removed": false,
+   "name": "§ 391.43 Medical examination; certificate of physical examination."
+  },
+  "49:391.45": {
+   "date": "2026-07-21",
+   "removed": false,
+   "name": "§ 391.45 Persons who must be medically examined and certified."
+  },
+  "49:391.51": {
+   "date": "2022-05-09",
+   "removed": false,
+   "name": "§ 391.51 General requirements for driver qualification files."
+  },
+  "49:392.3": {
+   "date": "2016-12-12",
+   "removed": false,
+   "name": "§ 392.3 Ill or fatigued operator."
+  },
+  "49:392.7": {
+   "date": "2016-12-12",
+   "removed": false,
+   "name": "§ 392.7 Equipment, inspection and use."
+  },
+  "49:392.9": {
+   "date": "2016-12-12",
+   "removed": false,
+   "name": "§ 392.9 Inspection of cargo, cargo securement devices and systems."
+  },
+  "49:392.14": {
+   "date": "2016-12-12",
+   "removed": false,
+   "name": "§ 392.14 Hazardous conditions; extreme caution."
+  },
+  "49:392.22": {
+   "date": "2026-03-23",
+   "removed": false,
+   "name": "§ 392.22 Emergency signals; stopped commercial motor vehicles."
+  },
+  "49:392.80": {
+   "date": "2016-12-12",
+   "removed": false,
+   "name": "§ 392.80 Prohibition against texting."
+  },
+  "49:393.9": {
+   "date": "2016-12-12",
+   "removed": false,
+   "name": "§ 393.9 Lamps operable, prohibition of obstructions of lamps and reflectors."
+  },
+  "49:393.47": {
+   "date": "2021-10-14",
+   "removed": false,
+   "name": "§ 393.47 Brake actuators, slack adjusters, linings/pads and drums/rotors."
+  },
+  "49:393.60": {
+   "date": "2022-05-09",
+   "removed": false,
+   "name": "§ 393.60 Glazing in specified openings."
+  },
+  "49:393.75": {
+   "date": "2026-03-23",
+   "removed": false,
+   "name": "§ 393.75 Tires."
+  },
+  "49:393.100": {
+   "date": "2024-11-18",
+   "removed": false,
+   "name": "§ 393.100 Applicability and general requirements of cargo securement standards."
+  },
+  "49:393.104": {
+   "date": "2024-11-18",
+   "removed": false,
+   "name": "§ 393.104 Standards for cargo securement devices and systems."
+  },
+  "49:393.106": {
+   "date": "2024-11-18",
+   "removed": false,
+   "name": "§ 393.106 General requirements for securing articles of cargo."
+  },
+  "49:393.110": {
+   "date": "2026-02-19",
+   "removed": false,
+   "name": "§ 393.110 Additional requirements for determining the minimum number of tiedowns."
+  },
+  "49:395.1": {
+   "date": "2024-11-18",
+   "removed": false,
+   "name": "§ 395.1 Scope of rules in this part."
+  },
+  "49:395.2": {
+   "date": "2024-11-18",
+   "removed": false,
+   "name": "§ 395.2 Definitions."
+  },
+  "49:395.3": {
+   "date": "2020-09-29",
+   "removed": false,
+   "name": "§ 395.3 Maximum driving time for property-carrying vehicles."
+  },
+  "49:395.8": {
+   "date": "2024-11-18",
+   "removed": false,
+   "name": "§ 395.8 Driver's record of duty status."
+  },
+  "49:395.34": {
+   "date": "2016-12-12",
+   "removed": false,
+   "name": "§ 395.34 ELD malfunctions and data diagnostic events."
+  },
+  "49:396.3": {
+   "date": "2026-07-21",
+   "removed": false,
+   "name": "§ 396.3 Inspection, repair, and maintenance."
+  },
+  "49:396.7": {
+   "date": "2016-12-12",
+   "removed": false,
+   "name": "§ 396.7 Unsafe operations forbidden."
+  },
+  "49:396.9": {
+   "date": "2026-07-22",
+   "removed": false,
+   "name": "§ 396.9 Inspection of motor vehicles and intermodal equipment in operation."
+  },
+  "49:396.11": {
+   "date": "2026-03-23",
+   "removed": false,
+   "name": "§ 396.11 Driver vehicle inspection report(s)."
+  },
+  "49:396.13": {
+   "date": "2026-03-23",
+   "removed": false,
+   "name": "§ 396.13 Driver inspection."
+  },
+  "49:396.17": {
+   "date": "2021-10-14",
+   "removed": false,
+   "name": "§ 396.17 Periodic inspection."
+  },
+  "49:396.19": {
+   "date": "2016-12-12",
+   "removed": false,
+   "name": "§ 396.19 Inspector qualifications."
+  },
+  "49:396.21": {
+   "date": "2016-12-12",
+   "removed": false,
+   "name": "§ 396.21 Periodic inspection recordkeeping requirements."
+  },
+  "49:396.25": {
+   "date": "2016-12-12",
+   "removed": false,
+   "name": "§ 396.25 Qualifications of brake inspectors."
+  }
+ }
+}

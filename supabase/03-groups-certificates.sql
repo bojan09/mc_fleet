@@ -1,4 +1,4 @@
--- MC Academy — trainer groups and verifiable certificates. Run after 02.
+-- T Academy — trainer groups and verifiable certificates. Run after 02.
 -- Helpers live in a schema the REST API does not expose.
 create schema if not exists private;
 grant usage on schema private to authenticated;

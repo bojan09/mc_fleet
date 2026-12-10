@@ -1,4 +1,4 @@
--- MC Academy — per-question attempts, for item analysis. Run after 05.
+-- T Academy — per-question attempts, for item analysis. Run after 05.
 -- One row per answered question: who, which question, which option, right or
 -- wrong, how long, when and where (lesson check, quiz, review, pre/post test).
 --

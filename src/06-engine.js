@@ -2489,18 +2489,25 @@ function setupPWA() {
     });
   }
   if (isStandalone()) setInstallAnswer('installed'); // opened as the installed app
-  // iPhone and iPad never refresh a home-screen app's name or icon, and removing
-  // the icon also removes what it stored, so explain the safe order once.
-  if (isStandalone() && isAppleMobile()) {
-    let seen = 'blocked'; try { seen = localStorage.getItem('mca-rename-note'); } catch (e) { /* storage blocked */ }
+  // The academy was renamed (now T Academy). Explain once per installed app
+  // how the home-screen name catches up. iPhone and iPad never refresh a
+  // home-screen app's name or icon, and removing the icon also removes what it
+  // stored, so explain the safe order. Other browsers update from the manifest.
+  // (Key bumped for each rename so earlier notes don't hide this one.)
+  if (isStandalone()) {
+    const RENAME_KEY = 'mca-rename-note-t';
+    let seen = 'blocked'; try { seen = localStorage.getItem(RENAME_KEY); } catch (e) { /* storage blocked */ }
     if (!seen) {
-      try { localStorage.setItem('mca-rename-note', '1'); } catch (e) { /* storage blocked */ }
+      try { localStorage.setItem(RENAME_KEY, '1'); } catch (e) { /* storage blocked */ }
       const signedIn = cloudHasSession();
-      setTimeout(() => toast({ kind: 'info', icon: 'download', title: 'Old name or icon on your home screen?', timeout: 0,
-        text: signedIn
-          ? 'iPhone and iPad keep the name and icon from when the app was added. To update them, remove the icon and add T Academy again from Safari. Your progress is saved to your account.'
-          : 'iPhone and iPad keep the name and icon from when the app was added. To update them, first sign in so your progress is saved to your account, then remove the icon and add T Academy again from Safari.',
-        action: signedIn ? undefined : { label: 'Sign in', onClick: () => openAuth('in') } }), 4000);
+      const apple = isAppleMobile();
+      setTimeout(() => toast({ kind: 'info', icon: 'download', title: 'We\'re now called T Academy', timeout: 0,
+        text: !apple
+          ? 'Same lessons, same progress, new name. If your home screen or app list still shows the old name, it updates on its own the next time your browser checks the app, usually within a few days.'
+          : signedIn
+            ? 'Same lessons, same progress. iPhone and iPad keep the name and icon from when the app was added. To update them, remove the icon and add T Academy again from Safari. Your progress is saved to your account.'
+            : 'Same lessons, same progress. iPhone and iPad keep the name and icon from when the app was added. To update them, first sign in so your progress is saved to your account, then remove the icon and add T Academy again from Safari.',
+        action: apple && !signedIn ? { label: 'Sign in', onClick: () => openAuth('in') } : undefined }), 4000);
     }
   }
   else if (isAppleMobile()) askInstallOnce(); // Safari never offers an install event
@@ -2533,6 +2540,7 @@ function boot() {
   document.addEventListener('click', onDocClick);
   document.addEventListener('keydown', onDocKey);
   window.addEventListener('hashchange', router);
+  setupAnalytics();
   setupPWA();
   setupCloud();
   markActiveDay();
