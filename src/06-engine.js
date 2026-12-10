@@ -645,6 +645,7 @@ function router() {
   $$('.stagger', view).forEach(staggerChildren);
   setCrumbs(out.crumbs || []);
   setNav(out.nav, out.bottom);
+  document.documentElement.classList.toggle('is-landing', !!out.landing);
   document.title = `${out.title ? out.title + ' · ' : ''}T Academy`;
   $('#announcer').textContent = out.title || 'Dashboard';
   mountWidgets(view);

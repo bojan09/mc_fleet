@@ -9139,90 +9139,126 @@ const WELCOME_PITCH = {
 };
 function firstSentence(s) { const m = String(s).match(/^.*?[.!?](?=\s|$)/); return m ? m[0] : s; }
 
+// A sample of what a lesson teaches: the strong call and its case note from
+// "What a Night Coordinator Does" (kept short; lesson text loads on demand).
+const WELCOME_CALL = [
+  { dialog: [['Driver', 'My trailer tire just blew.'], ['You', 'Are you hurt, and where are you stopped?'], ['Driver', 'I\'m fine. Right shoulder, I-80 west.'], ['You', 'Flashers on and triangles out, please, and stay off the traffic side. What\'s the nearest mile marker?'], ['Driver', '212. Triangles are out.']] },
+  { msg: { kind: 'good', title: 'Case note', text: '23:40 T-1918 / TR-5520. Trailer tire blowout. Driver unhurt, right shoulder I-80 WB MM 212, flashers on, triangles out. Road service ETA 01:05, approved by on-call manager (over limit). Check-in 01:15.' } }
+];
 function viewWelcome() {
   markWelcomeSeen();
   const demo = demoLesson();
   const demoHref = demo ? lessonHref(demo) : '#/curriculum';
-  const levels = new Set(TRACKS.map((t) => t.tier)).size;
   const stats = [
     [DEPARTMENTS.length, 'departments'],
     [TRACKS.length, 'levels with a certificate'],
     [LESSONS.length, 'lessons'],
-    [GLOSSARY.length, 'glossary terms'],
-    [SCENARIOS.length, 'call scenarios']
+    [SCENARIOS.length, 'call scenarios'],
+    [GLOSSARY.length, 'glossary terms']
   ];
+  const scen = SCENARIOS.find((s) => s.id === 'msah-smoke');
+  const hasSim = !!SIMS['sim:firstcall'];
   const steps = [
-    ['layers', 'Pick your department and level', `Each department has up to ${levels} levels: Beginner for your first weeks, Advanced for the daily cases, Expert for leading the work. Suggested paths match common roles.`],
-    ['book', 'Learn from real cases', 'Short lessons in plain words, built around the calls, documents and decisions of the job. Every lesson shows what you can decide yourself and what you escalate.'],
-    ['check-circle', 'Check yourself, then prove it', 'Every check explains why the right answer is right and why the others are wrong. Pass the final assessment for a certificate an employer can verify online.']
+    ['layers', 'Pick your department and level', 'Beginner for your first weeks, Advanced for the daily cases, Expert for leading the work. New to trucking? Start with ' + esc(DEPARTMENTS[0].short) + '.'],
+    ['phone', 'Learn from real calls', 'Plain-language lessons built around the calls, documents and decisions of the job, with what you decide yourself and what you pass on.'],
+    ['award', 'Practise, then prove it', 'Every answer is explained. Pass the final assessment of a level for a certificate anyone can check online.']
   ];
-  const tools = [
-    ['#/scenarios', 'message', 'Scenario simulator', 'Answer driver, shop and customer calls.'],
-    ['#/trees', 'branch', 'Decision trees', 'Step through a decision one question at a time.'],
-    ['#/simulations', 'activity', 'Simulations', 'DVIRs, parts requests, warranty and software practice.'],
-    ['#/flashcards', 'cards', 'Flashcards', 'Learn the words of the job.'],
-    ['#/escalations', 'users', 'Escalation matrix', 'Who decides what, and who to call.'],
-    ['#/glossary', 'book', 'Glossary', 'Plain-language meanings of trucking terms.']
+  const team = [
+    ['users', 'Trainer groups', 'Create a group, share a join code, assign modules with due dates and follow each person\'s progress. Download the group\'s progress as a CSV file.'],
+    ['award', 'Certificates anyone can check', 'Each certificate carries a code and a QR code. An employer opens the link and sees that it is genuine.'],
+    ['list-check', 'Who decides what', 'An escalation and approval matrix: which decisions a new hire may make, which go up, and who gets the call.'],
+    ['monitor', 'On any device', 'Runs in the browser and installs like an app on a phone or computer. Progress syncs when people sign in with a free account.']
   ];
+  const tools = [['#/scenarios', 'message', 'Scenario simulator'], ['#/simulations', 'activity', 'Simulations'], ['#/trees', 'branch', 'Decision trees'], ['#/drill', 'zap', 'Daily drill'], ['#/flashcards', 'cards', 'Flashcards'], ['#/tools', 'clipboard', 'Desk tools'], ['#/glossary', 'book', 'Glossary']];
   const html = `<div class="page welcome">
     <section class="hero welcome-hero" aria-labelledby="welcomeTitle">
       <div class="welcome-hero__text">
-        <span class="eyebrow">T Academy · Fleet Operations Training</span>
-        <h1 id="welcomeTitle">Learn the work behind every truck on the road.</h1>
-        <p>Training for maintenance coordinators, dispatchers, after-hours agents, and safety and security staff. Start with no trucking experience and work up to leading the team.</p>
+        <span class="eyebrow">T Academy · Fleet operations training</span>
+        <h1 id="welcomeTitle">Be ready for the call before it comes.</h1>
+        <p>Hands-on training for the people who keep trucks moving: maintenance, safety, dispatch, after-hours and security. Practise real driver calls, decisions and paperwork, from your first day with no trucking experience to leading the team.</p>
         <div class="welcome-hero__cta">
-          <a class="btn btn--primary btn--lg" href="${demoHref}" data-welcome-demo>${icon('play')} Try a free lesson</a>
-          <button type="button" class="btn btn--lg welcome-hero__ghost" data-welcome-scroll="welcomeDepts">${icon('layers')} See the departments</button>
+          ${hasSim ? `<button type="button" class="btn btn--primary btn--lg" data-welcome-scroll="welcomeTry">${icon('phone')} Take a call now</button>` : ''}
+          <a class="btn btn--lg welcome-hero__ghost" href="${demoHref}" data-welcome-demo>${icon('play')} Start the free lesson</a>
         </div>
-        <p class="welcome-hero__note">No account needed. Your progress is saved in this browser; sign in later to keep it on every device.</p>
+        <p class="welcome-hero__note">Free. No account needed: progress is saved in this browser, and a free account keeps it on every device. <a href="#welcomeTeams" data-welcome-scroll="welcomeTeams">Training a team?</a></p>
       </div>
       ${demo ? `<a class="welcome-demo" href="${demoHref}" aria-label="Free lesson: ${esc(demo.l.title)}">
         <span class="welcome-demo__tag">${icon('play', 'icon--sm')} Free lesson · ~${demo.l.minutes} min</span>
         <span class="track-icon" style="--c:${demo.t.color}">${icon(demo.t.icon)}</span>
         <strong>${esc(demo.l.title)}</strong>
         <span class="welcome-demo__from">${esc(deptOf(demo.t).title)} · ${esc(demo.t.tier)}</span>
+        <ul class="welcome-demo__list">${['The shape of every call', 'Five federal rules, in plain words', 'One night, six calls', 'A practice call with feedback'].map((x) => `<li>${icon('check', 'icon--sm')}${x}</li>`).join('')}</ul>
         <span class="welcome-demo__go">Start the lesson ${icon('arrow-r', 'icon--sm')}</span>
       </a>` : ''}
     </section>
 
     <ul class="welcome-stats mt-6" aria-label="What's inside">${stats.map(([n, l]) => `<li><strong class="num">${n}</strong><span>${l}</span></li>`).join('')}</ul>
 
-    <section class="mt-8" id="welcomeDepts" aria-labelledby="welcomeDeptsTitle" tabindex="-1">
-      <h2 id="welcomeDeptsTitle" class="welcome-h2">Departments</h2>
-      <p class="muted mb-4">Start with the department you work in. New to trucking? Start with ${esc(DEPARTMENTS[0].short)}.</p>
+    ${hasSim ? `<section class="welcome-sec welcome-try" id="welcomeTry" aria-labelledby="welcomeTryTitle" tabindex="-1">
+      <div class="welcome-sec__head"><span class="eyebrow">Try it now</span><h2 id="welcomeTryTitle" class="welcome-h2">Take a real call, right here</h2>
+      <p class="muted">It's 23:40 and you're the night coordinator. A driver has just had a tire blow out on the highway. Choose what you say. A wrong choice shows what it would cause, and you choose again.</p></div>
+      <div class="welcome-try__sim"><div class="widget" data-widget="sim:firstcall"></div></div>
+      <p class="small muted">This call comes from the free first lesson, <a href="${demoHref}">${demo ? esc(demo.l.title) : 'the first lesson'}</a>, which teaches why each step matters.</p>
+    </section>` : ''}
+
+    <section class="welcome-sec" aria-labelledby="welcomeLookTitle">
+      <div class="welcome-sec__head"><span class="eyebrow">How you learn</span><h2 id="welcomeLookTitle" class="welcome-h2">Built from the job, not from slides</h2></div>
+      <div class="welcome-feature">
+        <div class="welcome-feature__text"><h3>Hear what a good call sounds like</h3><p>Lessons walk through real situations: what the coordinator said, what they wrote down, and why. You see the weak version next to the strong one, so you know what "good" looks like before your first shift.</p>
+          <ul class="welcome-ticks">${['Plain words, with every trucking term explained', 'The U.S. rules behind each decision, with the source', 'What you decide, and what you pass on'].map((x) => `<li>${icon('check', 'icon--sm')}${x}</li>`).join('')}</ul></div>
+        <div class="welcome-feature__demo prose" aria-label="Example from a lesson">${renderBlocks(WELCOME_CALL)}</div>
+      </div>
+      ${scen ? `<div class="welcome-feature welcome-feature--flip">
+        <div class="welcome-feature__text"><h3>Practise under pressure</h3><p>${SCENARIOS.length} scenarios put a message from a driver, shop or customer in front of you. Pick your answer and see how each option plays out. This one comes from a night shift: try it.</p>
+          <a class="btn btn--sm" href="#/scenarios">${icon('message', 'icon--sm')} All scenarios</a></div>
+        <div class="welcome-feature__demo"><div class="widget" data-widget="scenario:${scen.id}"></div></div>
+      </div>` : ''}
+      <div class="welcome-feature">
+        <div class="welcome-feature__text"><h3>Prove what you know</h3><p>Each level ends with a final assessment built from realistic cases. Pass it for a certificate with a code and QR that an employer can check online. It's an honest training record, not a licence.</p></div>
+        <div class="welcome-feature__demo"><div class="welcome-cert" aria-label="Sample certificate"><span class="welcome-cert__tag">Sample</span>${icon('award', 'icon--lg')}<span class="welcome-cert__eyebrow">Certificate of completion</span><strong>${esc(DEPARTMENTS[0].tracks[0].certTitle || DEPARTMENTS[0].tracks[0].title)}</strong><span class="welcome-cert__name">Your name</span><span class="welcome-cert__meta">${esc(DEPARTMENTS[0].tracks[0].level)} · Check it online with the certificate code</span></div></div>
+      </div>
+      <div class="welcome-chips" aria-label="Practice tools">${tools.map(([href, ic, t]) => `<a class="welcome-chip" href="${href}">${icon(ic, 'icon--sm')}${t}</a>`).join('')}</div>
+    </section>
+
+    <section class="welcome-sec" id="welcomeDepts" aria-labelledby="welcomeDeptsTitle" tabindex="-1">
+      <div class="welcome-sec__head"><span class="eyebrow">Six departments</span><h2 id="welcomeDeptsTitle" class="welcome-h2">A path from day one to team lead</h2>
+      <p class="muted">Start with the department you work in. New to trucking? Start with ${esc(DEPARTMENTS[0].short)}.</p></div>
       <div class="grid grid--3 stagger">${DEPARTMENTS.map((d) => {
-        const tiers = ['Beginner', 'Advanced', 'Expert'].filter((lv) => d.tracks.some((t) => t.tier === lv));
         const n = d.tracks.reduce((a, t) => a + t.modules.reduce((b, m) => b + m.lessons.length, 0), 0);
         return `<a class="card card--hover welcome-dept" href="#/dept/${d.id}" style="--c:${d.color}">
           <span class="track-icon">${icon(d.icon)}</span>
           <h3>${esc(d.title)}</h3>
           <p>${esc(WELCOME_PITCH[d.id] || firstSentence(d.summary))}</p>
-          <span class="welcome-dept__meta">${tiers.map((lv) => `<span class="badge">${lv}</span>`).join('')}<span class="muted small">${n} lessons</span></span>
+          <ol class="welcome-path">${d.tracks.map((t) => `<li><span class="badge">${esc(t.tier)}</span><span>${esc(t.title)}</span></li>`).join('')}</ol>
+          <span class="muted small">${n} lessons · ${d.tracks.length} certificate${d.tracks.length === 1 ? '' : 's'}</span>
         </a>`; }).join('')}</div>
     </section>
 
-    <section class="mt-8" aria-labelledby="welcomeHowTitle">
-      <h2 id="welcomeHowTitle" class="welcome-h2">How it works</h2>
+    <section class="welcome-sec" aria-labelledby="welcomeHowTitle">
+      <div class="welcome-sec__head"><span class="eyebrow">How it works</span><h2 id="welcomeHowTitle" class="welcome-h2">Three steps</h2></div>
       <ol class="welcome-steps grid grid--3">${steps.map(([ic, t, d], i) => `<li class="card card--pad"><span class="welcome-steps__n">${i + 1}</span><span class="stat__icon">${icon(ic)}</span><h3>${t}</h3><p class="small">${d}</p></li>`).join('')}</ol>
     </section>
 
-    <section class="mt-8" aria-labelledby="welcomePracTitle">
-      <h2 id="welcomePracTitle" class="welcome-h2">Practice between lessons</h2>
-      <div class="card"><div class="card__body dash-links welcome-tools">${tools.map(([href, ic, t, d]) => `<a href="${href}"><span class="activity__ic">${icon(ic, 'icon--sm')}</span><span class="grow"><strong>${t}</strong><span>${d}</span></span>${icon('chev-r', 'icon--sm')}</a>`).join('')}</div></div>
+    <section class="welcome-sec welcome-teams" id="welcomeTeams" aria-labelledby="welcomeTeamsTitle" tabindex="-1">
+      <div class="welcome-sec__head"><span class="eyebrow">For trainers and teams</span><h2 id="welcomeTeamsTitle" class="welcome-h2">Onboard new hires without building a course</h2>
+      <p>Give new coordinators, dispatchers and safety staff a structured start, and see who is ready. Use it alongside your own procedures: the course teaches the general job, your company sets the rules.</p></div>
+      <div class="grid grid--2 welcome-team">${team.map(([ic, t, d]) => `<div class="welcome-team__item"><span class="stat__icon">${icon(ic)}</span><div><h3>${t}</h3><p class="small">${d}</p></div></div>`).join('')}</div>
+      <div class="welcome-hero__cta"><a class="btn btn--primary" href="#/trainer">${icon('users', 'icon--sm')} Set up a trainer group</a><a class="btn" href="#/escalations">${icon('list-check', 'icon--sm')} See the escalation matrix</a></div>
     </section>
 
-    <section class="callout callout--info mt-8">${icon('info')}<div><p><strong>About the content.</strong> Lessons teach general U.S. rules and good practice for fleet work. Companies, people and sample documents are fictional. Your company's own policies, permissions and approval limits always come first.</p></div></section>
+    <section class="callout callout--info welcome-sec">${icon('info')}<div><p><strong>About the content.</strong> Lessons teach general U.S. rules and good practice for fleet work. Companies, people and sample documents are fictional. Your company's own policies, permissions and approval limits always come first.</p></div></section>
 
-    <section class="welcome-end mt-8">
-      <h2>Ready to start?</h2>
-      <p>Take the free lesson, or go straight to your dashboard.</p>
-      <div class="welcome-hero__cta"><a class="btn btn--primary btn--lg" href="${demoHref}">${icon('play')} Try a free lesson</a><a class="btn btn--lg" href="#/dashboard">${icon('grid')} Go to the dashboard</a></div>
+    <section class="welcome-end welcome-sec">
+      <h2>Your first call is the hardest. Practise it here.</h2>
+      <p>Start with the free lesson, or open the app and pick your department.</p>
+      <div class="welcome-hero__cta"><a class="btn btn--primary btn--lg" href="${demoHref}">${icon('play')} Start the free lesson</a><a class="btn btn--lg" href="#/dashboard">${icon('grid')} Open the app</a></div>
     </section>
   </div>`;
   return {
-    html, title: 'Welcome', nav: 'welcome', bottom: 'dashboard',
+    html, title: 'Welcome', nav: 'welcome', bottom: 'dashboard', landing: true,
     after(view) {
-      $$('[data-welcome-scroll]', view).forEach((b) => b.addEventListener('click', () => {
+      $$('[data-welcome-scroll]', view).forEach((b) => b.addEventListener('click', (e) => {
+        e.preventDefault();
         const el = document.getElementById(b.dataset.welcomeScroll);
         if (el) { el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); el.focus({ preventScroll: true }); }
       }));
@@ -12160,6 +12196,7 @@ function router() {
   $$('.stagger', view).forEach(staggerChildren);
   setCrumbs(out.crumbs || []);
   setNav(out.nav, out.bottom);
+  document.documentElement.classList.toggle('is-landing', !!out.landing);
   document.title = `${out.title ? out.title + ' · ' : ''}T Academy`;
   $('#announcer').textContent = out.title || 'Dashboard';
   mountWidgets(view);
