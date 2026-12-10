@@ -153,25 +153,48 @@ const MSAH = {
           mistakes: ['Thinking a quiet night means nothing to do: follow-ups and records are work too.', 'Jumping to the repair before checking the driver is safe and the truck is protected.', 'Telling a driver to "just make it to the exit" on an unknown problem.', 'Approving money "just a little" over your limit instead of making a one-minute call.', 'Leaving a crash report until morning, when testing deadlines may already be running.']
         },
         {
-          id: 'l2', title: 'Words You Will Hear on Every Call', minutes: 14,
-          objectives: ['Understand the 20 words used most on night calls', 'Ask a caller to explain a word you don\'t know', 'Use the glossary while on a call'],
+          id: 'l2', title: 'Words You Will Hear on Every Call', minutes: 18,
+          objectives: ['Understand the words used most on night calls: the truck, the place, the problem, the rules', 'Turn a fast, messy driver call into plain facts', 'Spot the words that change what you must do next', 'Ask a caller to explain a word without losing control of the call'],
           body: [
-            `Drivers, mechanics and team leaders talk fast and use short words. You don't need to know everything on day one, but these come up on almost every call.`,
+            `Drivers, mechanics and team leaders talk fast and use short words. A stressed driver on a loud shoulder will say "my reefer's screaming, I'm on the 80 at the 212, got paper on, I'm on my last two hours" and expect you to understand. You don't need every word on day one, but the ones in this lesson come up on almost every call, and a few of them change what you must do.`,
             { h: 'The truck' },
             { table: { head: ['Word', 'What it means'], rows: [
               ['**Tractor** (or **truck**, **power unit**)', 'The front part with the engine and the cab where the driver sits'],
               ['**Trailer**', 'The box or platform the tractor pulls. Often written **TR** before its number'],
-              ['**Unit number**', 'The company\'s own number painted on each tractor and trailer, for example T-214 or TR-518. Always ask for it'],
-              ['**Reefer**', 'A refrigerated trailer with its own cooling unit, used for food and medicine'],
+              ['**Unit number**', 'The company\'s own number painted on each tractor and trailer, for example T-214 or TR-518. Always ask for both'],
+              ['**Reefer**', 'A refrigerated trailer with its own cooling unit and fuel tank, used for food and medicine'],
               ['**Dry van**', 'An ordinary closed trailer with no cooling'],
               ['**Flatbed**', 'An open trailer with no walls; the load is strapped or chained down'],
-              ['**Warning light** (or **lamp**)', 'A symbol on the dashboard. Red usually means stop safely; amber/yellow usually means get it checked']
+              ['**Steer tire**', 'One of the two front tires on the tractor. A steer tire failure can pull the truck off the road, so it is treated as more urgent than other tires'],
+              ['**Drive tires** / **trailer tires**', 'The tires under the back of the tractor (they push the truck) and under the trailer'],
+              ['**Fifth wheel**', 'The round plate on the back of the tractor where the trailer locks on']
+            ] } },
+            { h: 'The place' },
+            `A truck is only easy to find if you get the place in the right words. Road service can't come to "near the truck stop".`,
+            { table: { head: ['Word', 'What it means'], rows: [
+              ['**Mile marker** (MM, "the 212")', 'The small numbered signs along U.S. highways. With the highway and direction, they pinpoint a truck to within a mile'],
+              ['**Direction** (EB, WB, NB, SB)', 'Eastbound, westbound, northbound, southbound. I-80 westbound MM 212 and eastbound MM 212 are on opposite sides of the road'],
+              ['**Shoulder**', 'The strip beside the traffic lanes. A truck on the shoulder is stopped, not safe: traffic passes a few feet away'],
+              ['**Ramp** / **exit**', 'The road on or off a highway, usually numbered. Parking on a ramp is dangerous and often not allowed'],
+              ['**Truck stop** / **rest area**', 'Places built for trucks to park. Always ask for the name and the exit number'],
+              ['**GPS pin** / **location share**', 'A map position from the truck\'s tracking unit or the driver\'s phone. Check it against what the driver says']
+            ] } },
+            { h: 'The problem' },
+            { table: { head: ['Word', 'What it means'], rows: [
+              ['**Blowout**', 'A tire that burst while driving. The truck usually stops on the shoulder with rubber pieces on the road'],
+              ['**Warning light** (lamp, "check engine")', 'A symbol on the dashboard. Red usually means stop safely; amber/yellow usually means get it checked soon'],
+              ['**Derate** ("it\'s in limp mode")', 'The engine cuts its own power to protect itself, often to a low speed. The truck can\'t keep up with traffic'],
+              ['**DEF**', 'Diesel exhaust fluid, a liquid the exhaust system needs. Running out or bad DEF can cause a warning light and then a derate'],
+              ['**Regen**', 'The truck burning off soot in its exhaust filter. Normal, but a failed regen can bring warning lights'],
+              ['**Air leak** / **low air**', 'Truck brakes work on compressed air. A hissing sound or a low-air warning is a brake problem until a tech says otherwise'],
+              ['**Reefer alarm**', 'The trailer\'s cooling unit has a fault or the box temperature is off. The load may spoil']
             ] } },
             { h: 'The driver and the rules' },
             { table: { head: ['Word', 'What it means'], rows: [
               ['**CDL**', 'Commercial driver\'s license: the special license needed to drive a big truck'],
               ['**DOT** and **FMCSA**', 'The U.S. Department of Transportation and its truck safety agency, which writes the rules for trucks and drivers'],
               ['**Hours** or **HOS**', 'Hours of Service: legal limits on how long a driver may drive and work before resting'],
+              ['**"On my 10"** / **"on my 34"**', 'The driver is taking the 10-hour rest needed before driving again, or a 34-hour reset of the weekly hours. Don\'t wake them for small things'],
               ['**ELD**', 'Electronic logging device: the in-cab device that records the driver\'s hours'],
               ['**DVIR**', 'Driver vehicle inspection report: the form where the driver writes down problems found when checking the truck'],
               ['**Out of service (OOS)**', 'An order, usually from a roadside inspector, that a truck or driver may not move until a problem is fixed'],
@@ -182,30 +205,78 @@ const MSAH = {
               ['**Road service**', 'A mechanic who comes to the truck wherever it is'],
               ['**Tow**', 'A tow truck takes the truck or trailer to a shop. Usually costly and usually needs approval'],
               ['**Load** / **loaded** / **empty**', 'The freight in the trailer. A loaded truck often has a delivery time to meet'],
+              ['**"Got paper on"**, **"hot load"**', 'Driver words for "I\'m loaded with paper" and "this delivery is urgent". Urgent never means the truck may skip a safety check'],
+              ['**Appointment** / **delivery window**', 'The time the customer expects the load. Dispatch owns it; you pass on any delay'],
               ['**ETA**', 'Estimated time of arrival: when a mechanic, a tow or a truck is expected'],
-              ['**Mile marker**', 'The small numbered signs along U.S. highways; with the highway and direction, they pinpoint a truck'],
               ['**Escalate**', 'Pass a decision to the person above you who is allowed to make it']
             ] } },
-            { callout: { kind: 'tip', title: 'Ask, don\'t guess', text: '"Sorry, what does that mean?" is a professional question. Guessing what a driver meant is how wrong parts and wrong trucks get sent.' } },
+            { h: 'Words that change what you do' },
+            `Most words just help you write a clear note. A few change the next thing you do, so learn them first. Open each one.`,
+            { accordion: [
+              { title: '"Out of service"', text: 'The truck or the driver may not move until the problem is fixed. **You:** don\'t suggest moving it; record who put it out of service and why; tell the safety on-call contact, per procedure.' },
+              { title: '"Hit", "backed into", "clipped", "touched"', text: 'Drivers rarely say "crash". Any of these words means contact with something, so it\'s a crash report. **You:** ask if anyone is hurt and whether anything was towed, then follow your crash procedure, however small it sounds.' },
+              { title: '"Red light", "STOP light", "low air", "smoke"', text: 'These are stop-now words. **You:** the driver parks somewhere safe and the truck does not move until a qualified tech has looked (49 CFR 396.7: a truck likely to cause a crash or breakdown must not be driven).' },
+              { title: '"Steer tire"', text: 'A front tire problem is more urgent than a trailer tire. **You:** the truck stays parked; road service comes to it.' },
+              { title: '"I\'m out of hours" / "I\'ve got 40 minutes left"', text: 'Driving time limits the plan. **You:** write the time left in the note; never ask anyone to drive past it; tell dispatch if the delivery is at risk.' },
+              { title: '"Derate" / "limp mode"', text: 'The truck can\'t hold highway speed. **You:** treat it like a breakdown on the road: where is it, is it off the traffic lanes, and what does your procedure say about driving to a shop?' }
+            ] },
+            { h: 'Hear it, then translate it' },
+            `Real calls are noisy and out of order. Here is a real-sounding call, then the plain-words case note a coordinator wrote from it.`,
+            { dialog: [['Driver', 'Yeah, it\'s 2-3-0-4. I\'m on the 40, eastbound, just past the 142. Got a reefer on, it\'s loaded, meat, due at six.'], ['You', 'Are you hurt, and are you off the road?'], ['Driver', 'I\'m fine, I\'m on the shoulder. Flashers are on. The thing is, I got the check engine light, it went amber and now it\'s derating, I can\'t do more than like 45.'], ['You', 'Any other lights, or smoke, or smells?'], ['Driver', 'No. Just the amber. I filled DEF at the last stop, maybe it\'s that. I\'m on my last three hours.'], ['You', 'Thanks. What\'s the trailer number?'], ['Driver', 'TR-5108.']] },
+            { msg: { kind: 'good', title: 'Case note', text: '23:52 T-2304 / TR-5108, reefer, loaded (meat), due 06:00. I-40 EB MM 142, right shoulder, flashers on. Driver unhurt. Amber engine light, truck derated to about 45 mph; no other lamps, no smoke or smells. DEF filled at last stop. Driver has about 3 h driving left. Next: procedure check on derate, road service options.' } },
+            { callout: { kind: 'tip', title: 'Ask, don\'t guess', text: '"Sorry, what does that mean?" is a professional question. Guessing what a driver meant is how wrong parts and wrong trucks get sent. Keep it short and keep the call moving: "Derate, so it won\'t go above 45? Got it."' } },
+            { h: 'Practise with sound' },
+            `Hearing the words at speed is different from reading them. Take these calls in the [Call Desk](#/calldesk): [a blowout the driver blames on the shop](#/calldesk/tire-blowout) and [a warning light after a DEF fill](#/calldesk/cel-def). Listen for the unit numbers, the mile marker and the words that change what you do. For text practice, try [the amber light scenario](#/scenarios/msah-cel-amber).`,
             `**Go deeper:** the glossary (top bar search) explains every word in this course. The truck's parts are covered in [Powertrain and Engine Systems](#/lesson/beginner/m3/l1) and the dashboard in [Reading the Dashboard](#/lesson/beginner/m3/l3).`
           ],
-          example: { title: 'Translating a call', text: 'A driver says: "T-309, empty reefer, I-40 eastbound mile 142, amber light, I got four hours left." In plain words: tractor number T-309, pulling a refrigerated trailer with no freight in it, on Interstate 40 heading east near the sign for mile 142, a yellow warning light is on, and he may legally drive for four more hours.' },
-          practical: { title: 'Match the words', blocks: [
-            { exercise: { type: 'classify', prompt: 'Is each word about the truck, or about the driver and the rules?', categories: ['The truck', 'The driver and the rules'], items: [
+          example: { title: 'Translating a call', text: 'A driver says: "T-309, empty reefer, I-40 eastbound mile 142, amber light, I got four hours left." In plain words: tractor number T-309, pulling a refrigerated trailer with no freight in it, on Interstate 40 heading east near the sign for mile 142, a yellow warning light is on, and the driver may legally drive for four more hours. Missing: the trailer number, whether the truck is off the road, and whether power or temperature has changed. Those are your next three questions.' },
+          practical: { title: 'Use the words', blocks: [
+            { h: '1. Sort the words' },
+            { exercise: { type: 'classify', prompt: 'Is each word about the truck, the place, or the driver and the rules?', categories: ['The truck', 'The place', 'The driver and the rules'], items: [
               { text: 'Reefer', answer: 'The truck', why: 'A refrigerated trailer.' },
               { text: 'Hours of Service', answer: 'The driver and the rules', why: 'Limits on driving and work time.' },
+              { text: 'Mile marker', answer: 'The place', why: 'The numbered highway signs that pinpoint a truck.' },
               { text: 'Unit number', answer: 'The truck', why: 'The company\'s number for each tractor or trailer.' },
-              { text: 'CDL', answer: 'The driver and the rules', why: 'The driver\'s commercial license.' }
+              { text: 'CDL', answer: 'The driver and the rules', why: 'The driver\'s commercial license.' },
+              { text: 'Westbound', answer: 'The place', why: 'The direction of travel: it tells road service which side of the highway.' },
+              { text: 'Steer tire', answer: 'The truck', why: 'A front tire on the tractor; the most urgent tire problem.' },
+              { text: '"On my 10"', answer: 'The driver and the rules', why: 'The driver is on the 10-hour rest before driving again.' }
+            ] } },
+            { h: '2. Translate a messy call' },
+            { exercise: { type: 'extract', sourceLabel: 'What the driver said', source: 'Hey, it\'s, uh, 1-7-5-2. I\'m southbound on 35, just passed the 88, I\'m on the shoulder. Pulling 6-6-1-0, it\'s a dry van, empty. Steer tire on the driver side is going flat, I can hear it hissing. I\'ve got like five hours left.', fields: [
+              { label: 'Tractor unit number', accept: ['T-1752', '1752', 'T1752'] },
+              { label: 'Trailer unit number', accept: ['TR-6610', '6610', 'TR6610'] },
+              { label: 'Highway and direction', accept: ['I-35 SB', 'I-35 southbound', '35 southbound', '35 SB', 'I35 SB', 'southbound 35', 'SB 35', 'southbound I-35', 'SB I-35'] },
+              { label: 'Mile marker', accept: ['88', 'MM 88', 'mm88'] },
+              { label: 'Which tire', accept: ['steer', 'front left', 'front driver'] }
+            ] } },
+            { h: '3. Which words mean "stop"?' },
+            { exercise: { type: 'multi', prompt: 'Which of these, said by a driver, mean the truck should stay parked until someone qualified has looked? Select all that apply.', options: [
+              { text: '"The red STOP light just came on."', correct: true, why: 'A red stop lamp means stop safely and don\'t drive on.' },
+              { text: '"I\'ve got a low-air warning and I can hear hissing."', correct: true, why: 'Air is the brakes. A truck with a possible brake problem must not be driven (396.7).' },
+              { text: '"The inspector put me out of service."', correct: true, why: 'An out-of-service order means no moving until the problem is fixed.' },
+              { text: '"My steer tire is going flat."', correct: true, why: 'A failing front tire can pull the truck off the road. It stays put; road service comes to it.' },
+              { text: '"The cab heater is blowing cold air."', correct: false, why: 'Uncomfortable, and worth recording, but not a reason to stop the truck on its own. In extreme cold, check the driver is safe.' },
+              { text: '"I\'m on my 10 at the truck stop."', correct: false, why: 'The driver is resting, not reporting a problem.' }
+            ] } },
+            { h: '4. The word you don\'t know' },
+            { exercise: { type: 'choose', prompt: 'A driver says: "My fifth wheel\'s acting up, the jaws won\'t lock." You don\'t know what that means. What do you say?', options: [
+              { text: '"Sorry, what does the fifth wheel do, and is the trailer connected right now?"', correct: true, why: 'You ask, and you also learn whether the trailer could come loose: the fact that matters for safety.' },
+              { text: '"OK, can you drive it to the next shop?"', correct: false, why: 'You don\'t know what is wrong yet. A trailer that isn\'t locked on can separate from the truck.' },
+              { text: '"I\'ll look it up after the call."', correct: false, why: 'Too late: you need the meaning to decide what happens now.' },
+              { text: '"Got it" (and write "fifth wheel" in the note)', correct: false, why: 'Pretending to understand is how wrong decisions get made.' }
             ] } }
           ] },
           check: [
-            { t: 'scenario', q: 'A driver says he is "pulling an empty reefer". What does that mean?', o: ['His refrigerated trailer has no freight in it', 'His trailer\'s cooling unit has stopped working', 'He has no fuel left in the cooling unit', 'He has dropped his trailer at a customer'], a: 0, e: 'Reefer = refrigerated trailer; empty = no load.' },
-            { t: 'scenario', q: 'What does "the truck is out of service" usually mean?', o: ['An inspector ordered it not to move until fixed', 'The truck is parked for the driver\'s rest break', 'The truck is waiting at the yard for its next load', 'The truck is booked in for a routine service'], a: 0, e: 'Out of service is an order: no moving until the problem is fixed.' },
-            { t: 'wwyd', q: 'A driver uses a word you don\'t know. You:', o: ['Ask him to explain it, then write it down', 'Guess the meaning from the rest of what he says', 'Skip it and ask your team leader about it later', 'Look it up once the call has ended'], a: 0, e: 'Asking prevents wrong parts, wrong trucks and wrong decisions.' }
+            { t: 'scenario', q: 'A driver says they are "pulling an empty reefer". What does that mean?', o: ['The refrigerated trailer has no freight in it', 'The trailer\'s cooling unit has stopped working', 'The cooling unit has run out of fuel', 'The trailer has been dropped at a customer'], a: 0, e: 'A reefer is a refrigerated trailer, and "empty" means no freight in it. A broken or out-of-fuel cooling unit would be a reefer problem, not an empty reefer, and a trailer left at a customer is a dropped trailer. An empty reefer with a fault is less urgent than a loaded one, because nothing can spoil.' },
+            { t: 'scenario', q: 'What does "the truck is out of service" usually mean?', o: ['An inspector ordered it not to move until fixed', 'The truck is parked for the driver\'s rest break', 'The truck is waiting at the yard for its next load', 'The truck is booked in for a routine service'], a: 0, e: 'Out of service (OOS) is an order from an inspector: the truck may not move until the problem is fixed. A rest break, waiting for a load or a booked service are normal parked time, not an order. OOS calls go to the safety on-call contact.' },
+            { t: 'wwyd', q: 'A driver uses a word you don\'t know. You:', o: ['Ask them to explain it, then write it down', 'Guess the meaning from the rest of the call', 'Skip it and ask your team leader later', 'Look it up once the call has ended'], a: 0, e: 'Ask them to explain it while they are on the line and write it down. A guess can send the wrong part or the wrong vendor, and asking later or looking it up after the call is too late for the decision you make now.' },
+            { t: 'scenario', q: 'A driver says: "I clipped a pole backing in, it\'s nothing." What kind of call is this?', o: ['A crash report: follow the crash procedure', 'A maintenance call about a dented bumper', 'Nothing to record, since the driver says so', 'A dispatch matter about the delivery time'], a: 0, e: 'Drivers rarely say "crash". Clipped, hit, touched, backed into: all mean contact, so the crash procedure applies however small it sounds. Safety decides what follows.' },
+            { t: 'mc', q: 'A driver gives you I-80 and mile marker 212. What else do you need to pinpoint the truck?', o: ['The direction of travel', 'The name of the nearest town', 'The truck\'s speed before it stopped', 'The colour of the trailer'], a: 0, e: 'I-80 westbound MM 212 and eastbound MM 212 are on opposite sides of the highway. Highway, direction and mile marker together pinpoint a truck.' }
           ],
-          takeaways: ['Always get the unit number.', 'Highway, direction and mile marker pinpoint a truck.', 'Red lamp usually means stop safely; amber means get it checked.', 'Ask when you don\'t understand.'],
-          tips: ['Keep a page of new words from your first calls and look each one up after the shift.'],
-          mistakes: ['Writing "the truck" in a note instead of its unit number.']
+          takeaways: ['Always get both unit numbers: tractor and trailer.', 'Highway, direction and mile marker pinpoint a truck; a shoulder is stopped, not safe.', 'Red lamp, low air, smoke, steer tire and out of service mean the truck stays put.', 'Hit, clipped, touched and backed into all mean a crash report.', 'Ask when you don\'t understand: short and professional.'],
+          tips: ['Keep a page of new words from your first calls and look each one up after the shift.', 'Repeat the key facts back to the driver in plain words: "So, T-1752, I-35 southbound, mile 88, steer tire, right?"', 'Listen for the stop words first, then fill in the rest.'],
+          mistakes: ['Writing "the truck" in a note instead of its unit number.', 'Taking a mile marker without the direction.', 'Treating "I just touched a pole" as a maintenance call instead of a crash report.', 'Nodding along to a word you don\'t understand.']
         }
       ]
     },
@@ -214,78 +285,207 @@ const MSAH = {
       id: 'm2', title: 'How the Pieces Fit', summary: 'The three questions behind every call, and the people you work with.',
       lessons: [
         {
-          id: 'l1', title: 'One Call, Three Questions', minutes: 12,
-          objectives: ['Ask the three questions in the right order', 'Tell which department each answer belongs to', 'Use the questions to decide your next step'],
+          id: 'l1', title: 'One Call, Three Questions', minutes: 18,
+          objectives: ['Ask the three questions in the right order, even when the caller wants a different order', 'Know what counts as danger, and what makes a truck unsafe to drive', 'Work out what "can it wait?" depends on', 'Tell a repair that can wait from a report that can\'t'],
           body: [
-            `Every call, however strange, can be sorted with three questions, always in this order.`,
+            `Every call, however strange, can be sorted with three questions, always in this order. They are the short form of the call order from lesson 1: danger, the truck, the timing.`,
             { ig: 'process', icon: 'route', title: 'The three questions', items: [
               { icon: 'alert', t: '1. Is anyone in danger?', d: 'Injury, fire, a truck in a traffic lane, a threat. If yes: 911 first' },
               { icon: 'wrench', t: '2. Can the truck safely go on?', d: 'What is wrong, and is it safe to drive?' },
               { icon: 'clock', t: '3. Can it wait for morning?', d: 'What happens if nothing is done until the office opens?' }
             ], note: 'Question 1 is the safety side, question 2 the maintenance side, question 3 the after-hours side.' },
             { h: 'Why the order matters' },
-            `A driver with a smoking engine wants to talk about his delivery time. You still start with question 1: is he out of the cab and away from traffic? The delivery can be replanned. People can't.`,
-            { table: { head: ['Call', 'Q1 Danger?', 'Q2 Truck?', 'Q3 Wait?'], rows: [
-              ['Cracked side mirror, parked at a truck stop for the night', 'No', 'Needs a repair, safe to stay parked', 'Yes: morning'],
-              ['Air pressure warning, brakes feel soft, on the highway', 'Possible: brakes', 'Not safe to drive', 'No: get help now'],
-              ['Small dent from backing, no one hurt, at a customer', 'No', 'Probably fine, check lights and doors', 'Repair can wait; **report it to safety tonight** per procedure'],
-              ['Driver feels dizzy and unwell', '**Yes**: medical', 'Not the issue', 'No: 911 if serious, then your team leader']
-            ] } },
-            { callout: { kind: 'info', title: 'Two different "waits"', text: 'A repair may wait for morning while the report may not. Many companies want crashes, injuries and inspections reported to safety the same night, even when nothing else can be done until morning.' } },
+            `Callers rarely start with question 1. A driver with a smoking engine wants to talk about the delivery time; a driver who hit a deer wants to tell you whose fault it was. You still start with question 1: is the driver out of the cab and away from traffic? The delivery can be replanned. People can't.`,
+            { tabs: [
+              { label: 'Caller sets the order', body: [
+                { dialog: [['Driver', 'I\'m gonna be late, I\'m gonna be late, the customer\'s gonna kill me. There\'s smoke coming out from under the hood.'], ['You', 'What time is the delivery?'], ['Driver', 'Six. Can you call them?'], ['You', 'Sure. Where are you?'], ['Driver', 'On the 70… hang on, it\'s getting worse.']] },
+                { ul: ['Four turns in, nobody knows whether the driver is still in the cab next to a fire.', 'The coordinator is solving the delivery, which can wait, before the smoke, which can\'t.'] }
+              ] },
+              { label: 'You set the order', body: [
+                { dialog: [['Driver', 'I\'m gonna be late, the customer\'s gonna kill me. There\'s smoke coming out from under the hood.'], ['You', 'The delivery can wait. Are you out of the truck?'], ['Driver', 'No, I\'m… OK, I\'m getting out.'], ['You', 'Good. Go to the side away from traffic and stand well back. Any flames?'], ['Driver', 'No flames, just smoke. It\'s slowing down.'], ['You', 'If you see flames, call 911 straight away. Where are you: highway, direction, mile marker?'], ['note', 'Only once the driver is safe and the place is known does the coordinator ask about the engine, then about the load and the delivery.']] },
+                { ul: ['Danger first, in a calm, short sentence: "The delivery can wait."', 'The driver gets one clear instruction at a time.'] }
+              ] }
+            ] },
+            { h: 'Question 1: what counts as danger' },
+            `"Is anyone in danger?" is about people, including people who aren't on the call. Any of these is a yes:`,
+            { ul: [
+              '**Injury or illness**: the driver or anyone else is hurt, dizzy, confused, short of breath or bleeding.',
+              '**Fire, smoke or a smell of burning**, from the engine, a wheel or the load.',
+              '**The truck is in a traffic lane**, on a bend or a hill crest, or blocking a ramp, where other drivers can\'t see it in time.',
+              '**A spill or leak** of fuel or of a dangerous load.',
+              '**A threat**: someone is trying to get into the truck, a fight, a person acting strangely nearby.',
+              '**Exposure**: a driver stuck in extreme cold or heat without a working cab heater or air conditioning.'
+            ] },
+            `If the answer is yes, the driver calls 911 (or you do, if the driver can't), then you carry on with the call. A truck stopped on a shoulder is a yes until the flashers are on and the triangles are out (49 CFR 392.22 gives 10 minutes for the triangles).`,
+            { h: 'Question 2: can the truck safely go on?' },
+            `You are not the mechanic, so you don't decide that a truck is safe. What you do decide is whether it **stops** while someone qualified looks. The rule behind this is 49 CFR 396.7: a truck in a condition likely to cause a crash or a breakdown must not be driven. Signs that mean it stays parked:`,
+            { tiles: [
+              { icon: 'alert', title: 'Red lamp', text: 'A red STOP or engine lamp, or a warning the driver has never seen before' },
+              { icon: 'gauge', title: 'Brakes or air', text: 'Low-air warning, hissing, soft or pulling brakes' },
+              { icon: 'truck', title: 'Steer tire', text: 'Any front tire damage, bulge or leak' },
+              { icon: 'thermo', title: 'Heat or smoke', text: 'Smoke, a burning smell, a very hot wheel' },
+              { icon: 'alert', title: 'Leaks', text: 'Fuel, oil or coolant on the ground' },
+              { icon: 'layers', title: 'The load', text: 'Load shifted, straps broken, doors open' }
+            ] },
+            `An amber lamp with the truck driving normally is a different case: your procedure usually lets it run to a planned repair. When you are not sure, the truck stays put and the question goes up.`,
+            { h: 'Question 3: can it wait for morning?' },
+            `"Can it wait?" isn't a feeling. It depends on facts you can ask for:`,
+            { accordion: [
+              { title: 'Is it loaded, and with what?', text: 'An empty trailer can sit. A loaded reefer full of food can spoil in hours if its cooling fails. Hazardous loads have their own rules and contacts.' },
+              { title: 'When is the delivery due?', text: 'A load due at 06:00 needs help tonight; a load due in three days may not. Dispatch decides what happens to the delivery; you tell them early.' },
+              { title: 'Where is the truck parked?', text: 'At a truck stop, it can wait. On a shoulder or a ramp, it can\'t: every hour there is a crash risk.' },
+              { title: 'How many driving hours are left?', text: 'A repair that takes four hours may use up the driver\'s day. Write the time left in the note.' },
+              { title: 'Will waiting make it worse?', text: 'A slow leak becomes a flat; a battery drains in the cold; weather closes a road. If waiting adds risk or cost, act now.' }
+            ] },
+            { callout: { kind: 'info', title: 'Two different "waits"', text: 'A repair may wait for morning while the report may not. Many companies want crashes, injuries and inspections reported to safety the same night, even when nothing else can be done until morning. A crash where someone is hurt or a vehicle is towed may need a drug and alcohol test, and the time limits for testing start at the crash.' } },
+            { h: 'Four calls, three questions' },
+            `Open each call to see how the three questions sort it.`,
+            { accordion: [
+              { title: 'Cracked side mirror, parked at a truck stop for the night', text: '**Danger?** No. **Truck?** Needs a repair; safe to stay parked. **Wait?** Yes: record it and book a repair for the morning. Check that the driver can see well enough before driving on.' },
+              { title: 'Air pressure warning, brakes feel soft, on the highway', text: '**Danger?** Possible: brakes. Driver parks as soon as it is safe, flashers and triangles. **Truck?** Not safe to drive. **Wait?** No: road service now.' },
+              { title: 'Small dent from backing, no one hurt, at a customer', text: '**Danger?** No. **Truck?** Probably fine; ask the driver to check lights and doors. **Wait?** The repair can wait; **report it to safety tonight** per procedure.' },
+              { title: 'Driver feels dizzy and unwell', text: '**Danger?** Yes: medical. 911 if serious, and the driver does not drive. **Truck?** Not the issue tonight. **Wait?** No: tell your team leader and safety per procedure.' }
+            ] },
+            { h: 'Practise with sound' },
+            `Two Call Desk calls where the driver starts in the wrong place: [a deer strike the driver says "came out of nowhere"](#/calldesk/deer), and [a truck that slid off an icy ramp](#/calldesk/win-ditch). Keep to the three questions while the driver talks about something else. Text versions: [smoke from a trailer wheel](#/scenarios/msah-smoke) and [a deer strike with a leak](#/scenarios/msah-deer-leak).`,
             `**Go deeper:** the first minute of a call is taught in [Safety First on Every Call](#/lesson/afterhours/m2/l1); deciding what waits in [Deciding What Can Wait](#/lesson/afterhours/m3/l1).`
           ],
-          example: { title: 'Three questions in 40 seconds', text: 'A driver calls: "My trailer tire blew, I\'m on the shoulder." You ask: "Are you hurt? Are you fully off the road with hazards on?" (danger: no). "Which tire, and can you see the wheel?" (truck: outer tire on the trailer\'s rear axle, rim looks fine, not safe to drive on). "Are you loaded, and when is delivery?" (wait: loaded, delivery 08:00, so road service tonight). The rest of the call is filling in details.' },
-          practical: { title: 'Put the questions in order', blocks: [
-            { exercise: { type: 'order', prompt: 'A driver calls about smoke from under the hood. Put your questions in order.', items: ['Are you and anyone else safe and away from the truck?', 'Where exactly are you, and is the truck clear of traffic?', 'What do you see: smoke color, warning lights, smells?', 'Are you loaded, and when is the delivery due?'] } }
-          ] },
-          check: [
-            { t: 'scenario', q: 'Which question always comes first?', o: ['Is anyone in danger?', 'Is the truck loaded?', 'Which shop is closest?', 'When is the delivery due?'], a: 0, e: 'People first, then the truck, then timing.' },
-            { t: 'scenario', q: 'A driver backed into a pole at a customer. Nobody hurt; the repair can wait. What still needs doing tonight?', o: ['Reporting it to safety, per procedure', 'Ordering the replacement parts tonight', 'Booking the truck into a shop tonight', 'Calling the customer\'s insurer tonight'], a: 0, e: 'The repair can wait, but the damage report shouldn\'t. Many companies want any damage, even minor, reported to safety the same night, while the details are fresh and the customer site is known. Parts and shop bookings can wait until morning. The customer\'s insurer isn\'t the agent\'s call to make; safety decides who is contacted.' },
-            { t: 'wwyd', q: 'A driver with a smoking engine only wants to talk about his delivery time. You:', o: ['Check he is safe and away from traffic', 'Help him work out the new delivery time first', 'Transfer him to dispatch to discuss the delivery', 'Tell him to call back once the smoke stops'], a: 0, e: 'Danger first; the delivery can be replanned.' }
-          ],
-          takeaways: ['Danger, truck, timing: always in that order.', 'Each question maps to safety, maintenance and after-hours.', 'A repair can wait while the report doesn\'t.'],
-          tips: ['Write the three questions on a card next to your phone for your first month.'],
-          mistakes: ['Letting the caller\'s worry (often the delivery) set the order of the call.']
-        },
-        {
-          id: 'l2', title: 'The People Around You', minutes: 12,
-          objectives: ['Name the people you deal with at night', 'Say what each one decides', 'Know who to contact for which kind of problem'],
-          body: [
-            `You are rarely alone on a case. Knowing who decides what saves time and stops you from promising things you can't deliver.`,
-            { table: { head: ['Person', 'Who they are', 'What they usually decide'], rows: [
-              ['**Driver**', 'Drives the truck; your eyes on the scene', 'Whether they feel safe and fit to drive; describes the problem'],
-              ['**Dispatcher** / **driver manager**', 'Plans the loads and looks after a group of drivers', 'Load plans, delivery times, customer updates'],
-              ['**Maintenance team leader** (or on-call manager)', 'Senior maintenance person on call at night', 'Repairs, tows and spending above your limit'],
-              ['**Safety team** / **safety on-call**', 'Owns crashes, injuries, inspections and driver rules', 'Whether a driver may drive; how a crash is handled'],
-              ['**Vendor**', 'An outside business: repair shop, road service, tow company, tire service', 'Whether and when they can come, and their price'],
-              ['**Customer**', 'The business shipping or receiving the freight', 'Appointment times; usually contacted by dispatch, not you']
+          example: { title: 'Three questions in 40 seconds', text: 'A driver calls: "My trailer tire blew, I\'m on the shoulder." You ask: "Are you hurt? Are you fully off the road with hazards on and triangles out?" (danger: no, once the triangles are out). "Which tire, and can you see the wheel?" (truck: outer tire on the trailer\'s rear axle, rim looks fine, not safe to drive on). "Are you loaded, and when is delivery?" (wait: loaded, delivery 08:00, parked on a shoulder, so road service tonight). The rest of the call is filling in details.' },
+          practical: { title: 'Use the three questions', blocks: [
+            { h: '1. Put the questions in order' },
+            { exercise: { type: 'order', prompt: 'A driver calls about smoke from under the hood. Put your questions in order.', items: ['Are you and anyone else safe and away from the truck?', 'Where exactly are you, and is the truck clear of traffic?', 'What do you see: smoke color, warning lights, smells?', 'Are you loaded, and when is the delivery due?'] } },
+            { h: '2. Which question does it answer?' },
+            { exercise: { type: 'classify', prompt: 'A driver tells you each of these. Which of the three questions does it help you answer?', categories: ['1. Danger', '2. The truck', '3. Can it wait'], items: [
+              { text: '"I\'m out of the cab, standing behind the guardrail."', answer: '1. Danger', why: 'It tells you the driver is away from traffic.' },
+              { text: '"The brake pedal goes nearly to the floor."', answer: '2. The truck', why: 'A brake problem: the truck must not be driven.' },
+              { text: '"I\'m empty, next load isn\'t until Thursday."', answer: '3. Can it wait', why: 'No freight and no deadline: the repair can probably wait.' },
+              { text: '"There\'s a guy trying the trailer doors."', answer: '1. Danger', why: 'A threat. The driver stays locked in and calls 911.' },
+              { text: '"Amber light, but it\'s driving normal."', answer: '2. The truck', why: 'Usually allowed to run to a planned repair, per procedure.' },
+              { text: '"I\'m parked on the off-ramp, there\'s nowhere else."', answer: '1. Danger', why: 'A truck on a ramp is a crash risk: flashers, triangles, and help soon.' },
+              { text: '"It\'s a reefer full of ice cream and the unit just died."', answer: '3. Can it wait', why: 'The load can spoil within hours. It can\'t wait for morning.' }
             ] } },
-            `Titles differ between companies. Your contact list says who is on call tonight and how to reach them.`,
-            { h: 'Who to contact for what' },
-            { compare: {
-              yes: { title: 'Maintenance on-call', items: ['A repair or tow above your limit', 'A truck that can\'t be fixed tonight', 'A vendor who wants approval to do more work'] },
-              no: { title: 'Safety on-call', items: ['Any crash or injury', 'A roadside inspection or out-of-service order', 'A driver who seems unfit to drive', 'Questions about a driver\'s hours'] }
-            } },
-            { callout: { kind: 'warning', title: 'Emergencies', text: 'For injury, fire, a truck stuck in a traffic lane or a spill of dangerous goods, the driver or you call 911 first. Then your on-call contacts.' } },
-            `**Go deeper:** the full escalation chain, what to say and what to do when nobody answers is in [Your Contacts and the Escalation Chain](#/lesson/afterhours/m1/l2). Working with drivers and dispatch is in [Communicating with Drivers and Dispatch](#/lesson/beginner/m7/l1).`
-          ],
-          example: { title: 'The right person first time', text: 'A driver reports that a state inspector has put his truck out of service for a brake problem. The night coordinator notes the details and calls the safety on-call contact first, because out-of-service orders belong to safety. Safety asks maintenance to arrange the repair. One call, the right owner, and the repair follows.' },
-          practical: { title: 'Who do you call?', blocks: [
-            { exercise: { type: 'classify', prompt: 'Which on-call contact needs each case first?', categories: ['Maintenance on-call', 'Safety on-call'], items: [
-              { text: 'A repair shop wants approval for $2,400 of extra work', answer: 'Maintenance on-call', why: 'Spending above your limit.' },
-              { text: 'A driver hit a parked car while turning; nobody hurt', answer: 'Safety on-call', why: 'Every crash goes to safety.' },
-              { text: 'A truck can\'t be repaired until next week', answer: 'Maintenance on-call', why: 'They plan the repair and the replacement.' },
-              { text: 'A driver sounds confused and slurs his words', answer: 'Safety on-call', why: 'Fitness to drive is a safety decision (911 if it may be medical).' }
+            { h: '3. What changes the "can it wait?" answer?' },
+            { exercise: { type: 'multi', prompt: 'An amber engine light comes on in a truck parked at a truck stop. The repair could wait until morning. Which of these new facts would change that? Select all that apply.', options: [
+              { text: 'The load is due at 05:00, 200 miles away', correct: true, why: 'A deadline before the shop opens means help is needed tonight, or dispatch needs to know now.' },
+              { text: 'The truck has now lost power and won\'t go over 40', correct: true, why: 'A power loss changes the truck question too: most procedures keep it parked until a tech diagnoses it.' },
+              { text: 'The trailer is a reefer and its fuel is low', correct: true, why: 'If the reefer runs out of fuel the load warms up. It can\'t wait.' },
+              { text: 'The driver would prefer a different shop in the morning', correct: false, why: 'Worth recording, but it doesn\'t make tonight urgent.' },
+              { text: 'It is -20°F and the truck won\'t restart', correct: true, why: 'Now it is a danger question: a driver without heat in extreme cold.' }
+            ] } },
+            { h: '4. The repair or the report?' },
+            { exercise: { type: 'choose', prompt: 'At 01:30 a driver backs into a customer\'s gate post. Nobody hurt, the truck drives fine, a dented bumper. What happens tonight?', options: [
+              { text: 'Record it, get photos, and report it to safety tonight; the bumper repair waits', correct: true, why: 'The repair can wait; the report can\'t. Safety wants the details while they are fresh.' },
+              { text: 'Book a body shop for tonight so the dent is fixed before delivery', correct: false, why: 'A dented bumper doesn\'t need a night repair. The report is what matters tonight.' },
+              { text: 'Nothing until morning: nobody was hurt and the truck drives', correct: false, why: 'The repair can wait, but contact with a customer\'s property is a report, per procedure.' },
+              { text: 'Ask the driver to call the customer to apologise', correct: false, why: 'Safety decides who contacts the customer and how.' }
             ] } }
           ] },
           check: [
-            { t: 'scenario', q: 'Who usually decides delivery times and customer updates?', o: ['The dispatcher or driver manager', 'The night coordinator on shift', 'The repair shop or road service vendor', 'The safety on-call contact'], a: 0, e: 'Dispatch owns load plans and customer contact.' },
-            { t: 'scenario', q: 'A vendor asks you to approve more work than your limit allows. Who do you contact?', o: ['The maintenance on-call contact', 'The safety on-call contact', 'The driver\'s dispatcher or driver manager', 'The customer receiving the load'], a: 0, e: 'Spending above your limit goes to maintenance on-call.' },
-            { t: 'wwyd', q: 'A driver says he is fine after a minor crash and asks you to keep it quiet. You:', o: ['Report it to safety, as procedure says', 'Agree, since nobody was hurt in the crash', 'Tell just his dispatcher in the morning', 'Wait to see whether there is any damage'], a: 0, e: 'Crashes go to safety, however small.' }
+            { t: 'scenario', q: 'Which question always comes first?', o: ['Is anyone in danger?', 'Is the truck loaded?', 'Which shop is closest?', 'When is the delivery due?'], a: 0, e: 'People first, then the truck, then the timing. Whether it is loaded, which shop is closest and the delivery time all matter, but only after you know nobody is in danger. A late delivery can be replanned; an injury or a fire can\'t.' },
+            { t: 'scenario', q: 'A driver backed into a pole at a customer. Nobody hurt; the repair can wait. What still needs doing tonight?', o: ['Reporting it to safety, per procedure', 'Ordering the replacement parts tonight', 'Booking the truck into a shop tonight', 'Calling the customer\'s insurer tonight'], a: 0, e: 'The repair can wait, but the damage report shouldn\'t. Many companies want any damage, even minor, reported to safety the same night, while the details are fresh and the customer site is known. Parts and shop bookings can wait until morning. The customer\'s insurer isn\'t the agent\'s call to make; safety decides who is contacted.' },
+            { t: 'wwyd', q: 'A driver with a smoking engine only wants to talk about the delivery time. You:', o: ['Check the driver is safe and away from traffic', 'Help work out the new delivery time first', 'Transfer the call to dispatch about the delivery', 'Ask the driver to call back once the smoke stops'], a: 0, e: 'A smoking engine can be a fire. Check the driver is safe and away from traffic first; the delivery time can be replanned later. Working out the time, transferring the call or asking for a call-back all leave the danger unchecked. A short "The delivery can wait. Are you out of the truck?" takes the call back.' },
+            { t: 'scenario', q: 'An amber light is on, the truck drives normally, and it is empty with no load until Thursday. What is the usual answer to "can it wait?"', o: ['Yes: record it and plan a repair', 'No: road service must come tonight', 'No: the truck must be towed tonight', 'Yes: no record is needed until it gets worse'], a: 0, e: 'No danger, a truck driving normally, no freight and no deadline: most procedures let it wait for a planned repair. It still goes in the case note, with a call-back if anything changes.' },
+            { t: 'mc', q: 'Which of these keeps a truck parked until a qualified tech has looked?', o: ['A low-air warning with hissing', 'An amber light with normal driving', 'A cracked mirror at a truck stop', 'A cold cab heater on a mild night'], a: 0, e: 'Air is the brakes. A truck likely to cause a crash or breakdown must not be driven (49 CFR 396.7). The other three can usually wait for a planned repair.' }
           ],
-          takeaways: ['Know who decides what before you promise anything.', 'Maintenance on-call: repairs, tows, money. Safety on-call: crashes, inspections, driver fitness.', '911 first in an emergency.'],
-          tips: ['Save tonight\'s on-call names and numbers somewhere you can see them without searching.'],
-          mistakes: ['Telling a driver "yes, go ahead" on something only a team leader can approve.']
+          takeaways: ['Danger, truck, timing: always in that order, whatever the caller starts with.', 'Danger includes injury, fire, a truck in traffic, leaks, threats and extreme cold or heat.', 'You don\'t declare a truck safe; you decide it stops while someone qualified looks.', '"Can it wait?" depends on the load, the deadline, the place, the hours and whether waiting makes it worse.', 'A repair can wait while the report doesn\'t.'],
+          tips: ['Write the three questions on a card next to your phone for your first month.', 'Use one calm sentence to take the call back: "The delivery can wait. Are you out of the truck?"', 'For "can it wait?", ask: loaded? due when? parked where? hours left?'],
+          mistakes: ['Letting the caller\'s worry (often the delivery) set the order of the call.', 'Saying a truck is "probably fine to drive" before anyone qualified has looked.', 'Deciding a crash report can wait because the repair can.']
+        },
+        {
+          id: 'l2', title: 'The People Around You', minutes: 18,
+          objectives: ['Name the people you deal with at night and what each one decides', 'Choose the right contact first time for each kind of problem', 'Give an on-call contact a two-line summary they can decide on', 'Know what to do when nobody answers, and when a caller is not who they say'],
+          body: [
+            `You are rarely alone on a case. A single blowout can involve the driver, a road service vendor, the maintenance on-call manager and the driver's dispatcher. Knowing who decides what saves time and stops you from promising things you can't deliver.`,
+            { h: 'Who\'s who' },
+            `Titles differ between companies; the roles below are common. Open each one.`,
+            { accordion: [
+              { title: 'Driver', text: '**Who:** drives the truck; your eyes on the scene. **Decides:** whether they feel safe and fit to drive; describes the problem. **Watch for:** stress, blame and guessing. Drivers are often tired, worried about pay or the delivery, and sure the problem is someone else\'s fault. Take the facts, not the verdict.' },
+              { title: 'Dispatcher / driver manager', text: '**Who:** plans the loads and looks after a group of drivers. **Decides:** load plans, delivery times, relief drivers, customer updates. **From you:** early warning that a delivery is at risk, with the facts (where the truck is, the ETA of the repair, hours left).' },
+              { title: 'Maintenance on-call (team leader or manager)', text: '**Who:** the senior maintenance person on call at night. **Decides:** repairs and tows above your limit, whether a truck is replaced, extra work a shop wants to do. **From you:** the quote, the vendor, the ETA and why the work is needed.' },
+              { title: 'Safety on-call', text: '**Who:** owns crashes, injuries, inspections and driver rules. **Decides:** whether a driver may drive, how a crash is handled, whether a drug and alcohol test is needed. **From you:** crashes and injuries at once, whatever the hour, per procedure.' },
+              { title: 'Vendor', text: '**Who:** an outside business: repair shop, road service, tow company, tire service. **Decides:** whether and when they can come, and their price. **Watch for:** extra work added on site ("while we\'re here…"). Get any extra approved before it is done.' },
+              { title: 'Customer', text: '**Who:** the business shipping or receiving the freight. **Decides:** appointment times and whether a late truck can still unload. **Usually:** contacted by dispatch, not you.' },
+              { title: '911 and police', text: '**Who:** emergency services. **When:** injury, fire, a truck stuck in a traffic lane, a spill of dangerous goods, a threat. The driver or you call first; your on-call contacts come after.' }
+            ] },
+            `Your contact list says who is on call tonight and how to reach them. Check it at the start of every shift: on-call people change.`,
+            { h: 'Who to contact for what' },
+            { compare: {
+              yes: { title: 'Maintenance on-call', items: ['A repair or tow above your limit', 'A truck that can\'t be fixed tonight', 'A vendor who wants approval to do more work', 'A repeat failure on the same truck'] },
+              no: { title: 'Safety on-call', items: ['Any crash or injury', 'A roadside inspection or out-of-service order', 'A driver who seems unfit to drive', 'Questions about a driver\'s hours'] }
+            } },
+            `Some calls need both. A crash that leaves a truck unable to drive goes to safety first (the crash) and then to maintenance (the tow and the repair). Dispatch hears about it too, because the delivery won't happen.`,
+            { callout: { kind: 'warning', title: 'Emergencies', text: 'For injury, fire, a truck stuck in a traffic lane or a spill of dangerous goods, the driver or you call 911 first. Then your on-call contacts.' } },
+            { h: 'What to say when you call' },
+            `An on-call manager woken at 03:00 needs to decide in under a minute. Give them a two-line summary: **who and where, what happened, what you need from them.** Then stop and let them ask.`,
+            { tabs: [
+              { label: 'Hard to decide on', body: [
+                { msg: { kind: 'bad', title: 'Call to maintenance on-call', text: 'Hi, sorry to wake you. So I\'ve got a driver, I think it\'s Marco, he\'s somewhere on 80, and the tire went, and the road service guy said something about the rim, and it\'s kind of expensive, so I didn\'t know what to do.' } },
+                { ul: ['No unit number, no exact place, no price.', 'The manager has to ask five questions before deciding anything.'] }
+              ] },
+              { label: 'Easy to decide on', body: [
+                { msg: { kind: 'good', title: 'Call to maintenance on-call', text: 'T-1918, I-80 westbound mile 212, trailer tire blowout, driver unhurt, triangles out, loaded, due 07:00. Road service quotes $640 including a new rim, ETA 01:05. That\'s over my $500 limit: can I approve it?' } },
+                { ul: ['Unit, place, problem, safety status, load, price, ETA and the exact question.', 'The manager can say yes or no in one reply.'] }
+              ] }
+            ] },
+            { h: 'When nobody answers' },
+            `On-call people sleep through rings, lose signal or are on another call. Your procedure says what to do; it usually looks like this:`,
+            { flow: ['Call, then text', 'Wait the set time', 'Call the backup', 'Go up the chain', 'Record every try'], hl: [4] },
+            { ol: [
+              '**Call, then leave a short message and text** with the two-line summary, so they can act the moment they see it.',
+              '**Wait the time your procedure sets** (often 10 to 15 minutes), while you keep the driver safe and gather quotes.',
+              '**Call the backup contact** on your list.',
+              '**Go up the chain** to the next manager if nobody answers. A safety-critical decision never waits for morning because a phone was off.',
+              '**Record every try** with times: "02:14 called J. Ortiz, no answer, text sent; 02:27 called backup R. Kim, approved."'
+            ] },
+            { callout: { kind: 'tip', title: 'Waiting is not deciding', text: 'If nobody answers, you still don\'t approve money above your limit or send a doubtful truck down the road. Keep the driver safe, keep trying, and record it. The driver hears a check-in time, not silence.' } },
+            { h: 'When a caller is not who they say' },
+            `Thieves call trucking companies pretending to be drivers, managers, shops or police, to get load locations, payment codes or a load sent somewhere else. A new voice asking for codes, money or changes to a load is checked first: call back on the number in your company directory or vendor list, never a number the caller gives you.`,
+            { dialog: [['Caller', 'Hi, it\'s Jordan, I just started as the new night manager. I need the fuel code for T-2210, the driver\'s stuck.'], ['You', 'Sure, Jordan. I\'ll call you straight back on the number in the company directory.'], ['Caller', 'I\'m not in the directory yet, just call me on this one.'], ['You', 'Then I\'ll check with the on-call manager and call the driver directly. I can\'t give codes to a number I can\'t check.'], ['note', 'The coordinator calls the driver of T-2210, who is asleep at a truck stop and needs nothing. The call is reported to the team leader.']] },
+            { h: 'Practise with sound' },
+            `Three Call Desk calls where knowing who decides is the whole job: [a shop that found "a few more things"](#/calldesk/maint-upsell), [a crash the driver says wasn't their fault](#/calldesk/safety-crash), and [a caller who says they're the new manager](#/calldesk/ah-unverified).`,
+            `**Go deeper:** the full escalation chain, what to say and what to do when nobody answers is in [Your Contacts and the Escalation Chain](#/lesson/afterhours/m1/l2). Working with drivers and dispatch is in [Communicating with Drivers and Dispatch](#/lesson/beginner/m7/l1). Checking callers is in [Verify Before You Share](#/lesson/security/m1/l1).`
+          ],
+          example: { title: 'The right person first time', text: 'A driver reports that a state inspector has put the truck out of service for a brake problem. The night coordinator notes the details and calls the safety on-call contact first, because out-of-service orders belong to safety. Safety asks maintenance to arrange the repair, and the coordinator texts the dispatcher that the 08:00 delivery is at risk. Three people, one call each, every one with the facts.' },
+          practical: { title: 'Who do you call?', blocks: [
+            { h: '1. The right contact' },
+            { exercise: { type: 'classify', prompt: 'Who needs each case first? (Your spending limit is $500.)', categories: ['Maintenance on-call', 'Safety on-call', 'Dispatch', '911'], items: [
+              { text: 'A repair shop wants approval for $2,400 of extra work', answer: 'Maintenance on-call', why: 'Spending above your limit.' },
+              { text: 'A driver hit a parked car while turning; nobody hurt', answer: 'Safety on-call', why: 'Every crash goes to safety, however small.' },
+              { text: 'A truck can\'t be repaired until next week', answer: 'Maintenance on-call', why: 'They plan the repair and the replacement truck.' },
+              { text: 'A driver sounds confused and slurs words, and says their chest hurts', answer: '911', why: 'A possible medical emergency: 911 first, then safety on-call.' },
+              { text: 'A repair will finish at 05:00 and the 06:00 delivery is 3 hours away', answer: 'Dispatch', why: 'The delivery will be late. Dispatch decides what happens to it and tells the customer.' },
+              { text: 'An inspector has put a driver out of service', answer: 'Safety on-call', why: 'Out-of-service orders belong to safety.' },
+              { text: 'Flames under a trailer on the shoulder', answer: '911', why: 'Fire: 911 first, the driver away from the truck.' },
+              { text: 'A tire vendor can come but only if you approve a tow as well', answer: 'Maintenance on-call', why: 'A new spend you didn\'t plan, and maybe above your limit.' }
+            ] } },
+            { h: '2. Nobody is answering' },
+            { exercise: { type: 'order', prompt: 'A $900 tow needs approval at 02:10 and the maintenance on-call manager doesn\'t answer. Put your steps in order.', items: ['Leave a short message and text the two-line summary', 'Keep the driver safe and give a check-in time', 'Wait the time your procedure sets, then call again', 'Call the backup contact on your list', 'Go up the chain to the next manager', 'Record every try with its time in the case note'] } },
+            { h: '3. The two-line summary' },
+            { exercise: { type: 'choose', prompt: 'You call the safety on-call contact at 01:20. Which opening is best?', options: [
+              { text: '"T-3355, I-65 northbound mile 41: rear-ended a car at low speed 01:05. Driver unhurt, other driver says neck pain, police on scene, car being towed. I need your decision on next steps and testing."', correct: true, why: 'Unit, place, what happened, injuries, tow, police, and the exact decision needed.' },
+              { text: '"Sorry to bother you, there\'s been a bit of an accident, nothing serious I think, can you call the driver?"', correct: false, why: 'No facts, a guess ("nothing serious"), and it hands your job back to safety.' },
+              { text: '"The driver says the car braked for no reason, so it\'s the car\'s fault. Just letting you know."', correct: false, why: 'Fault is not yours to decide, and the injury and the tow are missing: both matter for testing.' },
+              { text: '"Can you call me back in the morning about a crash on 65?"', correct: false, why: 'A tow-away crash with an injury may need testing within hours. It can\'t wait for morning.' }
+            ] } },
+            { h: '4. Check the caller' },
+            { exercise: { type: 'multi', prompt: 'Which of these callers should you verify (call back on a directory or vendor-list number) before you act? Select all that apply.', options: [
+              { text: 'A "new manager" asking for a fuel code for a truck', correct: true, why: 'Codes go only to verified people. New voices get a call-back on a directory number.' },
+              { text: 'A shop you don\'t recognise asking for payment to start work', correct: true, why: 'Call the shop back on the vendor-list number, and check there is an open case.' },
+              { text: 'Someone saying they are police, asking where a load is right now', correct: true, why: 'Real police can be called back through their station\'s public number. Load locations are what thieves want.' },
+              { text: 'A driver calling from the in-cab device of their own truck about a warning light', correct: false, why: 'Nothing sensitive is being asked for. Take the call, and follow your procedure if the driver later asks for codes or load changes.' },
+              { text: 'A caller asking you to send a load to a different address "because the customer moved"', correct: true, why: 'Load changes are a classic theft trick. Dispatch confirms with the customer through known contacts.' }
+            ] } }
+          ] },
+          check: [
+            { t: 'scenario', q: 'Who usually decides delivery times and customer updates?', o: ['The dispatcher or driver manager', 'The night coordinator on shift', 'The repair shop or road service vendor', 'The safety on-call contact'], a: 0, e: 'Dispatch (the dispatcher or driver manager) owns load plans and customer contact. You give them the facts early, such as the repair ETA. Shops fix trucks and the safety on-call handles safety questions; neither sets delivery times.' },
+            { t: 'scenario', q: 'A vendor asks you to approve more work than your limit allows. Who do you contact?', o: ['The maintenance on-call contact', 'The safety on-call contact', 'The driver\'s dispatcher or driver manager', 'The customer receiving the load'], a: 0, e: 'Spending above your limit goes to the maintenance on-call contact, with the quote, the reason and the ETA. Safety on-call handles safety questions, dispatch handles loads, and a customer never approves repairs on your trucks.' },
+            { t: 'wwyd', q: 'A driver says they are fine after a minor crash and asks you to keep it quiet. You:', o: ['Report it to safety, as procedure says', 'Agree, since nobody was hurt in the crash', 'Tell just the dispatcher in the morning', 'Wait to see whether there is any damage'], a: 0, e: 'Every crash goes to safety, however small: safety decides what reports and tests apply, and some have time limits. Keeping it quiet, telling only dispatch in the morning or waiting for damage to show all lose that time.' },
+            { t: 'wwyd', q: 'The maintenance on-call manager doesn\'t answer and a $900 tow is waiting. You:', o: ['Text, wait the set time, then call the backup', 'Approve it, since nobody answered your call', 'Tell the driver to drive to the next exit', 'Leave it until the manager calls back'], a: 0, e: 'Waiting is not deciding. Keep the driver safe, follow the escalation steps in your procedure and record each try. You don\'t approve above your limit because a phone was off.' },
+            { t: 'scenario', q: 'A caller says they are a new manager and asks for a fuel code. They aren\'t in the directory. What do you do?', o: ['Check with your on-call manager first', 'Give the code, since managers may ask', 'Call them back on the number they gave', 'Give the code but write it in the note'], a: 0, e: 'Codes go only to verified people. Calling back on a number the caller gives proves nothing, so check through your on-call manager and the driver directly.' }
+          ],
+          takeaways: ['Know who decides what before you promise anything.', 'Maintenance on-call: repairs, tows, money. Safety on-call: crashes, inspections, driver fitness. Dispatch: deliveries.', '911 first in an emergency.', 'Two-line summary: who and where, what happened, what you need.', 'Nobody answering is not a yes: follow the chain and record every try.', 'Verify new voices that ask for codes, money or load changes.'],
+          tips: ['Save tonight\'s on-call names and numbers somewhere you can see them without searching.', 'Write the two-line summary before you dial.', 'Call vendors and managers back on the number in your list, not the one that called you.'],
+          mistakes: ['Telling a driver "yes, go ahead" on something only a team leader can approve.', 'Calling one person and giving up when they don\'t answer.', 'Waking a manager with a story instead of a summary and a question.', 'Trusting a confident voice because it knows a manager\'s name.']
         }
       ]
     },

@@ -14,20 +14,6 @@ const EXPLANATIONS = {
     1: ['A flat tire on a highway', 'One call usually touches all three: the tire is a repair (maintenance), a truck on a shoulder is a danger to the driver and traffic (safety), and it happens when the office is closed (after-hours). Treating it as only one of them misses the others.'],
     2: ['Your company\'s procedure', 'The course teaches the general job; your company\'s procedure is the rule where you work. Follow it and ask your team leader about the difference. Speed is no reason to pick a rule, and leaving a case until morning can leave a driver stuck.']
   },
-  'msah.m1.l2': {
-    0: ['A driver says he is', 'A reefer is a refrigerated trailer, and "empty" means no freight in it. A broken or out-of-fuel cooling unit would be a reefer problem, not an empty reefer, and a trailer left at a customer is a dropped trailer.'],
-    1: ['What does "the truck is out', 'Out of service (OOS) is an order from an inspector: the truck may not move until the problem is fixed. A rest break, waiting for a load or a booked service are normal parked time, not an order.'],
-    2: ['A driver uses a word', 'Ask him to explain it while he is on the line and write it down. A guess can send the wrong part or the wrong vendor, and asking later or looking it up after the call is too late for the decision you make now.']
-  },
-  'msah.m2.l1': {
-    0: ['Which question always', 'People first, then the truck, then the timing. Whether it is loaded, which shop is closest and the delivery time all matter, but only after you know nobody is in danger.'],
-    2: ['A driver with a smoking', 'A smoking engine can be a fire. Check he is safe and away from traffic first; the delivery time can be replanned later. Working out the time, transferring him or asking him to call back all leave the danger unchecked.']
-  },
-  'msah.m2.l2': {
-    0: ['Who usually decides delivery', 'Dispatch (the dispatcher or driver manager) owns load plans and customer contact. You give them the facts, such as the repair ETA. Shops fix trucks and the safety on-call handles safety questions; neither sets delivery times.'],
-    1: ['A vendor asks you to approve', 'Spending above your limit goes to the maintenance on-call contact. Safety on-call handles safety questions, dispatch handles loads, and a customer never approves repairs on your trucks.'],
-    2: ['A driver says he is fine', 'Every crash goes to safety, however small: safety decides what reports and tests apply, and some have time limits. Keeping it quiet, telling only dispatch in the morning or waiting for damage to show all lose that time.']
-  },
   'msah.m3.l1': {
     0: ['What is an "open case"', 'An open case is a problem that isn\'t finished: it still has a next step. Who can read it, an unpaid invoice or a repair booked for next week describe other things.'],
     1: ['Why list promised call-backs', 'A driver waiting for a promised call loses trust fast, so the list makes sure every promise is kept. It isn\'t there to prove you worked, to pay vendors or for training recordings.'],
