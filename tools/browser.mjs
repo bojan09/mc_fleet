@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os';
 import { gzipSync, brotliCompressSync } from 'node:zlib';
 import { root } from './load.mjs';
 
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.woff2': 'font/woff2' };
+const TYPES = { '.mp3': 'audio/mpeg', '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.woff2': 'font/woff2' };
 const COMPRESSIBLE = /\.(html|js|css|json|webmanifest|svg)$/;
 
 /* Serves the project folder. compress: true answers like a CDN (brotli/gzip).

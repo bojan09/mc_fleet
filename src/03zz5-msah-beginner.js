@@ -521,7 +521,7 @@ const MSAH = {
               '**An hours problem:** a driver who will run out of hours before reaching a safe place.',
               '**Anything involving hazardous materials.**'
             ] },
-            `**Practise reporting:** [Trailer blowout on the interstate](#/scenarios/msah-tire-blowout), [Light and losing power](#/scenarios/msah-cel-derate), [Deer strike with a leak](#/scenarios/msah-deer-leak) and [Slid into the ditch](#/scenarios/msah-win-ditch) in the Scenario Simulator.`,
+            `**Practise reporting:** [Trailer blowout on the interstate](#/scenarios/msah-tire-blowout), [Light and losing power](#/scenarios/msah-cel-derate), [Deer strike with a leak](#/scenarios/msah-deer-leak) and [Slid into the ditch](#/scenarios/msah-win-ditch) in the Scenario Simulator. **Practise with sound:** take a real-sounding call in the [Call Desk](#/calldesk/tire-blowout).`,
             `**Go deeper:** [Gathering Everything in One Call](#/lesson/afterhours/m2/l2), [Case Notes That Stand on Their Own](#/lesson/afterhours/m5/l1), and issues and work orders in the [Fleetio](#/software/fleetio) page.`
           ],
           example: { title: 'A tire report the vendor could act on', text: '"T-1918 / TR-5520, I-80 WB MM 212, right shoulder, flashers and triangles out. Trailer right rear axle, outer tire shredded, wheel looks undamaged, no smoke. Loaded, paper, 38,000 lb. Tire size on the sidewall: driver sent a photo." The vendor brought the right tire on the first trip, and the truck was rolling 70 minutes after the call.' },
@@ -599,7 +599,7 @@ const MSAH = {
               '**Driver welfare:** a driver stuck without heat, food or a safe place to rest, especially in winter.'
             ] },
             `Everything else (a part due tomorrow, an invoice to attach, a warranty question) goes in your handover for the day team.`,
-            `**Practise updates:** [The road-service update](#/scenarios/msah-tire-update) and [Same light, after the repair](#/scenarios/msah-cel-repeat) in the Scenario Simulator.`,
+            `**Practise updates:** [The road-service update](#/scenarios/msah-tire-update) and [Same light, after the repair](#/scenarios/msah-cel-repeat) in the Scenario Simulator, or hear the updates arrive in the [Call Desk](#/calldesk).`,
             `**Go deeper:** [Road Service Requests and Approvals](#/lesson/afterhours/m3/l2), [The Morning Handoff](#/lesson/afterhours/m5/l2), and work orders in the [Fleetio](#/software/fleetio) page.`
           ],
           example: { title: 'The update nobody read', text: 'At 03:10 a shop added a comment: "Air leak found in the trailer brake chamber, trailer must not move." The night coordinator was busy on another call and didn\'t see it. At 05:00 the driver, told earlier that the repair was "just a tire", hooked up and left. A roadside inspector found the leak two hours later and put the trailer out of service. Checking open work orders every hour, and after every call, would have caught it.' },

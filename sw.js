@@ -11,13 +11,13 @@
    - Visual Library thumbnails: precached; full photos cached once viewed (stale-while-revalidate).
    VERSION is stamped by tools/build.mjs; a new release gets a new cache and
    the old one is cleared on activate. */
-const VERSION = 'mca-794bb88118';
+const VERSION = 'mca-1a98f427d2';
 const APP_CACHE = `${VERSION}-app`;
 const APP_SHELL = [
   './',
   'index.html',
-  'styles.css?v=97a3f13d5a',
-  'script.js?v=840149bb34',
+  'styles.css?v=8498b1a98a',
+  'script.js?v=d2028b8c48',
   'manifest.webmanifest',
   'theme.js',
   // Lesson text per track (tools/build.mjs fills this list).
@@ -39,7 +39,7 @@ const APP_SHELL = [
   'content/safety.json?v=5cac60424c',
   'content/safadvanced.json?v=7015e8f418',
   'content/safexpert.json?v=a5b979e51d',
-  'content/msah.json?v=a0ccd4c18c',
+  'content/msah.json?v=fbb30a24a6',
   'content/msahadvanced.json?v=fab5b8bf63',
   'content/software.json?v=0d40c85e71',
   // content:end
@@ -157,6 +157,8 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
+  // Audio streams with range requests: let the browser fetch it directly, never cached.
+  if (url.origin === self.location.origin && url.pathname.includes('/audio/')) return;
   if (url.origin === self.location.origin) {
     if (request.mode === 'navigate') event.respondWith(networkFirst(request));
     else if (url.searchParams.has('v')) event.respondWith(cacheFirst(request));

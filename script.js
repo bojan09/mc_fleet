@@ -15,7 +15,7 @@ const SW_SECTIONS = [["what","What is it?","info"],["why","Why is it used?","tar
 const SW_GROUPS = ["Maintenance & records","Telematics & diagnostics","Refrigeration","Roadside, parts & service","Dispatch, TMS & payments"];
 const SOFTWARE = [{"id":"fleetio","name":"Fleetio","maker":"Fleetio","kind":"Fleet maintenance software","icon":"wrench","tone":"info","url":"https://www.fleetio.com","checked":"October 2026","tagline":"Fleet management software for vehicle records and maintenance: inspections, issues, work orders, service reminders, parts and fuel.","card":{"what":"Fleet management software, used in a web browser and through the Fleetio Go mobile app.","use":"Keeping every vehicle's record in one place and running maintenance: inspections, issues, work orders, preventive maintenance reminders, parts and fuel.","who":"Maintenance coordinators, fleet managers, technicians, parts staff and drivers (inspections)."},"quiz":[{"t":"mc","q":"In Fleetio, what is an **issue**?","o":["A planned, recurring service such as an oil change","An unplanned problem on a vehicle that stays open until resolved","An invoice from an outside vendor","A driver's assignment to a truck"],"a":1,"e":"Issues are unplanned problems such as a leak or a lamp out. Planned work is set up as service tasks and service reminders."},{"t":"mc","q":"What happens when a work order is completed?","o":["It is archived, and the vehicle's history stays as it was","Fleetio creates a service entry, and the vehicle's service history and reminders update","The vendor is paid automatically from the work order total","Nothing changes until the invoice is mailed and entered by hand"],"a":1,"e":"A completed work order generates a service entry. That adds to the service history and updates service reminders. It isn't archived without changing history, it doesn't pay the vendor, and nothing waits for a mailed invoice."},{"t":"wwyd","q":"T-118 comes in for a broken mirror. Its PM A reminder shows \"due soon\". What would you do?","o":["Fix the mirror only; PMs are someone else's problem","Add the PM to the same work order so the unit stops once","Delete the reminder","Wait until the PM is overdue"],"a":1,"e":"Combining due-soon preventive work with a repair avoids a second trip to the shop and extra downtime. Fixing only the mirror brings the unit back for the PM soon after, deleting the reminder loses the schedule, and waiting until overdue adds risk."},{"t":"mc","q":"Which piece of information most affects whether PM reminders are accurate?","o":["The vendor's labor rate on the last invoice","The meter reading (odometer or engine hours)","The truck's model year and engine type","The driver's home terminal and route"],"a":1,"e":"Mileage- and hour-based reminders count from the meter. A wrong reading moves every due date. The labor rate, model year and home terminal don't move a due date; the meter reading does."},{"t":"tf","q":"A failed item in a Fleetio inspection can be turned into a work order.","a":true,"e":"True. Fleetio describes converting failed inspection items into work orders in a few clicks."}],"sources":[["Fleetio — Digital work orders","https://www.fleetio.com/features/digital-work-orders"],["Fleetio — Preventive maintenance scheduling","https://www.fleetio.com/features/preventive-maintenance-scheduling"],["Fleetio — Inspections","https://fleetio.com/manage/features/inspections"],["Fleetio Go mobile app","https://www.fleetio.com/go"],["Fleetio Help — Service tasks vs issues, service entries vs work orders","https://help.fleetio.com/maintenance/service-tasks-vs-issues-service-entries-vs-work-orders"],["Fleetio Help — Samsara integration","https://help.fleetio.com/en_US/telematicsgps/samsara-integration-5"]],"group":"Maintenance & records"},{"id":"samsara","name":"Samsara","maker":"Samsara","kind":"Telematics & connected operations","icon":"activity","tone":"success","url":"https://www.samsara.com","checked":"October 2026","tagline":"A telematics platform: in-vehicle devices send location, engine and safety data to a cloud dashboard that raises alerts and reports.","card":{"what":"A telematics platform: hardware in the truck (the Vehicle Gateway and AI dash cams) plus a cloud dashboard and driver app.","use":"GPS tracking, engine fault codes, driver safety events and dash-cam video, ELD/Hours of Service, DVIRs, fuel and idle data, and alerts.","who":"Fleet managers, safety, dispatch and compliance staff, maintenance coordinators (faults and DVIRs) and drivers."},"quiz":[{"t":"mc","q":"Which Samsara device reads location and engine data from the truck?","o":["The Vehicle Gateway","The fuel card","The trailer kingpin","The driver's pay statement"],"a":0,"e":"Samsara describes the Vehicle Gateway as a cellular gateway with GPS and a CAN bus interface. A fuel card, the trailer kingpin and a pay statement don't read engine data."},{"t":"scenario","q":"Samsara reports a harsh-braking event on T-208. The driver says a car cut in front of them; the brakes felt normal. Who owns the follow-up?","o":["Maintenance — replace the brakes","Safety — review and coach as needed","Billing","Nobody"],"a":1,"e":"Harsh-braking events are a safety and coaching topic. With no mechanical symptom, there is no maintenance action. Sending it to maintenance or billing, or to nobody, leaves a coaching event unhandled."},{"t":"mc","q":"Which system would most likely tell you where a broken-down truck is right now?","o":["The parts catalog, which lists the nearest shops","The telematics platform (Samsara)","The maintenance system's last service entry","The vendor's most recent invoice"],"a":1,"e":"Telematics like Samsara reports live GPS location, so it shows where a broken-down truck is right now. The last service entry, a parts catalog or a vendor invoice only show where the truck was, or where shops are."},{"t":"wwyd","q":"You get an engine fault alert. What would you check first?","o":["The fuel price at the nearest truck stop","The driver's symptoms and lamps, then the code","Last month's invoices for the same unit","The vendor's labor rate for diagnostics"],"a":1,"e":"Safety and urgency come first. Symptoms and lamp color tell you whether the truck must stop. Fuel prices, old invoices and labor rates don't tell you whether the truck must stop now."},{"t":"tf","q":"A fault code always tells you exactly which part to replace.","a":false,"e":"False. A code shows what the truck's computer detected. A qualified technician diagnoses the cause."}],"sources":[["Samsara — Fleet telematics","https://www.samsara.com/products/telematics"],["Samsara — Connected maintenance","https://www.samsara.com/products/telematics/fleet-maintenance"],["Samsara — ELD compliance","https://www.samsara.com/products/apps-and-workflows/eld-compliance"],["Samsara Help — Event-based recording","https://kb.samsara.com/hc/en-us/articles/36409226230541-Event-Based-Recording"],["Samsara Help — Driver coaching workflow","https://kb.samsara.com/hc/en-us/articles/360056588511-Driver-Coaching-Workflow"],["Samsara Help — Work orders for maintenance management","https://kb.samsara.com/hc/en-us/articles/32504504318989-Work-Orders-for-Maintenance-Management"]],"group":"Telematics & diagnostics"},{"id":"pro-transport","name":"ProTransport","maker":"RTS","kind":"Trucking software (TMS)","icon":"route","tone":"warning","url":"https://www.rtsinc.com/product/pro-transport","checked":"October 2026","tagline":"Trucking management software from RTS for loads, dispatch, drivers, documents, accounting and reporting.","card":{"what":"A transportation management system (TMS) made by RTS, a trucking services company.","use":"Entering loads, dispatching them to drivers, driver trip updates and document uploads, invoicing, driver pay statements, IFTA and safety and maintenance reminders.","who":"Dispatchers, operations, billing and accounting, drivers through the mobile app, and fleet owners."},"quiz":[{"t":"mc","q":"What kind of system is ProTransport?","o":["A transport refrigeration unit for trailers","A trucking management system (TMS) made by RTS","A tire tracking system made by a tire maker","An engine diagnostic tool for technicians"],"a":1,"e":"ProTransport is a trucking management system (TMS) made by RTS, covering loads, dispatch and accounting. It's software, not reefer equipment, a tire system or a diagnostic tool."},{"t":"mc","q":"A driver photographs the signed BOL in the ProTransport Driver Mobile App. What happens, according to RTS?","o":["It is emailed to the shop","It is attached to the correct load automatically","It is deleted after 24 hours","It updates the truck's PM schedule"],"a":1,"e":"RTS says uploaded documents are attached to the correct load, so office staff can see them right away. RTS doesn't describe it emailing the shop, deleting it after 24 hours or changing PM schedules."},{"t":"scenario","q":"You need to know whether T-509 is currently on a load before scheduling a PM. Which system answers that?","o":["The TMS","The tire sidewall","The reefer controller","The parts catalog"],"a":0,"e":"Load and dispatch assignments live in the TMS, so it shows whether T-509 is on a load. The reefer controller and parts catalog don't track loads at all. Check the TMS before booking the PM so you don't pull a truck mid-trip."},{"t":"wwyd","q":"A dispatched truck breaks down. What should the Maintenance Coordinator do about the TMS side?","o":["Nothing; the TMS updates itself","Tell dispatch immediately: unit, location, load affected and ETR","Cancel the load in the TMS yourself","Email the broker directly without telling dispatch"],"a":1,"e":"Dispatch owns the load in the TMS. Tell them right away: unit, location, load affected and ETR, so they can replan and update the customer. Cancelling the load yourself or emailing the broker goes around dispatch and causes confusion."},{"t":"tf","q":"Every company using ProTransport has exactly the same modules and integrations.","a":false,"e":"False. RTS offers different plans, modules and integrations, so each company's setup is different. Learn what your company actually uses rather than assuming a feature exists."}],"sources":[["RTS — ProTransport trucking software","https://www.rtsinc.com/product/pro-transport"],["RTS — ProTransport Enterprise TMS","https://rtsinc.com/trucking-services/trucking-software/enterprise"],["RTS — ProTransport Driver Mobile App","https://rtsinc.com/resources/blogs/protransport-driver-mobile-app"]],"group":"Dispatch, TMS & payments"},{"id":"thermo-king","name":"Thermo King","maker":"Trane Technologies","kind":"Transport refrigeration (equipment)","icon":"thermo","tone":"critical","url":"https://www.thermoking.com","checked":"October 2026","tagline":"Transport temperature control: refrigeration units (TRUs) that keep reefer trailers and trucks at the right temperature, plus their controllers and telematics.","card":{"what":"A transport temperature-control brand of Trane Technologies. It makes refrigeration units (TRUs) for trailers, trucks, rail and containers.","use":"Keeping temperature-sensitive cargo at its setpoint: cooling, heating, defrost, alarms, pretrip tests and temperature records.","who":"Drivers (pretrip, setpoint checks), dispatch, maintenance coordinators, refrigeration technicians and dealers."},"quiz":[{"t":"mc","q":"What does Thermo King primarily make?","o":["Dispatch and load planning software","Transport refrigeration and temperature-control units","Truck and trailer tires for long haul","Fuel cards and payment systems for fleets"],"a":1,"e":"Thermo King makes transport refrigeration and temperature-control units for trailers and trucks, and is part of Trane Technologies. It doesn't make software, tires or fuel cards."},{"t":"mc","q":"Which reading shows the air coming back from the cargo area into the unit?","o":["Discharge air","Return air","Setpoint","Hourmeter"],"a":1,"e":"Return air is the air returning from the load. Discharge (supply) air is what leaves the unit."},{"t":"mc","q":"Why does a reefer unit go into defrost?","o":["To save fuel by shutting the unit off for a while","To melt ice from the evaporator coil so air and heat can move through it","To warm the driver's cab during cold nights","To recharge the unit's battery from the alternator"],"a":1,"e":"Ice builds up on the evaporator coil and blocks airflow and cooling. Defrost warms the coil to melt the ice, then cooling resumes. It doesn't save fuel, heat the cab or charge the battery."},{"t":"wwyd","q":"A driver reports a reefer alarm. Which information is most important to collect first?","o":["The tractor's odometer and the date of its last PM","The alarm code plus setpoint, return and discharge air temperatures","The trailer's last annual inspection date and VIN","The driver's delivery appointment and route"],"a":1,"e":"The alarm code and temperatures tell you how urgent it is and whether the cargo is at risk. The tractor's odometer, the trailer's annual date and the route don't show whether the cargo is warming."},{"t":"mc","q":"Reefer unit PM is usually scheduled by…","o":["Trailer miles","Unit engine hours","Driver age","Fuel price"],"a":1,"e":"A reefer unit runs whether the trailer moves or not, for example on a parked trailer full of frozen freight. Its own hourmeter is the right measure for PMs. Trailer miles miss all the hours the unit runs while parked."}],"sources":[["Thermo King — Single-temperature trailer units (North America)","https://www.thermoking.com/na/en/road/trailers/single-temperature-controlled-units.html"],["Thermo King — Smart Reefer 4 (SR-4) operator literature","https://www.emea-user-manuals.thermoking.com/etech-emea-public/thermoking-emea/Minneapolis%20-%20Trailer/Literature/Operation%20or%20Owners/0005641713.xml/$/0005340771"],["Thermo King — Alarm codes","https://thermoking.com/na/en/alarm-codes.html"],["Thermo King — Frederick Jones inducted into Truck Hall of Fame","https://www.thermoking.com/na/en/newsroom/frederick-jones-inducted-into-the-aths-hall-of-fame.html"],["Thermo King Europe — About","https://europe.thermoking.com/about"],["Thermo King Europe — Advancer","https://europe.thermoking.com/advancer"]],"group":"Refrigeration"},{"id":"motive","name":"Motive","maker":"Motive Technologies","kind":"Telematics, ELD & safety","icon":"activity","tone":"success","group":"Telematics & diagnostics","url":"https://gomotive.com","checked":"November 2026","tagline":"A telematics, ELD and AI dash cam platform (formerly KeepTruckin) that reports engine fault codes, inspections and location to a fleet dashboard.","card":{"what":"A fleet platform: the Vehicle Gateway and AI dash cams in the truck, a web dashboard for the office and the Motive Driver App.","use":"ELD / Hours of Service, GPS tracking, engine fault codes, DVIRs, maintenance scheduling and AI dash cam safety.","who":"Safety and compliance, dispatch, fleet managers, maintenance coordinators (faults and DVIRs) and drivers."},"quiz":[{"t":"mc","q":"What was Motive called before 2022?","o":["KeepTruckin","TruckTrack","FleetNet","Speedco"],"a":0,"e":"Motive rebranded from KeepTruckin in 2022, so older documents, invoices and driver apps may still use the old name. The other names are made up or belong to unrelated companies (Speedco is Love's service brand)."},{"t":"tf","q":"According to Motive's help center, drivers see engine fault codes in the Motive Driver App.","a":false,"e":"Fault codes appear on the fleet dashboard, not in the Driver App. Call the driver for symptoms."},{"t":"mc","q":"Which Motive signal is most clearly a maintenance coordinator's job?","o":["A dash cam event for tailgating","An active engine fault code","A late delivery","An idling report"],"a":1,"e":"Fault codes are maintenance triage. Driving behavior belongs to safety; deliveries to dispatch."}],"sources":[["Motive Help Center — Fault codes","https://helpcenter.gomotive.com/hc/en-us/articles/6161571788061"],["Motive — What are DTCs (diagnostic trouble codes)?","https://gomotive.com/blog/what-does-dtc-mean/"],["Motive — AI Dashcam Plus spec sheet","https://gomotive.com/wp-content/uploads/2026/08/Spec-Sheet_Dual-Facing-AI-Dashcam-Plus.pdf"]]},{"id":"geotab","name":"Geotab","maker":"Geotab","kind":"Telematics platform","icon":"activity","tone":"success","group":"Telematics & diagnostics","url":"https://www.geotab.com","checked":"November 2026","tagline":"A telematics platform: the GO device in the vehicle and the MyGeotab web software, extended by add-ons from the Geotab Marketplace.","card":{"what":"Telematics hardware (the GO device) plus MyGeotab, a web platform for location, engine data, faults and reports.","use":"Tracking, engine fault data, maintenance reminders and reports, with partner add-ons for things like engine-maker diagnostics and roadside help.","who":"Fleet managers, maintenance coordinators, safety staff and data analysts. Usually bought through a Geotab reseller."},"quiz":[{"t":"mc","q":"Where does a coordinator find fault codes in MyGeotab?","o":["Maintenance > Faults","The fuel card portal","The driver's pay stub","The trailer's VIN plate"],"a":0,"e":"MyGeotab lists engine fault codes under Maintenance > Faults. Fuel card portals, pay stubs and VIN plates hold no fault data. Knowing the exact menu saves time on a live breakdown call."},{"t":"tf","q":"A fault with status \"None\" in MyGeotab is no longer active.","a":true,"e":"True. Status \"None\" means the fault isn't active right now. That doesn't mean it's fixed: check the history, because a fault that keeps coming back points to a real problem."},{"t":"scenario","q":"MyGeotab shows the same code three times this week, all now inactive. What do you do?","o":["Nothing: inactive codes mean the problem fixed itself","Plan an inspection, for example with the next PM, and note the history","Replace the part the code names before the next load","Delete the history so the faults page stays clean"],"a":1,"e":"The same code three times in a week is a pattern, even if each one cleared itself. Plan an inspection, for example at the next PM, and note the history so the shop knows what to look for. Ignoring it risks a road call; replacing the named part without diagnosis can waste money."}],"sources":[["Geotab Support — Faults","https://support.geotab.com/help/mygeotab/maintenance-and-diagnostics/diagnostics/faults"],["Geotab Support — Faults user guide","https://support.geotab.com/mygeotab/doc/faults-beta-user-guide"],["Geotab — Cummins Connected Diagnostics in MyGeotab","https://www.geotab.com/press-release/cummins-connected-diagnostic-mygeotab"],["Geotab Marketplace — FleetNet America Roadside","https://marketplace.geotab.com/solutions/fleetnet-america-roadside/"]]},{"id":"decisiv","name":"Decisiv","maker":"Decisiv","kind":"Service relationship management","icon":"message","tone":"info","group":"Maintenance & records","url":"https://www.decisiv.com","checked":"November 2026","tagline":"A cloud platform where fleets, dealers and service providers handle a repair together: service request, estimate, approval and status in one shared case.","card":{"what":"A cloud Service Relationship Management (SRM) platform connecting fleets with dealers and service providers.","use":"Sending service requests, tracking repair status, reviewing estimates and communicating with the shop on one shared record.","who":"Maintenance coordinators and fleet managers on the fleet side; service advisors and managers at dealers and shops."},"quiz":[{"t":"mc","q":"What does SRM stand for in Decisiv's description?","o":["Service Relationship Management","Shop Repair Manual","Safety Risk Monitor","Standard Repair Mileage"],"a":0,"e":"Decisiv calls its platform Service Relationship Management (SRM): it manages the service relationship between fleets and repair providers. \"Shop Repair Manual\" sounds plausible but isn't what the letters stand for."},{"t":"mc","q":"Who mainly uses Decisiv together?","o":["Fleets and their service providers","Drivers and the brokers who book their loads","Shippers and receivers tracking deliveries","Fuel stations billing fleet accounts"],"a":0,"e":"Decisiv connects fleets with dealers and service providers around repairs: estimates, approvals and status updates in one case. Drivers, brokers, shippers and fuel stations don't use it for that."},{"t":"tf","q":"An estimate waiting for fleet approval adds to downtime.","a":true,"e":"True. While an estimate waits for approval, the truck sits in the bay with no work done. Every hour of waiting is an hour of downtime, so approve or escalate quickly."}],"sources":[["Decisiv","https://www.decisiv.com"],["TT News — Driving asset performance with SRM","https://ttnews.com/articles/driving-asset-performance-srm"],["Truck Parts & Service — Decisiv partnerships (Truckmore, Wabash, Diesel Laptops)","https://www.truckpartsandservice.com/technology/business-operations/article/15739430/decisiv-announces-three-data-partnership-collaborations"],["Karmak — Decisiv integration","https://www.karmak.com/integrations/decisiv"]]},{"id":"trimble-tmt","name":"TMT Fleet Maintenance","brand":"Trimble TMT","maker":"Trimble","kind":"Fleet maintenance software","icon":"wrench","tone":"info","group":"Maintenance & records","url":"https://transportation.trimble.com","checked":"November 2026","tagline":"Maintenance management software for larger fleets (formerly TMW Systems): repair orders, PM, parts, road calls, tires, warranty and VMRS-coded reporting.","card":{"what":"A web-based fleet maintenance management system from Trimble, formerly sold by TMW Systems.","use":"Repair orders, preventive maintenance, parts inventory, road calls, tire tracking, warranty recovery and cost reporting by VMRS code.","who":"Maintenance coordinators, shop managers, technicians, parts staff and fleet managers in mid-size and large fleets."},"quiz":[{"t":"mc","q":"What is VMRS?","o":["A standard coding system for vehicle maintenance","A tire tracking system for retreads","A national network of truck stop shops","A fuel tax reporting program for fleets"],"a":0,"e":"VMRS (Vehicle Maintenance Reporting Standards) is a coding system from ATA's Technology & Maintenance Council. Standard codes let fleets compare repairs by system and part across units and shops. It isn't a tire, shop network or fuel tax program."},{"t":"mc","q":"Which company sold TMT before Trimble's branding?","o":["TMW Systems","KeepTruckin","Speedco","Comdata"],"a":0,"e":"Trimble TMT Fleet Maintenance was formerly sold by TMW Systems, which Trimble acquired. KeepTruckin is Motive's old name, Speedco belongs to Love's, and Comdata is a payments company."},{"t":"tf","q":"Outside repairs do not need to be entered in the fleet's maintenance system.","a":false,"e":"False. Every repair, outside or in-house, belongs in the unit's history. Without outside repairs, costs per unit are too low, repeat failures look like first-time failures, and warranty claims get missed."}],"sources":[["Trimble — Fleet maintenance solutions","https://transportation.trimble.com/fleet-maintenance-solutions-page"],["Trimble — What TMT Fleet Maintenance can do","https://transportation.trimble.com/node/469"],["Trimble — Master Fleet case study (VMRS reporting)","https://transportation.trimble.com/en/asset-fleet-maintenance/case-studies/master-fleet"],["Trimble developer docs — TMT","https://developer.trimble.com/docs/tmt"]]},{"id":"carrier-transicold","name":"Carrier Transicold","brand":"Carrier","maker":"Carrier","kind":"Transport refrigeration (equipment)","icon":"thermo","tone":"critical","group":"Refrigeration","url":"https://www.carrier.com/truck-trailer/en/north-america/","checked":"November 2026","tagline":"One of the two big makers of trailer and truck refrigeration units, with the Lynx Fleet telematics platform for monitoring reefers remotely.","card":{"what":"Transport refrigeration units (TRUs) for trailers and trucks, plus Lynx Fleet, Carrier Transicold's telematics platform.","use":"Keeping temperature-controlled freight in range, and watching unit temperature, alarms, location and battery status remotely.","who":"Coordinators handling reefer fleets, dispatch for temperature-sensitive loads, and refrigeration technicians at Carrier Transicold dealers."},"quiz":[{"t":"mc","q":"What is Lynx Fleet?","o":["Carrier Transicold's telematics platform for refrigerated fleets","A Carrier Transicold tire monitoring system","A fuel card for refrigerated carriers","A roadside network for reefer breakdowns"],"a":0,"e":"Lynx Fleet is Carrier Transicold's telematics platform for reefer units: remote temperature, alarms and setpoint data. It isn't a tire system, fuel card or roadside network."},{"t":"tf","q":"A coordinator may tell the driver to lower the setpoint to protect a load.","a":false,"e":"False. The setpoint comes from the shipper's instructions on the load documents. Lowering it can freeze and ruin fresh freight. If the temperature drifts, the coordinator escalates and follows the shipper's instructions instead of changing the setpoint."},{"t":"mc","q":"Where should you look up what a Carrier reefer alarm code means?","o":["The unit's own manual or a Carrier dealer","Another reefer brand's alarm code chart","The trailer's last annual inspection report","The tractor's engine fault code list"],"a":0,"e":"Alarm codes differ by maker and model, so the same number can mean different things. Use the unit's own manual or a Carrier dealer. Another brand's chart or the tractor's engine codes will give a wrong answer."}],"sources":[["Carrier — Lynx Fleet platform enhanced monitoring (news)","https://www.carrier.com/carrier/en/worldwide/news/news-article/carrier-transicold-s-lynx-fleet-platform-rolls-out-enhanced-monitoring-of-refrigerated-fleets.html"],["Samsara Marketplace — Carrier Transicold","https://samsara.com/resources/marketplace/carrier-transicold"],["Carrier Transicold — Truck and trailer refrigeration","https://www.carrier.com/truck-trailer/en/north-america/"]]},{"id":"cummins-connected","name":"Cummins Connected Diagnostics","brand":"Cummins","maker":"Cummins","kind":"Engine-maker diagnostics","icon":"zap","tone":"warning","group":"Telematics & diagnostics","url":"https://www.cummins.com","checked":"November 2026","tagline":"Fault alerts from Cummins itself: when a Cummins engine logs a fault, the fleet gets a notice with priority, likely cause and a recommended action.","card":{"what":"A Cummins service that turns engine fault codes into notifications with a priority level and recommended action.","use":"Knowing, from the engine maker, how urgent a Cummins fault is and what to do next, including any coming derate.","who":"Maintenance coordinators and fleet managers running trucks with Cummins engines. Activated through a telematics provider or Cummins."},"quiz":[{"t":"mc","q":"What does a Cummins Connected Diagnostics notification add to a plain fault code?","o":["Priority and a recommended action","The driver's pay","Fuel prices","A delivery appointment"],"a":0,"e":"A plain fault code just names the fault. Cummins Connected Diagnostics adds priority, a recommended action, the likely cause and, if relevant, how long before a derate. That turns a code into a decision: keep going, plan a stop, or stop now. Pay, fuel prices and appointments aren't part of a diagnostics notification."},{"t":"tf","q":"A derate warning tells you a power limit may come after a set time.","a":true,"e":"True. A derate warning means engine power may be limited after a set time or distance. Treat that time as the deadline to get the truck to a shop, before the derate makes it slow or unsafe on the highway."},{"t":"mc","q":"How is the service usually activated?","o":["Through a telematics reseller, a Cummins representative or Cummins Care","Automatically, on every truck with a Cummins engine","By the shipper, for loads that need tracking","Through the fleet's fuel card provider"],"a":0,"e":"Cummins says the service is activated through a telematics reseller, a Cummins representative or Cummins Care. It isn't automatic on every Cummins engine, so don't assume a truck has it; check first."}],"sources":[["Cummins — Mobile apps bring Cummins service anywhere","https://www.cummins.com/news/2016/03/17/mobile-apps-bring-cummins-service-anywhere-you-roam"],["Cummins — Just how serious is that dash light?","https://www.cummins.com/news/2015/12/22/just-how-serious-dash-light"],["Geotab — Cummins Connected Diagnostics in MyGeotab","https://www.geotab.com/press-release/cummins-connected-diagnostic-mygeotab"],["Eaton — IntelliConnect and Cummins integration guide","https://eaton.com.cn/content/dam/eaton/products/transmissions/service-tools/intelliconnect/eaton-intelliconnect-cummins-fcap-integration-rrsl0200.pdf"]]},{"id":"detroit-connect","name":"Detroit Connect","maker":"Detroit (Daimler Truck North America)","kind":"Engine-maker diagnostics","icon":"zap","tone":"warning","group":"Telematics & diagnostics","url":"https://www.demanddetroit.com","checked":"November 2026","tagline":"Remote diagnostics for Detroit engines and powertrains: Virtual Technician sends fault details with severity, and experts follow up on serious events.","card":{"what":"Detroit's connected-vehicle service for trucks with Detroit engines (common on Freightliner and Western Star). Virtual Technician is its remote diagnostics tool.","use":"Fault notifications with severity, expert follow-up on severe events with likely cause and parts, and fault history per VIN in the Detroit Connect portal.","who":"Maintenance coordinators and fleet managers with Detroit-powered trucks; Detroit's Customer Support Center."},"quiz":[{"t":"mc","q":"Who reviews severe Detroit Connect fault events, according to Detroit?","o":["Experts at the Detroit Customer Support Center","The driver, using the Detroit Connect app","The fleet's own telematics provider","The nearest Freightliner dealer's parts desk"],"a":0,"e":"Detroit says experts at its Customer Support Center review severe fault events and follow up with the fleet. The driver app and the parts desk don't do that review. Know who calls you, so you're ready to act on it."},{"t":"tf","q":"For severe events, the follow-up can include nearby service locations with the needed parts in stock.","a":true,"e":"True. For severe events, Detroit's follow-up can include nearby service locations with the needed parts in stock. That helps you pick a shop that can fix it today instead of one that has to order the part."},{"t":"mc","q":"Which trucks commonly use Detroit engines?","o":["Freightliner and Western Star","Only trailers and converter dollies","Reefer units and APUs","Forklifts and yard tractors"],"a":0,"e":"Detroit engines are made by Daimler Truck North America, which also builds Freightliner and Western Star trucks, so those are the usual pairings. Trailers, reefer units and forklifts don't use Detroit truck engines."}],"sources":[["Freightliner (AU) — Detroit Connect Virtual Technician","https://freightliner.com.au/siteassets/documents/detroit-connect-virtual-technician.pdf"],["Western Star — Detroit Connect","https://westernstar-truck-locator.azurewebsites.net/Engines/DetroitConnect"],["TT News — Detroit extends fault code coverage to safety systems","https://www.ttnews.com/articles/detroit-extends-fault-code-coverage-safety-systems"],["Fleet Equipment — Virtual Technician adds DT12 diagnostics","https://www.fleetequipmentmag.com/detroit-connect-virtual-technician-adds-diagnostics-dt12-transmission-fault-events/"]]},{"id":"fleetnet","name":"FleetNet America","maker":"Cox Automotive","kind":"Roadside & repair network","icon":"phone","tone":"warning","group":"Roadside, parts & service","url":"https://fleetnetamerica.com","checked":"December 2026","tagline":"A 24/7 call center and network of tens of thousands of towing, mobile repair and shop providers that handles breakdowns for medium and heavy fleets.","card":{"what":"A roadside assistance and repair management service with a 24/7/365 call center and a large network of service providers.","use":"Getting a tow, mobile repair or shop to a broken-down truck anywhere in the U.S., Canada and Puerto Rico, without finding the vendor yourself.","who":"Fleets that outsource breakdown handling (fully or after hours); coordinators who hand off or follow events."},"quiz":[{"t":"mc","q":"What does FleetNet America mainly provide?","o":["A 24/7 roadside and repair network","Engine fault codes from the truck","Fuel cards for over-the-road fleets","Refrigeration units for trailers"],"a":0,"e":"FleetNet America runs a 24/7 roadside and repair network: it triages breakdowns and dispatches service providers. It doesn't read fault codes, issue fuel cards or make reefer units."},{"t":"tf","q":"Once FleetNet takes an event, the coordinator has nothing more to do.","a":false,"e":"False. FleetNet handles the vendor, but the coordinator still authorizes spending, follows up on the ETR, keeps dispatch informed and records the repair in the unit's history. Handing off a call isn't handing off responsibility."},{"t":"mc","q":"Which company owns FleetNet America?","o":["Cox Automotive","Cummins Inc.","Trimble Inc.","Carrier Global"],"a":0,"e":"FleetNet America is a Cox Automotive brand. Cummins makes engines, Trimble makes fleet software, and Carrier Global owns Carrier Transicold. Knowing the owner helps when contracts or contacts change."}],"sources":[["FleetNet America — Emergency roadside assistance","https://fleetnetamerica.com/?p=32"],["FleetNet America — Fleet services","https://fleetnetamerica.com/?p=31"],["Cox Automotive — FleetNet America TMC 2024 release","https://www.coxautoinc.com/wp-content/uploads/2024/02/FleetNet-America_TMC-2024_Press-Release_FINAL.pdf"],["Cox Automotive — Fleet Services and FleetNet America unite (Sept 2025)","https://www.coxautoinc.com/press-releases/cox-automotive-unites-fleet-services-and-fleetnet-america-into-one-fleet-team-organization/"],["Geotab Marketplace — FleetNet America Roadside","https://marketplace.geotab.com/solutions/fleetnet-america-roadside/"]]},{"id":"loves-truck-care","name":"Love's Truck Care & Speedco","brand":"Love's","maker":"Love's Travel Stops","kind":"Truck stop service network","icon":"wrench","tone":"warning","group":"Roadside, parts & service","url":"https://www.loves.com","checked":"November 2026","real":[["Love's Truck Care & Speedco — truck services","https://loves.com/truck-services"]],"tagline":"A national network of truck service bays and roadside trucks at Love's locations: tires, lube, light mechanical, roadside help and DOT inspections.","card":{"what":"Love's Truck Care and Speedco service locations, many at Love's travel stops, plus roadside service trucks.","use":"Tire repair and replacement, lube and PM, light mechanical repairs, roadside service and DOT inspections along major highways.","who":"Coordinators booking on-route service, drivers, and fleets with national accounts."},"quiz":[{"t":"mc","q":"What is Speedco?","o":["Love's quick lube and preventive maintenance brand","A fuel card for Love's customers","A telematics device for Love's fleets","A brand of reefer units"],"a":0,"e":"Speedco is Love's quick lube and preventive maintenance brand; Love's bought it from Bridgestone in 2017. It isn't a fuel card, telematics device or reefer brand."},{"t":"tf","q":"Booking a PM during the driver's break at an on-route location can avoid extra downtime.","a":true,"e":"True. If the driver is stopping for a required break anyway, an on-route PM uses time when the truck isn't moving. The work fits inside the break, so the PM adds little or no downtime."},{"t":"mc","q":"Which service does Love's Truck Care NOT list in its standard menu?","o":["Tire work","Lube and PM","DOT inspections","Freight brokerage"],"a":3,"e":"Love's Truck Care lists tire work, lube and PM and DOT inspections. Freight brokerage isn't a service it offers; it's a truck service network, not a freight broker."}],"sources":[["Love's — Truck services","https://loves.com/truck-services"],["Love's — Love's opens five new Speedco locations (2024)","https://www.loves.com/news/2024/april/loves-opens-five-new-speedco-locations"],["Love's — New Love's Truck Care and Speedco locations open (2020)","https://www.loves.com/news/2020/october/new-loves-truck-care-and-speedco-locations-open"],["Business Wire — Love's acquires Speedco (2017)","https://www.businesswire.com/news/home/20171101006122/en"]]},{"id":"fleetpride","name":"FleetPride","maker":"FleetPride","kind":"Heavy-duty parts distributor","icon":"layers","tone":"info","group":"Roadside, parts & service","url":"https://www.fleetpride.com","checked":"December 2026","tagline":"A national distributor of heavy-duty truck and trailer parts with branches across the U.S., an online catalog and service at some locations.","card":{"what":"A heavy-duty truck and trailer parts distributor. Since merging with TruckPro in 2025, it reports 450+ locations in the U.S. and Canada.","use":"Sourcing parts for Class 6–8 trucks and trailers: brakes, wheel-end, driveline, filters, lighting and more, in person or online.","who":"Parts staff, maintenance coordinators, shops and technicians."},"quiz":[{"t":"mc","q":"What is FleetPride?","o":["A heavy-duty parts distributor","A telematics and ELD platform","A fuel card for heavy trucks","A maker of heavy-duty engines"],"a":0,"e":"FleetPride is a heavy-duty parts distributor that sells through branches and online. It doesn't make engines or offer telematics or fuel cards."},{"t":"mc","q":"What should you have before searching for a part?","o":["The exact part number or the unit's VIN","The driver's phone number and location","The load number and delivery time","The fuel price at the nearest stop"],"a":0,"e":"The exact part number or the unit's VIN makes sure the part fits that truck. Searching by description alone often brings the wrong part, which means another day down. The driver's phone and the load number don't identify a part."},{"t":"tf","q":"If the usual supplier is out of a part, checking other branches can cut downtime.","a":true,"e":"True. If the usual branch is out, another branch or a dealer may have the part on the shelf today. Checking costs a few calls; waiting for a restock can cost days of downtime."}],"sources":[["FleetPride — About","https://www.fleetpride.com/About"],["FleetPride — Branch page example (Fargo, ND)","https://branches.fleetpride.com/nd/fargo/truckparts-far.html"],["Distribution Strategy — FleetPride and TruckPro complete merger (Oct 2025)","https://distributionstrategy.com/2025/10/fleetpride-and-truckpro-complete-merger-forming-heavy-duty-aftermarket-leader/"]]},{"id":"mcleod","name":"McLeod LoadMaster","maker":"McLeod Software","kind":"Trucking software (TMS)","icon":"route","tone":"warning","group":"Dispatch, TMS & payments","url":"https://www.mcleodsoftware.com","checked":"November 2026","tagline":"A transportation management system (TMS) used by many carriers for orders, dispatch, drivers and billing, often linked to the fleet's maintenance system.","card":{"what":"LoadMaster Enterprise, McLeod's TMS for trucking companies (PowerBroker is its product for brokers).","use":"Orders, dispatch, driver and equipment assignment, and billing. Linked maintenance systems can mark units unavailable or flag PM due.","who":"Dispatchers and planners mainly; maintenance coordinators see unit availability and status."},"quiz":[{"t":"mc","q":"What kind of software is McLeod LoadMaster?","o":["A transportation management system (TMS)","An engine diagnostic tool for shops","A reefer temperature controller","A heavy-duty parts catalog"],"a":0,"e":"McLeod LoadMaster is a transportation management system (TMS): loads, dispatch and billing. It isn't a shop diagnostic tool, reefer controller or parts catalog."},{"t":"tf","q":"A unit with an open repair order can be flagged unavailable for dispatch when maintenance and LoadMaster are linked.","a":true,"e":"True. When the maintenance system and LoadMaster are linked, a unit with an open repair order can be flagged unavailable, so dispatch doesn't book it. Maintenance software vendors describe this integration."},{"t":"mc","q":"What is the coordinator's main job in the TMS?","o":["Keep unit status and ETR accurate","Book loads for idle trucks","Price freight for customers","Approve driver pay each week"],"a":0,"e":"Dispatch plans loads from unit status and ETR. If those are wrong, trucks get booked while in the shop or sit idle after they're ready. Booking loads, pricing freight and approving pay are other teams' jobs."}],"sources":[["McLeod Software","https://www.mcleodsoftware.com"],["Cetaris — McLeod integration","https://cetaris.com/integrations/mcleod-software"],["FleetOwner — Dossier integrated with LoadMaster Enterprise","https://www.fleetowner.com/technology/article/21684901/dossier-integrated-with-loadmaster-enterprise"],["Samsara Help — Integrate with McLeod LoadMaster","https://kb.samsara.com/hc/articles/360017463232"]]},{"id":"comdata","name":"Comdata","maker":"Comdata","kind":"Fleet fuel cards & payments","icon":"dollar","tone":"warning","group":"Dispatch, TMS & payments","url":"https://www.comdata.com","checked":"November 2026","tagline":"Fleet fuel cards and on-the-road payments, including Comchek Express Codes and one-time virtual cards that can pay for repairs, towing and roadside help.","card":{"what":"A fleet payments company: diesel fuel cards and Comchek products for moving funds on the road.","use":"Fuel purchases, and paying roadside vendors, tows and repair shops when a driver is far from home.","who":"Fleet finance, dispatch and maintenance coordinators who pay roadside vendors; drivers."},"quiz":[{"t":"mc","q":"What can a Comdata Express Code be used for, according to Comdata?","o":["Sending funds to registered payees, like repair shops","Reading engine fault codes from the truck","Booking loads on a freight load board","Setting the reefer unit's temperature"],"a":0,"e":"Comdata says Express Codes send funds to registered payees, such as repair shops on the road. They don't read engine codes, book loads or control reefer units. Treat a code like cash."},{"t":"tf","q":"You should verify a vendor through a number you already trust before sending a payment code.","a":true,"e":"True. Scammers pose as vendors to collect payment codes. Call back on a number you already trust (from your vendor list or the vendor's official site), not the one the caller gives you, before sending any code."},{"t":"mc","q":"How much should you pay a roadside vendor?","o":["Exactly the approved amount","Whatever they ask","Double to be safe","Nothing until next month"],"a":0,"e":"Pay exactly the approved amount and record it. Paying whatever the vendor asks skips the approval, and overpaying \"to be safe\" is money that's hard to get back."}],"sources":[["Comdata — Comchek","https://www.comdata.com/products-services/comchek"],["Comdata — Fleet payment solutions","https://comdata.com/products-services/fleet-payments"],["Business Wire — Comdata launches Virtual Comchek","https://www.businesswire.com/news/home/20200910005224/en/Comdata-Launches-Virtual-Comchek-a-One-Time-Use-Digital-Payment-Card-for-Fleets-and-Drivers"]]},{"id":"ta-truck-service","name":"TA Truck Service","maker":"TravelCenters of America","kind":"Truck stop service network","icon":"wrench","tone":"warning","group":"Roadside, parts & service","url":"https://www.ta-petro.com","checked":"November 2026","real":[["TA Truck Service — TA & Petro website","https://www.ta-petro.com"]],"tagline":"Truck service bays at TA and Petro travel centers, plus TA's RoadSquad roadside brand: maintenance, tires and repairs along the interstates.","card":{"what":"The truck service and repair network of TravelCenters of America, with service bays at many TA and Petro travel centers.","use":"Preventive maintenance, tires and mechanical repairs on route; roadside help under the RoadSquad name where it is offered.","who":"Coordinators booking on-route service, drivers, and fleets with national accounts."},"quiz":[{"t":"mc","q":"Which travel center brands belong to TravelCenters of America?","o":["TA and Petro","Love's and Speedco","Two fuel card brands","Two parts distributors"],"a":0,"e":"TA and Petro are both TravelCenters of America brands, so their truck service sites belong to one network. Love's and Speedco belong to Love's."},{"t":"mc","q":"What is RoadSquad?","o":["TA's roadside service brand","A tire size","A fuel card","A telematics device"],"a":0,"e":"RoadSquad is TA's roadside service brand. It isn't a tire size, fuel card or telematics device. Confirm its current coverage for your area before you rely on it at night."},{"t":"tf","q":"Every TA Truck Service location is open 24/7.","a":false,"e":"False. Hours and the number of service bays differ by location; some aren't open 24/7. Call ahead before sending a truck, or it may arrive at a closed shop."}],"sources":[["TA Petro — New TA Truck Service center in Lake City, FL","https://www.ta-petro.com/blog/new-ta-truck-service-center-now-open-in-lake-city-florida/"],["Truck Parts & Service — TA opens new 24/7/365 service facility","https://www.truckpartsandservice.com/home/article/14978797/ta-opens-new-247365-service-facility"],["Fleet Maintenance — Truck and travel stops in the roadside breakdown business","https://www.fleetmaintenance.com/in-the-bay/article/21280220/truck-and-travel-stops-loom-large-in-roadside-breakdown-business"],["Truckers News — TA Petro pauses on-highway emergency roadside service","https://www.truckersnews.com/news/article/15770898/ta-petro-pauses-onhighway-emergency-roadside-assistance-service"]]}];
 const SOFTWARE_MAP = new Map(SOFTWARE.map((s) => [s.id, s]));
-const CONTENT_FILES = {"beginner":"content/beginner.json?v=08edf56dd1","advanced":"content/advanced.json?v=fce5aad181","expert":"content/expert.json?v=eab48b13fe","operations":"content/operations.json?v=aa6ee96c08","opsadvanced":"content/opsadvanced.json?v=da1523c013","opsexpert":"content/opsexpert.json?v=50dce07a66","security":"content/security.json?v=badddeecc2","secadvanced":"content/secadvanced.json?v=c62c3168fe","secexpert":"content/secexpert.json?v=8004213fe6","afterhours":"content/afterhours.json?v=8a4ef37610","afhadvanced":"content/afhadvanced.json?v=711c6dcf8a","afhexpert":"content/afhexpert.json?v=cc1d523125","dispatch":"content/dispatch.json?v=60acdd031f","dspexpert":"content/dspexpert.json?v=4f43489fe0","safety":"content/safety.json?v=5cac60424c","safadvanced":"content/safadvanced.json?v=7015e8f418","safexpert":"content/safexpert.json?v=a5b979e51d","msah":"content/msah.json?v=a0ccd4c18c","msahadvanced":"content/msahadvanced.json?v=fab5b8bf63","software":"content/software.json?v=0d40c85e71"};
+const CONTENT_FILES = {"beginner":"content/beginner.json?v=08edf56dd1","advanced":"content/advanced.json?v=fce5aad181","expert":"content/expert.json?v=eab48b13fe","operations":"content/operations.json?v=aa6ee96c08","opsadvanced":"content/opsadvanced.json?v=da1523c013","opsexpert":"content/opsexpert.json?v=50dce07a66","security":"content/security.json?v=badddeecc2","secadvanced":"content/secadvanced.json?v=c62c3168fe","secexpert":"content/secexpert.json?v=8004213fe6","afterhours":"content/afterhours.json?v=8a4ef37610","afhadvanced":"content/afhadvanced.json?v=711c6dcf8a","afhexpert":"content/afhexpert.json?v=cc1d523125","dispatch":"content/dispatch.json?v=60acdd031f","dspexpert":"content/dspexpert.json?v=4f43489fe0","safety":"content/safety.json?v=5cac60424c","safadvanced":"content/safadvanced.json?v=7015e8f418","safexpert":"content/safexpert.json?v=a5b979e51d","msah":"content/msah.json?v=fbb30a24a6","msahadvanced":"content/msahadvanced.json?v=fab5b8bf63","software":"content/software.json?v=0d40c85e71"};
 // Questions per module quiz, so pages without lesson text loaded can show it.
 const QUIZ_SIZE = {"beginner.m1":11,"beginner.m2":8,"beginner.m3":14,"beginner.m4":8,"beginner.m5":10,"beginner.m6":8,"beginner.m7":8,"beginner.m8":8,"beginner.m9":9,"advanced.m1":8,"advanced.m2":10,"advanced.m3":8,"advanced.m4":11,"advanced.m5":8,"advanced.m6":8,"advanced.m7":8,"advanced.m8":8,"advanced.m9":8,"expert.m1":10,"expert.m2":8,"expert.m3":8,"expert.m4":8,"expert.m5":8,"expert.m6":8,"expert.m7":8,"expert.m8":10,"expert.m9":8,"operations.m1":9,"operations.m2":13,"operations.m5":9,"operations.m6":8,"opsadvanced.m1":10,"opsadvanced.m2":10,"opsadvanced.m3":8,"opsadvanced.m4":11,"opsadvanced.m5":11,"opsadvanced.m6":10,"opsexpert.m1":10,"opsexpert.m2":10,"opsexpert.m3":8,"opsexpert.m4":11,"opsexpert.m5":13,"security.m1":10,"security.m2":10,"security.m3":11,"security.m4":11,"secadvanced.m1":8,"secadvanced.m2":8,"secadvanced.m3":10,"secadvanced.m4":11,"secadvanced.m5":11,"secexpert.m1":10,"secexpert.m2":10,"secexpert.m3":8,"secexpert.m4":11,"secexpert.m5":11,"afterhours.m1":8,"afterhours.m2":8,"afterhours.m3":8,"afterhours.m4":8,"afterhours.m5":8,"afhadvanced.m1":8,"afhadvanced.m2":8,"afhadvanced.m3":8,"afhadvanced.m4":8,"afhexpert.m1":8,"afhexpert.m2":8,"afhexpert.m3":8,"dispatch.m1":11,"dispatch.m2":11,"dispatch.m3":11,"dspexpert.m1":8,"dspexpert.m2":8,"dspexpert.m3":8,"safety.m1":8,"safety.m2":10,"safety.m3":8,"safety.m4":8,"safety.m5":8,"safadvanced.m1":10,"safadvanced.m2":10,"safadvanced.m3":10,"safadvanced.m4":8,"safadvanced.m5":10,"safexpert.m1":8,"safexpert.m2":8,"safexpert.m3":8,"safexpert.m4":8,"safexpert.m5":10,"msah.m1":9,"msah.m2":8,"msah.m3":10,"msah.m4":8,"msah.m6":9,"msah.m5":7,"msahadvanced.m1":8,"msahadvanced.m2":8,"msahadvanced.m3":8,"msahadvanced.m4":7,"msahadvanced.m5":8};
 /* Photo sources for the Visual Library — all from Wikimedia Commons under free licenses.
@@ -3963,6 +3963,553 @@ SIMS['sim:firstcall'] = (el) => {
 };
 
 SIM_LIST.push(['sim:firstcall', 'Your first call', 'Night desk: a breakdown call, start to finish', { href: '#/lesson/msah/m1/l1', name: 'What a Night Coordinator Does' }, 'msah']);
+/* ===========================================================================
+   CALL DESK — audio practice calls (Maintenance & Safety After-Hours).
+   Each case: an incoming call (AI-generated voice), calming a stressed
+   caller, spotting what is missing, hearing the answers, typing the report,
+   a decision, then one or two updates (a vendor call or a work-order comment).
+   Real drivers are rarely clear: these callers are stressed, give facts out of
+   order, leave things out and blame others. The learner gets the facts anyway,
+   without arguing and without writing blame down as fact.
+
+   Audio: audio/calldesk/<clip id>.mp3, made by tools/calldesk-audio.mjs (Piper
+   TTS, "libritts_r" medium voice, trained on LibriTTS-R, CC BY 4.0). Voice "a" is
+   speaker 3, voice "c" is speaker 120. check.mjs fails when a clip is missing or
+   its text changed since it was made. Transcripts are always available.
+
+   Rules cited (eCFR text checked 2026-12-10):
+   49 CFR 393.75 (no driving on a flat, a tire with tread or sidewall separation,
+   or exposed ply; tread at least 4/32 in on front tires, 2/32 in on others),
+   396.7 (no driving a vehicle likely to cause a crash or breakdown), 393.9
+   (required lamps working), 392.22 (flashers at once, warning devices within
+   10 minutes), 390.5 (accident: death, injury treated away from the scene, or
+   tow-away for disabling damage), 382.303 (post-accident tests: alcohol within
+   8 h, drugs within 32 h, decided by safety), 392.3 (no driving while too tired
+   or ill), 392.14 (extreme caution in snow and ice; stop when too dangerous),
+   395.1(b)(1) and 395.2 (adverse driving conditions: only conditions not known
+   or reasonably knowable at dispatch).
+   The $500 limit belongs to the fictional practice company. Units, people,
+   vendors and the company are fictional.
+   =========================================================================== */
+const CALLDESK_VOICE_NOTE = 'AI-generated voices, fictional people. Voices made with Piper TTS from the LibriTTS-R dataset (CC BY 4.0).';
+
+const CALLDESK = [
+  {
+    id: 'tire-blowout', title: 'Blowout, and it\'s the shop\'s fault', cat: 'Tires', level: 'Beginner', time: '02:10',
+    start: '02:10  T-2304. Driver reported a trailer tire blowout.',
+    brief: 'Night shift, 02:10. Your practice company lets you approve up to $500 on your own.',
+    call: { id: 'tire-blowout-1', voice: 'a', who: 'Driver · T-2304', lines: [
+      'Yeah, hello? Finally. Look, I just lost a tire. Trailer tire. It blew right out.',
+      'And I\'m telling you right now, that tire was bald. I told the shop last week. Nobody listens to drivers.',
+      'I\'m on I-70, going east, just past the weigh station. On the shoulder.',
+      'It\'s shredded, there\'s rubber all over the road. I don\'t know, it\'s on the back. Somewhere on the back.',
+      'So what are you going to do? I\'ve got a delivery at nine.'
+    ] },
+    calm: { ask: 'The driver is angry and blaming the shop. What do you say first?', choices: [
+      { t: 'That sounds rough. Are you OK, and are your flashers on and triangles out? Then we get you help, and I\'ll write down what you said about the tire.', best: true, fb: 'Safety first, and listening is not agreeing. Writing the complaint down in the driver\'s own words lets the day team check it. Arguing now only keeps the driver on a live shoulder longer.' },
+      { t: 'Drivers do a pre-trip inspection. If it was bald, you should have caught it.', fb: 'Maybe, maybe not, but it starts a fight while the driver stands next to traffic. Who missed what is for the day team to look into, with facts, not for an argument at 02:10.' },
+      { t: 'Yeah, the shop keeps messing up. I\'ll put that in the report.', fb: 'You don\'t know that. Blame written as fact is unfair to the shop and misleads anyone who reads the case later. Quote the driver instead: "Driver says the tire was bald and was reported to the shop last week."' }
+    ], reply: 'Yeah, I\'m fine. Flashers are on. I\'ll put the triangles out now.', note: 'Driver unhurt, on the shoulder; flashers on, triangles going out (49 CFR 392.22). Driver says: "That tire was bald. I told the shop last week."' },
+    missing: { ask: 'What do you still need before you call road service? Select all that apply.', options: [
+      { t: 'The exact mile marker', correct: true, why: '"Just past the weigh station" is not a place a tech can drive to at night.' },
+      { t: 'The trailer number', correct: true, why: 'The vendor, the work order and the day team all need it.' },
+      { t: 'Which tire: axle, side, inner or outer', correct: true, why: '"Somewhere on the back" won\'t get the right tire onto the truck.' },
+      { t: 'Loaded or empty', correct: true, why: 'Changes the equipment needed to lift the trailer safely.' },
+      { t: 'Which shop did the last service', correct: false, why: 'Useful for the day team\'s follow-up, not for getting help moving now.' },
+      { t: 'The driver\'s home address', correct: false, why: 'Personal and never needed for road service.' }
+    ] },
+    answer: { id: 'tire-blowout-2', voice: 'a', who: 'Driver · T-2304', lines: [
+      'Mile marker 253. I-70 east.',
+      'The trailer is TR-7711.',
+      'It\'s the right side, the very back axle, the outside one. The wheel looks OK, I think.',
+      'Yeah, I\'m loaded. Auto parts, pretty heavy. Can we hurry this up?'
+    ] },
+    report: [
+      { label: 'Trailer number', need: [['7711']], show: 'TR-7711' },
+      { label: 'Road and direction', need: [['70']], show: 'I-70 eastbound' },
+      { label: 'Mile marker', need: [['253']], show: '253' },
+      { label: 'Which tire', need: [['right', 'passenger']], show: 'Right side, rear axle, outer' },
+      { label: 'Load', need: [['auto', 'parts', 'loaded']], show: 'Loaded, auto parts' }
+    ],
+    decide: { context: 'A vendor from the company list quotes $420 for the call-out and a new tire, arriving in about 60 minutes.', ask: 'What do you do?', choices: [
+      { t: 'Approve it and record who approved, tell the driver the arrival time and when you\'ll call back, and warn dispatch the 09:00 delivery may be tight.', best: true, fb: '$420 is inside your $500 limit, so it is your call: make it, record it, and let the people affected know now.' },
+      { t: 'Call the on-call manager to approve the $420.', fb: 'Safe, but it wakes someone up for a decision that is yours. Use your limit; send up only what is above it.' },
+      { t: 'Ask the driver to roll slowly to the next exit on the rim.', fb: 'Driving on a flat tire is not allowed (49 CFR 393.75(a)), and it can wreck the wheel, the brakes and the road surface. The truck waits for the tech.' }
+    ], note: 'Road service: vendor from list, quote $420 (inside $500 limit, approved by me), arrival about 03:10. Dispatch told the 09:00 delivery may be tight.' },
+    updates: [
+      { kind: 'call', time: '03:25', clip: { id: 'tire-blowout-3', voice: 'c', who: 'Road-service tech', lines: [
+        'Hey, this is the tech out on I-70 for your trailer. The tire\'s off.',
+        'Bad news. When it blew, it took out an air line and bent the mud flap bracket. The air line\'s leaking.',
+        'I can fix all of it now. It\'s another $260, so $680 total. You want me to go ahead?'
+      ] }, ask: 'The total is now $680. What do you say?', choices: [
+        { t: 'Please hold the extra work for a few minutes. I\'ll call the on-call manager now and call you straight back.', best: true, fb: '$680 is over your $500 limit. A leaking air line feeds the brakes, so it will almost certainly be approved, but by the person allowed to approve it. A quick call-back keeps the tech on site.' },
+        { t: 'Go ahead. It\'s a safety repair.', fb: 'Right instinct, wrong authority. Safety repairs still need the approval your procedure names. It takes two minutes and protects you.' },
+        { t: 'Just do the tire. The shop can fix the air line in the morning.', fb: 'A leaking air line is part of the brake system. Driving like that is the kind of operation 49 CFR 396.7 forbids. Splitting a repair to stay under your limit leaves an unsafe truck on the road.' }
+      ], note: '03:25 Tech found a leaking air line and a bent mud flap bracket. Extra $260, total $680, over my limit: extra work held, on-call manager called.' },
+      { kind: 'wo', time: '04:40', who: 'Work order comment · Road-service vendor', text: 'Repair complete 04:35. New tire right side, rear axle, outer. Air line replaced, bracket straightened. Note: right rear INNER tire on the same axle measures 3/32 in. Recommend replacing at next shop visit. Total $680, approved by on-call manager 03:31.', ask: 'What do you do with this comment?', choices: [
+        { t: 'Tell the driver the truck is ready, confirm it is moving, and put the 3/32 tire and the driver\'s complaint about the old tire in the handover.', best: true, fb: '3/32 in is above the 2/32 in minimum for a trailer tire (49 CFR 393.75(c)), so the truck may go, but it is close. The day team decides on the replacement and checks the driver\'s claim about last week, with facts.' },
+        { t: 'Keep the truck parked until the inner tire is replaced.', fb: 'The minimum for a trailer tire is 2/32 in (49 CFR 393.75(c)), and 3/32 is above it. Holding a legal, repaired truck misses the delivery for nothing. Flag it; don\'t strand it.' },
+        { t: 'Reply "ok thx" and close the case.', fb: 'The worn tire and the driver\'s complaint would be lost. A comment back and a handover line keep them alive for the day team.' }
+      ], note: '04:35 Repair complete, total $680. Right rear inner tire at 3/32 in (legal, low): flagged for the day team. Driver says the old tire was reported worn last week: day team to check.' }
+    ]
+  },
+  {
+    id: 'tire-steer', title: 'Bulge on the steer tire, and a hot load', cat: 'Tires', level: 'Advanced', time: '03:05',
+    start: '03:05  T-2418. Driver reported a bulge on the left front (steer) tire at a fuel stop.',
+    brief: 'Night shift, 03:05. Your limit is $500.',
+    call: { id: 'tire-steer-1', voice: 'c', who: 'Driver · T-2418', lines: [
+      'Hey, it\'s T-2418. Listen, I\'m at the fuel island and I see a, like, a bubble on my front tire. Driver side.',
+      'It\'s holding air, OK? Pressure\'s fine. I\'m not stopping for this.',
+      'I\'ve got a hot load, medical supplies, and dispatch already chewed me out once tonight. If I miss this appointment, that\'s on you guys, not me.',
+      'So just put it in the system and I\'ll get it looked at when I\'m back.'
+    ] },
+    calm: { ask: 'The driver wants to keep going. What do you say?', choices: [
+      { t: 'I hear you, and I\'ll call dispatch about the appointment for you. But a bulge on a steer tire can blow at highway speed. Please don\'t move the truck. Can you send me a photo?', best: true, fb: 'Taking the dispatch call yourself takes the pressure off the driver. A bulge usually means the tread or sidewall is separating, and 49 CFR 393.75(a) forbids driving on a tire with a separation. A steer tire blowout can put the truck across the median.' },
+      { t: 'If it\'s holding air, go slowly and get it checked at the delivery.', fb: 'Holding air doesn\'t make a separating tire safe. A front tire blowout at speed is one of the most dangerous failures a truck can have.' },
+      { t: 'Not my problem if you miss the appointment. The rules are the rules.', fb: 'Right about the truck, wrong about the person. A driver who feels dismissed stops calling in. Own the dispatch problem so the driver doesn\'t have to.' }
+    ], reply: 'Fine. I\'m sending a photo. But you\'re calling dispatch.', note: 'Driver at a fuel island, sees a bulge on the left steer tire. Driver wanted to continue: told not to move the truck. Photo requested.' },
+    missing: { ask: 'What do you need to set up the repair and protect the load? Select all that apply.', options: [
+      { t: 'Where exactly the truck is: road, exit, truck stop', correct: true, why: 'The tire shop or mobile tech has to find it.' },
+      { t: 'The tire size from the sidewall', correct: true, why: 'So the right tire is brought or held in stock.' },
+      { t: 'The appointment time and what the load is', correct: true, why: 'Dispatch needs both to re-plan or warn the customer.' },
+      { t: 'How many driving hours the driver has left', correct: true, why: 'A two-hour repair can run into the hours limit; dispatch and safety must know early.' },
+      { t: 'Who sold the company that tire', correct: false, why: 'A question for the day team, if anyone.' },
+      { t: 'Whether the driver has had tickets before', correct: false, why: 'Not relevant, and not something to dig into on a breakdown call.' }
+    ] },
+    answer: { id: 'tire-steer-2', voice: 'c', who: 'Driver · T-2418', lines: [
+      'I\'m at the truck stop at exit 145, I-40 westbound. The photo\'s in the app.',
+      ['Tire size is 295/75R22.5.', 'Tire size is two ninety-five, seventy-five, R twenty-two point five.'],
+      'The appointment\'s at six. It\'s medical stuff, not frozen.',
+      'And I\'ve got, like, four hours left on my clock. So you better hurry.'
+    ] },
+    report: [
+      { label: 'Road and direction', need: [['40']], show: 'I-40 westbound' },
+      { label: 'Exit', need: [['145']], show: 'Exit 145, truck stop' },
+      { label: 'Tire size', need: [['29575']], show: '295/75R22.5' },
+      { label: 'Appointment time', need: [['6', '0600']], show: '06:00' },
+      { label: 'Driving hours left', need: [['4', 'four']], show: 'About 4 h' }
+    ],
+    decide: { context: 'The photo shows a clear bulge on the left steer tire. The tire shop at the truck stop can replace it in about 90 minutes for $495.', ask: 'What do you do?', choices: [
+      { t: 'Approve the tire shop, keep the truck parked until it\'s done, and call dispatch now about the 06:00 appointment and the driver\'s hours.', best: true, fb: 'Inside your limit, and the truck stays put until the tire is replaced. Dispatch hears about the appointment and the hours while there is still time to re-plan.' },
+      { t: 'Approve it, and tell the driver to leave as soon as it\'s done and drive fast to make up time.', fb: '"Make up time" is pressure to speed. Managing the appointment is dispatch\'s job, not the driver\'s to beat.' },
+      { t: 'Let the driver go now and book the tire for after the delivery, since it\'s medical supplies.', fb: 'An urgent load doesn\'t change 49 CFR 393.75. If the tire fails, the load doesn\'t arrive at all, and people get hurt.' }
+    ], note: 'Tire shop at the truck stop: $495 (inside limit, approved by me), about 90 min. Truck stays parked until done. Dispatch told about the 06:00 appointment and the driver\'s 4 h left.' },
+    updates: [
+      { kind: 'call', time: '04:10', clip: { id: 'tire-steer-3', voice: 'c', who: 'Driver · T-2418', lines: [
+        'Hey. Dispatch says I\'m going to miss the appointment anyway.',
+        'And now I\'m burning my hours just sitting here. This is your fault.',
+        'Can I just log this as, like, off duty or something?'
+      ] }, ask: 'The driver asks how to log the waiting time. What do you say?', choices: [
+        { t: 'I can\'t tell you how to log it. Log your time the way the rules and our policy say. I\'ll tell dispatch and safety you\'re getting low on hours so they can re-plan.', best: true, fb: 'The driver is responsible for their own log, and policy questions go to safety. Suggesting an entry can make you part of a false log. Your job is to flag the hours problem early.' },
+        { t: 'Sure, log it as off duty. You\'re only waiting.', fb: 'Whether waiting counts as on duty depends on the rules and the situation, and that isn\'t your call. Coaching a log entry puts you and the company at risk.' },
+        { t: 'That\'s between you and dispatch.', fb: 'Technically true, but it leaves the driver alone with a problem you can help with. An hours problem is a report to dispatch and safety, per procedure.' }
+      ], note: '04:10 Driver upset about hours, asked how to log the waiting time: told to log it per the rules and policy. Dispatch and safety told the driver is getting low on hours.' },
+      { kind: 'wo', time: '05:20', who: 'Work order comment · Tire shop', text: 'Left steer tire replaced, torqued and checked. Invoice $585 (includes $90 for new valve stem and balancing).', ask: 'You approved $495. What now?', choices: [
+        { t: 'Ask the vendor in a comment why the total rose by $90 without a call, and send the difference to the on-call manager or the morning team, per procedure. Don\'t approve it silently.', best: true, fb: '$585 is over your limit, and price changes are supposed to come before the work. Recording the question keeps the vendor honest and the decision with the right person.' },
+        { t: 'Approve it. It\'s close enough to the limit.', fb: 'Approving a quiet increase after the fact, over your limit, teaches vendors to add extras without calling.' },
+        { t: 'Refuse the $90 and tell the vendor to take the valve stem back off.', fb: 'The work is done and it may well be needed. Disputing it isn\'t your decision at night: record it and send it up.' }
+      ], note: '05:20 Tire replaced. Invoice $585 vs $495 approved: asked vendor in the work order why it rose without a call; difference sent to on-call manager per procedure.' }
+    ]
+  },
+  {
+    id: 'cel-def', title: 'Light\'s on, and it\'s the fuel station\'s fault', cat: 'Warning lights', level: 'Beginner', time: '23:50',
+    start: '23:50  T-3106. Driver reported a check engine light and loss of power.',
+    brief: 'Night shift, 23:50. Your procedure: an amber engine light with a power loss means the truck stays parked until a tech diagnoses it. Your limit is $500.',
+    call: { id: 'cel-def-1', voice: 'a', who: 'Driver · T-3106', lines: [
+      'Hi, yeah, this is T-3106. My check engine light\'s on and the truck\'s got no power. Like, forty miles an hour, tops.',
+      'And I know exactly what it is. That last fuel stop sold me bad fuel. It\'s their fault, not mine. I want that written down.',
+      'I pulled off at a rest area.',
+      'Oh, and there was a message about, I don\'t know, emissions or something. And it smoked a bit when I started it.',
+      'Can I just keep going slow? I\'ve only got eighty miles left.'
+    ] },
+    calm: { ask: 'The driver is sure it\'s bad fuel and wants to keep going. What do you say?', choices: [
+      { t: 'I\'ll write down that you think it\'s the fuel, in your words. Nobody knows the cause yet, so let\'s get the facts. Please stay parked while we sort it out.', best: true, fb: 'You record the driver\'s view without confirming it. Whether it was the fuel is for a tech to find out. Staying parked follows your procedure for a light with a power loss.' },
+      { t: 'Bad fuel, got it. I\'ll report the fuel station.', fb: 'You don\'t know that. Writing the driver\'s guess as the cause can send the repair the wrong way and wrongly blame a business.' },
+      { t: 'Sounds minor. Keep going slow, it\'s only 80 miles.', fb: 'A truck doing 40 mph on a highway is a danger in itself, and the smoke and warning say something is wrong. 49 CFR 396.7 forbids driving a truck likely to break down or cause a crash.' }
+    ], reply: 'Fine. I\'m parked. But write down it was the fuel.', note: 'Amber check engine light, power loss (about 40 mph top speed), emissions message, some smoke at start. Driver says: "That last fuel stop sold me bad fuel." Truck parked at a rest area.' },
+    missing: { ask: 'What do you still need? Select all that apply.', options: [
+      { t: 'Which rest area: road, direction, mile marker', correct: true, why: 'The tech has to find it.' },
+      { t: 'The exact dash message or a photo of it', correct: true, why: '"Emissions or something" isn\'t enough. The message or code points the tech the right way.' },
+      { t: 'The color of the light', correct: true, why: 'Amber and red mean different things, and your procedure treats them differently.' },
+      { t: 'The trailer number and the load', correct: true, why: 'Dispatch needs them to re-plan.' },
+      { t: 'Which brand of fuel station it was', correct: false, why: 'The receipt shows that later if it matters. It doesn\'t change what you do now.' },
+      { t: 'Where the driver worked before', correct: false, why: 'Not relevant.' }
+    ] },
+    answer: { id: 'cel-def-2', voice: 'a', who: 'Driver · T-3106', lines: [
+      'Rest area on I-35 north, mile marker 92.',
+      'The light\'s yellow. It says, uh, DEF fluid quality, engine power reduced. I sent you a picture.',
+      'The trailer\'s TR-4420. Dry van, empty. I was going to pick up in the morning.'
+    ] },
+    report: [
+      { label: 'Road and direction', need: [['35']], show: 'I-35 northbound, rest area' },
+      { label: 'Mile marker', need: [['92']], show: '92' },
+      { label: 'Light color', need: [['amber', 'yellow']], show: 'Amber' },
+      { label: 'Dash message', need: [['def']], show: '"DEF fluid quality, engine power reduced" (photo in app)' },
+      { label: 'Trailer and load', need: [['4420'], ['empty', 'mt']], show: 'TR-4420, empty dry van' }
+    ],
+    decide: { context: 'The truck is parked at the rest area.', ask: 'What do you do?', choices: [
+      { t: 'Keep the truck parked and send a mobile tech from the vendor list. Tell the driver the plan and when you\'ll call back.', best: true, fb: 'Follows your procedure and gets a diagnosis instead of a guess.' },
+      { t: 'Tell the driver to switch the engine off and on until the light clears.', fb: 'Restarting hides the problem and can clear what the tech needs to see. The power loss will come back, maybe on a highway.' },
+      { t: 'Let the driver go slowly to the pickup. The trailer is empty, so it\'s safe.', fb: 'An empty trailer doesn\'t fix the engine. A truck at 40 mph on an interstate is a crash risk (49 CFR 396.7).' }
+    ], note: 'Mobile tech from the vendor list sent. Driver told to stay parked; check-in set.' },
+    updates: [
+      { kind: 'call', time: '01:40', clip: { id: 'cel-def-3', voice: 'c', who: 'Mobile tech', lines: [
+        'Yeah, I\'m at your truck at the rest area. So, the DEF tank. Somebody put diesel in it. It smells like diesel, it\'s the wrong color.',
+        'The whole DEF system needs to be drained and flushed. Maybe a new pump. I can\'t do that out here.',
+        'It needs a tow to the shop, and the shop can\'t start until eight. The tow is $390. The repair\'s probably a couple thousand.'
+      ] }, ask: 'What do you do?', choices: [
+        { t: 'Approve the $390 tow (inside your limit), send the repair estimate to the on-call manager, and tell dispatch the morning pickup is at risk.', best: true, fb: 'The tow is yours to approve. The repair is far above your limit, so it goes up. Dispatch hears now, not at 08:00.' },
+        { t: 'Tell the driver they put diesel in the DEF tank and it\'ll come out of their pay.', fb: 'Nobody has established who did what, and pay or discipline isn\'t your decision. Accusing a driver on the phone at night is unfair and may be wrong.' },
+        { t: 'Ask the tech to drain the tank at the rest area so the driver can continue.', fb: 'The tech has said it can\'t be done there. Pushing a roadside fix on a contaminated system risks far bigger damage, and the power loss stays.' }
+      ], note: '01:40 Tech found diesel in the DEF tank; needs drain, flush, maybe a pump; shop opens 08:00. Tow $390 approved by me. Repair estimate (about $2,000) sent to on-call manager. Dispatch told the pickup is at risk.' },
+      { kind: 'wo', time: '06:15', who: 'Work order comment · Shop intake', text: 'Unit received 03:50. Confirmed diesel in DEF tank. Fuel receipt from last stop (photo in app) shows diesel and DEF bought at the same pump island. Driver statement: "bad fuel at the last stop."', ask: 'What goes in your handover?', choices: [
+        { t: 'The facts only: what the tech found, the receipt and the driver\'s words in quotes. Flag it for the day team and safety, per procedure; they decide any follow-up.', best: true, fb: 'Facts in, conclusions out. The people who decide on follow-up get everything they need, and nobody is judged in a handover note.' },
+        { t: '"Driver error: driver put diesel in the DEF tank."', fb: 'A conclusion nobody has reached yet. It may be right, but it\'s not yours to write down as fact.' },
+        { t: 'Leave the receipt out, so the driver doesn\'t get in trouble.', fb: 'Hiding facts protects nobody and costs you trust when it comes out. Report what is known, fairly.' }
+      ], note: '06:15 Shop confirmed diesel in the DEF tank. Receipt shows diesel and DEF bought at the same pump island. Driver says: "bad fuel at the last stop." Flagged for the day team and safety; no conclusion drawn.' }
+    ]
+  },
+  {
+    id: 'deer', title: 'It came out of nowhere', cat: 'Animal strike', level: 'Beginner', time: '23:30',
+    start: '23:30  T-1752. Driver reported hitting a deer.',
+    brief: 'Night shift, 23:30. Your limit is $500.',
+    call: { id: 'deer-1', voice: 'c', who: 'Driver · T-1752', lines: [
+      'Oh man. Oh man. I just hit a deer. A big one. It came out of nowhere, I swear. There was nothing I could do.',
+      'Please don\'t write me up for this. I was doing the speed limit.',
+      'I\'m OK, I think. The front\'s all smashed. One headlight\'s out.',
+      'There\'s something dripping under the front. Kind of a sweet smell.',
+      'I think I can still drive it, though. I just want to get to the yard. It\'s like thirty miles.'
+    ] },
+    calm: { ask: 'The driver is shaken and worried about blame. What do you say first?', choices: [
+      { t: 'Deer strikes happen. I\'m writing down what happened, not blaming you. First: are you hurt at all, and are you off the road with your flashers on?', best: true, fb: 'Reassurance gets you clear facts, because a scared driver leaves things out. Injury and the stopped truck come before the damage.' },
+      { t: 'Were you speeding? Most deer strikes can be avoided.', fb: 'An interrogation at the scene makes the driver defensive and slows everything down. If anyone needs to review speed, the truck\'s data will show it later.' },
+      { t: 'If it drives, go to the yard and we\'ll look in the morning.', fb: 'A leak with a sweet smell is usually coolant, and a missing headlight at night breaks the lighting rules (49 CFR 393.9). Don\'t send this truck anywhere yet.' }
+    ], reply: 'I\'m not hurt. I\'m on the shoulder, flashers on.', note: 'Driver unhurt, on the shoulder, flashers on. Front damage, one headlight out, something dripping with a sweet smell. Driver says: "It came out of nowhere, there was nothing I could do."' },
+    missing: { ask: 'What do you still need? Select all that apply.', options: [
+      { t: 'The exact location', correct: true, why: 'Road, direction and mile marker for the tech or tow.' },
+      { t: 'The trailer number and the load', correct: true, why: 'Dispatch will need to re-plan.' },
+      { t: 'Whether any other vehicle or person was involved', correct: true, why: 'Changes who must be called, police included.' },
+      { t: 'Any warning lights or gauges, and whether it\'s still leaking', correct: true, why: 'A rising temperature with a coolant leak means the engine must be shut down.' },
+      { t: 'How many deer the driver has hit before', correct: false, why: 'Not relevant tonight, and it sounds like blame.' },
+      { t: 'The driver\'s own insurance company', correct: false, why: 'A company truck is the company\'s matter. Not needed.' }
+    ] },
+    answer: { id: 'deer-2', voice: 'c', who: 'Driver · T-1752', lines: [
+      'Highway 20, eastbound, mile marker 117.',
+      'Nobody else. Just me and the deer. The deer\'s in the ditch.',
+      'I\'m pulling TR-3307. Loaded. Lumber.',
+      'The temperature gauge is going up a little. And yeah, it\'s still dripping. Green stuff.'
+    ] },
+    report: [
+      { label: 'Road and direction', need: [['20']], show: 'Highway 20 eastbound' },
+      { label: 'Mile marker', need: [['117']], show: '117' },
+      { label: 'Trailer number', need: [['3307']], show: 'TR-3307, loaded, lumber' },
+      { label: 'What is leaking (driver\'s description)', need: [['green', 'coolant', 'antifreeze', 'sweet']], show: 'Green fluid, sweet smell (likely coolant)' },
+      { label: 'Light damage', need: [['headlight', 'headlamp', 'light']], show: 'One headlight out' }
+    ],
+    decide: { context: 'The temperature gauge is rising and one headlight is out. It\'s 23:40.', ask: 'What do you do?', choices: [
+      { t: 'Engine off, truck stays put. Get a tech or a tow from the vendor list, and go to the on-call manager if the price is over your limit.', best: true, fb: 'A coolant leak with a rising temperature can destroy the engine within miles (49 CFR 396.7), and a missing headlight at night breaks 49 CFR 393.9.' },
+      { t: 'Drive slowly to the yard with the flashers on.', fb: 'Flashers don\'t replace a headlight, and 30 miles with a coolant leak can cost an engine.' },
+      { t: 'Top up the radiator with water and keep going.', fb: 'Opening a hot radiator can scald the driver, the leak continues and the headlight is still out.' }
+    ], note: 'Engine off, truck stays. Temperature gauge rising, coolant leaking. Road service requested from the vendor list.' },
+    updates: [
+      { kind: 'call', time: '00:20', clip: { id: 'deer-3', voice: 'a', who: 'Road-service tech', lines: [
+        'I\'m with your truck on Highway 20. The radiator\'s punctured, the fan shroud\'s broken, and the headlight assembly\'s gone.',
+        'It\'s not fixable on the road. It needs a tow to a shop. The closest one\'s forty miles.',
+        'The tow is $1,150.'
+      ] }, ask: 'What do you do?', choices: [
+        { t: 'Call the on-call manager for the $1,150 tow, and tell safety per procedure that the truck is being towed because of damage from a collision.', best: true, fb: 'Over your limit, so it goes up. A tow-away because of disabling damage can make this an accident under 49 CFR 390.5 even with nobody hurt. Safety decides what follows; you make sure they know tonight.' },
+        { t: 'Approve the tow and leave safety out of it. Nobody was hurt.', fb: 'Over your limit, and "nobody hurt" doesn\'t settle it: a tow-away for disabling damage is part of the accident definition (49 CFR 390.5).' },
+        { t: 'Ask the tech to patch the radiator so the driver can reach the yard.', fb: 'The tech has said it can\'t be fixed on the road. A patched radiator and no headlight is still an unsafe truck (49 CFR 396.7, 393.9).' }
+      ], note: '00:20 Radiator punctured, fan shroud broken, headlight assembly gone: tow needed, $1,150, closest shop 40 miles. On-call manager called for approval. Safety told: tow-away after a collision (possible accident, 49 CFR 390.5).' },
+      { kind: 'wo', time: '03:05', who: 'Work order comment · Shop', text: 'Unit at shop. Radiator, fan shroud and left headlamp assembly ordered, ETA tomorrow 14:00. Driver asking about a hotel.', ask: 'What do you do?', choices: [
+        { t: 'Tell dispatch the truck is down until about 14:00 so the lumber load can be re-planned, arrange the driver\'s hotel per procedure, and put it all in the handover.', best: true, fb: 'Dispatch needs hours to re-plan a load. Telling them at 03:00 instead of 08:00 can save the delivery. The driver\'s rest is part of the job.' },
+        { t: 'Leave the load for the day team. It\'s not urgent.', fb: 'Every hour you wait is an hour dispatch loses. A loaded trailer stuck until 14:00 is exactly what they need to hear about early.' },
+        { t: 'Reply "ok" in the comment.', fb: 'No decision, nothing recorded, and the driver is still asking about a hotel.' }
+      ], note: '03:05 Parts ordered, truck ready about 14:00 tomorrow. Dispatch told (lumber load to re-plan). Driver hotel arranged per procedure.' }
+    ]
+  },
+  {
+    id: 'win-ditch', title: 'Slid off the ramp', cat: 'Winter', level: 'Beginner', time: '01:45',
+    start: '01:45  T-2077. Driver reported sliding off an icy ramp.',
+    brief: 'Night shift, 01:45. Snow and ice across the region.',
+    call: { id: 'win-ditch-1', voice: 'a', who: 'Driver · T-2077', lines: [
+      'Hey! I\'m, I\'m in the ditch. I slid off the ramp. The ramp\'s a sheet of ice. They didn\'t salt anything!',
+      'And dispatch knew it was bad out here. They pushed me to go anyway. This is not on me.',
+      'The truck\'s leaning. The trailer\'s kind of sticking out.',
+      'I don\'t know. I\'m fine, I guess. My shoulder hurts a bit.'
+    ] },
+    calm: { ask: 'The driver is panicking and blaming the road and dispatch. What do you say first?', choices: [
+      { t: 'You\'re talking to me, that\'s good. You said your shoulder hurts: do you need an ambulance? And is the trailer in a lane of traffic?', best: true, fb: 'Injury and traffic first. The salt and dispatch complaints get written down later, in the driver\'s words, for the people who review it.' },
+      { t: 'Did dispatch really push you? Tell me exactly what they said.', fb: 'A fair question for later. Right now it delays the two things that matter: the injury and the trailer in the road.' },
+      { t: 'How fast were you going on that ice?', fb: 'Blame-sounding questions shut a scared driver down. Speed is for the data and the safety review, not this minute.' }
+    ], reply: 'No ambulance. It\'s just sore. But yeah, the back of the trailer is in the right lane a bit.', note: 'Driver says shoulder hurts, declined an ambulance. Trailer partly in the right lane. Driver says: "The ramp wasn\'t salted" and "dispatch pushed me to go."' },
+    missing: { ask: 'What do you still need? Select all that apply.', options: [
+      { t: 'The exact ramp: road, direction, exit', correct: true, why: 'For police and the recovery company.' },
+      { t: 'The trailer number and the load', correct: true, why: 'Recovery needs the weight; dispatch needs to re-plan.' },
+      { t: 'Engine running, heat, fuel level', correct: true, why: 'A long wait in the cold is the next danger.' },
+      { t: 'Flashers on and triangles out', correct: true, why: 'A truck partly in a lane at night must be marked (49 CFR 392.22).' },
+      { t: 'Who was supposed to salt the ramp', correct: false, why: 'Not your question tonight.' },
+      { t: 'The dispatcher\'s name', correct: false, why: 'Useful in the handover later. It doesn\'t help now.' }
+    ] },
+    answer: { id: 'win-ditch-2', voice: 'a', who: 'Driver · T-2077', lines: [
+      'It\'s the exit ramp off I-94 westbound. Exit 201.',
+      'The engine\'s running. Heat\'s on. I\'ve got half a tank.',
+      'Flashers are on. The triangles are out.',
+      'The trailer is TR-9025. Loaded, paper towels.'
+    ] },
+    report: [
+      { label: 'Road and direction', need: [['94']], show: 'I-94 westbound, exit ramp' },
+      { label: 'Exit', need: [['201']], show: 'Exit 201' },
+      { label: 'Trailer number', need: [['9025']], show: 'TR-9025, loaded, paper towels' },
+      { label: 'Injury reported', need: [['shoulder']], show: 'Sore shoulder, ambulance declined' },
+      { label: 'Blocking traffic?', need: [['lane', 'yes']], show: 'Yes, trailer partly in the right lane' }
+    ],
+    decide: { context: 'The trailer is partly in a lane and the driver says the shoulder hurts.', ask: 'What do you do?', choices: [
+      { t: 'Have the driver call 911 now (or call it yourself), because the trailer is in a lane, then order a heavy recovery and tell the on-call manager and safety, per procedure.', best: true, fb: 'A trailer in a live lane on ice is a crash waiting to happen: police come first. Safety needs to know tonight, because an injury treated away from the scene or a tow-away can make this an accident (49 CFR 390.5).' },
+      { t: 'Order a wrecker. The driver can call the police if they want.', fb: 'Leaving it to the driver risks nobody calling. A blocked lane at night on ice needs police now.' },
+      { t: 'Ask the driver to try driving out of the ditch slowly.', fb: 'A leaning truck on ice can roll over or jackknife into traffic. Recovery is a job for a heavy wrecker.' }
+    ], note: '911 called: trailer partly in the right lane. Heavy recovery requested. On-call manager and safety told (possible accident: injury reported, tow likely).' },
+    updates: [
+      { kind: 'call', time: '03:10', clip: { id: 'win-ditch-3', voice: 'c', who: 'Recovery company', lines: [
+        'Recovery company here. We\'ve got your unit on I-94. The state\'s got that ramp closed.',
+        'It\'s a heavy recovery, two trucks. It\'s going to be at least four hours before we can get there.',
+        'It\'s $2,400, minimum.'
+      ] }, ask: 'What do you do?', choices: [
+        { t: 'Get the on-call manager\'s approval, and check the driver can stay warm: fuel, heat, and the exhaust kept clear of snow while the engine idles.', best: true, fb: 'Over your limit, so it goes up. Four hours in a snowbank is the next risk: a blocked exhaust can fill the cab with carbon monoxide.' },
+        { t: 'Look for a cheaper wrecker first.', fb: 'The ramp is closed and every recovery company is busy in a storm. Shopping around costs hours the driver spends in a ditch.' },
+        { t: 'Tell the driver to walk to the nearest gas station to wait.', fb: 'Walking along a closed, icy ramp at night is more dangerous than staying in a warm cab with a clear exhaust.' }
+      ], note: '03:10 Recovery: ramp closed by the state, at least 4 h, $2,400 minimum: on-call manager approval requested. Driver: engine running, heat on, half a tank; told to keep the exhaust clear of snow.' },
+      { kind: 'wo', time: '06:20', who: 'Work order comment · Recovery company', text: 'Unit recovered 06:05. Tractor: bumper and fairing damage, drivable. Trailer TR-9025: landing gear bent, not safe to move. Driver taken to urgent care by police to have the shoulder checked.', ask: 'What do you do now?', choices: [
+        { t: 'Tell safety now: the driver was taken for treatment and the trailer is damaged, so this may be an accident under the rules. Then tell dispatch the trailer can\'t move.', best: true, fb: 'An injury treated away from the scene makes this an accident under 49 CFR 390.5. Post-accident testing has deadlines (alcohol within 8 hours, drugs within 32, 49 CFR 382.303) that safety decides on, so they need it now, not at 08:00.' },
+        { t: 'Put it in the handover for 08:00.', fb: 'By 08:00 the alcohol-test window may be closing. Safety decisions with deadlines don\'t wait for the day shift.' },
+        { t: 'Tell the driver to drive the tractor back to the yard after urgent care.', fb: 'Whether the driver is fit to drive, and whether testing comes first, are safety\'s decisions, not yours.' }
+      ], note: '06:20 Recovered 06:05. Tractor drivable (bumper, fairing). Trailer TR-9025 not safe to move (landing gear). Driver taken to urgent care: safety told at once (accident, 49 CFR 390.5). Dispatch told.' }
+    ]
+  },
+  {
+    id: 'win-gel', title: 'Freezing, and nobody called back', cat: 'Winter', level: 'Advanced', time: '02:30',
+    start: '02:30  T-2690. Driver reported a gelled fuel breakdown at -18°F, after waiting two hours for a call back.',
+    brief: 'Night shift, 02:30, -18°F outside. You just started; the driver says an earlier call went unanswered.',
+    call: { id: 'win-gel-1', voice: 'c', who: 'Driver · T-2690', lines: [
+      'Finally! I called two hours ago and nobody called me back!',
+      'The truck died. The fuel\'s gelled. It\'s minus eighteen out here. Somebody at the yard didn\'t put additive in. That\'s on them.',
+      'I\'ve got no heat. The bunk heater won\'t run either.',
+      'I\'m freezing. I can\'t feel my fingers. What are you people doing?'
+    ] },
+    calm: { ask: 'The driver is cold, angry and was let down earlier. What do you say?', choices: [
+      { t: 'I\'m sorry nobody called you back. I\'m on it now and I\'ll stay on it. First: can you get somewhere warm? Is there a building or truck stop near you?', best: true, fb: 'Apologise once, without blaming a colleague, and move straight to the danger: cold. Numb fingers at -18°F are a warning sign. If the driver can\'t get warm, it\'s a 911 call.' },
+      { t: 'That wasn\'t me. The evening shift must have dropped it.', fb: 'True or not, blaming a colleague makes the company look worse and doesn\'t warm anyone up. The missed call goes in the handover, as a fact.' },
+      { t: 'Did you add anti-gel at your last stop? Drivers usually carry it.', fb: 'Blame now, when the driver is in danger, is the worst timing. How the fuel gelled is a question for later.' }
+    ], reply: 'There\'s a truck stop maybe half a mile up. I could walk, I guess.', note: 'Truck dead, fuel gelled, -18°F, no heat (bunk heater not working). Driver says the first call two hours ago went unanswered, and: "Somebody at the yard didn\'t put additive in."' },
+    missing: { ask: 'What do you still need? Select all that apply.', options: [
+      { t: 'The exact location', correct: true, why: 'For the fuel service and, if needed, 911.' },
+      { t: 'Whether the driver can walk there safely, and how the hands are', correct: true, why: 'Cold injury can get serious fast. You need to know when to call 911.' },
+      { t: 'The trailer, the load and whether the reefer is running', correct: true, why: 'A temperature-controlled load can be lost too.' },
+      { t: 'The driver\'s hours left', correct: true, why: 'After a long wait the hours can run out before the truck runs again.' },
+      { t: 'Who at the yard fuelled the truck', correct: false, why: 'A question for the day team. It changes nothing tonight.' },
+      { t: 'The driver\'s opinion of the fuel brand', correct: false, why: 'Not needed.' }
+    ] },
+    answer: { id: 'win-gel-2', voice: 'c', who: 'Driver · T-2690', lines: [
+      'US-2, eastbound, about mile marker 340.',
+      'The trailer\'s TR-6180. It\'s a reefer, produce, it has to stay at thirty-four degrees. The reefer\'s still running on its own tank.',
+      'I\'ve got maybe five hours left.',
+      'My fingers are just cold. I\'ve got gloves. I\'ll walk to the truck stop.'
+    ] },
+    report: [
+      { label: 'Road and direction', need: [['2'], ['east', 'eb']], show: 'US-2 eastbound' },
+      { label: 'Mile marker', need: [['340']], show: 'About 340' },
+      { label: 'Trailer number', need: [['6180']], show: 'TR-6180, reefer, produce' },
+      { label: 'Reefer set point (°F)', need: [['34']], show: '34°F, reefer running on its own fuel' },
+      { label: 'Driving hours left', need: [['5', 'five']], show: 'About 5 h' }
+    ],
+    decide: { context: 'The driver will walk half a mile to a truck stop. You still need a fuel-service vendor.', ask: 'What do you do?', choices: [
+      { t: 'Tell the driver to go to the truck stop now and call you when they get there, then find a fuel-service vendor. If the driver feels worse on the way, call 911.', best: true, fb: 'Warmth first, then the truck. A check-in call tells you the driver made it.' },
+      { t: 'Tell the driver to stay in the cab until the vendor comes. Walking out there is risky.', fb: 'A cab with no heat at -18°F becomes dangerous within hours. A short walk to warmth is the safer choice for a driver who says they can make it.' },
+      { t: 'Ask the driver to keep trying to start the engine.', fb: 'Gelled fuel won\'t start that way. It drains the batteries the tech will need, and keeps the driver in the cold.' }
+    ], note: 'Driver walking to a truck stop about half a mile ahead; to call when there. Fuel-service vendor being found. 911 if the driver gets worse.' },
+    updates: [
+      { kind: 'call', time: '03:30', clip: { id: 'win-gel-3', voice: 'a', who: 'Fuel-service vendor', lines: [
+        'Fuel service. We can come treat the fuel and change the filters.',
+        'But we\'re booked solid with gelled trucks tonight. The earliest is six a.m.',
+        'It\'ll be $650.'
+      ] }, ask: 'What do you do?', choices: [
+        { t: 'Book it, get the on-call manager\'s OK for the $650, make sure the driver can wait at the truck stop, and tell dispatch the produce load will be late.', best: true, fb: 'A confirmed 06:00 slot beats nothing on a storm night. Over your limit, so it goes up. Dispatch hears about the late load now.' },
+        { t: 'Book it and tell the driver to wait in the truck.', fb: 'There is no heat in the truck. The driver waits somewhere warm.' },
+        { t: 'Don\'t book it. Keep calling vendors until one can come sooner.', fb: 'You may lose the only slot. Book it, then keep looking for a faster one if you want.' }
+      ], note: '03:30 Fuel service booked for 06:00, $650: on-call manager approval requested. Driver waiting at the truck stop. Dispatch told the produce load will be late.' },
+      { kind: 'call', time: '07:10', clip: { id: 'win-gel-4', voice: 'c', who: 'Driver · T-2690', lines: [
+        'The truck\'s running. But man, I\'ve been up all night.',
+        'And the roads are still bad. Ice everywhere.',
+        'Dispatch wants me rolling right now. What do I do?'
+      ] }, ask: 'The driver is exhausted and the roads are icy. What do you say?', choices: [
+        { t: 'If you\'re too tired or the roads are too dangerous, you don\'t drive. The rules back you on that. I\'ll tell dispatch and safety right now so they can talk to you about the hours and the load.', best: true, fb: 'Nobody may drive while too tired to drive safely (49 CFR 392.3), and driving stops when conditions get too dangerous (49 CFR 392.14). The decision to drive is the driver\'s; you make sure dispatch and safety know.' },
+        { t: 'Dispatch is in charge of the load. Do what they say.', fb: 'Dispatch manages loads, not fatigue or road safety. A carrier may not require a driver to drive while too tired (49 CFR 392.3).' },
+        { t: 'You\'re allowed two extra hours for bad weather, so you\'ll be fine.', fb: 'That exception only covers conditions not known or reasonably knowable at dispatch (49 CFR 395.2), and it never makes tired driving safe. It\'s not your call to make.' }
+      ], note: '07:10 Truck running. Driver says they are exhausted and the roads are icy; dispatch wants them moving. Told not to drive if too tired or conditions too dangerous (49 CFR 392.3, 392.14). Dispatch and safety told at once.' }
+    ]
+  }
+];
+
+/* Text matching for the report fields: lower case, letters and digits only. */
+const cdNorm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const cdFieldOk = (f, v) => { const n = cdNorm(v); return !!n && f.need.every((alts) => alts.some((a) => n.includes(cdNorm(a)))); };
+const cdLine = (l) => (Array.isArray(l) ? l[0] : l);
+const cdAudio = (clip) => `audio/calldesk/${clip.id}.mp3`;
+
+function cdPlayer(clip, ring) {
+  return `<div class="cd-call" data-cd-clip="${clip.id}">
+    <div class="cd-call__head"><span class="cd-call__icon">${icon('phone')}</span><div><strong>${esc(clip.who)}</strong><span class="small muted">${ring ? 'Incoming call' : 'On the line'}</span></div></div>
+    <audio controls preload="none" src="${cdAudio(clip)}"></audio>
+    <details class="cd-call__tx"><summary>Transcript</summary>${clip.lines.map((l) => `<p>${esc(cdLine(l))}</p>`).join('')}</details>
+  </div>`;
+}
+
+function mountCallDesk(el, c) {
+  el.innerHTML = `<div class="sim fc cd">
+    <div class="sim__head"><span class="sim__tag">${icon('phone', 'icon--sm')} Call Desk</span><h2>${esc(c.title)}</h2></div>
+    <div class="sim__brief"><p>${esc(c.brief)} Listen to each call, then choose, select or type your answer. If you pick something that would go wrong, you'll see what it would cause and can choose again.</p></div>
+    ${simLabel(CALLDESK_VOICE_NOTE)}
+    <div class="dialog fc__log" role="log" aria-label="The case so far" data-cd-log></div>
+    <div data-cd-stage></div>
+  </div>`;
+  const log = $('[data-cd-log]', el); const stage = $('[data-cd-stage]', el);
+  let pts; let max; let missed; let notes; let reportLines;
+  const bubble = (who, text, k) => log.insertAdjacentHTML('beforeend', `<div class="bubble bubble--${k}">${k !== 'note' ? `<span class="bubble__who">${esc(who)}</span>` : ''}${inline(text)}</div>`);
+  // Calls stay collapsed in the log, so the report is written from listening, not copied.
+  const clipBubble = (clip, time) => log.insertAdjacentHTML('beforeend', `<div class="bubble bubble--them"><span class="bubble__who">${esc(clip.who)} · ${esc(time)}</span><details class="cd-call__tx"><summary>${icon('phone', 'icon--sm')} Call taken · transcript</summary>${clip.lines.map((l) => `<p>${esc(cdLine(l))}</p>`).join('')}</details></div>`);
+  const stopAudio = () => $$('audio', el).forEach((a) => { try { a.pause(); } catch (e) { /* ignore */ } });
+  const playIn = (box) => { const a = $('audio', box); if (!a) return; stopAudio(); const p = a.play(); if (p && p.catch) p.catch(() => {}); };
+  // Choice step: a wrong pick shows what it would cause; the learner chooses again.
+  const choose = (head, s, skill, onDone) => {
+    max++;
+    stage.innerHTML = `<div class="fc__step">${head}<p class="fc__ask"><strong>${esc(s.ask)}</strong></p>
+      <div class="fc__choices">${shuffle(s.choices.map((x, k) => k)).map((k) => `<button type="button" class="btn btn--outline fc__choice" data-k="${k}">${esc(s.choices[k].t)}</button>`).join('')}</div>
+      <div class="fc__fb" aria-live="polite" data-cd-fb></div></div>`;
+    let tried = false;
+    $$('[data-k]', stage).forEach((b) => b.addEventListener('click', () => {
+      const ch = s.choices[+b.dataset.k];
+      if (!ch.best) {
+        if (!tried) missed.push(skill);
+        tried = true; b.disabled = true; b.classList.add('is-wrong');
+        $('[data-cd-fb]', stage).innerHTML = `<ul class="sim-fbs">${simFb(false, 'What this would cause', ch.fb + ' Choose again.')}</ul>`;
+        return;
+      }
+      if (!tried) pts++;
+      stopAudio();
+      bubble('You', ch.t, 'me');
+      onDone(`<ul class="sim-fbs">${simFb(true, tried ? 'That\'s the move' : 'Right first time', ch.fb)}</ul>`);
+    }));
+  };
+  const next = (fb, fn) => { stage.innerHTML = `${fb}<button type="button" class="btn btn--primary btn--sm mt-4" data-cd-next>Continue ${icon('arrow-r', 'icon--sm')}</button>`; const b = $('[data-cd-next]', stage); b.addEventListener('click', fn); b.focus({ preventScroll: true }); };
+
+  const stepRing = () => {
+    stage.innerHTML = `<div class="fc__step"><span class="eyebrow">${esc(c.time)} · Your phone rings</span>
+      <button type="button" class="btn btn--primary cd-answer" data-cd-answer>${icon('phone', 'icon--sm')} Answer the call</button></div>`;
+    $('[data-cd-answer]', stage).addEventListener('click', () => {
+      stage.innerHTML = `<div class="fc__step"><span class="eyebrow">${esc(c.time)} · Listen</span>${cdPlayer(c.call, true)}
+        <button type="button" class="btn btn--primary btn--sm" data-cd-heard>I've heard the driver ${icon('arrow-r', 'icon--sm')}</button></div>`;
+      playIn(stage);
+      $('[data-cd-heard]', stage).addEventListener('click', () => { clipBubble(c.call, c.time); stepCalm(); });
+    });
+  };
+  const replay = (clip) => `<details class="cd-replay"><summary>${icon('play', 'icon--sm')} Hear the call again</summary>${cdPlayer(clip, false)}</details>`;
+  const stepCalm = () => choose(`<span class="eyebrow">Step 1 · Handle the caller</span>${replay(c.call)}`, c.calm, 'Calm the caller, keep blame out', (fb) => {
+    bubble(c.call.who, c.calm.reply, 'them'); notes.push(c.calm.note); next(fb, stepMissing);
+  });
+  const stepMissing = () => {
+    const m = c.missing; max++;
+    stage.innerHTML = `<div class="fc__step"><span class="eyebrow">Step 2 · What's missing?</span>${replay(c.call)}<p class="fc__ask"><strong>${esc(m.ask)}</strong></p>
+      <div class="cd-multi">${shuffle(m.options.map((o, k) => k)).map((k) => `<label class="cd-opt"><input type="checkbox" value="${k}"> <span>${esc(m.options[k].t)}</span></label>`).join('')}</div>
+      <button type="button" class="btn btn--primary btn--sm" data-cd-check>Check</button><div aria-live="polite" data-cd-fb></div></div>`;
+    $('[data-cd-check]', stage).addEventListener('click', () => {
+      const picked = new Set($$('input:checked', stage).map((i) => +i.value));
+      const right = m.options.every((o, k) => o.correct === picked.has(k));
+      if (right) pts++; else missed.push('Spot the missing facts');
+      $$('.cd-opt', stage).forEach((lab) => { const k = +$('input', lab).value; const o = m.options[k]; $('input', lab).disabled = true; lab.classList.add(o.correct === picked.has(k) ? 'is-ok' : 'is-bad'); lab.insertAdjacentHTML('beforeend', `<span class="cd-opt__why">${o.correct ? 'Needed' : 'Not needed'}: ${esc(o.why)}</span>`); });
+      $('[data-cd-check]', stage).remove();
+      $('[data-cd-fb]', stage).innerHTML = `<ul class="sim-fbs">${simFb(right, right ? 'You spotted everything you need' : 'Compare your picks with the notes above', right ? '' : 'Ask for every missing fact in one go, before you call anyone.')}</ul>
+        <button type="button" class="btn btn--primary btn--sm mt-4" data-cd-ask>${icon('phone', 'icon--sm')} Ask the driver</button>`;
+      $('[data-cd-ask]', stage).addEventListener('click', stepAnswer);
+    });
+  };
+  const stepAnswer = () => {
+    bubble('You', 'Asks for the missing facts.', 'me');
+    stage.innerHTML = `<div class="fc__step"><span class="eyebrow">Step 3 · Listen for the facts</span>${cdPlayer(c.answer, false)}
+      <button type="button" class="btn btn--primary btn--sm" data-cd-heard>Write the report ${icon('arrow-r', 'icon--sm')}</button></div>`;
+    playIn(stage);
+    $('[data-cd-heard]', stage).addEventListener('click', () => { clipBubble(c.answer, c.time); stepReport(); });
+  };
+  const stepReport = () => {
+    max += c.report.length;
+    stage.innerHTML = `<div class="fc__step"><span class="eyebrow">Step 4 · Your report</span>${replay(c.answer)}<p class="fc__ask"><strong>Type the facts the way you would put them in the report.</strong></p>
+      <form class="cd-form" data-cd-form novalidate>${c.report.map((f, k) => `<label class="cd-field"><span>${esc(f.label)}</span><input class="input" id="cd-${c.id}-${k}" autocomplete="off"></label>`).join('')}
+      <button type="submit" class="btn btn--primary btn--sm">Check my report</button></form><div aria-live="polite" data-cd-fb></div></div>`;
+    $('[data-cd-form]', stage).addEventListener('submit', (e) => {
+      e.preventDefault();
+      let ok = 0;
+      c.report.forEach((f, k) => { const inp = $(`#cd-${c.id}-${k}`, stage); const good = cdFieldOk(f, inp.value); if (good) ok++; inp.readOnly = true; inp.closest('.cd-field').classList.add(good ? 'is-ok' : 'is-bad'); inp.closest('.cd-field').insertAdjacentHTML('beforeend', `<span class="cd-field__ans">${good ? icon('check', 'icon--sm') : icon('x', 'icon--sm')} ${esc(f.show)}</span>`); });
+      pts += ok; if (ok < c.report.length) missed.push('Hear and write the facts');
+      reportLines = c.report.map((f) => `${f.label}: ${f.show}`);
+      $('button[type=submit]', stage).remove();
+      $('[data-cd-fb]', stage).innerHTML = `<ul class="sim-fbs">${simFb(ok === c.report.length, `${ok}/${c.report.length} facts right`, ok === c.report.length ? 'A report the next person can act on.' : 'The right answers are shown under each field. Use the transcript to see where each fact was said.')}</ul>
+        <button type="button" class="btn btn--primary btn--sm mt-4" data-cd-next>Continue ${icon('arrow-r', 'icon--sm')}</button>`;
+      $('[data-cd-next]', stage).addEventListener('click', stepDecide);
+    });
+  };
+  const stepDecide = () => {
+    bubble('', c.decide.context, 'note');
+    choose('<span class="eyebrow">Step 5 · Decide</span>', c.decide, 'Make the call inside your authority', (fb) => { notes.push(c.decide.note); next(fb, () => stepUpdate(0)); });
+  };
+  const stepUpdate = (u) => {
+    if (u >= c.updates.length) { finish(); return; }
+    const up = c.updates[u]; const head = `<span class="eyebrow">Update ${u + 1} of ${c.updates.length} · ${esc(up.time)}</span>`;
+    const ask = () => choose(`${head}${up.kind === 'call' ? replay(up.clip) : `<div class="cd-wo"><span class="cd-wo__who">${icon('clipboard', 'icon--sm')} ${esc(up.who)} · ${esc(up.time)}</span><p>${esc(up.text)}</p></div>`}`, up, u ? 'Act on a work-order update' : 'Act on a price or scope change', (fb) => { notes.push(up.note); next(fb, () => stepUpdate(u + 1)); });
+    if (up.kind === 'call') {
+      stage.innerHTML = `<div class="fc__step">${head}<p class="small muted">Your phone rings again.</p>
+        <button type="button" class="btn btn--primary cd-answer" data-cd-answer>${icon('phone', 'icon--sm')} Answer: ${esc(up.clip.who)}</button></div>`;
+      $('[data-cd-answer]', stage).addEventListener('click', () => {
+        stage.innerHTML = `<div class="fc__step">${head}${cdPlayer(up.clip, true)}<button type="button" class="btn btn--primary btn--sm" data-cd-heard>Respond ${icon('arrow-r', 'icon--sm')}</button></div>`;
+        playIn(stage);
+        $('[data-cd-heard]', stage).addEventListener('click', () => { clipBubble(up.clip, up.time); ask(); });
+      });
+    } else {
+      bubble(up.who, up.text, 'them'); ask();
+    }
+  };
+  const finish = () => {
+    stopAudio();
+    const pct = Math.round((pts / max) * 100);
+    const uniq = [...new Set(missed)];
+    stage.innerHTML = `<div class="sim-result ${pct >= 80 ? 'is-ok' : ''}" role="status"><strong>${pts}/${max} points · ${pct}%</strong>
+      <p class="small">${pct >= 90 ? 'A calm, complete case: facts first, blame left out, every decision made by the right person.' : pct >= 70 ? 'A solid case. Look again at the steps listed below: they are the habits that make real calls feel calm.' : 'The case ended well because you corrected course. Run it again with the transcript closed until it comes first time.'}</p>
+      ${uniq.length ? `<p class="small"><strong>Practise:</strong> ${uniq.map(esc).join(' · ')}</p>` : ''}</div>
+      <div class="msg msg--note msg--good fc__note"><div class="msg__head">${icon('file')}<strong>Your case note</strong></div><div class="msg__body">${esc([c.start, ...reportLines.map((r) => '- ' + r), ...notes.map((n) => '- ' + n), 'Next: confirm the truck is moving or parked safely, update dispatch, add to the morning handover.'].join('\n'))}</div></div>
+      <div class="row mt-4" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn btn--outline btn--sm" data-cd-again>${icon('rotate', 'icon--sm')} Take this call again</button><a class="btn btn--outline btn--sm" href="#/calldesk">All calls</a></div>`;
+    $('[data-cd-again]', stage).addEventListener('click', start);
+    state.exercises[`calldesk:${c.id}`] = 1; save(); checkAchievements();
+  };
+  const start = () => { pts = 0; max = 0; missed = []; notes = []; reportLines = []; log.innerHTML = ''; stepRing(); };
+  start();
+  return stopAudio;
+}
+
+function viewCallDesk(id) {
+  const c = id && CALLDESK.find((x) => x.id === id);
+  const crumbs = c ? [['Practice Lab', '#/practice'], ['Call Desk', '#/calldesk'], [c.title]] : [['Practice Lab', '#/practice'], ['Call Desk']];
+  if (c) {
+    return { html: `<div class="page page--narrow"><div data-cd></div></div>`, title: `${c.title} · Call Desk`, nav: 'practice', bottom: 'practice', crumbs,
+      after: (v) => { const stop = mountCallDesk($('[data-cd]', v), c); viewCleanup = stop; } };
+  }
+  const done = CALLDESK.filter((x) => state.exercises[`calldesk:${x.id}`]).length;
+  const html = `<div class="page">${pageHead({ eyebrow: `${icon('phone', 'icon--sm')} Practice Lab`, title: 'Call Desk', text: 'Take real-sounding calls from stressed drivers and vendors. Calm the caller, spot what\'s missing, write the report, then handle the updates as they come in.' })}
+    <p class="small muted cd-voice">${icon('info', 'icon--sm')} ${esc(CALLDESK_VOICE_NOTE)} Every call has a transcript.</p>
+    <p class="small muted">${done}/${CALLDESK.length} calls taken</p>
+    <div class="grid grid--3 stagger">${CALLDESK.map((x) => `<a class="card card--hover cd-card" href="#/calldesk/${x.id}">
+      <div class="cd-card__top"><span class="badge badge--outline">${esc(x.cat)}</span><span class="badge badge--info">${esc(x.level)}</span>${state.exercises[`calldesk:${x.id}`] ? `<span class="badge badge--success">${icon('check', 'icon--sm')} Done</span>` : ''}</div>
+      <h2>${esc(x.title)}</h2><p class="small">${esc(cdLine(x.call.lines[0]))}</p>
+      <span class="cd-card__go">${icon('phone', 'icon--sm')} Take the call · ${x.updates.length + 2} clips</span></a>`).join('')}</div></div>`;
+  return { html, title: 'Call Desk', nav: 'practice', bottom: 'practice', crumbs };
+}
 
 /* ===========================================================================
    TRAINER GROUPS + VERIFIABLE CERTIFICATES (Supabase)
@@ -9149,10 +9696,12 @@ const WELCOME_CALL = [
    landing page always promotes it. Each entry links to the real thing; an
    entry whose target is missing is dropped rather than shown broken. */
 const WELCOME_NEW = [
+  { icon: 'phone', title: 'Call Desk: practice calls you can hear', text: () => `${CALLDESK.length} calls with AI-generated voices: stressed drivers, missing facts, blame. Listen, calm the caller, write the report, then handle the vendor and work-order updates.`, href: '#/calldesk', ok: () => typeof CALLDESK !== 'undefined' && CALLDESK.length > 0 },
   { icon: 'clipboard', title: 'Report it, then follow it', text: 'Two new beginner lessons: the issue report a shop can act on, and what to do when a work order gets an update or a comment.', href: '#/lesson/msah/m6/l1', ok: () => LESSON_MAP.has('msah.m6.l1') },
   { icon: 'message', title: 'Winter, deer, tires and warning lights', text: () => `${SCENARIOS.filter((s) => s.id.startsWith('msah-win-')).length} winter cases (frozen brakes, gelled fuel, chain laws, black ice), plus deer strikes, tires and check-engine lights in the Scenario Simulator.`, href: '#/scenarios/msah-win-brakes', ok: () => SCENARIOS.some((s) => s.id === 'msah-win-brakes') },
   { icon: 'phone', title: 'Your first call', text: 'A branching practice call: choose what you say to a driver after a blowout and see what each choice causes.', href: '#welcomeTry', scroll: 'welcomeTry', ok: () => !!SIMS['sim:firstcall'] }
 ];
+const WELCOME_NEW_MAX = 3; // newest first; older items drop off the landing page
 function viewWelcome() {
   markWelcomeSeen();
   const demo = demoLesson();
@@ -9202,7 +9751,7 @@ function viewWelcome() {
 
     <ul class="welcome-stats mt-6" aria-label="What's inside">${stats.map(([n, l]) => `<li><strong class="num">${n}</strong><span>${l}</span></li>`).join('')}</ul>
 
-    ${(() => { const items = WELCOME_NEW.filter((n) => n.ok()); return items.length ? `<section class="welcome-sec" aria-labelledby="welcomeNewTitle">
+    ${(() => { const items = WELCOME_NEW.filter((n) => n.ok()).slice(0, WELCOME_NEW_MAX); return items.length ? `<section class="welcome-sec" aria-labelledby="welcomeNewTitle">
       <div class="welcome-sec__head"><span class="eyebrow">Just added</span><h2 id="welcomeNewTitle" class="welcome-h2">New in T Academy</h2></div>
       <div class="grid grid--3 welcome-new">${items.map((n) => `<a class="card card--hover welcome-new__item" href="${n.href}"${n.scroll ? ` data-welcome-scroll="${n.scroll}"` : ''}><span class="welcome-new__tag">New</span><span class="stat__icon">${icon(n.icon)}</span><h3>${esc(n.title)}</h3><p class="small">${esc(typeof n.text === 'function' ? n.text() : n.text)}</p><span class="welcome-new__go">Open ${icon('arrow-r', 'icon--sm')}</span></a>`).join('')}</div>
     </section>` : ''; })()}
@@ -12288,6 +12837,7 @@ const ROUTES = [
   [/^\/final\/(\w+)$/, viewFinal],
   [/^\/practice$/, viewPractice],
   [/^\/scenarios(?:\/([\w-]+))?$/, viewScenarios],
+  [/^\/calldesk(?:\/([\w-]+))?$/, viewCallDesk],
   [/^\/trees(?:\/(\w+))?$/, viewTrees],
   [/^\/exercises$/, viewExercises],
   [/^\/flashcards$/, viewFlashcards],
@@ -13237,6 +13787,7 @@ function viewPractice() {
     ['drill', 'zap', 'Daily drill', `${DRILL_SIZE} quick mixed questions a day from the levels you have started, plus anything due on your review list.`, (state.drill || {})[todayStr()] ? `Done today · ${(state.drill || {})[todayStr()].ok}/${(state.drill || {})[todayStr()].n}` : 'Not done today'],
     ['review', 'rotate', 'Review my mistakes', 'Retry questions you answered wrong, spaced out over 1, 3 and 7 days until they stick.', `${missedCount()} due now`],
     ['simulations', 'activity', 'Simulations', 'Do real tasks on simplified training screens: work orders, alerts, DVIRs, parts, warranty and dispatch, with more added for each department.', `${SIM_LIST.filter(([id]) => state.exercises[id]).length}/${SIM_LIST.length} completed`],
+    ['calldesk', 'phone', 'Call Desk', 'Take real-sounding calls from stressed drivers and vendors: listen, calm the caller, write the report, handle the updates. AI-generated voices.', `${CALLDESK.filter((x) => state.exercises[`calldesk:${x.id}`]).length}/${CALLDESK.length} calls taken`],
     ['scenarios', 'message', 'Scenario Simulator', 'Respond to realistic messages from drivers, dispatch, shops and management — and see the reasoning.', `${Object.keys(state.scen).length}/${SCENARIOS.length} attempted`],
     ['trees', 'branch', 'Decision Trees', 'Work step by step through situations where each choice changes the outcome.', `${Object.keys(state.trees).length}/${Object.keys(TREES).length} explored`],
     ['exercises', 'clipboard', 'Practical Exercises', 'The hands-on exercise from every lesson, in every department, in one place.', `${Object.keys(state.exercises).length} completed`],

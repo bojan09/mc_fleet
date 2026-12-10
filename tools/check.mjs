@@ -1,13 +1,31 @@
 // Content integrity checks: question answers, exercises, illustrations,
 // library/lesson/path references, glossary links and platform pages.
 // Usage: node tools/check.mjs   (exit code 1 when an error is found)
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { clips as cdClips, clipHash } from './calldesk-lib.mjs';
 import { join } from 'node:path';
 import { loadAcademy, root } from './load.mjs';
 
-const A = loadAcademy(['DESK_TOOL_MAP']);
+const A = loadAcademy(['DESK_TOOL_MAP', 'CALLDESK']);
 const errors = []; const warnings = [];
 const err = (where, msg) => errors.push(`${where}: ${msg}`);
+
+// Call Desk: every clip exists and was made from the text it plays.
+{
+  const mf = join(root, 'audio', 'calldesk', 'manifest.json');
+  const man = existsSync(mf) ? JSON.parse(readFileSync(mf, 'utf8')) : {};
+  const seen = new Set();
+  for (const c of A.CALLDESK || []) {
+    if (seen.has(c.id)) err(`calldesk ${c.id}`, 'duplicate case id'); seen.add(c.id);
+    if (!c.calm.choices.some((x) => x.best) || !c.decide.choices.some((x) => x.best) || c.updates.some((u) => u.choices.filter((x) => x.best).length !== 1)) err(`calldesk ${c.id}`, 'each choice step needs exactly one best answer');
+    if (!c.missing.options.some((o) => o.correct)) err(`calldesk ${c.id}`, 'missing step has no correct option');
+    c.report.forEach((f) => { if (!f.need.length || f.need.some((g) => !g.length)) err(`calldesk ${c.id}`, `report field "${f.label}" has no accepted answers`); });
+  }
+  for (const k of cdClips(A.CALLDESK || [])) {
+    if (!existsSync(join(root, 'audio', 'calldesk', `${k.id}.mp3`))) err(`calldesk clip ${k.id}`, 'audio file missing: run node tools/calldesk-audio.mjs');
+    else if (man[k.id] !== clipHash(k)) err(`calldesk clip ${k.id}`, 'text changed since the audio was made: run node tools/calldesk-audio.mjs');
+  }
+}
 const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 
 /* Walk every data structure and validate anything that looks like a
@@ -23,6 +41,7 @@ function walk(v, where) {
     for (const m of v.matchAll(/#\/lesson\/(\w+)\/(\w+)\/(\w+)/g)) if (!A.LESSON_MAP.has(`${m[1]}.${m[2]}.${m[3]}`)) err(where, `link to missing lesson ${m[0]}`);
     for (const m of v.matchAll(/\]\(#\/scenarios\/([\w-]+)\)/g)) if (!A.SCENARIOS.some((x) => x.id === m[1])) err(where, `link to missing scenario ${m[1]}`);
     for (const m of v.matchAll(/\]\(#\/tools\/([\w-]+)\)/g)) if (!(A.DESK_TOOL_MAP && A.DESK_TOOL_MAP.has(m[1]))) err(where, `link to missing desk tool ${m[1]}`);
+    for (const m of v.matchAll(/\]\(#\/calldesk\/([\w-]+)\)/g)) if (!(A.CALLDESK || []).some((x) => x.id === m[1])) err(where, `link to missing Call Desk case ${m[1]}`);
     return;
   }
   if (!v || typeof v !== 'object' || seen.has(v)) return;
