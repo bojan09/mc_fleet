@@ -5218,3 +5218,687 @@ deepen('beginner.m9.l2', {
   tips: ['Ask drivers to photo every inspection report.', 'Share clean inspections too: they help the record.'],
   mistakes: ['Letting an OOS truck creep to a shop.', 'Forgetting to return the corrected report.']
 });
+
+/* ===================== Round 4b: After-Hours Beginner and Expert ===================== */
+
+/* ---------- After-Hours Beginner: The Night Desk ---------- */
+deepen('afterhours.m1.l1', {
+  minutes: 17,
+  body: [
+    { h: 'Three calls, one rule' },
+    { table: { head: ['Call', 'Can it wait?', 'What you do'], rows: [
+      ['23:10 Sat: cracked mirror, truck parked at a truck stop, driver off until 07:00', 'Yes: next working day', 'Case note, morning handoff'],
+      ['01:30: loaded reefer at 45°F, set point 34°F', 'No', 'Escalate to your team leader with the facts'],
+      ['03:00: shop calls with a $2,400 estimate', 'Depends: team leader decides', 'Gather the estimate in writing; escalate if the truck must move tonight']
+    ] } },
+    { h: 'You gather; others approve' },
+    { dialog: [
+      ['Shop', 'We need approval for $2,400 to start the repair.'],
+      ['You', 'I can\'t approve spending. Can you email the estimate? I\'ll get it to my team leader now, since this truck has a delivery at 08:00.'],
+      ['Shop', 'Sending it.'],
+      ['You', 'Thanks. I\'ll call you back within 20 minutes with an answer or a time.']
+    ] }
+  ],
+  practiceTitle: 'Know the desk',
+  practice: [
+    { h: '1. Agent or escalate?' },
+    { exercise: { type: 'classify', prompt: 'Does the agent do it, or escalate?', categories: ['Agent does it', 'Escalate'], items: [
+      { text: 'Gather facts and write the case note', answer: 'Agent does it', why: 'Core job.' },
+      { text: 'Approve a repair estimate', answer: 'Escalate', why: 'Approvers decide.' },
+      { text: 'Tell the driver to put out warning devices', answer: 'Agent does it', why: 'Safety guidance.' },
+      { text: 'Issue a payment code for a repair', answer: 'Escalate', why: 'Needs approval.' }
+    ] } },
+    { h: '2. The rule of the desk' },
+    { exercise: { type: 'order', prompt: 'Put the desk rule in order.', items: ['Safety first', 'Gather', 'Can it wait?', 'Escalate if it can\'t', 'Record'] } },
+    { h: '3. Can it wait?' },
+    { exercise: { type: 'classify', prompt: 'Sort each night call.', categories: ['Waits for working hours', 'Escalate now'], items: [
+      { text: 'Seat broken, truck parked, driver off until morning', answer: 'Waits for working hours', why: 'Nothing lost by waiting.' },
+      { text: 'Loaded reefer warming', answer: 'Escalate now', why: 'Cargo at risk.' },
+      { text: 'Amber lamp, parked for the night', answer: 'Waits for working hours', why: 'Handoff.' },
+      { text: 'Truck stuck in a travel lane', answer: 'Escalate now', why: 'Safety.' }
+    ] } },
+    { h: '4. Nobody answers' },
+    { exercise: { type: 'choose', prompt: 'The team leader doesn\'t answer about spending. You:', options: [
+      { text: 'Follow the escalation chain; don\'t approve it yourself', correct: true, why: 'Approval isn\'t yours.' },
+      { text: 'Approve it to avoid delay', correct: false, why: 'Not your authority.' },
+      { text: 'Tell the shop to go ahead', correct: false, why: 'That is approving.' },
+      { text: 'Close the case', correct: false, why: 'Keep escalating.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'A non-urgent repair is reported at 23:00 Saturday. What usually happens?', o: ['It waits for the next working day', 'The agent approves it straight away', 'The driver pays and claims it back', 'A tow is booked to the nearest shop'], a: 0, e: 'Most non-urgent service waits for the next working day. That is normal.' },
+    { t: 'wwyd', q: 'A shop wants verbal approval for $2,400 at 03:00. You:', o: ['Get it in writing and escalate', 'Approve it, since it\'s urgent', 'Tell them to start and bill later', 'Refuse and hang up'], a: 0, e: 'You gather and send; people with authority approve.' },
+    { t: 'scenario', q: 'What makes a good night case note?', o: ['It stands on its own for the morning', 'It is short enough to fit on one line', 'It records the final decision and nothing else', 'It lists the driver\'s name and the unit'], a: 0, e: 'Nobody should start from zero in the morning.' }
+  ],
+  takeaways: ['Safety, gather, can it wait, escalate, record.', 'You gather and send; approvers decide spending.', 'Most non-urgent service waits for working hours.'],
+  tips: ['Ask for every estimate in writing.', 'Tell the caller when you will call back.'],
+  mistakes: ['Approving spending to avoid a delay.', 'Writing notes only you can understand.']
+});
+
+/* ---------- After-Hours Beginner: Who to Call ---------- */
+deepen('afterhours.m1.l2', {
+  minutes: 17,
+  body: [
+    { h: 'A voicemail that works' },
+    { msg: { kind: 'good', title: 'Voicemail to team leader · 02:14', text: 'Hi, it\'s Sam on the night desk. T-318, loaded reefer, box 44°F, set 34°F, unit restarting and failing. Produce delivers 07:00. I need a decision on a mobile reefer tech, about $650. Call me on 555-0100. Summary sent by message.' } },
+    { msg: { kind: 'bad', title: 'Voicemail', text: 'Hey, call me back when you can.' } },
+    { h: 'Working the chain' },
+    { table: { head: ['Time', 'Attempt', 'Result'], rows: [
+      ['02:14', 'Team leader: call + voicemail + message', 'No answer'],
+      ['02:29', 'Team leader: second call (15-minute wait per procedure)', 'No answer'],
+      ['02:30', 'Maintenance team leader: call', 'Answered; approved $650'],
+      ['02:32', 'Case note updated with each attempt', '—']
+    ] } }
+  ],
+  practiceTitle: 'Call the right person',
+  practice: [
+    { h: '1. Who first?' },
+    { exercise: { type: 'classify', prompt: 'Who do you contact first?', categories: ['911', 'Team leader', 'Security on-call', 'Dispatch on-call'], items: [
+      { text: 'Flames under the trailer', answer: '911', why: 'Fire.' },
+      { text: 'Repair that can\'t wait', answer: 'Team leader', why: 'Decides spending.' },
+      { text: 'Unverified pickup at a customer', answer: 'Security on-call', why: 'Possible theft.' },
+      { text: 'Delivery will be 3 hours late', answer: 'Dispatch on-call', why: 'Appointments.' }
+    ] } },
+    { h: '2. Good voicemail' },
+    { exercise: { type: 'multi', prompt: 'What goes in an escalation voicemail? Select all that apply.', options: [
+      { text: 'Unit', correct: true, why: 'Which truck.' },
+      { text: 'The problem', correct: true, why: 'What happened.' },
+      { text: 'The decision you need', correct: true, why: 'The ask.' },
+      { text: 'Your callback number', correct: true, why: 'How to reach you.' },
+      { text: 'A complaint about the shift', correct: false, why: 'Not relevant.' }
+    ] } },
+    { h: '3. Order the chain' },
+    { exercise: { type: 'order', prompt: 'Nobody answers. Put your steps in order.', items: ['Call the first person', 'Leave a short voicemail', 'Send the written summary', 'Wait the time your procedure allows', 'Go to the next person in the chain'] } },
+    { h: '4. Write it down' },
+    { exercise: { type: 'choose', prompt: 'What do you write for each escalation attempt?', options: [
+      { text: 'Who, when, how and the result', correct: true, why: 'A full record.' },
+      { text: 'Only successful calls', correct: false, why: 'Record every attempt.' },
+      { text: 'Nothing; the phone log has it', correct: false, why: 'Put it in the case.' },
+      { text: 'Only the final decision', correct: false, why: 'Every attempt.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'wwyd', q: 'The team leader doesn\'t answer about a repair that can\'t wait. You:', o: ['Voicemail, message, wait, then the next person', 'Approve it yourself to save the driver time', 'Wait for the morning shift to decide on it', 'Keep calling the same person all night'], a: 0, e: 'Follow the chain and record each attempt.' },
+    { t: 'scenario', q: 'A driver reports flames under the trailer. Who is contacted first?', o: ['911', 'The team leader', 'Safety on-call', 'Maintenance'], a: 0, e: 'Life at risk: 911 first, then team leader and safety.' },
+    { t: 'scenario', q: 'Where do you send a problem you can\'t place?', o: ['Your after-hours team leader', 'The morning handoff only', 'The driver to sort out', 'Nowhere until you are sure'], a: 0, e: 'Don\'t sit on it. Your team leader takes anything you can\'t place.' }
+  ],
+  takeaways: ['Know your contact list before your first shift.', 'Voicemail: unit, problem, decision needed, callback number.', 'Follow the chain and record every attempt.'],
+  tips: ['Keep the chain and wait times on one card.', 'Send the written summary with every voicemail.'],
+  mistakes: ['Leaving a "call me back" voicemail.', 'Waiting on one person all night.']
+});
+
+/* ---------- After-Hours Beginner: The First Minute ---------- */
+deepen('afterhours.m2.l1', {
+  minutes: 17,
+  body: [
+    { h: 'A lane stop at night' },
+    { dialog: [
+      ['Driver', 'Truck died, I\'m stopped in the right lane on I-70.'],
+      ['You', 'Are you hurt?'],
+      ['Driver', 'No.'],
+      ['You', 'Hazards on now. If it\'s safe to get out, go to the passenger side and wait away from traffic, behind the guardrail if there is one. I\'m calling 911 for the lane block.'],
+      ['Driver', 'Okay, I\'m out, behind the rail.'],
+      ['You', 'Good. Stay there. Where are you exactly?'],
+      ['Driver', 'Westbound, mile 216.']
+    ] },
+    { h: 'Instruction by situation' },
+    { table: { head: ['Driver reports', 'First instruction'], rows: [
+      ['Stopped in a travel lane', 'Hazards on; wait away from traffic behind a barrier; 911'],
+      ['On the shoulder', 'Hazards on; warning devices within 10 minutes; stay off the traffic side'],
+      ['Smoke or fire', 'Get away from the truck; 911'],
+      ['Someone hurt', '911 first; then your team leader and safety']
+    ] } }
+  ],
+  practiceTitle: 'Handle the first minute',
+  practice: [
+    { h: '1. Order the first minute' },
+    { exercise: { type: 'order', prompt: 'Put the first-minute questions in order.', items: ['Anyone hurt?', 'Where, and is it safe?', 'Any hazards: smoke, fire, leak, traffic?', 'Protect the scene', 'Then the details: unit, problem, load'] } },
+    { h: '2. Which instruction?' },
+    { exercise: { type: 'classify', prompt: 'Which instruction fits?', categories: ['Wait behind a barrier + 911', 'Warning devices within 10 min', 'Get away + 911'], items: [
+      { text: 'Truck stopped in the left lane', answer: 'Wait behind a barrier + 911', why: 'Lane block.' },
+      { text: 'Truck on a wide shoulder, no hazards', answer: 'Warning devices within 10 min', why: '392.22.' },
+      { text: 'Smoke from the engine bay', answer: 'Get away + 911', why: 'Fire risk.' }
+    ] } },
+    { h: '3. When to call 911' },
+    { exercise: { type: 'multi', prompt: 'When do you call 911 (or have the driver call)? Select all that apply.', options: [
+      { text: 'Someone is hurt', correct: true, why: 'Life.' },
+      { text: 'Fire or smoke', correct: true, why: 'Fire.' },
+      { text: 'Truck blocking a travel lane and can\'t move', correct: true, why: 'Traffic danger.' },
+      { text: 'Amber lamp at a truck stop', correct: false, why: 'Not an emergency.' }
+    ] } },
+    { h: '4. Record it' },
+    { exercise: { type: 'choose', prompt: 'What do you write about the scene?', options: [
+      { text: 'Flashers on and warning devices out, with times', correct: true, why: 'Confirmed and recorded.' },
+      { text: 'Nothing; the driver knows the rules', correct: false, why: 'Confirm and record.' },
+      { text: 'Only the vendor\'s ETA', correct: false, why: 'Scene first.' },
+      { text: 'The driver\'s mood', correct: false, why: 'Not the point.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'What do you ask first on a breakdown call?', o: ['Is anyone hurt?', 'What is the unit number?', 'What is the load?', 'When is the delivery?'], a: 0, e: 'Safety questions come before details.' },
+    { t: 'wwyd', q: 'A driver is stopped in a travel lane and can\'t move. You:', o: ['Hazards on, wait behind a barrier, call 911', 'Ask them to try to roll it onto the shoulder', 'Book a tow and wait in the cab for it to arrive', 'Ask for the unit number first'], a: 0, e: 'A truck blocking a lane is a danger. 911 and get the driver clear.' },
+    { t: 'scenario', q: 'Within how long must warning devices be out on the shoulder?', o: ['10 minutes', '30 minutes', '1 hour', '5 minutes'], a: 0, e: '392.22: flashers at once, devices within 10 minutes.' }
+  ],
+  takeaways: ['Anyone hurt? Where, and safe? Then details.', 'Lane stop: hazards, get clear behind a barrier, 911.', 'Shoulder: hazards at once, devices within 10 minutes.'],
+  tips: ['Keep your voice slow and calm.', 'Write the time flashers and devices were confirmed.'],
+  mistakes: ['Asking for the unit before safety.', 'Leaving a driver in the cab of a truck stopped in a lane.']
+});
+
+/* ---------- After-Hours Beginner: Can It Wait? ---------- */
+deepen('afterhours.m3.l1', {
+  minutes: 17,
+  body: [
+    { h: 'Explaining the decision' },
+    { msg: { kind: 'good', title: 'Case note · 00:40', text: 'T-205 amber check engine, no change in power/temp/sound. Parked at Love\'s exit 74, driver off duty until 07:00. Decision: waits for working hours; nothing lost by waiting. Morning: book diagnosis before 08:30 departure. Driver told to call if anything changes.' } },
+    { msg: { kind: 'good', title: 'Case note · 01:15', text: 'TR-702 loaded produce, box 41°F vs set 34°F and rising. Decision: can\'t wait; cargo at risk. Escalated to team leader 01:17.' } },
+    { h: 'Not sure? Ask' },
+    { dialog: [
+      ['You', 'I\'m not sure if this one can wait. T-410, amber lamp, driver says a slight vibration started an hour ago. Parked now. Delivery 09:00.'],
+      ['Team leader', 'Good call asking. Have him not drive until a tech looks. I\'ll approve a mobile check at 06:00.']
+    ] }
+  ],
+  practiceTitle: 'Decide and explain',
+  practice: [
+    { h: '1. Wait or escalate?' },
+    { exercise: { type: 'classify', prompt: 'Sort each case.', categories: ['Can wait', 'Escalate now'], items: [
+      { text: 'Empty trailer, reefer fault', answer: 'Can wait', why: 'No cargo at risk.' },
+      { text: 'Loaded reefer not holding temperature', answer: 'Escalate now', why: 'Cargo.' },
+      { text: 'Driver at a safe truck stop with facilities', answer: 'Can wait', why: 'Safe.' },
+      { text: 'Driver stranded with no safe place to rest', answer: 'Escalate now', why: 'Driver welfare.' },
+      { text: 'Red low-air warning', answer: 'Escalate now', why: 'Stop-now.' }
+    ] } },
+    { h: '2. Stop-now warnings' },
+    { exercise: { type: 'multi', prompt: 'Which warnings mean "don\'t keep driving"? Select all that apply.', options: [
+      { text: 'Red stop-engine lamp', correct: true, why: 'Engine at risk.' },
+      { text: 'Low-air warning', correct: true, why: 'Brakes.' },
+      { text: 'High coolant temperature', correct: true, why: 'Engine damage.' },
+      { text: 'Green cruise control lamp', correct: false, why: 'Information.' }
+    ] } },
+    { h: '3. Write the reason' },
+    { exercise: { type: 'choose', prompt: 'Which note explains a "wait" decision best?', options: [
+      { text: '"Amber, no change, parked safely, driver off until 07:00: waits; book diag before 08:30."', correct: true, why: 'Facts, decision, reason, next step.' },
+      { text: '"Will wait."', correct: false, why: 'No reason.' },
+      { text: '"Not urgent I think."', correct: false, why: 'No facts.' },
+      { text: '"Driver fine."', correct: false, why: 'No decision.' }
+    ] } },
+    { h: '4. Unsure' },
+    { exercise: { type: 'choose', prompt: 'You can\'t tell whether a case can wait. You:', options: [
+      { text: 'Escalate with the facts and ask', correct: true, why: '"Not sure" is an answer.' },
+      { text: 'Decide it can wait to avoid bothering anyone', correct: false, why: 'Risky.' },
+      { text: 'Approve a repair to be safe', correct: false, why: 'Not your authority.' },
+      { text: 'Ask the driver to decide', correct: false, why: 'Escalate.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'What is the key "can it wait" question?', o: ['What happens if nobody acts until morning?', 'Is something wrong with the truck at all?', 'How much will the repair cost?', 'Is the driver unhappy about waiting?'], a: 0, e: 'Ask what is lost by waiting until working hours.' },
+    { t: 'wwyd', q: 'An amber lamp, but the driver now reports a new vibration. You:', o: ['Escalate: something changed', 'Wait, since amber means attention', 'Tell them to drive to the next city', 'Note it for the morning handoff'], a: 0, e: 'A change in power, sound or feel raises urgency.' },
+    { t: 'scenario', q: 'An empty trailer has a reefer fault at night. Usually:', o: ['It can wait for working hours', 'Escalate now, like a loaded reefer', 'Call 911 for the reefer', 'Tow the trailer tonight'], a: 0, e: 'No cargo at risk: it can usually wait.' }
+  ],
+  takeaways: ['Ask: what happens if nobody acts until morning?', 'Red stop-engine, low air and high temperature mean stop.', 'Write the decision and the reason; unsure means ask.'],
+  tips: ['Ask "has anything changed?" on every callback.', 'Put the next step in every "wait" note.'],
+  mistakes: ['Letting a changed symptom wait.', 'Writing "will wait" with no reason.']
+});
+
+/* ---------- After-Hours Beginner: Road Service Requests ---------- */
+deepen('afterhours.m3.l2', {
+  minutes: 17,
+  body: [
+    { h: 'A decision-ready call' },
+    { dialog: [
+      ['You', 'T-318, I-40 east mile 142, on the shoulder. Air line burst, truck can\'t build air. Loaded dry van, delivery 08:00 in Memphis.'],
+      ['You', 'Why it can\'t wait: the truck is on a shoulder, not a safe lot, and the delivery fails without a repair tonight.'],
+      ['You', 'I spoke to Delta Mobile: on site 02:40, estimate about $350. Other options: tow to Memphis about $900, or wait until 07:00 and miss the delivery.'],
+      ['Team leader', 'Approve Delta. I\'ll arrange payment with them directly.'],
+      ['You', 'Thanks. Recording: approved 02:05 by you, $350 estimate, payment arranged by you.']
+    ] },
+    { h: 'What goes in the note' },
+    { compare: {
+      yes: { title: 'Write this', items: ['Who approved, when, how much', '"Payment arranged by team leader"', 'Vendor name and ETA'] },
+      no: { title: 'Never write this', items: ['The EFS code itself', 'Card numbers or PINs', 'Payment details in chat or text'] }
+    } }
+  ],
+  practiceTitle: 'Get it approved',
+  practice: [
+    { h: '1. Before you call' },
+    { exercise: { type: 'multi', prompt: 'What should you have before calling the team leader? Select all that apply.', options: [
+      { text: 'Unit, location, what happened', correct: true, why: 'The facts.' },
+      { text: 'Why it can\'t wait', correct: true, why: 'The reason.' },
+      { text: 'Vendor, service, estimate and ETA', correct: true, why: 'Decision-ready.' },
+      { text: 'Other options and the load impact', correct: true, why: 'Choices.' },
+      { text: 'An EFS code already issued', correct: false, why: 'The team leader decides.' }
+    ] } },
+    { h: '2. Order it' },
+    { exercise: { type: 'order', prompt: 'Put the road service steps in order.', items: ['Facts from the intake call', 'Vendor: availability, ETA, estimate', 'Decision-ready request to the team leader', 'Team leader decides', 'Record who approved, when, how much'] } },
+    { h: '3. Safe to write?' },
+    { exercise: { type: 'classify', prompt: 'May this go in a case note?', categories: ['Okay', 'Never'], items: [
+      { text: '"Approved 02:05 by team leader, $350"', answer: 'Okay', why: 'Decision record.' },
+      { text: 'The EFS code', answer: 'Never', why: 'Payment codes are like cash.' },
+      { text: '"Payment arranged by team leader"', answer: 'Okay', why: 'No code.' },
+      { text: 'A card PIN', answer: 'Never', why: 'Payment detail.' }
+    ] } },
+    { h: '4. Who approves?' },
+    { exercise: { type: 'choose', prompt: 'Who may approve after-hours service that can\'t wait?', options: [
+      { text: 'The after-hours team leader, or the maintenance team leader', correct: true, why: 'The chain.' },
+      { text: 'The agent', correct: false, why: 'Gathers, doesn\'t approve.' },
+      { text: 'The vendor', correct: false, why: 'Not their decision.' },
+      { text: 'The driver', correct: false, why: 'Not their decision.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'wwyd', q: 'The team leader reads you an EFS code for the vendor. Your note says:', o: ['"Payment arranged by team leader"', 'The code, so the morning team has it', 'The code, in the team chat', 'The code and the vendor\'s card details'], a: 0, e: 'Payment codes are like cash. Never write them in notes, chats, emails or texts.' },
+    { t: 'scenario', q: 'Why talk to a vendor before calling the team leader?', o: ['So they can decide in one call', 'Because vendors approve their own jobs', 'To get the EFS code from the vendor', 'Because the team leader can\'t call vendors'], a: 0, e: 'A decision-ready request has vendor, service, estimate and ETA.' },
+    { t: 'scenario', q: 'In working hours, how is road service usually approved?', o: ['Through EFS the usual way, by approvers', 'By the after-hours agent who took the call', 'By the driver on the spot, then claimed back', 'By the vendor, after the job is finished'], a: 0, e: 'In working hours, the normal approvers use EFS the usual way.' }
+  ],
+  takeaways: ['Bring a decision-ready request: facts, reason, vendor, options, load.', 'Team leaders approve; they may use an EFS code.', 'Never write payment codes anywhere.'],
+  tips: ['Get two vendor options when you can.', 'Record the approval time and amount straight away.'],
+  mistakes: ['Calling the team leader before talking to a vendor.', 'Writing an EFS code in a note.']
+});
+
+/* ---------- After-Hours Beginner: Driver Hours and Welfare ---------- */
+deepen('afterhours.m4.l2', {
+  minutes: 17,
+  body: [
+    { h: 'Does the plan fit the driver?' },
+    { table: { head: ['Item', 'T-318 tonight'], rows: [
+      ['Came on duty', '15:00'],
+      ['14-hour window ends', '05:00'],
+      ['Repair finishes', '04:30'],
+      ['Drive to delivery', '3 hours'],
+      ['Plan works?', 'No: the window ends at 05:00']
+    ] } },
+    `The repair works; the plan doesn\'t. The driver rests 10 hours after the window ends, or dispatch arranges another driver. You raise it; you don\'t push the driver.`,
+    { h: 'A tired driver' },
+    { dialog: [
+      ['Driver', 'Repair\'s done, but honestly I\'m wiped out.'],
+      ['You', 'Thanks for telling me. Don\'t drive tired. Can you rest where you are safely?'],
+      ['Driver', 'Yeah, there\'s a truck stop right here.'],
+      ['You', 'Good. Rest, and I\'ll tell dispatch the load needs a new plan. Call me when you\'re up.']
+    ] }
+  ],
+  practiceTitle: 'Plan around the driver',
+  practice: [
+    { h: '1. Does it fit?' },
+    { exercise: { type: 'extract', sourceLabel: 'Driver', source: 'On duty at 17:00. Waiting for road service since 01:00. Repair done at 05:30.', fields: [
+      { label: '14-hour window ends', accept: ['07:00', '0700'] },
+      { label: 'Hours left in window after repair', accept: ['1.5', '1:30'] }
+    ] } },
+    { accordion: [{ title: 'Show the working', text: '17:00 + 14 = 07:00. Waiting doesn\'t stop the window. 05:30 to 07:00 = 1.5 hours.' }] },
+    { h: '2. Which rule?' },
+    { exercise: { type: 'classify', prompt: 'Which hours rule applies?', categories: ['11-hour driving', '14-hour window', '30-minute break'], items: [
+      { text: 'Waiting for road service still counts', answer: '14-hour window', why: 'Runs from on duty.' },
+      { text: 'Driver has driven 8 hours and needs to continue', answer: '30-minute break', why: 'After 8 hours of driving.' },
+      { text: 'Total driving after 10 hours off', answer: '11-hour driving', why: 'Driving limit.' }
+    ] } },
+    { h: '3. Pressure?' },
+    { exercise: { type: 'classify', prompt: 'Is each okay to say?', categories: ['Okay', 'Never'], items: [
+      { text: '"How many hours do you have left?"', answer: 'Okay', why: 'Asks.' },
+      { text: '"Push through, the customer is important."', answer: 'Never', why: 'Coercion (390.6).' },
+      { text: '"If you\'re too tired, rest; I\'ll replan."', answer: 'Okay', why: 'Supports.' },
+      { text: '"Just log it as off duty."', answer: 'Never', why: 'Falsifying.' }
+    ] } },
+    { h: '4. Where do hours come from?' },
+    { exercise: { type: 'choose', prompt: 'Where do you get the driver\'s exact hours left?', options: [
+      { text: 'The driver and their ELD', correct: true, why: 'Don\'t guess.' },
+      { text: 'Your estimate from the trip', correct: false, why: 'Don\'t guess.' },
+      { text: 'Dispatch\'s plan', correct: false, why: 'May be out of date.' },
+      { text: 'The vendor', correct: false, why: 'Not theirs.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'A repair finishes at 04:30 and the 14-hour window ends at 05:00. The plan?', o: ['Rest or another driver; tell dispatch', 'Drive the 3 hours to delivery anyway', 'Edit the log to add more hours', 'Start driving and stop at 05:00 on the road'], a: 0, e: 'The plan must fit the hours. Raise it with dispatch.' },
+    { t: 'wwyd', q: 'A driver says they are too tired after a late repair. You:', o: ['Tell them to rest safely; replan the load', 'Ask them to try driving for another hour', 'Suggest coffee and a short stop, then go', 'Tell dispatch they refused the load'], a: 0, e: 'Never pressure a tired driver.' },
+    { t: 'scenario', q: 'Who handles log edits and hours questions?', o: ['Safety or compliance', 'The night desk agent', 'The repair vendor', 'The customer'], a: 0, e: 'Log questions and edits belong to safety or compliance.' }
+  ],
+  takeaways: ['A repair plan must fit the driver\'s hours.', 'Get exact hours from the driver and ELD.', 'Never push a driver to break rules or drive tired.'],
+  tips: ['Ask for hours left on every repair call.', 'Tell dispatch early when hours won\'t fit.'],
+  mistakes: ['Planning a repair without checking hours.', 'Suggesting a tired driver push through.']
+});
+
+/* ---------- After-Hours Beginner: Case Notes ---------- */
+deepen('afterhours.m5.l1', {
+  minutes: 17,
+  body: [
+    { h: 'A full note' },
+    { msg: { kind: 'good', title: 'T-318 / TR-5340 · load 88102 · I-40 E mile 142 · first call 01:52', text: 'FACTS: Driver: "air line burst, can\'t build air." Photo 01:58 shows split line at rear drive.\nACTIONS: 02:00 Delta Mobile, ETA 02:40, est $350.\nDECISIONS: 02:05 AH team leader approved; payment arranged by team leader.\nOPEN: Invoice vs estimate. Delivery moved to 11:00; dispatch told 02:10.\nNEXT: 02:45 confirm tech on site.' } },
+    { h: 'Fact or guess?' },
+    { compare: {
+      yes: { title: 'Facts', items: ['"Driver says smoke from the engine bay; photo shows no flames."', '"Box 41°F at 01:15, 43°F at 01:45."', '"Tech on site 02:44."'] },
+      no: { title: 'Guesses (label or leave out)', items: ['"Engine on fire."', '"Probably the turbo."', '"Driver seemed lazy."'] }
+    } }
+  ],
+  practiceTitle: 'Write the note',
+  practice: [
+    { h: '1. Which part?' },
+    { exercise: { type: 'classify', prompt: 'Which part of the note is each line?', categories: ['Facts', 'Actions', 'Decisions', 'Open items'], items: [
+      { text: 'Driver: "air line burst"', answer: 'Facts', why: 'What was reported.' },
+      { text: '02:00 called Delta Mobile, ETA 02:40', answer: 'Actions', why: 'What was done.' },
+      { text: '02:05 team leader approved', answer: 'Decisions', why: 'Who decided.' },
+      { text: 'Invoice to check against estimate', answer: 'Open items', why: 'Still to do.' }
+    ] } },
+    { h: '2. Never in a note' },
+    { exercise: { type: 'multi', prompt: 'What never goes in a case note? Select all that apply.', options: [
+      { text: 'EFS or payment codes', correct: true, why: 'Like cash.' },
+      { text: 'Passwords', correct: true, why: 'Security.' },
+      { text: 'Driver\'s home address or license number', correct: true, why: 'Private.' },
+      { text: 'Opinions about people', correct: true, why: 'Unfair, not facts.' },
+      { text: 'Vendor name and ETA', correct: false, why: 'Belongs in the note.' }
+    ] } },
+    { h: '3. Fact or guess?' },
+    { exercise: { type: 'classify', prompt: 'Sort each line.', categories: ['Fact', 'Guess'], items: [
+      { text: '"Driver says the fuel gauge reads empty."', answer: 'Fact', why: 'Reported.' },
+      { text: '"Driver ran out of fuel on purpose."', answer: 'Guess', why: 'Opinion.' },
+      { text: '"Box 38°F at 02:10."', answer: 'Fact', why: 'Reading.' },
+      { text: '"Probably the compressor."', answer: 'Guess', why: 'Diagnosis guess.' }
+    ] } },
+    { h: '4. When to write' },
+    { exercise: { type: 'choose', prompt: 'When do you write the note?', options: [
+      { text: 'As the call happens, with times', correct: true, why: 'Details aren\'t lost.' },
+      { text: 'At the end of the shift', correct: false, why: 'Memory fades.' },
+      { text: 'Only if the case is closed', correct: false, why: 'Open cases need notes most.' },
+      { text: 'The next day', correct: false, why: 'Too late.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'What must a case note let the next person do?', o: ['Act without calling you', 'Know your opinion of the driver', 'See the EFS code used', 'Read every word the driver said'], a: 0, e: 'At 07:00 you are gone. The note must stand on its own.' },
+    { t: 'wwyd', q: 'You think the fault is the same as last week\'s case. You write:', o: ['"Agent\'s note: likely same fault as last week"', '"Same fault as last week", written as a fact', 'Nothing at all, since it is only a guess', '"Shop messed up the repair last week"'], a: 0, e: 'Judgments are fine if labelled.' },
+    { t: 'scenario', q: 'Which line is written as a fact?', o: ['"Driver says smoke; photo shows no flames"', '"Engine on fire, needs a tow straight away"', '"Probably the turbo, like the last truck"', '"Driver panicked and gave poor information"'], a: 0, e: 'Facts: what you were told and what you saw.' }
+  ],
+  takeaways: ['Header, facts, actions, decisions, open items, next update.', 'Facts in quotes and readings; label judgments.', 'Write as you go; never payment codes or private details.'],
+  tips: ['Use the same section order every time.', 'Put the next update time at the end.'],
+  mistakes: ['Writing the note from memory at 06:55.', 'Recording guesses as facts.']
+});
+
+/* ---------- After-Hours Expert: Decisions and Money ---------- */
+deepen('afhexpert.m1.l1', {
+  minutes: 18,
+  body: [
+    { h: 'Two calls, two answers' },
+    { dialog: [
+      ['Driver', 'Reefer unit stopped. Box reads 36°F and climbing. Load is frozen product.'],
+      ['Agent', 'Are you parked safely? I\'ll get an approved mobile tech out now and tell the team leader.'],
+      ['Driver', 'Different truck, different night: the dash lamp came on, but the truck runs fine and I\'m parked at home.'],
+      ['Agent', 'Nothing is lost by waiting. I\'ll note it and put it in the morning handoff for the shop.']
+    ] },
+    { h: 'The same frame, different numbers' },
+    { table: { head: ['Case', 'Cost of acting tonight', 'Cost of waiting', 'Choice'], rows: [
+      ['Frozen load warming', 'Night call-out rate', 'Cargo rejected; customer lost', 'Repair on site tonight'],
+      ['Tractor fails, trailer fine, freight urgent', 'Second tractor and driver', 'Missed delivery penalty', 'Swap'],
+      ['Truck fine, driver out of hours', 'Relay driver cost', 'Hours lost, late load', 'Relay'],
+      ['Lamp on, truck parked at home', 'Weekend rate for a guess', 'Little or nothing', 'Wait'],
+      ['Can\'t be fixed on site, unsafe to drive', 'Tow and storage', 'Truck unsafe where it is', 'Tow']
+    ] } },
+    { compare: {
+      yes: { title: 'Defensible in the morning', items: ['"Options: repair $650 tonight vs wait. Load value and contract penalty above that. Chose repair, 02:10."', 'Safety handled first, before any numbers', 'Real figures: the estimate, the load, the penalty'] },
+      no: { title: 'Hard to defend', items: ['"Fixed it." with no options or numbers', 'Weighing cost while a driver is unsafe', 'Paying night rates when nothing was at risk'] }
+    } }
+  ],
+  practiceTitle: 'Make the call',
+  practice: [
+    { h: '1. Which option?' },
+    { exercise: { type: 'classify', prompt: 'Match each situation to the best option.', categories: ['Repair tonight', 'Tow', 'Swap', 'Relay', 'Wait'], items: [
+      { text: 'Clear fault, reliable vendor, time-critical load', answer: 'Repair tonight', why: 'Fastest when the fault is clear.' },
+      { text: 'Can\'t be fixed on site and unsafe to drive', answer: 'Tow', why: 'Move it to a shop.' },
+      { text: 'Tractor dead, freight must move', answer: 'Swap', why: 'Keep the load moving.' },
+      { text: 'Truck fine, driver out of hours', answer: 'Relay', why: 'New driver, same truck.' },
+      { text: 'Nothing lost; morning gives a better price', answer: 'Wait', why: 'No cost to waiting.' }
+    ] } },
+    { h: '2. What goes in the record?' },
+    { exercise: { type: 'multi', prompt: 'What should the decision record include? Select all that apply.', options: [
+      { text: 'The options you considered', correct: true, why: 'Shows the reasoning.' },
+      { text: 'The numbers you used', correct: true, why: 'Estimate, load value, penalty.' },
+      { text: 'The time of the decision', correct: true, why: 'For the review.' },
+      { text: 'The decision itself', correct: true, why: 'What was chosen.' },
+      { text: 'The EFS code you issued', correct: false, why: 'Codes never go in notes.' }
+    ] } },
+    { h: '3. Where safety sits' },
+    { exercise: { type: 'choose', prompt: 'A driver is stopped on a narrow shoulder at night. The tow costs more than waiting. You:', options: [
+      { text: 'Act on safety first; the cost comparison comes after', correct: true, why: 'Safety is not part of the trade-off.' },
+      { text: 'Wait for morning rates since the tow is expensive', correct: false, why: 'People at risk come first.' },
+      { text: 'Ask the driver to judge whether the spot is risky', correct: false, why: 'You still act on the risk.' },
+      { text: 'Compare the tow with the load value before acting', correct: false, why: 'Safety comes before numbers.' }
+    ] } },
+    { h: '4. Put the steps in order' },
+    { exercise: { type: 'order', prompt: 'Order the steps of a night decision.', items: ['Check people and the public are safe', 'List the options', 'Compare the cost of acting and of waiting', 'Decide', 'Record options, numbers and time'] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'A tow costs more than the load value, and the driver is safe at a truck stop. What should the decision record show?', o: ['The options, the numbers and the time', 'Just the final choice that was made', 'The vendor\'s full payment code for audit', 'The driver\'s opinion of the night vendor'], a: 0, e: 'Options, numbers and time make the decision reviewable.' },
+    { t: 'wwyd', q: 'The tractor fails but the trailer is fine and the freight is time-critical. You lean toward:', o: ['A swap, so the freight keeps moving', 'Waiting until the shop opens in the morning', 'A relay driver to take over the same tractor', 'A tow for both tractor and loaded trailer'], a: 0, e: 'A swap moves the freight when the tractor is the problem.' },
+    { t: 'scenario', q: 'The driver is fine but out of hours, and the truck runs well. The best option is usually:', o: ['A relay driver', 'An on-site repair', 'A tow to the nearest shop', 'A trailer swap at the next yard'], a: 0, e: 'Relay fits when the truck is fine but the driver can\'t drive.' }
+  ],
+  takeaways: ['Safety first; then compare the cost of acting and of waiting.', 'Pick repair, tow, swap, relay or wait to fit the case.', 'Record options, numbers and time so the call can be reviewed.'],
+  tips: ['Use real numbers: estimate, load value, contract penalty.', 'Write the record as you decide, not after.'],
+  mistakes: ['Weighing cost while someone is unsafe.', 'Paying night rates when waiting costs nothing.']
+});
+
+deepen('afhexpert.m1.l2', {
+  minutes: 18,
+  body: [
+    { h: 'A pressure call' },
+    { dialog: [
+      ['Caller', 'This is the tow company. Send the code now or we leave the truck.'],
+      ['Agent', 'I\'ll call you back on the number we have on file for your company.'],
+      ['Caller', 'No time. Text it to this number and add $200 for the wait.'],
+      ['Agent', 'I can\'t do that. I\'m verifying first and telling the team leader.']
+    ] },
+    { msg: { kind: 'bad', title: 'Red flags in that call', text: 'Pressure to "send it now or we leave", a code requested before verification, a request to raise the amount by text, and a contact number you did not look up yourself.' } },
+    { h: 'The controls in action' },
+    { tabs: [
+      { label: 'Before', body: ['Approved amount and a specific job. Vendor confirmed through a number you looked up yourself.'] },
+      { label: 'Issue', body: ['Give the code directly to the confirmed vendor, by the channel your procedure sets. Not in chats or emails.'] },
+      { label: 'Record', body: ['Who issued it, when, for whom and how much. Never the code itself.'] },
+      { label: 'Morning', body: ['Reconcile: code, invoice and estimate must match. Someone other than the issuer checks.'] }
+    ] },
+    { msg: { kind: 'good', title: 'Case note line', text: '02:20 Payment code issued by AH team leader to Delta Mobile (confirmed on our listed number), $350 for air line repair, T-318.' } }
+  ],
+  practiceTitle: 'Protect the code',
+  practice: [
+    { h: '1. Red flag or normal?' },
+    { exercise: { type: 'classify', prompt: 'Sort each request.', categories: ['Red flag', 'Normal'], items: [
+      { text: 'Vendor asks for a code before arriving', answer: 'Red flag', why: 'Listed red flag.' },
+      { text: 'Payee differs from the one quoted', answer: 'Red flag', why: 'Possible fraud.' },
+      { text: 'Request by text to raise the amount', answer: 'Red flag', why: 'Stop and verify.' },
+      { text: 'Confirmed vendor, approved amount, job done', answer: 'Normal', why: 'Controls followed.' }
+    ] } },
+    { h: '2. Record the code' },
+    { exercise: { type: 'multi', prompt: 'What goes in the note about a code? Select all that apply.', options: [
+      { text: 'Who issued it', correct: true, why: 'Traceable.' },
+      { text: 'When', correct: true, why: 'Traceable.' },
+      { text: 'For whom and how much', correct: true, why: 'Matches the invoice later.' },
+      { text: 'The code itself', correct: false, why: 'Codes can be reused or stolen.' }
+    ] } },
+    { h: '3. Something went wrong' },
+    { exercise: { type: 'choose', prompt: 'You realise a code was posted in a group chat. First step?', options: [
+      { text: 'Follow procedure now: tell the account owner so it can be cancelled or reviewed', correct: true, why: 'Act at once.' },
+      { text: 'Delete the chat message and carry on with the shift', correct: false, why: 'It may already be copied.' },
+      { text: 'Wait for the morning reconciliation to see if it was used', correct: false, why: 'Too late to stop misuse.' },
+      { text: 'Ask the chat members whether anyone copied it down', correct: false, why: 'Not a control.' }
+    ] } },
+    { h: '4. Why a second person?' },
+    { exercise: { type: 'choose', prompt: 'Why does someone other than the issuer check the reconciliation?', options: [
+      { text: 'Separation of duties catches errors and misuse', correct: true, why: 'One person can\'t check themselves.' },
+      { text: 'Because the issuer is off shift by the morning', correct: false, why: 'Not the reason.' },
+      { text: 'Because the vendor asks for a second signature', correct: false, why: 'Not the reason.' },
+      { text: 'To share the workload of the night team evenly', correct: false, why: 'Not the reason.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'wwyd', q: 'A caller says they are the tow company and want the code texted now. You:', o: ['Verify on a number you looked up yourself', 'Text it, since the truck is waiting on the road', 'Send it by email so there is a written record', 'Give half the code now and the rest on arrival'], a: 0, e: 'Confirm the vendor first; pressure is a red flag.' },
+    { t: 'scenario', q: 'In the morning, how is a code checked against the work done?', o: ['Code, invoice and estimate must match', 'The vendor confirms the job was finished', 'The driver signs to say they were happy', 'The issuer reviews their own night notes'], a: 0, e: 'Reconciliation compares code, invoice and estimate.' },
+    { t: 'scenario', q: 'A code is issued for an amount that is the approved estimate. What limits the loss if things go wrong?', o: ['The approved amount and a specific job', 'A friendly relationship with the vendor', 'Sending the code by a quick group chat', 'Recording the code in the case note'], a: 0, e: 'Approved amount and specific job limit the loss.' }
+  ],
+  takeaways: ['Codes only for approved amounts and specific jobs.', 'Verify the vendor on a number you found yourself.', 'Record who, when, for whom and how much; never the code.'],
+  tips: ['Treat pressure to send now as a reason to slow down.', 'Reconcile every code the next working day.'],
+  mistakes: ['Texting a code to an unverified number.', 'Writing the code in the case note.']
+});
+
+/* ---------- After-Hours Expert: Procedures and Review ---------- */
+deepen('afhexpert.m2.l2', {
+  minutes: 17,
+  body: [
+    { h: 'Written for 03:00' },
+    { compare: {
+      yes: { title: 'Usable', items: ['One page per situation', 'Safety first, then the questions to ask', 'Clear: what the agent may do, what goes to the leader', 'Escalation chain with wait times', 'A template line for the record'] },
+      no: { title: 'Not used', items: ['A 40-page document', 'Safety buried on page 12', '"Use judgment" with no examples', 'No names or wait times', 'No guide to the record'] }
+    } },
+    { h: 'Decision guide: can it wait?' },
+    { table: { head: ['Example', 'Guide answer', 'Why'], rows: [
+      ['Red stop-engine lamp on the shoulder', 'Act now', 'Safety, then escalate'],
+      ['Frozen load, box temperature rising', 'Act now', 'Cargo at risk'],
+      ['Minor lamp, truck parked at home', 'Wait', 'Nothing lost'],
+      ['Unsure', 'Escalate', 'Doubt goes to the leader']
+    ] } },
+    { dialog: [
+      ['Trainer', 'Which case was hardest last month?'],
+      ['Agent', 'A reefer at 33°F with a dry load. The guide didn\'t say.'],
+      ['Trainer', 'Good. Let\'s add a line on dry loads in reefers.']
+    ] },
+    { msg: { kind: 'note', title: 'Train and check', text: 'Shadow, then work with a leader on call, then alone. Check a few notes and handoffs each week. Say what was good, not only what was missing.' } }
+  ],
+  practiceTitle: 'Write the procedure',
+  practice: [
+    { h: '1. In or out of the page?' },
+    { exercise: { type: 'classify', prompt: 'Does it belong on a one-page procedure?', categories: ['On the page', 'Leave off'], items: [
+      { text: 'Safety questions first', answer: 'On the page', why: 'Starts with safety.' },
+      { text: 'What the agent may do', answer: 'On the page', why: 'Clear authority.' },
+      { text: 'Escalation chain and wait time', answer: 'On the page', why: 'Who next, and when.' },
+      { text: 'Company history of the fleet', answer: 'Leave off', why: 'Not used at 03:00.' }
+    ] } },
+    { h: '2. Order the page' },
+    { exercise: { type: 'order', prompt: 'Order a one-page procedure.', items: ['Situation', 'Safety first', 'Questions to ask', 'You may / escalate to', 'Record to write'] } },
+    { h: '3. Improve the guide' },
+    { exercise: { type: 'choose', prompt: 'Agents keep escalating the same unclear case. Best fix?', options: [
+      { text: 'Add an example of that case to the decision guide', correct: true, why: 'Examples from your fleet.' },
+      { text: 'Tell agents to stop escalating unclear cases', correct: false, why: 'Doubt should go up.' },
+      { text: 'Make the procedure longer with more general rules', correct: false, why: 'Length isn\'t clarity.' },
+      { text: 'Leave it, since leaders can handle the calls', correct: false, why: 'Fix the guide.' }
+    ] } },
+    { h: '4. Training path' },
+    { exercise: { type: 'order', prompt: 'Order the training path for a new agent.', items: ['Shadow an agent', 'Work with a leader on call', 'Work alone', 'Weekly check of notes and handoffs'] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Who should review a draft decision guide?', o: ['The agents who use it', 'The vendors on the list', 'The customers of the fleet', 'A lawyer, before anyone else'], a: 0, e: 'Agents know the hard cases.' },
+    { t: 'scenario', q: 'A procedure says "use judgment" for warm reefers. The gap is:', o: ['No examples from your own fleet', 'It isn\'t at least ten pages long', 'It doesn\'t name the reefer brand', 'It isn\'t written in legal terms'], a: 0, e: 'Decision guides need real examples.' },
+    { t: 'wwyd', q: 'A weekly check shows a good, complete handoff. You:', o: ['Tell the agent what was good', 'Say nothing, since nothing was wrong', 'Look harder for a small mistake to fix', 'Save the praise for the yearly review'], a: 0, e: 'Feedback includes what was good.' }
+  ],
+  takeaways: ['One page per situation, safety first.', 'Decision guides with your own examples.', 'Shadow, supervised, alone; check weekly.'],
+  tips: ['Review guides with agents.', 'Confirm the After-Hours rows in the escalation matrix.'],
+  mistakes: ['Long documents nobody opens at night.', '"Use judgment" with no examples.']
+});
+
+deepen('afhexpert.m3.l1', {
+  minutes: 18,
+  body: [
+    { h: 'The missed reefer: asking why' },
+    { ol: [
+      'Why was the load rejected? The box warmed over the weekend.',
+      'Why wasn\'t it acted on? It went in the handoff, not to a leader.',
+      'Why? The agent followed the procedure.',
+      'Why did the procedure allow it? It didn\'t mention loaded reefers.',
+      'Fix: update the procedure and add the case to training.'
+    ] },
+    { compare: {
+      yes: { title: 'Blameless language', items: ['"The procedure didn\'t cover loaded reefers."', '"The leader\'s phone had no backup."', '"Timeline: 01:15 box 41°F; 01:45 43°F."'] },
+      no: { title: 'Blame language', items: ['"The agent was careless."', '"The leader ignored us."', '"Someone messed up."'] }
+    } },
+    { h: 'Action list' },
+    { table: { head: ['Action', 'Owner', 'Date'], rows: [
+      ['Update procedure for loaded reefers', 'AH team leader', '1 week'],
+      ['Add case to agent training', 'Trainer', '2 weeks'],
+      ['Check the change worked', 'AH team leader', 'Next review']
+    ] } }
+  ],
+  practiceTitle: 'Run the review',
+  practice: [
+    { h: '1. Person or system?' },
+    { exercise: { type: 'classify', prompt: 'Sort each fix.', categories: ['Weak (person)', 'Strong (system)'], items: [
+      { text: 'Tell the agent to be careful', answer: 'Weak (person)', why: 'Doesn\'t change the system.' },
+      { text: 'Reefer guide with temperature thresholds', answer: 'Strong (system)', why: 'Helps every agent.' },
+      { text: 'Remind leaders to answer', answer: 'Weak (person)', why: 'Hope, not a change.' },
+      { text: 'Tested backup chain with a set wait time', answer: 'Strong (system)', why: 'Works when a leader doesn\'t answer.' }
+    ] } },
+    { h: '2. Order the review' },
+    { exercise: { type: 'order', prompt: 'Order the five review steps.', items: ['Timeline', 'What happened', 'Why', 'Actions', 'Follow-up'] } },
+    { h: '3. Fact or judgment?' },
+    { exercise: { type: 'classify', prompt: 'Sort each line for the "What happened" step.', categories: ['Fact', 'Judgment'], items: [
+      { text: '"Handoff at 06:50 listed the reefer."', answer: 'Fact', why: 'From the record.' },
+      { text: '"The agent didn\'t care."', answer: 'Judgment', why: 'Blame.' },
+      { text: '"Leader\'s phone: 2 missed calls at 02:10."', answer: 'Fact', why: 'From records.' },
+      { text: '"The night was badly run."', answer: 'Judgment', why: 'Opinion.' }
+    ] } },
+    { h: '4. What to review' },
+    { exercise: { type: 'multi', prompt: 'What is worth reviewing? Select all that apply.', options: [
+      { text: 'Incidents that went wrong', correct: true, why: 'Stop repeats.' },
+      { text: 'Near misses', correct: true, why: 'Easier to talk about.' },
+      { text: 'Good calls', correct: true, why: 'Show what works.' },
+      { text: 'Rumours about who was to blame', correct: false, why: 'Not facts.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'An agent followed an outdated procedure and a load was lost. The review should mainly:', o: ['Update the procedure and training', 'Warn the agent and close the case', 'Find the person who wrote the procedure', 'Record the loss and move on quickly'], a: 0, e: 'Fix the system so it can\'t happen again.' },
+    { t: 'scenario', q: 'Where does the review timeline come from?', o: ['Case notes and phone records', 'What people remember a week later', 'The customer\'s complaint email', 'The vendor\'s account of the night'], a: 0, e: 'Records, not memory.' },
+    { t: 'wwyd', q: 'A month after a change, nobody has checked it. You:', o: ['Do the follow-up: did the change work?', 'Assume it worked since no one complained', 'Start a new review of a different case', 'Close the action list as fully complete'], a: 0, e: 'Follow-up is the last step.' }
+  ],
+  takeaways: ['Blameless: facts, not judgments.', 'Ask why until you reach the system.', 'Actions need owners, dates and a follow-up.'],
+  tips: ['Build the timeline from records.', 'Review near misses and good calls too.'],
+  mistakes: ['Stopping at "the agent made a mistake".', 'Actions with no owner or date.']
+});
+
+deepen('afhexpert.m3.l2', {
+  minutes: 17,
+  body: [
+    { h: 'Reading the numbers' },
+    { table: { head: ['Measure', 'Looks good if…', 'But check…'], rows: [
+      ['Time to first action', 'Falling', 'Fast but wrong is worse'],
+      ['Complete notes', 'Rising', 'Sample notes; "complete" is defined'],
+      ['Handoff on time', 'Rising', 'Missing cases matter more than format'],
+      ['Escalations not needed', 'Falling', 'Never punish one made in doubt'],
+      ['Avoidable spend', 'Falling', 'Compare with cost prevented']
+    ] } },
+    { msg: { kind: 'bad', title: 'A target that backfires', text: '"Cut escalations by 30%." Agents escalate less, including when they should. A missed escalation costs far more than an extra call.' } },
+    { msg: { kind: 'good', title: 'A better target', text: '"Every case note complete, every promised callback kept." Rewards good judgment and complete information.' } },
+    { h: 'Trend or one night?' },
+    { compare: {
+      yes: { title: 'Trend (procedure, training or staffing)', items: ['Callbacks missed on most weekends', 'Notes incomplete for three months', 'Spend rising each month'] },
+      no: { title: 'One night (a review)', items: ['One missed callback in a storm', 'One late handoff', 'One expensive tow'] }
+    } }
+  ],
+  practiceTitle: 'Use the measures',
+  practice: [
+    { h: '1. Match the measure' },
+    { exercise: { type: 'classify', prompt: 'What does each measure show?', categories: ['Speed', 'Quality', 'Cost', 'Reliability'], items: [
+      { text: 'Time from first call to first action', answer: 'Speed', why: 'Response time.' },
+      { text: 'Share of cases with a complete note', answer: 'Quality', why: 'Information.' },
+      { text: 'Spend later judged avoidable', answer: 'Cost', why: 'Cost control.' },
+      { text: 'Promised callbacks kept', answer: 'Reliability', why: 'For drivers.' }
+    ] } },
+    { h: '2. Trend or one night?' },
+    { exercise: { type: 'classify', prompt: 'Sort each pattern.', categories: ['Trend', 'One night'], items: [
+      { text: 'Notes incomplete for three months', answer: 'Trend', why: 'Procedure or training.' },
+      { text: 'One expensive tow in a storm', answer: 'One night', why: 'Review it.' },
+      { text: 'Callbacks missed most weekends', answer: 'Trend', why: 'Staffing question.' },
+      { text: 'One late handoff', answer: 'One night', why: 'Review it.' }
+    ] } },
+    { h: '3. Before you track' },
+    { exercise: { type: 'choose', prompt: 'You want to track "complete notes". First step?', options: [
+      { text: 'Define which key fields make a note complete', correct: true, why: 'Define first.' },
+      { text: 'Start counting and define it later if needed', correct: false, why: 'Numbers mean nothing.' },
+      { text: 'Ask agents to rate their own notes each night', correct: false, why: 'Not defined.' },
+      { text: 'Count the words in each note as a measure', correct: false, why: 'Length isn\'t completeness.' }
+    ] } },
+    { h: '4. Share the results' },
+    { exercise: { type: 'choose', prompt: 'Monthly results are in. What next?', options: [
+      { text: 'Share with the team and ask what would help', correct: true, why: 'They know the causes.' },
+      { text: 'Keep them with managers to avoid worrying agents', correct: false, why: 'Share them.' },
+      { text: 'Rank agents by number of escalations made', correct: false, why: 'Punishes escalation.' },
+      { text: 'Wait a full year before looking at the trend', correct: false, why: 'Look monthly.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Time to first action fell, but more repairs were wrong. The reading?', o: ['Fast but wrong is worse', 'The desk improved overall', 'Speed matters more than repairs', 'The measure should be removed'], a: 0, e: 'Read speed together with quality.' },
+    { t: 'wwyd', q: 'A manager wants to cut escalations by 30%. You suggest:', o: ['Reward complete notes and kept callbacks', 'Lower escalations by stricter rules first', 'Ask agents to escalate after a longer wait', 'Count escalations per agent each week'], a: 0, e: 'Measures change behaviour; reward good judgment.' },
+    { t: 'scenario', q: 'Avoidable spend went up. What should you compare it with?', o: ['The cost of what was prevented', 'Last year\'s total fuel spend', 'The vendor\'s average invoice', 'The number of agents on shift'], a: 0, e: 'Spend means more beside what it prevented.' }
+  ],
+  takeaways: ['Few measures, defined first, that agents influence.', 'Never punish an escalation made in doubt.', 'Look monthly; act on trends, review single nights.'],
+  tips: ['Pair speed with quality.', 'Share results and ask the team.'],
+  mistakes: ['Targets on fewer escalations.', 'Tracking measures nobody defined.']
+});
