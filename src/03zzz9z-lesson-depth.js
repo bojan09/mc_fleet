@@ -2863,3 +2863,678 @@ deepen('safety.m5.l2', {
   tips: ['Know your company\'s anonymous reporting line.', 'Thank people who speak up; it keeps them doing it.'],
   mistakes: ['Overwriting a wrong date on a record.', 'Pressuring a driver who refused a load for hours.']
 });
+
+/* ---------- Safety Advanced: Post-Accident Testing ---------- */
+deepen('safadvanced.m1.l1', {
+  minutes: 18,
+  body: [
+    { h: 'Deciding on the phone' },
+    { dialog: [
+      ['After-hours agent', 'Crash at 20:15. Car rear-ended by our truck. Car towed. Nobody hurt. Our driver got a ticket for following too closely.'],
+      ['Safety on-call', 'Towed with disabling damage, and our driver was cited. That\'s a required test. Where is he?'],
+      ['After-hours agent', 'Still at the scene. Police are finishing up.'],
+      ['Safety on-call', 'Tell him no alcohol for 8 hours or until tested. I\'ll send a mobile collector. Write down: crash 20:15, decision 20:31 by me.'],
+      ['Safety on-call', '(22:40) Alcohol done at 22:25, two hours ten minutes after. I\'m noting why: the collector came from 60 miles away.']
+    ] },
+    { h: 'Decision log' },
+    { msg: { kind: 'good', title: 'Post-accident decision', text: 'Crash 20:15 · Towed (disabling) · Citation to our driver: yes (following too closely) · Test required: yes · Decided 20:31 by safety on-call (R.) · Alcohol 22:25: over 2 h; reason: nearest collector 60 mi · Drug collected 22:40' } }
+  ],
+  practiceTitle: 'Test or not?',
+  practice: [
+    { h: '1. Required?' },
+    { exercise: { type: 'classify', prompt: 'Is a post-accident test required?', categories: ['Required', 'Not required'], items: [
+      { text: 'A death, no citation', answer: 'Required', why: 'Always after a fatality.' },
+      { text: 'Injury treated away, our driver cited', answer: 'Required', why: 'Injury + citation.' },
+      { text: 'Injury treated away, no citation', answer: 'Not required', why: 'Needs a citation.' },
+      { text: 'Tow for disabling damage, our driver cited', answer: 'Required', why: 'Tow + citation.' },
+      { text: 'Tow for disabling damage, other driver cited', answer: 'Not required', why: 'Our driver wasn\'t cited.' }
+    ] } },
+    { h: '2. The clock' },
+    { exercise: { type: 'extract', sourceLabel: 'Crash', source: 'Crash at 21:00. Our driver is cited at 11:00 the next day. The crash involved an injury treated at a hospital.', fields: [
+      { label: 'Hours from crash to citation', accept: ['14'] },
+      { label: 'Test still possible (alcohol or drug)', accept: ['drug', 'drug test'] }
+    ] } },
+    { accordion: [{ title: 'Show the working', text: '21:00 to 11:00 = 14 hours. Past the 8-hour alcohol limit, inside the 32-hour drug limit: do the drug test and record why alcohol wasn\'t done.' }] },
+    { h: '3. Write it down' },
+    { exercise: { type: 'multi', prompt: 'What goes in the decision record? Select all that apply.', options: [
+      { text: 'Time of the crash', correct: true, why: 'Starts the clock.' },
+      { text: 'What was known when you decided', correct: true, why: 'Shows the basis.' },
+      { text: 'Who decided and when', correct: true, why: 'Accountability.' },
+      { text: 'Why a test was late or not done', correct: true, why: 'Required.' },
+      { text: 'Your guess at who caused the crash', correct: false, why: 'Not part of the decision.' }
+    ] } },
+    { h: '4. Police tests' },
+    { exercise: { type: 'choose', prompt: 'Police did a breath test at the scene. What do you do?', options: [
+      { text: 'Get the results; they may substitute if they meet the rule', correct: true, why: 'Police tests can substitute.' },
+      { text: 'Ignore them; only DOT tests count', correct: false, why: 'They may substitute.' },
+      { text: 'Skip all testing since police tested', correct: false, why: 'Check they meet the rule.' },
+      { text: 'Ask the driver what the result was', correct: false, why: 'Get the actual results.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'An injury crash, no citation at the scene. A citation arrives 20 hours later. What now?', o: ['Drug test now; record why alcohol wasn\'t done', 'Both tests now, since a citation has arrived', 'No test: the citation came in too late to count', 'Alcohol test only, as it\'s quicker'], a: 0, e: 'At 20 hours, drug testing (32 h) is still possible; alcohol (8 h) is not. Record why.' },
+    { t: 'wwyd', q: 'Night staff didn\'t tell safety about a fatal crash until morning, 10 hours later. You:', o: ['Drug test now and record why alcohol wasn\'t done', 'Skip testing, since the night team failed to call', 'Alcohol test now, it\'s within a day', 'Wait for the police report first'], a: 0, e: '"We weren\'t told" must be recorded, not used as an excuse. The drug test is still possible.' },
+    { t: 'scenario', q: 'After a crash that may need testing, how long must the driver avoid alcohol?', o: ['8 hours or until tested', '2 hours or until tested', '24 hours', '32 hours'], a: 0, e: 'No alcohol for 8 hours after the crash, or until the alcohol test is done.' }
+  ],
+  takeaways: ['Fatality: always. Injury or tow: only with a citation to our driver.', 'Alcohol within 2 h, stop at 8; drugs stop at 32.', 'Record times, the decision, who made it and any delay.'],
+  tips: ['Keep a mobile collector list for your main lanes.', 'Ask police about citations before they leave the scene.'],
+  mistakes: ['Testing every crash "to be safe" without a decision record.', 'Using a late notice as a reason not to test.']
+});
+
+/* ---------- Safety Advanced: Accident Register and Crash File ---------- */
+deepen('safadvanced.m1.l2', {
+  minutes: 18,
+  body: [
+    { h: 'One register line, one crash file' },
+    { table: { head: ['Register field', 'Entry'], rows: [
+      ['Date', '14 Feb 2026'],
+      ['City and state', 'Joplin, MO'],
+      ['Driver', 'Driver 330'],
+      ['Injuries / deaths', '1 / 0'],
+      ['Hazmat released (other than fuel)', 'No'],
+      ['Reports required by state or insurer', 'Copy attached']
+    ] } },
+    { tabs: [
+      { label: 'Same day', body: [{ ul: ['Save dash camera clip before it overwrites', 'Download ELD and telematics data', 'Driver statement in their own words', 'Photos of scene, vehicles, road and signs'] }] },
+      { label: 'Week 1', body: [{ ul: ['Police report requested and filed', 'Unit\'s inspection and maintenance records copied', 'Insurer and broker notifications logged with times'] }] },
+      { label: 'If a claim is likely', body: [{ ul: ['Legal hold: nothing is deleted', 'Damaged parts kept, tagged', 'Messages with the driver preserved'] }] }
+    ] }
+  ],
+  practiceTitle: 'Build the file',
+  practice: [
+    { h: '1. Register or crash file?' },
+    { exercise: { type: 'classify', prompt: 'Where does each go?', categories: ['Accident register', 'Crash file only'], items: [
+      { text: 'Number of injuries and deaths', answer: 'Accident register', why: '390.15 field.' },
+      { text: 'Dash camera video', answer: 'Crash file only', why: 'Evidence.' },
+      { text: 'Date, city and state', answer: 'Accident register', why: '390.15 field.' },
+      { text: 'Driver statement', answer: 'Crash file only', why: 'Evidence.' },
+      { text: 'Hazmat released other than fuel', answer: 'Accident register', why: '390.15 field.' }
+    ] } },
+    { h: '2. Same day' },
+    { exercise: { type: 'multi', prompt: 'What must happen the same day? Select all that apply.', options: [
+      { text: 'Save the camera clip', correct: true, why: 'Systems overwrite after days.' },
+      { text: 'Driver statement in their own words', correct: true, why: 'Memory fades.' },
+      { text: 'Download ELD data', correct: true, why: 'Preserve it.' },
+      { text: 'Decide who pays for the damage', correct: false, why: 'Not same-day work.' }
+    ] } },
+    { h: '3. Legal hold' },
+    { exercise: { type: 'choose', prompt: 'A lawsuit is likely. Maintenance wants to scrap the damaged bumper. You:', options: [
+      { text: 'Keep it, tagged; nothing is destroyed', correct: true, why: 'Parts are evidence.' },
+      { text: 'Scrap it after photos', correct: false, why: 'Keep the part.' },
+      { text: 'Let maintenance decide', correct: false, why: 'Legal hold applies.' },
+      { text: 'Sell it for scrap value', correct: false, why: 'Evidence.' }
+    ] } },
+    { h: '4. Retention' },
+    { exercise: { type: 'extract', sourceLabel: 'Register', source: 'Crash on 14 February 2026 entered in the accident register.', fields: [
+      { label: 'Keep the entry until (year)', accept: ['2029'] }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Where are post-accident test results kept?', o: ['Separately and confidentially', 'In the accident register line', 'In the driver\'s DQ file', 'In the shared crash folder'], a: 0, e: 'Drug and alcohol results are kept separately and confidentially, not in the register or the general crash file.' },
+    { t: 'wwyd', q: 'A non-recordable scrape happens at a dock. You:', o: ['Log it in the company\'s own crash log', 'Skip it, since it isn\'t recordable', 'Enter it in the DOT accident register', 'Wait to see if a claim arrives'], a: 0, e: 'Small crashes show patterns. Log them internally, outside the DOT register.' },
+    { t: 'scenario', q: 'Why save camera video the same day?', o: ['Systems often overwrite it after days', 'Insurers need it within an hour', 'FMCSA deletes it after a day', 'Drivers can delete it from the cab'], a: 0, e: 'Many camera systems overwrite after a few days. Save the clip the same day.' }
+  ],
+  takeaways: ['The register is the minimum: date, place, driver, injuries, hazmat; 3 years.', 'A crash file holds evidence collected the same day.', 'Under a legal hold nothing is deleted.'],
+  tips: ['Use a same-day checklist for every crash.', 'Tag and store damaged parts when a claim is possible.'],
+  mistakes: ['Letting camera video overwrite.', 'Putting test results in the general crash file.']
+});
+
+/* ---------- Safety Advanced: Preventability and CPDP ---------- */
+deepen('safadvanced.m1.l3', {
+  minutes: 18,
+  body: [
+    { h: 'Two questions, one crash' },
+    { dialog: [
+      ['Safety manager', 'Truck 418 was stopped at a red light and got rear-ended. Video shows the car never braked.'],
+      ['Analyst', 'Internally: not preventable. Our driver had a cushion and was legally stopped. Lesson: nothing to coach, good video habits.'],
+      ['Safety manager', 'And FMCSA?'],
+      ['Analyst', 'Struck in the rear is an eligible CPDP type. I\'ll file in DataQs with the police report, photos and the video.']
+    ] },
+    { compare: {
+      yes: { title: 'Strong CPDP request', items: ['Eligible crash type checked first', 'Police report attached', 'Video showing the crash', 'Photos of vehicles and scene'] },
+      no: { title: 'Weak request (closed)', items: ['"Our driver is very experienced"', 'No documents attached', 'Crash type not on the eligible list'] }
+    } }
+  ],
+  practiceTitle: 'Review and file',
+  practice: [
+    { h: '1. Which question?' },
+    { exercise: { type: 'classify', prompt: 'Which question does each belong to?', categories: ['Internal review', 'FMCSA CPDP'], items: [
+      { text: 'Could our driver reasonably have prevented it?', answer: 'Internal review', why: 'Drives coaching.' },
+      { text: 'Should it count in our Crash Indicator?', answer: 'FMCSA CPDP', why: 'FMCSA data.' },
+      { text: 'Was following distance enough?', answer: 'Internal review', why: 'Reasonable driver test.' },
+      { text: 'Is the crash type eligible?', answer: 'FMCSA CPDP', why: '21 eligible types.' }
+    ] } },
+    { h: '2. Evidence' },
+    { exercise: { type: 'multi', prompt: 'What makes a CPDP request strong? Select all that apply.', options: [
+      { text: 'Police report', correct: true, why: 'Independent facts.' },
+      { text: 'Video', correct: true, why: 'Shows what happened.' },
+      { text: 'Photos', correct: true, why: 'Damage and scene.' },
+      { text: 'A letter about the driver\'s years of service', correct: false, why: 'Not evidence of this crash.' }
+    ] } },
+    { h: '3. Order it' },
+    { exercise: { type: 'order', prompt: 'Put the CPDP steps in order.', items: ['Check the crash type is eligible', 'Gather police report, photos and video', 'File in DataQs', 'Track the decision on the record'] } },
+    { h: '4. Result' },
+    { exercise: { type: 'choose', prompt: 'FMCSA finds a crash not preventable. What happens?', options: [
+      { text: 'Noted on the record and removed from the Crash Indicator calculation', correct: true, why: 'That is the CPDP effect.' },
+      { text: 'The crash is erased from all records', correct: false, why: 'It stays, noted as not preventable.' },
+      { text: 'The insurer must pay the claim', correct: false, why: 'Separate.' },
+      { text: 'The police report is changed', correct: false, why: 'Separate.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'From what date do the 21 eligible CPDP crash types apply?', o: ['Crashes on or after December 1, 2024', 'Crashes on or after January 1, 2020', 'Crashes on or after April 1, 2026', 'Any crash, with no date limit'], a: 0, e: 'For crashes on or after December 1, 2024, FMCSA lists 21 eligible crash types.' },
+    { t: 'wwyd', q: 'A crash isn\'t on the eligible list, but you think it wasn\'t preventable. You:', o: ['Use it in the internal review and don\'t file', 'File anyway; it might get through', 'File several times to improve the odds of approval', 'Change the crash type in the request'], a: 0, e: 'Requests for ineligible types are closed. The internal review still decides coaching.' },
+    { t: 'scenario', q: 'What drives coaching after a crash?', o: ['The internal preventability review', 'The CPDP decision from FMCSA reviewers', 'The insurer\'s finding', 'The police citation'], a: 0, e: 'The internal review asks what a reasonable professional driver could have done.' }
+  ],
+  takeaways: ['Internal review drives coaching; CPDP affects FMCSA data.', 'Check eligibility, then file with evidence.', 'A not-preventable finding stays on the record but leaves the Crash Indicator.'],
+  tips: ['Save video for every crash, whatever the fault looks like.', 'Track open DataQs requests on a list.'],
+  mistakes: ['Filing without evidence.', 'Skipping lessons because a crash wasn\'t preventable.']
+});
+
+/* ---------- Safety Advanced: Random Testing ---------- */
+deepen('safadvanced.m2.l1', {
+  minutes: 18,
+  body: [
+    { h: 'A quarter\'s selection' },
+    { table: { head: ['Quarter', 'Average pool', 'Drug selections', 'Alcohol selections'], rows: [
+      ['Q1', '120', '15', '3'],
+      ['Q2', '124', '16', '3'],
+      ['Q3', '118', '15', '3'],
+      ['Q4', '122', '15', '3'],
+      ['Year', '121 avg', '61 (needs 60.5 → 61)', '12 (needs 12.1 → 13)']
+    ] } },
+    `The drug count meets 50%; alcohol falls one short of 10%. Spread evenly, the gap shows up in Q4 planning, not after the year ends.`,
+    { h: 'When dispatch wants to delay' },
+    { dialog: [
+      ['Dispatcher', 'Driver 512 got selected but he\'s mid-load. Can we do it Friday?'],
+      ['DER', 'No. Once notified he goes straight to the site. Is he notified yet?'],
+      ['Dispatcher', 'Not yet.'],
+      ['DER', 'Then notify him when he can go straight there: after this delivery, today. Plan his next pickup around it.']
+    ] }
+  ],
+  practiceTitle: 'Run the pool',
+  practice: [
+    { h: '1. Work out the minimum' },
+    { exercise: { type: 'extract', sourceLabel: 'Pool', source: 'A carrier\'s random pool averaged 80 drivers in 2026.', fields: [
+      { label: 'Minimum drug tests', accept: ['40'] },
+      { label: 'Minimum alcohol tests', accept: ['8'] }
+    ] } },
+    { h: '2. Valid skip?' },
+    { exercise: { type: 'classify', prompt: 'Is each a valid reason to skip a selected driver?', categories: ['Valid, documented', 'Not valid'], items: [
+      { text: 'On long-term medical leave', answer: 'Valid, documented', why: 'Legitimate.' },
+      { text: 'No longer employed', answer: 'Valid, documented', why: 'Legitimate.' },
+      { text: 'On a load', answer: 'Not valid', why: 'Plan the load around it.' },
+      { text: 'Tested last month', answer: 'Not valid', why: 'Equal chance every time.' }
+    ] } },
+    { h: '3. Rules of random' },
+    { exercise: { type: 'multi', prompt: 'Which keep random testing valid? Select all that apply.', options: [
+      { text: 'Selections spread through the year', correct: true, why: 'Unpredictable.' },
+      { text: 'Equal chance each selection', correct: true, why: 'Even if tested before.' },
+      { text: 'Straight to the site once notified', correct: true, why: 'Unannounced.' },
+      { text: 'Supervisor picks who to test', correct: false, why: 'Must be scientifically valid.' }
+    ] } },
+    { h: '4. Records' },
+    { exercise: { type: 'multi', prompt: 'What records prove the program? Select all that apply.', options: [
+      { text: 'Pool lists', correct: true, why: 'Who was covered.' },
+      { text: 'Selection lists', correct: true, why: 'Who was picked.' },
+      { text: 'Reasons any selected driver wasn\'t tested', correct: true, why: 'Documented skips.' },
+      { text: 'The rate calculation', correct: true, why: 'Shows the rate was met.' },
+      { text: 'Driver home addresses', correct: false, why: 'Not needed.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'A pool averaged 120 drivers in 2026. Minimum random drug tests?', o: ['60', '12', '120', '30'], a: 0, e: '50% of 120 = 60.' },
+    { t: 'wwyd', q: 'In November, only 30% of the drug rate is done. You:', o: ['Add valid selections and fix the process', 'Test every driver in the pool in December', 'Accept the gap and note it', 'Count pre-employment tests toward it'], a: 0, e: 'Catch up with valid selections and fix why it fell behind. Pre-employment tests don\'t count toward the random rate.' },
+    { t: 'scenario', q: 'When can a random alcohol test be done?', o: ['Just before, during or after safety-sensitive work', 'At any time, including on the driver\'s days off', 'At the start of each work week, before driving', 'After a crash, as part of post-accident testing'], a: 0, e: 'Alcohol random tests are done just before, during or just after safety-sensitive work.' }
+  ],
+  takeaways: ['2026: 50% drugs, 10% alcohol of the average pool.', 'Spread through the year; equal chance; straight to the site.', 'Document every skip and the rate calculation.'],
+  tips: ['Check the running rate every quarter.', 'Notify when the driver can go straight to a site.'],
+  mistakes: ['Skipping a selected driver because they are on a load.', 'Rushing all tests into December.']
+});
+
+/* ---------- Safety Advanced: Reasonable Suspicion and Refusals ---------- */
+deepen('safadvanced.m2.l2', {
+  minutes: 18,
+  body: [
+    { h: 'A supervisor\'s note that holds up' },
+    { msg: { kind: 'good', title: 'Reasonable suspicion record', text: '06:40, Terminal 2 fuel island. Driver 233: unsteady walk, caught himself on the pump twice. Strong smell of alcohol at 1 m. Slurred speech when asked about his load. Eyes red. Observed by J. Ortiz (RS trained 2025). Driver taken out of service; driven to site by J. Ortiz. Signed 07:30.' } },
+    { msg: { kind: 'bad', title: 'Weak record', text: 'Heard he\'s been partying. Seemed off. Sent for test.' } },
+    { h: 'Is it a refusal?' },
+    { dialog: [
+      ['Collector', 'Driver 410 left the site before giving a sample.'],
+      ['DER', 'Did he say why?'],
+      ['Collector', 'Said he had to get to a pickup.'],
+      ['DER', 'That\'s a refusal. I\'ll remove him from safety-sensitive work now and start the violation process.']
+    ] }
+  ],
+  practiceTitle: 'Order and record',
+  practice: [
+    { h: '1. Enough for a test?' },
+    { exercise: { type: 'classify', prompt: 'Is each a basis for reasonable suspicion?', categories: ['Basis', 'Not enough'], items: [
+      { text: 'Trained supervisor sees unsteady walk and smells alcohol now', answer: 'Basis', why: 'Specific and contemporaneous.' },
+      { text: 'Anonymous tip by text', answer: 'Not enough', why: 'Not an observation.' },
+      { text: 'Rumor from another driver', answer: 'Not enough', why: 'Not an observation.' },
+      { text: 'Trained supervisor hears slurred speech in person', answer: 'Basis', why: 'Observed now.' }
+    ] } },
+    { h: '2. Refusal or not?' },
+    { exercise: { type: 'classify', prompt: 'Is each a refusal?', categories: ['Refusal', 'Not a refusal'], items: [
+      { text: 'Leaves before the test is done', answer: 'Refusal', why: 'Listed.' },
+      { text: 'Substitutes a sample', answer: 'Refusal', why: 'Listed.' },
+      { text: 'Can\'t give a sample, with a verified medical reason', answer: 'Not a refusal', why: 'Medical reason.' },
+      { text: 'Doesn\'t show up in a reasonable time', answer: 'Refusal', why: 'Listed.' }
+    ] } },
+    { h: '3. The deadline' },
+    { exercise: { type: 'extract', sourceLabel: 'Observation', source: 'Supervisor observed signs at 06:40 on Tuesday. Drug results will be released Thursday at 09:00.', fields: [
+      { label: 'Sign the record by (day and time)', accept: ['Wednesday 06:40', 'Wed 06:40'] }
+    ] } },
+    { accordion: [{ title: 'Show the working', text: 'Within 24 hours of the observation (Wednesday 06:40) or before results are released (Thursday 09:00), whichever is earlier: Wednesday 06:40.' }] },
+    { h: '4. Getting there' },
+    { exercise: { type: 'choose', prompt: 'How does a driver who seems impaired get to the site?', options: [
+      { text: 'Someone else drives them', correct: true, why: 'Never let them drive.' },
+      { text: 'They drive themselves slowly', correct: false, why: 'Never.' },
+      { text: 'They wait an hour, then drive', correct: false, why: 'Never.' },
+      { text: 'They drive the company pickup, not the truck', correct: false, why: 'Still driving.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Who may order a reasonable suspicion test?', o: ['A supervisor with the required training', 'Any coworker who smells alcohol on the driver', 'A dispatcher who hears the driver on the phone', 'The driver\'s doctor'], a: 0, e: '382.603: a trained supervisor, based on specific, contemporaneous observations.' },
+    { t: 'wwyd', q: 'A driver can\'t give a sample and says they have a medical condition. You:', o: ['Let the MRO decide whether it is a refusal', 'Record it as a refusal on the spot right away', 'Let them leave and retest next month', 'Accept the reason and close it'], a: 0, e: 'The MRO or collector determines most refusals, including medical explanations.' },
+    { t: 'scenario', q: 'How is a refusal treated?', o: ['As a violation, like a positive', 'As a warning on first offence', 'As a missed test to reschedule', 'As a medical issue'], a: 0, e: 'A refusal is a violation, with the same consequences as a positive.' }
+  ],
+  takeaways: ['Reasonable suspicion: trained supervisor, specific observations, now.', 'Sign the record within 24 h or before results, whichever is earlier.', 'Refusals are violations; impaired drivers never drive.'],
+  tips: ['Use a form that prompts appearance, behavior, speech and odor.', 'Keep a list of trained supervisors per terminal.'],
+  mistakes: ['Testing on a rumor.', 'Letting a possibly impaired driver drive to the site.']
+});
+
+/* ---------- Safety Advanced: SMS and the BASICs ---------- */
+deepen('safadvanced.m3.l1', {
+  minutes: 18,
+  body: [
+    { h: 'Reading an inspection into the BASICs' },
+    { table: { head: ['Violation on report', 'BASIC'], rows: [
+      ['Speeding 11–14 mph over', 'Unsafe Driving'],
+      ['Driving beyond 11 hours', 'HOS Compliance'],
+      ['Brake out of adjustment', 'Vehicle Maintenance'],
+      ['Expired medical certificate', 'Driver Fitness'],
+      ['Placard missing on hazmat load', 'Hazardous Materials Compliance']
+    ] } },
+    { h: 'Talking to leadership' },
+    { dialog: [
+      ['CEO', 'A broker says our Vehicle Maintenance score is high. What does that mean?'],
+      ['Safety manager', 'Our measure is above FMCSA\'s threshold, mostly from lights and brakes in the last 24 months. Recent ones weigh more.'],
+      ['CEO', 'What fixes it?'],
+      ['Safety manager', 'Better pre-trips and repairs, so new inspections come back clean. Clean inspections count too, and old violations age out.']
+    ] }
+  ],
+  practiceTitle: 'Read the BASICs',
+  practice: [
+    { h: '1. Which BASIC?' },
+    { exercise: { type: 'classify', prompt: 'Which BASIC does each feed?', categories: ['Unsafe Driving', 'HOS Compliance', 'Vehicle Maintenance', 'Driver Fitness'], items: [
+      { text: 'Hand-held phone while driving', answer: 'Unsafe Driving', why: 'Driving behavior.' },
+      { text: 'False log', answer: 'HOS Compliance', why: 'Hours and logs.' },
+      { text: 'Tire tread below minimum', answer: 'Vehicle Maintenance', why: 'Defects.' },
+      { text: 'No valid CDL for the vehicle', answer: 'Driver Fitness', why: 'License.' },
+      { text: 'No seat belt', answer: 'Unsafe Driving', why: 'Listed under Unsafe Driving.' }
+    ] } },
+    { h: '2. Weighting' },
+    { exercise: { type: 'choose', prompt: 'Two brake violations: one 2 months ago, one 20 months ago. Which weighs more?', options: [
+      { text: 'The one 2 months ago', correct: true, why: 'Recent events weigh more.' },
+      { text: 'The one 20 months ago', correct: false, why: 'Older weighs less.' },
+      { text: 'They weigh the same', correct: false, why: 'Time weighting applies.' },
+      { text: 'Neither counts after 12 months', correct: false, why: '24 months of data.' }
+    ] } },
+    { h: '3. What lowers a measure?' },
+    { exercise: { type: 'multi', prompt: 'Which help lower a BASIC measure over time? Select all that apply.', options: [
+      { text: 'Clean inspections', correct: true, why: 'They count in the calculation.' },
+      { text: 'Old violations aging out', correct: true, why: '24-month window.' },
+      { text: 'Fixing the cause of repeated violations', correct: true, why: 'Fewer new ones.' },
+      { text: 'Telling drivers to avoid scales', correct: false, why: 'Unsafe and illegal where required.' }
+    ] } },
+    { h: '4. Check the status' },
+    { exercise: { type: 'choose', prompt: 'A vendor says the new SMS replaced the BASICs in 2026. You:', options: [
+      { text: 'Check csa.fmcsa.dot.gov for the status', correct: true, why: 'As of late 2026 it has not launched.' },
+      { text: 'Believe the vendor', correct: false, why: 'Check the official source.' },
+      { text: 'Stop watching the BASICs', correct: false, why: 'Still in use.' },
+      { text: 'Ask a driver', correct: false, why: 'Check the official source.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'What feeds the Crash Indicator BASIC?', o: ['Recordable crashes', 'Speeding tickets from roadside stops', 'Brake violations', 'Log violations'], a: 0, e: 'The Crash Indicator uses recordable crashes.' },
+    { t: 'wwyd', q: 'Drivers ask whether to avoid inspections to protect the score. You:', o: ['Accept inspections; clean ones help', 'Avoid scales where possible', 'Only accept Level III inspections', 'Ask for inspections in another state'], a: 0, e: 'Clean inspections count and lower measures. Encourage drivers to accept inspections and send every report.' },
+    { t: 'scenario', q: 'Why are intervention thresholds lower for some BASICs?', o: ['They are most linked to crashes', 'They have fewer violations listed', 'They were added most recently', 'They only apply to hazmat carriers'], a: 0, e: 'Thresholds are lower for the BASICs most linked to crashes.' }
+  ],
+  takeaways: ['Seven BASICs, 24 months of data, recent and severe weigh more.', 'Clean inspections help; violations age out.', 'The redesigned SMS hadn\'t launched as of late 2026: check csa.fmcsa.dot.gov.'],
+  tips: ['Review new inspections weekly by BASIC.', 'Fix the cause behind repeat violations.'],
+  mistakes: ['Telling drivers to avoid inspections.', 'Trusting vendor claims about SMS changes.']
+});
+
+/* ---------- Safety Advanced: SMS Profile and DataQs ---------- */
+deepen('safadvanced.m3.l2', {
+  minutes: 18,
+  body: [
+    { h: 'A monthly profile check' },
+    { table: { head: ['On FMCSA profile', 'Our records', 'Action'], rows: [
+      ['Inspection 3 Mar, unit 2211, driver 412', 'Unit 2211 sold in January', 'DataQs: wrong carrier/unit, attach bill of sale'],
+      ['Speeding citation 18 Mar, driver 305', 'Court dismissed it 2 May', 'DataQs: attach court disposition'],
+      ['Lights violation 20 Mar, trailer 5340', 'Real; repaired same day', 'No request; coach pre-trip'],
+      ['Crash 25 Mar, unit 7701', 'We have no unit 7701', 'DataQs: fleet list + police report DOT number']
+    ] } },
+    { h: 'Writing the request' },
+    { compare: {
+      yes: { title: 'Gets results', items: ['"Citation 4471-B was dismissed on 2 May; disposition attached. Please remove the violation."', 'One error per request, with proof'] },
+      no: { title: 'Gets closed', items: ['"This inspection was unfair, the officer was rude."', 'No documents', 'Refiling the same request with nothing new'] }
+    } }
+  ],
+  practiceTitle: 'Check the profile',
+  practice: [
+    { h: '1. File or fix?' },
+    { exercise: { type: 'classify', prompt: 'DataQs request or fix it internally?', categories: ['DataQs request', 'Fix internally'], items: [
+      { text: 'Crash on a unit we never owned', answer: 'DataQs request', why: 'Wrong carrier.' },
+      { text: 'Real tire violations on three trucks', answer: 'Fix internally', why: 'Real problem.' },
+      { text: 'Violation for an air brake on a hydraulic-brake truck', answer: 'DataQs request', why: 'Equipment it doesn\'t have.' },
+      { text: 'Real brake violations on two trucks last month', answer: 'Fix internally', why: 'Real problem: fix the cause.' }
+    ] } },
+    { h: '2. Attach the proof' },
+    { exercise: { type: 'classify', prompt: 'Which document proves each request?', categories: ['Court disposition', 'Fleet list / bill of sale', 'Photos or registration'], items: [
+      { text: 'Citation dismissed', answer: 'Court disposition', why: 'Shows the outcome.' },
+      { text: 'Inspection on a unit sold before the date', answer: 'Fleet list / bill of sale', why: 'Shows ownership.' },
+      { text: 'Violation for equipment the truck doesn\'t have', answer: 'Photos or registration', why: 'Shows the equipment.' }
+    ] } },
+    { h: '3. Order the review' },
+    { exercise: { type: 'order', prompt: 'Put the monthly review in order.', items: ['Log in to the SMS profile', 'Match each inspection and crash to your records', 'Fix real problems internally', 'File DataQs for real errors with proof', 'Track decisions'] } },
+    { h: '4. Unchanged decision' },
+    { exercise: { type: 'choose', prompt: 'A DataQs decision leaves the data unchanged. What must it include since 2026?', options: [
+      { text: 'The evidence reviewed and the next steps', correct: true, why: 'Required in the three-stage review.' },
+      { text: 'Nothing; it is final', correct: false, why: 'Must explain.' },
+      { text: 'An apology letter', correct: false, why: 'No.' },
+      { text: 'A fine notice', correct: false, why: 'No.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'wwyd', q: 'Five real lighting violations show on the profile. You:', o: ['Fix the cause: pre-trips and repairs', 'File DataQs requests to remove the five', 'File one request covering the five together', 'Wait for them to age out of the 24 months'], a: 0, e: 'Real violations are fixed internally. DataQs is for errors.' },
+    { t: 'scenario', q: 'A crash appears for a truck you never owned. What proves it?', o: ['Fleet list and the police report DOT number', 'A signed letter from your safety manager', 'Your own driver\'s written statement on it', 'Your current insurance certificate copy'], a: 0, e: 'Documents showing the truck and the other carrier\'s DOT number move the crash to the right carrier.' },
+    { t: 'scenario', q: 'How many review stages does every state use for DataQs since 2026?', o: ['Three stages', 'One stage', 'Two stages', 'Four stages'], a: 0, e: 'Since 2026, every state uses a three-stage review for DataQs.' }
+  ],
+  takeaways: ['Review the profile monthly; match to your records.', 'DataQs for real errors, with proof; fix real problems internally.', 'Short, documented requests succeed.'],
+  tips: ['Keep court dispositions in the driver\'s violation folder.', 'Log every request and decision date.'],
+  mistakes: ['Filing to remove real violations.', 'Refiling with nothing new.']
+});
+
+/* ---------- Safety Advanced: Interventions and Ratings ---------- */
+deepen('safadvanced.m3.l3', {
+  minutes: 18,
+  body: [
+    { h: 'From letter to rating' },
+    { tabs: [
+      { label: 'Warning letter', body: [{ ul: ['Received: HOS Compliance above threshold.', 'Response: log audit, coaching for top 10 drivers, dispatch planning rule.', 'Watch the measure monthly.'] }] },
+      { label: 'Offsite investigation', body: [{ ul: ['FMCSA asks for documents by a date.', 'Send them organized, on time, with a short cover letter.', 'Answer questions in writing.'] }] },
+      { label: 'Onsite investigation', body: [{ ul: ['Investigator at the terminal; focused or comprehensive.', 'Have DQ files, logs, maintenance files and the D&A program ready.', 'One contact person; answer what is asked.'] }] }
+    ] },
+    { h: 'The deadlines' },
+    { table: { head: ['After a proposed Unsatisfactory', 'Property carrier', 'Hazmat or passenger carrier'], rows: [
+      ['Prohibited from operating from', 'Day 61', 'Day 46'],
+      ['Ask for an upgrade', 'Any time; FMCSA decides within 45 days', 'Any time'],
+      ['Ask for administrative review (error)', 'Within 90 days', 'Within 90 days']
+    ] } },
+    { callout: { kind: 'warning', title: 'Rules may change', text: 'FMCSA has proposed changing how safety fitness is decided. Check the current rule before relying on these numbers.' } }
+  ],
+  practiceTitle: 'Respond to FMCSA',
+  practice: [
+    { h: '1. Acute or critical?' },
+    { exercise: { type: 'classify', prompt: 'Is each an acute or critical violation?', categories: ['Acute', 'Critical'], items: [
+      { text: 'Letting a driver drive with no valid CDL', answer: 'Acute', why: 'One instance counts.' },
+      { text: 'No drug and alcohol program', answer: 'Acute', why: 'One instance counts.' },
+      { text: 'False logs found in a pattern', answer: 'Critical', why: 'Shows a breakdown in controls.' }
+    ] } },
+    { h: '2. What the rating means' },
+    { exercise: { type: 'classify', prompt: 'Match each meaning to the rating.', categories: ['Satisfactory', 'Conditional', 'Unsatisfactory'], items: [
+      { text: 'Adequate safety management controls', answer: 'Satisfactory', why: 'Meets the standard.' },
+      { text: 'Controls don\'t fully meet the standard; may operate', answer: 'Conditional', why: 'Middle rating.' },
+      { text: 'Inadequate controls; prohibited unless it improves', answer: 'Unsatisfactory', why: 'Lowest rating.' }
+    ] } },
+    { h: '3. Count the days' },
+    { exercise: { type: 'extract', sourceLabel: 'Notice', source: 'A property carrier receives a proposed Unsatisfactory rating dated 1 March.', fields: [
+      { label: 'Prohibited from operating from day', accept: ['61'] },
+      { label: 'Last day for administrative review request (day)', accept: ['90'] }
+    ] } },
+    { h: '4. Fixed it' },
+    { exercise: { type: 'choose', prompt: 'A carrier fixed the problems behind a Conditional rating. What can it do?', options: [
+      { text: 'Ask for an upgrade with evidence', correct: true, why: '385.17, at any time.' },
+      { text: 'Wait 3 years for it to drop off', correct: false, why: 'Can ask any time.' },
+      { text: 'File a DataQs request', correct: false, why: 'Upgrades aren\'t done in DataQs.' },
+      { text: 'Nothing; ratings are permanent', correct: false, why: 'Upgrades exist.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'A hazmat carrier gets a proposed Unsatisfactory. When is it prohibited if it doesn\'t improve?', o: ['From day 46', 'From day 61', 'From day 90', 'From day 30'], a: 0, e: 'Hazmat and passenger carriers: from day 46. Others: from day 61.' },
+    { t: 'wwyd', q: 'You believe FMCSA made a factual error in your rating. You:', o: ['Ask for administrative review within 90 days', 'Wait and raise it at the next investigation', 'File a DataQs request to correct the rating', 'Ask for an upgrade, since nothing needs fixing'], a: 0, e: '385.15: administrative review within 90 days.' },
+    { t: 'scenario', q: 'What can cause FMCSA to go straight to an onsite investigation?', o: ['Serious problems, such as a serious crash', 'A single clean roadside inspection report', 'Filing a routine MCS-150 update on time', 'Changing to a new insurance company'], a: 0, e: 'Serious problems or complaints can lead straight to an onsite investigation.' }
+  ],
+  takeaways: ['Interventions: warning letter, offsite, onsite.', 'Acute counts once; critical counts in a pattern.', 'Unsatisfactory: prohibited from day 61 (46 hazmat/passenger); upgrade any time; review within 90 days.'],
+  tips: ['Diary every deadline from the date on the notice.', 'Answer FMCSA in writing, on time.'],
+  mistakes: ['Ignoring a warning letter.', 'Missing the 61-day deadline.']
+});
+
+/* ---------- Safety Advanced: Audit Readiness ---------- */
+deepen('safadvanced.m4.l1', {
+  minutes: 18,
+  body: [
+    { h: 'A quarterly mock audit' },
+    { table: { head: ['Pulled at random', 'Found', 'Fix'], rows: [
+      ['5 DQ files', 'One missing previous employer response', 'Request now, date today, note the gap'],
+      ['1 month of logs, 6 drivers', 'Two unassigned driving events not reviewed', 'Assign or explain this week'],
+      ['5 maintenance files', 'One annual due in 20 days', 'Schedule now'],
+      ['Random testing records', 'On track for 50% / 10%', 'None'],
+      ['MCS-150', 'Last updated 23 months ago', 'Update this month']
+    ] } },
+    { h: 'Don\'t back-date' },
+    { dialog: [
+      ['Coordinator', 'The DQ file is missing the previous employer check. Should I date it from when he was hired?'],
+      ['Safety manager', 'No. Do the check today, date it today, and add a note: "Gap found in mock audit on 3 June; request sent today." A back-dated record is a false record.']
+    ] }
+  ],
+  practiceTitle: 'Be audit ready',
+  practice: [
+    { h: '1. What will they ask?' },
+    { exercise: { type: 'multi', prompt: 'What do auditors usually ask for? Select all that apply.', options: [
+      { text: 'DQ files for a sample of drivers', correct: true, why: 'Qualification.' },
+      { text: 'Drug and alcohol program records', correct: true, why: 'Testing.' },
+      { text: 'HOS records and supporting documents', correct: true, why: 'Hours.' },
+      { text: 'The accident register', correct: true, why: 'Crashes.' },
+      { text: 'Customer rate sheets', correct: false, why: 'Not a safety record.' }
+    ] } },
+    { h: '2. Automatic fail?' },
+    { exercise: { type: 'classify', prompt: 'Would each cause a new entrant to fail automatically?', categories: ['Automatic fail', 'Not automatic'], items: [
+      { text: 'No drug and alcohol testing program', answer: 'Automatic fail', why: 'Listed.' },
+      { text: 'Using a driver without a valid CDL', answer: 'Automatic fail', why: 'Listed.' },
+      { text: 'One DVIR with a late signature', answer: 'Not automatic', why: 'Fix it, but not automatic.' }
+    ] } },
+    { h: '3. Dates' },
+    { exercise: { type: 'extract', sourceLabel: 'Carrier', source: 'A new property carrier got its USDOT number in March 2026. It last updated its MCS-150 in March 2026.', fields: [
+      { label: 'Safety audit by (month and year)', accept: ['March 2027', 'Mar 2027'] },
+      { label: 'Next MCS-150 update by (month and year)', accept: ['March 2028', 'Mar 2028'] }
+    ] } },
+    { h: '4. Fix the gap' },
+    { exercise: { type: 'choose', prompt: 'A DQ file is missing a record. What do you do?', options: [
+      { text: 'Do it now, date it today, add a note', correct: true, why: 'Honest and fixed.' },
+      { text: 'Date it to the hire date', correct: false, why: 'False record.' },
+      { text: 'Remove the file from the sample', correct: false, why: 'Hiding it.' },
+      { text: 'Leave it; one gap is fine', correct: false, why: 'Fix it.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'How long is a new carrier monitored as a new entrant?', o: ['18 months', '12 months', '24 months', '6 months'], a: 0, e: 'New entrants are monitored for 18 months; the safety audit is within 12 months for property carriers.' },
+    { t: 'wwyd', q: 'The fleet grew from 10 to 25 trucks. Registration last updated a year ago. You:', o: ['Update the MCS-150 now', 'Wait for the 24-month update', 'Update it at the next audit', 'Tell the insurer instead'], a: 0, e: 'Update every 24 months and whenever key information, such as power units, changes.' },
+    { t: 'scenario', q: 'Why run a quarterly mock audit?', o: ['To find and fix gaps before an auditor does', 'Because FMCSA requires it quarterly', 'To replace the annual review of drivers', 'To lower insurance premiums automatically'], a: 0, e: 'Checking a sample the way an auditor would finds gaps early.' }
+  ],
+  takeaways: ['Keep DQ, D&A, HOS, maintenance, accident register and insurance ready.', 'New entrants: 18 months, audit within 12; some failures are automatic.', 'MCS-150 every 24 months and on change; never back-date.'],
+  tips: ['Organize files by driver and unit.', 'Diary the MCS-150 date.'],
+  mistakes: ['Back-dating a missing record.', 'Forgetting the MCS-150 after fleet changes.']
+});
+
+/* ---------- Safety Advanced: Cargo Securement ---------- */
+deepen('safadvanced.m5.l1', {
+  minutes: 18,
+  body: [
+    { h: 'Working it out on a load' },
+    { table: { head: ['Article', 'Length', 'Weight', 'Tie-downs (not blocked at front)'], rows: [
+      ['Crate', '4 ft', '900 lb', '1'],
+      ['Crate', '4 ft', '2,000 lb', '2'],
+      ['Machine skid', '8 ft', '6,000 lb', '2'],
+      ['Steel beam bundle', '24 ft', '12,000 lb', '4 (2 for the first 10 ft + 1 per extra 10 ft or part)']
+    ] } },
+    `Then the WLL check: the beam bundle weighs 12,000 lb, so the tie-downs need at least 6,000 lb of total working load limit. Four straps rated 1,500 lb each = 6,000 lb, just enough.`,
+    { h: 'Who answers what' },
+    { dialog: [
+      ['Driver', 'How many chains for a steel coil?'],
+      ['Dispatcher', 'That\'s a specific-commodity rule. Let me get safety.'],
+      ['Safety', 'Coils have their own rules in Part 393. Tell me the weight and whether it\'s eye vertical or crosswise, and I\'ll walk you through it.']
+    ] }
+  ],
+  practiceTitle: 'Secure the load',
+  practice: [
+    { h: '1. Count the tie-downs' },
+    { exercise: { type: 'classify', prompt: 'How many tie-downs at minimum (not blocked at the front)?', categories: ['1', '2', '3'], items: [
+      { text: '5 ft article, 1,000 lb', answer: '1', why: '≤5 ft and ≤1,100 lb.' },
+      { text: '5 ft article, 1,500 lb', answer: '2', why: '≤5 ft, over 1,100 lb.' },
+      { text: '9 ft article, 800 lb', answer: '2', why: '5–10 ft.' },
+      { text: '18 ft article', answer: '3', why: '2 + 1 for the extra 8 ft.' }
+    ] } },
+    { h: '2. Working load limit' },
+    { exercise: { type: 'extract', sourceLabel: 'Load', source: 'Cargo weighs 16,000 lb. Straps are rated 2,000 lb WLL each.', fields: [
+      { label: 'Minimum total WLL (lb)', accept: ['8000', '8,000'] },
+      { label: 'Minimum straps for WLL', accept: ['4'] }
+    ] } },
+    { accordion: [{ title: 'Show the working', text: 'Half of 16,000 = 8,000 lb. 8,000 ÷ 2,000 = 4 straps. Also check the tie-down count rule; use whichever needs more.' }] },
+    { h: '3. When to check' },
+    { exercise: { type: 'order', prompt: 'Put the driver\'s checks in order.', items: ['Before leaving: securement in place', 'Within the first 50 miles', 'At a change of duty status, or every 3 hours or 150 miles'] } },
+    { h: '4. Who owns it?' },
+    { exercise: { type: 'classify', prompt: 'Who owns each?', categories: ['Driver', 'Safety', 'Operations'], items: [
+      { text: 'Securing and checking the load', answer: 'Driver', why: 'Driver secures.' },
+      { text: 'Answering rule questions', answer: 'Safety', why: 'Policy and rules.' },
+      { text: 'Enough straps and edge protectors', answer: 'Operations', why: 'Equipment.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Cargo weighs 10,000 lb. Minimum total WLL of the tie-downs?', o: ['5,000 lb', '10,000 lb', '2,500 lb', '20,000 lb'], a: 0, e: '393.106: at least half the cargo weight.' },
+    { t: 'wwyd', q: 'A flatbed driver says they\'ll check straps at their 10-hour break, 400 miles away. You:', o: ['Remind them: within 50 miles, then 3 h or 150 mi', 'Agree, since one check per shift is plenty here', 'Agree if the load looked tight when they left', 'Tell them a check at delivery covers the trip'], a: 0, e: '392.9: first check within 50 miles, then at duty changes or every 3 hours or 150 miles.' },
+    { t: 'scenario', q: 'Which load is an exception to the driver\'s in-transit checks?', o: ['A sealed load the driver can\'t access', 'Any dry van load with the doors closed', 'Any load weighing under 5,000 lb total', 'A load secured with brand-new straps'], a: 0, e: 'Sealed loads the driver can\'t access are an exception.' }
+  ],
+  takeaways: ['Total WLL at least half the cargo weight.', 'Count tie-downs by length and weight; some cargo has its own rules.', 'Check within 50 miles, then every 3 h/150 mi or duty change.'],
+  tips: ['Keep a WLL chart for your straps and chains.', 'Send commodity-specific questions to safety.'],
+  mistakes: ['Counting straps without checking WLL.', 'Skipping the 50-mile check.']
+});
+
+/* ---------- Safety Advanced: Hazmat ---------- */
+deepen('safadvanced.m5.l2', {
+  minutes: 18,
+  body: [
+    { h: 'A placarded load at the gate' },
+    { dialog: [
+      ['Driver', 'I\'m at the shipper. Placards say 3 (flammable liquid), but the papers have no emergency number.'],
+      ['You', 'Thanks for checking. The load waits until the shipper fixes the papers. I\'ll call them.'],
+      ['Shipper', 'Our system dropped the number. I\'ll print a corrected copy.'],
+      ['Driver', 'Corrected papers have the number now. Endorsement\'s on my CDL, papers are in reach.'],
+      ['You', 'Good. Roll when ready, and follow the route plan.']
+    ] },
+    { h: 'Pre-departure check' },
+    { table: { head: ['Check', 'Who confirms'], rows: [
+      ['Hazmat endorsement on the CDL', 'Safety (file) and driver'],
+      ['Shipping papers within reach, with emergency number', 'Driver'],
+      ['Correct placards, all sides', 'Driver and shipper'],
+      ['Emergency response information with the papers', 'Driver'],
+      ['Route and parking rules (Part 397)', 'Dispatch and driver']
+    ] } }
+  ],
+  practiceTitle: 'Check the hazmat load',
+  practice: [
+    { h: '1. Hazmat employee?' },
+    { exercise: { type: 'classify', prompt: 'Is each person a hazmat employee who needs training?', categories: ['Needs training', 'Doesn\'t'], items: [
+      { text: 'Dock worker who loads hazmat', answer: 'Needs training', why: 'Loads hazmat.' },
+      { text: 'Dispatcher who prepares hazmat shipping papers', answer: 'Needs training', why: 'Handles hazmat paperwork.' },
+      { text: 'Driver who transports placarded loads', answer: 'Needs training', why: 'Transports.' },
+      { text: 'Payroll clerk', answer: 'Doesn\'t', why: 'No hazmat function.' }
+    ] } },
+    { h: '2. Training dates' },
+    { exercise: { type: 'extract', sourceLabel: 'Records', source: 'Dock worker trained 10 May 2023. A new hire started 1 June 2026.', fields: [
+      { label: 'Dock worker retrain by (month and year)', accept: ['May 2026'] },
+      { label: 'New hire trained within (days)', accept: ['90'] }
+    ] } },
+    { h: '3. Load waits?' },
+    { exercise: { type: 'multi', prompt: 'Which problems make the load wait? Select all that apply.', options: [
+      { text: 'No emergency response number on the papers', correct: true, why: '172.604.' },
+      { text: 'Placards don\'t match the papers', correct: true, why: 'Shipper must fix.' },
+      { text: 'Driver has no hazmat endorsement', correct: true, why: 'Required.' },
+      { text: 'Driver prefers a different route', correct: false, why: 'Plan it per Part 397.' }
+    ] } },
+    { h: '4. Who classifies?' },
+    { exercise: { type: 'choose', prompt: 'Who classifies the hazardous material?', options: [
+      { text: 'The shipper; the carrier checks', correct: true, why: 'Safety doesn\'t reclassify.' },
+      { text: 'The carrier\'s safety team', correct: false, why: 'Carrier checks.' },
+      { text: 'The driver at pickup', correct: false, why: 'Driver checks.' },
+      { text: 'The receiver', correct: false, why: 'Shipper classifies.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'How often must hazmat employees be trained?', o: ['At least every 3 years', 'Every year, on the hire date', 'Every 5 years, at CDL renewal', 'Once, within 90 days of hire'], a: 0, e: '172.704: within 90 days of starting and at least every 3 years.' },
+    { t: 'wwyd', q: 'An audit finds two dock workers trained 4 years ago. You:', o: ['Retrain them now and fix the tracking', 'Wait for the next scheduled class in spring', 'Keep them loading until retrained', 'Note it and move on'], a: 0, e: 'Training is overdue. Retrain now and add training dates to a tracker.' },
+    { t: 'scenario', q: 'How long are hazmat training records kept after an employee leaves?', o: ['90 days', '3 years', '1 year', '6 months'], a: 0, e: 'Records cover current training and are kept 90 days after the employee leaves.' }
+  ],
+  takeaways: ['Hazmat employees train within 90 days and every 3 years.', 'Endorsement, papers with emergency number, placards, ERG info, route rules.', 'The shipper classifies; the carrier checks and waits for fixes.'],
+  tips: ['Track hazmat training dates with a 60-day warning.', 'Ask drivers to photo the papers at pickup.'],
+  mistakes: ['Moving a load with papers missing the emergency number.', 'Forgetting office staff who prepare hazmat papers.']
+});
+
+/* ---------- Safety Advanced: Coercion and Whistleblowers ---------- */
+deepen('safadvanced.m5.l3', {
+  minutes: 18,
+  body: [
+    { h: 'Handling a report inside the company' },
+    { dialog: [
+      ['Driver', 'My dispatcher told me to skip my 30-minute break or lose tomorrow\'s load.'],
+      ['Safety manager', 'Thank you for telling me. When was this, and how?'],
+      ['Driver', 'Tuesday, by text around 14:00.'],
+      ['Safety manager', 'Can you forward the text? I\'ll look at the logs and messages, and I\'ll check your loads and miles over the next months so nothing changes for the worse.'],
+      ['Safety manager', '(a week later) The text confirmed it. The dispatcher has been coached and warned, and dispatch planning now includes breaks.']
+    ] },
+    { h: 'Watching for retaliation' },
+    { table: { head: ['Driver 640', 'Before report', 'After report'], rows: [
+      ['Average weekly miles', '2,450', '1,600'],
+      ['Short loads per week', '1', '4'],
+      ['Home time requests approved', '4 of 4', '1 of 4']
+    ] } },
+    `A drop like this after a report needs explaining. If there is no fair business reason, it may be retaliation.`
+  ],
+  practiceTitle: 'Protect the reporter',
+  practice: [
+    { h: '1. Which complaint?' },
+    { exercise: { type: 'classify', prompt: 'Which route fits each?', categories: ['FMCSA coercion (90 days)', 'OSHA STAA (180 days)'], items: [
+      { text: 'Broker threatened to cut loads unless driver ran over hours', answer: 'FMCSA coercion (90 days)', why: '390.6.' },
+      { text: 'Driver fired after refusing an over-hours load', answer: 'OSHA STAA (180 days)', why: 'Retaliation.' },
+      { text: 'Shipper pushed driver to leave with an overweight load or lose the account', answer: 'FMCSA coercion (90 days)', why: 'Shippers can coerce.' },
+      { text: 'Miles cut after reporting a safety violation', answer: 'OSHA STAA (180 days)', why: 'Retaliation.' }
+    ] } },
+    { h: '2. Order the response' },
+    { exercise: { type: 'order', prompt: 'Put the internal steps in order.', items: ['Thank the person and take it seriously', 'Record facts, dates and people', 'Investigate logs, messages and calls', 'Fix the problem and coach or discipline', 'Protect the reporter and watch for retaliation'] } },
+    { h: '3. Deadline' },
+    { exercise: { type: 'extract', sourceLabel: 'Case', source: 'A driver was fired 60 days ago after refusing an over-hours load.', fields: [
+      { label: 'OSHA filing window (days)', accept: ['180'] },
+      { label: 'Days left to file', accept: ['120'] }
+    ] } },
+    { h: '4. Retaliation?' },
+    { exercise: { type: 'multi', prompt: 'Which could be retaliation after a report? Select all that apply.', options: [
+      { text: 'Fewer miles', correct: true, why: 'Worse treatment.' },
+      { text: 'Worse loads', correct: true, why: 'Worse treatment.' },
+      { text: 'Schedule changed for the worse', correct: true, why: 'Worse treatment.' },
+      { text: 'Same loads and miles as before', correct: false, why: 'No change.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Who can be guilty of coercion under 390.6?', o: ['Carriers, shippers, receivers and brokers', 'The driver\'s own carrier and its managers', 'Brokers and freight agents booking loads', 'The receiver\'s dock staff at delivery'], a: 0, e: 'Carriers, shippers, receivers and brokers can all coerce a driver.' },
+    { t: 'wwyd', q: 'A month after reporting a supervisor, a driver\'s miles drop sharply. You:', o: ['Look into why and fix it if unfair', 'Leave it, since miles vary', 'Tell the driver to raise it with OSHA', 'Ask the supervisor if it\'s fair'], a: 0, e: 'Managers must check nothing changes for the worse after a report. Investigate and fix.' },
+    { t: 'scenario', q: 'How long does a driver have to file a coercion complaint with FMCSA?', o: ['Within 90 days', 'Within 180 days', 'Within 30 days', 'Within 1 year'], a: 0, e: 'Coercion complaints to FMCSA: within 90 days. STAA complaints to OSHA: within 180 days.' }
+  ],
+  takeaways: ['Coercion: FMCSA within 90 days. Retaliation: OSHA (STAA) within 180 days.', 'Inside: thank, record, investigate, fix, protect.', 'Retaliation is a second violation; watch miles, loads and schedules.'],
+  tips: ['Compare a reporter\'s loads and miles before and after.', 'Keep reports confidential to those who need to know.'],
+  mistakes: ['Letting the reported person check their own conduct.', 'Ignoring a drop in miles after a report.']
+});
