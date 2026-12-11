@@ -15,8 +15,8 @@ function deepen(key, { minutes, body = [], practiceTitle, practice = [], checks 
   l.body.push(...body);
   if (practice.length) {
     l.practical = l.practical || { title: 'Practice', blocks: [] };
-    if (practiceTitle) l.practical.title = practiceTitle;
-    l.practical.blocks.push(...practice);
+    if (practiceTitle && !l.practical.exercise) l.practical.title = practiceTitle; // an exercise title also names it on the Exercises page
+    (l.practical.blocks = l.practical.blocks || []).push(...practice);
   }
   l.check.push(...checks.map((c) => Object.assign({ since: LESSON_DEPTH_SINCE }, c)));
   l.takeaways = [...(l.takeaways || []), ...takeaways];
@@ -772,4 +772,1226 @@ deepen('secexpert.m3.l1', {
   takeaways: ['Write steps with numbers, roles, one action each, and where to record.', 'Tabletops find gaps without risk; live drills test real steps.', 'Every gap gets an owner and a date, then a retest.'],
   tips: ['Ask a new agent to follow the procedure cold: where they stop is where it is unclear.', 'Put the on-call line and backup on the desk sheet, updated weekly.'],
   mistakes: ['Procedures that depend on one person\'s phone.', 'Running a tabletop and never updating the procedure.']
+});
+
+/* ===================== Round 2: the next twenty ===================== */
+
+/* ---------- After-Hours Beginner: Reefer Problems at Night ---------- */
+deepen('afterhours.m4.l1', {
+  minutes: 18,
+  body: [
+    { h: 'The reefer call' },
+    { dialog: [
+      ['Driver', 'Reefer\'s beeping, there\'s an alarm on the screen.'],
+      ['You', 'Thanks for calling. Is the truck parked safely? Then read me the alarm code and the two temperatures on the display: set point and box.'],
+      ['Driver', 'Alarm 63. Set point 34, box says 41.'],
+      ['You', 'Is the unit running, and what does the reefer fuel gauge show?'],
+      ['Driver', 'It shut down. Fuel\'s about a quarter.'],
+      ['You', 'And the load is fresh produce, delivery 06:00, right? When did you last see it at 34?'],
+      ['Driver', 'Around 23:00.'],
+      ['You', 'So it\'s risen 7 degrees in about an hour and a half. I\'m getting a reefer vendor and calling the team leader now. Please don\'t open the doors. I\'ll call you back by 00:50.']
+    ] },
+    `The agent now has what decides urgency: **loaded, shut down, 7°F above set point and rising, delivery in 5 hours**. That is an escalation now, not in the morning.`,
+    { h: 'Reading the trend' },
+    { table: { head: ['Time', 'Set point', 'Box temp', 'What it tells you'], rows: [
+      ['23:00', '34°F', '34°F', 'Holding'],
+      ['23:45', '34°F', '37°F', 'Starting to drift'],
+      ['00:30', '34°F', '41°F', 'Rising about 4°F every 45 minutes: urgent']
+    ] } },
+    `One reading of 37°F could be a defrost cycle. Three readings climbing is a trend. Ask for the readings again at each check-in and write them in the case with times.`,
+    { compare: {
+      yes: { title: 'Ready for your team leader', items: ['"TR-881 loaded produce, set 34°F, box 41°F and rising ~4°F per 45 min, unit shut down with alarm 63, reefer fuel 1/4. Delivery 06:00. ColdFix can be there 01:30, call-out $185. Doors sealed and closed."'] },
+      no: { title: 'Hard to decide', items: ['"Reefer alarm on TR-881, driver says it\'s warm."'] }
+    } }
+  ],
+  practiceTitle: 'Work the reefer call',
+  practice: [
+    { h: '1. Can it wait?' },
+    { exercise: { type: 'classify', prompt: 'Decide for each reefer problem.', categories: ['Escalate now', 'Can wait for working hours'], items: [
+      { text: 'Empty trailer, reefer won\'t start, next load in two days', answer: 'Can wait for working hours', why: 'No cargo at risk.' },
+      { text: 'Loaded frozen, unit shut down, box rising', answer: 'Escalate now', why: 'Loaded, not running, temperature moving.' },
+      { text: 'Loaded fresh, small warning light, holding set point', answer: 'Can wait for working hours', why: 'Holding temperature; note it and watch.' },
+      { text: 'Loaded pharma, box 3°F outside the range on the BOL', answer: 'Escalate now', why: 'Out of range on a sensitive load.' }
+    ] } },
+    { h: '2. Take the facts' },
+    { exercise: { type: 'extract', sourceLabel: 'What the driver said', source: 'Okay, display says set point minus ten, box is at plus two. It\'s running but there\'s a code 17 flashing. Load\'s ice cream, I deliver at seven.', fields: [
+      { label: 'Set point (°F)', accept: ['-10', 'minus 10'] },
+      { label: 'Box temperature (°F)', accept: ['2', '+2'] },
+      { label: 'Alarm code', accept: ['17'] },
+      { label: 'Load', accept: ['ice cream'] }
+    ] } },
+    { h: '3. Ask first' },
+    { exercise: { type: 'order', prompt: 'Put your reefer questions in order.', items: ['Is the truck parked safely?', 'Set point and box temperature', 'Is the unit running, and any alarm code?', 'Reefer fuel level', 'What the load is and when it delivers'] } },
+    { h: '4. What do you tell the driver?' },
+    { exercise: { type: 'choose', prompt: 'The driver offers to open the sealed doors to "feel if it\'s cold". You say:', options: [
+      { text: '"Please keep the doors closed. Opening the seal is a customer and team leader decision."', correct: true, why: 'A broken seal can make the load rejected.' },
+      { text: '"Good idea, quickly check and close them."', correct: false, why: 'Breaks the seal without approval.' },
+      { text: '"Only if the box is above 40°F."', correct: false, why: 'Temperature doesn\'t make it your call.' },
+      { text: '"Open them to let cold air circulate."', correct: false, why: 'Lets warm air in and breaks the seal.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Box temps at three check-ins: 34°F, 37°F, 41°F, set point 34°F. What does this show?', o: ['A rising trend that needs action now', 'A defrost cycle that will settle soon', 'A faulty display, since reefers are steady', 'Normal drift for a fresh load overnight'], a: 0, e: 'One high reading can be a defrost cycle; three readings climbing is a trend. Escalate with the readings and times.' },
+    { t: 'wwyd', q: 'A loaded reefer has shut down with an alarm. Before calling your team leader you:', o: ['Find a reefer vendor\'s availability and cost', 'Tell the driver to restart it until it holds', 'Wait an hour to see whether it recovers', 'Email the customer that the load is lost'], a: 0, e: 'Bring the facts and a vendor option so your team leader can decide fast. Repeated restarts, waiting and telling the customer the load is lost are not your calls.' },
+    { t: 'scenario', q: 'Why ask for the reefer fuel level on an alarm call?', o: ['An empty tank is a common, easy cause', 'Vendors charge by the gallon used', 'The BOL needs the fuel level noted', 'Low fuel changes the set point'], a: 0, e: 'Reefers run on their own fuel tank; running dry shuts the unit down. Fuel is a quick check before sending a vendor.' }
+  ],
+  takeaways: ['Set point, box temp, running, alarm, fuel, load and delivery time.', 'Three readings tell a trend; one reading may not.', 'Escalate loaded reefers that are shut down or drifting, with a vendor ready.'],
+  tips: ['Write each temperature reading in the case with its time.', 'Ask for the readings again at every check-in.'],
+  mistakes: ['Treating one high reading as an emergency without a second.', 'Letting the driver open a sealed load.']
+});
+
+/* ---------- Security Advanced: Insider Risk ---------- */
+deepen('secadvanced.m3.l3', {
+  minutes: 18,
+  body: [
+    { h: 'Facts, not conclusions' },
+    `A report is useful when it gives security facts they can check. Compare two notes about the same thing.`,
+    { compare: {
+      yes: { title: 'Facts', items: ['"On 3, 5 and 9 Dec, between 22:00 and 23:30, the parts room log shows the same user ID issuing tires to unit T-990. T-990 was sold in October. Parts order PO-4471 for 8 tires has no matching case."'] },
+      no: { title: 'Conclusions', items: ['"I think Dave is stealing tires, he\'s always here late and he\'s been weird lately."'] }
+    } },
+    { h: 'When someone asks' },
+    { dialog: [
+      ['Coworker', 'Hey, what\'s going out tonight? Anything good, electronics, that kind of thing?'],
+      ['You', 'Sorry, I can only share load details with the people working those loads.'],
+      ['Coworker', 'Come on, I\'m just curious.'],
+      ['You', 'I get it, it\'s policy. If you need it for a job, your lead can get it from dispatch.']
+    ] },
+    `Stay polite and neutral. Don\'t accuse. Afterwards, write down what was asked, when and by whom, and report it per policy if it is part of a pattern.`,
+    { h: 'What not to do' },
+    { accordion: [
+      { title: 'Investigate yourself', text: 'Searching records you don\'t normally use, following someone or checking their desk can break policy and spoil a real investigation.' },
+      { title: 'Tip the person off', text: 'Mentioning your concern to them or to coworkers gives a guilty person time to cover up, and harms an innocent one.' },
+      { title: 'Confront', text: 'Leave it to security, HR or management. Confrontation can be unsafe.' },
+      { title: 'Ignore an improper request', text: 'If you are asked to do something wrong (share a login, skip a check), say no and report it.' }
+    ] }
+  ],
+  practiceTitle: 'Notice and report well',
+  practice: [
+    { h: '1. Pattern or normal?' },
+    { exercise: { type: 'classify', prompt: 'Is each worth noting and reporting, or normal work?', categories: ['Note and report', 'Normal work'], items: [
+      { text: 'A yard worker asks which trailers hold electronics tonight; they don\'t handle loads', answer: 'Note and report', why: 'Asking for load details outside their role.' },
+      { text: 'A dispatcher asks you for the ETA on their own load', answer: 'Normal work', why: 'Their job.' },
+      { text: 'Fuel card used for 300 gallons on a truck with a 150-gallon tank', answer: 'Note and report', why: 'Doesn\'t fit the truck.' },
+      { text: 'A coworker asks to use your login "just for five minutes"', answer: 'Note and report', why: 'Hides who did what; say no.' },
+      { text: 'The night shift lead checks yard cameras during a round', answer: 'Normal work', why: 'Part of their role.' }
+    ] } },
+    { h: '2. Write the report' },
+    { exercise: { type: 'multi', prompt: 'Which belong in your written report? Select all that apply.', options: [
+      { text: 'Dates and times of what you saw', correct: true, why: 'Lets security check records.' },
+      { text: 'Record numbers: PO, case, unit', correct: true, why: 'Specific and checkable.' },
+      { text: 'Your opinion of the person\'s character', correct: false, why: 'Not a fact.' },
+      { text: 'Exactly what was asked or done', correct: true, why: 'Facts in plain words.' },
+      { text: 'What coworkers have said about them', correct: false, why: 'Rumor, not evidence.' }
+    ] } },
+    { h: '3. Order the response' },
+    { exercise: { type: 'order', prompt: 'You notice a repeated pattern. Put your steps in order.', items: ['Write down the facts with dates and times', 'Report to security, your manager or the ethics line', 'Keep it confidential', 'Carry on normally and report anything new'] } },
+    { h: '4. The login request' },
+    { exercise: { type: 'choose', prompt: 'A senior coworker asks for your password to "fix something quickly" while you are on break. You:', options: [
+      { text: 'Say no politely and report the request', correct: true, why: 'Shared logins hide who did what.' },
+      { text: 'Give it, then change it afterwards', correct: false, why: 'Actions are recorded as yours meanwhile.' },
+      { text: 'Log in for them and watch the screen', correct: false, why: 'Still your login, their actions.' },
+      { text: 'Give it because they are senior', correct: false, why: 'Rank doesn\'t change the rule.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Which report gives security the most to work with?', o: ['Dates, times and record numbers you saw', 'Your feeling that a person seems dishonest', 'What other coworkers say about the person', 'A summary of the person\'s recent behavior'], a: 0, e: 'Facts with dates, times and record numbers can be checked. Feelings, rumor and general behavior can\'t.' },
+    { t: 'wwyd', q: 'You suspect a pattern in tire orders. A colleague asks what you think is going on. You:', o: ['Keep it confidential and say nothing', 'Share your concern so they can watch too', 'Ask them to check the records with you', 'Tell them who you suspect, in confidence'], a: 0, e: 'Discussing it can tip someone off or harm an innocent person. Report to security and keep it confidential.' },
+    { t: 'scenario', q: 'Why shouldn\'t you search records you don\'t normally use to confirm a concern?', o: ['It can break policy and spoil an inquiry', 'Security prefers fewer records to review', 'Records are often wrong and can mislead', 'It takes too long during a busy shift'], a: 0, e: 'Investigating yourself can break access rules and damage the evidence or the case. Report and let security investigate.' }
+  ],
+  takeaways: ['Report facts, dates, times and record numbers, not conclusions.', 'Decline load-detail requests politely; note them.', 'Don\'t investigate, tip off or confront.'],
+  tips: ['Keep a short dated note when something odd happens, in case it becomes a pattern.', 'Know where your company\'s ethics line or security contact is listed.'],
+  mistakes: ['Writing opinions about a person instead of what you saw.', 'Talking about a concern with coworkers.']
+});
+
+/* ---------- Operations Advanced: Reefer, Flatbed and Special Loads ---------- */
+deepen('opsadvanced.m1.l3', {
+  minutes: 18,
+  body: [
+    { h: 'Read the instructions before the truck leaves' },
+    { msg: { kind: 'note', title: 'Rate con instructions (example)', text: 'Commodity: fresh strawberries. Temp: 34°F CONTINUOUS. Pre-cool trailer to 34°F before arrival. Driver to record pulp temps on BOL. Download reefer data at delivery if requested.' } },
+    { accordion: [
+      { title: '34°F continuous', text: 'The unit holds 34°F with the fan running all the time. The driver doesn\'t switch to cycle to save fuel.' },
+      { title: 'Pre-cool', text: 'The trailer must be at 34°F when it arrives, which takes time. Plan it into the pickup schedule.' },
+      { title: 'Pulp temps on the BOL', text: 'The product temperature at loading. If strawberries load warm, the record shows the problem started at the shipper.' },
+      { title: 'Reefer data download', text: 'Proof the unit held temperature. Claims and rejections are settled with it.' }
+    ] },
+    { h: 'A flatbed booking call' },
+    { dialog: [
+      ['Broker', 'I\'ve got 44,000 lb of steel coils, Gary to Louisville, tomorrow 07:00.'],
+      ['You', 'Thanks. How many coils, and do they ship eye to the side or eye up? Any tarp requirement?'],
+      ['Broker', 'Four coils, eye to the side, no tarp.'],
+      ['You', 'Good. I\'ll confirm the driver has a coil rack setup and enough chains and binders for coils, then confirm within the hour.']
+    ] },
+    `Dispatch doesn\'t do the securement, but it checks the driver and trailer are set up for the commodity before saying yes. Coils, lumber and machinery have specific rules in 49 CFR 393 subpart I.`
+  ],
+  practiceTitle: 'Check before you book',
+  practice: [
+    { h: '1. Read the instruction' },
+    { exercise: { type: 'extract', sourceLabel: 'Load instructions', source: 'Frozen chicken. Set point -10°F continuous. Pre-cool required. Seal number SL-55821 to be recorded on BOL. Delivery appt 05:30.', fields: [
+      { label: 'Set point (°F)', accept: ['-10'] },
+      { label: 'Mode', accept: ['continuous'] },
+      { label: 'Seal number', accept: ['SL-55821', 'sl55821', '55821'] },
+      { label: 'Delivery time', accept: ['05:30', '5:30', '0530'] }
+    ] } },
+    { h: '2. Who decides?' },
+    { exercise: { type: 'classify', prompt: 'Is each decision for dispatch, or one to escalate?', categories: ['Dispatch checks it', 'Escalate to safety or the shipper'], items: [
+      { text: 'Whether the driver has enough straps and edge protectors', answer: 'Dispatch checks it', why: 'Confirm equipment before booking.' },
+      { text: 'A load turns out to be placarded hazmat', answer: 'Escalate to safety or the shipper', why: 'Endorsements and rules need safety.' },
+      { text: 'Whether to run produce in cycle mode instead of continuous', answer: 'Escalate to safety or the shipper', why: 'The shipper set the mode; only they change it.' },
+      { text: 'Pre-cool time needed before pickup', answer: 'Dispatch checks it', why: 'Plan it into the schedule.' },
+      { text: 'An oversize load that may need permits', answer: 'Escalate to safety or the shipper', why: 'Permits and routes need specialists.' }
+    ] } },
+    { h: '3. Booking questions' },
+    { exercise: { type: 'multi', prompt: 'A broker offers a flatbed load. What do you ask before accepting? Select all that apply.', options: [
+      { text: 'Commodity, weight and how many pieces', correct: true, why: 'Decides securement.' },
+      { text: 'Tarp required?', correct: true, why: 'Needs tarps on the truck.' },
+      { text: 'Dimensions: any width or height over legal limits?', correct: true, why: 'Oversize needs permits.' },
+      { text: 'The driver\'s favorite route', correct: false, why: 'Not a booking question.' },
+      { text: 'Loading by crane or forklift, and at what times', correct: true, why: 'Affects timing and trailer type.' }
+    ] } },
+    { h: '4. The mode change' },
+    { exercise: { type: 'choose', prompt: 'A driver wants to switch a "continuous" produce load to cycle mode to save fuel. You:', options: [
+      { text: 'Keep it on continuous as the instructions say', correct: true, why: 'The shipper set it; a change risks the load and a claim.' },
+      { text: 'Allow it at night when it is cooler', correct: false, why: 'Still against the instructions.' },
+      { text: 'Allow it if fuel is below half', correct: false, why: 'Fuel level doesn\'t change the instruction.' },
+      { text: 'Let the driver decide', correct: false, why: 'The driver doesn\'t change shipper settings.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Why record pulp temperatures on the BOL at loading?', o: ['They show if product loaded warm', 'Receivers need them to book the dock', 'They replace the reefer data download', 'They decide the reefer\'s set point'], a: 0, e: 'Pulp temps show the product\'s temperature at loading. If it loaded warm, the record protects the carrier.' },
+    { t: 'wwyd', q: 'A broker offers 4 steel coils on a flatbed. Before accepting you:', o: ['Confirm the driver\'s coil securement equipment', 'Accept, since the driver handles securement', 'Ask the broker to secure the load', 'Book a tarp to cover the coils'], a: 0, e: 'Dispatch confirms the truck is set up for coils before saying yes. Securement is done by the driver to federal rules.' },
+    { t: 'scenario', q: 'What does "pre-cool" on a reefer load mean for dispatch?', o: ['Time to cool the trailer before pickup', 'The driver cools the load after loading', 'The shipper cools the dock before loading', 'A note that the load can be colder'], a: 0, e: 'The trailer must reach the set point before arrival, which takes time to plan.' }
+  ],
+  takeaways: ['Read set point, mode, pre-cool and records before dispatch.', 'Confirm flatbed equipment for the commodity before booking.', 'Escalate hazmat, oversize and instruction changes.'],
+  tips: ['Paste the load instructions into the driver\'s dispatch message word for word.', 'Ask for seal numbers on every reefer load.'],
+  mistakes: ['Letting a driver switch modes to save fuel.', 'Booking a flatbed load before checking equipment.']
+});
+
+/* ---------- After-Hours Advanced: Tows ---------- */
+deepen('afhadvanced.m2.l2', {
+  minutes: 18,
+  body: [
+    { h: 'The tow call' },
+    { dialog: [
+      ['You', 'Hi, this is the after-hours desk at Ridgeline Freight. We need a heavy-duty tow.'],
+      ['Tow company', 'What\'s the unit and where?'],
+      ['You', 'Day cab tractor with a loaded 53-foot dry van, about 70,000 lb total. I-40 westbound, mile 287, right shoulder, upright. Front axle damage: the truck won\'t roll on its front wheels.'],
+      ['Tow company', 'We\'ll need an under-lift heavy wrecker. Destination?'],
+      ['You', 'To be confirmed with my team leader. Likely Midway Truck Center, 22 miles. What\'s your estimate, and what does it include?'],
+      ['Tow company', '$650 hook-up, $9 a loaded mile, plus $175 an hour on scene after the first hour.'],
+      ['You', 'Thanks. Please send that in writing; I\'ll call back in 15 minutes with approval.']
+    ] },
+    { h: 'The request your leader approves' },
+    { compare: {
+      yes: { title: 'Ready to approve', items: ['"T-640 loaded dry van, front axle damage after a pothole, won\'t roll: road service can\'t fix it on site. Big Rig Towing, heavy wrecker, ETA 50 min. $650 hook + $9/mi × 22 mi ≈ $850 + scene time. To Midway Truck Center. Load: recover to TR-212 at Midway tomorrow 08:00; broker to be told by dispatch."'] },
+      no: { title: 'Not ready', items: ['"T-640 needs a tow, they quoted around $900, OK?"'] }
+    } },
+    { h: 'Police-ordered tows' },
+    { ul: ['Record: the agency, the tow company, where the truck and load go, the release contact.', 'Tell your team leader at once: storage fees grow daily.', 'Verify any payment demand through the police agency or a number you looked up yourself.'] }
+  ],
+  practiceTitle: 'Order the right tow',
+  practice: [
+    { h: '1. Brief the tow company' },
+    { exercise: { type: 'multi', prompt: 'What does the tow company need? Select all that apply.', options: [
+      { text: 'Loaded or empty, and approximate weight', correct: true, why: 'Decides the wrecker size.' },
+      { text: 'Exact position: shoulder, lane, ditch, rollover', correct: true, why: 'Equipment and traffic control.' },
+      { text: 'Whether the truck rolls', correct: true, why: 'Lift, dolly or drive-shaft removal.' },
+      { text: 'Any spill or hazmat', correct: true, why: 'Cleanup and permits.' },
+      { text: 'The driver\'s pay rate', correct: false, why: 'Irrelevant.' }
+    ] } },
+    { h: '2. Tow or repair on site?' },
+    { exercise: { type: 'classify', prompt: 'What does each situation most likely need?', categories: ['Road service on site', 'Tow'], items: [
+      { text: 'Flat trailer tire on the shoulder', answer: 'Road service on site', why: 'Changed where it sits.' },
+      { text: 'Front axle bent, truck won\'t roll', answer: 'Tow', why: 'Can\'t be fixed on the roadside.' },
+      { text: 'Engine failure with metal in the oil', answer: 'Tow', why: 'Needs a shop.' },
+      { text: 'Dead batteries in the cold', answer: 'Road service on site', why: 'A jump or new batteries.' }
+    ] } },
+    { h: '3. Take the estimate' },
+    { exercise: { type: 'extract', sourceLabel: 'What the tow company said', source: 'Hook-up is seven hundred, then eight dollars a mile, it\'s thirty miles to the shop. First hour on scene included. Job number BT-9082.', fields: [
+      { label: 'Hook-up ($)', accept: ['700'] },
+      { label: 'Mileage charge ($)', accept: ['240'] },
+      { label: 'Total before extra time ($)', accept: ['940'] },
+      { label: 'Job number', accept: ['BT-9082', 'bt9082', '9082'] }
+    ] } },
+    { h: '4. The suspicious caller' },
+    { exercise: { type: 'choose', prompt: 'A caller says they have "your truck on the hook" and need a card payment now to release it. You:', options: [
+      { text: 'Verify through the police agency or a number you looked up', correct: true, why: 'Payment demands can be scams.' },
+      { text: 'Pay now to avoid storage fees', correct: false, why: 'You don\'t authorize payments, and it may be a scam.' },
+      { text: 'Give them the load details to confirm it\'s yours', correct: false, why: 'Never share load details with an unverified caller.' },
+      { text: 'Tell them to call the driver', correct: false, why: 'Doesn\'t verify anything.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Hook-up $650, $9 per loaded mile, 22 miles. What is the tow before scene time?', o: ['$848', '$650', '$198', '$1,048'], a: 0, e: '$650 + 22 × $9 ($198) = $848. $650 and $198 are each one part only; $1,048 adds an extra $200.' },
+    { t: 'wwyd', q: 'After a crash, police called their own tow. You:', o: ['Record the tow details and tell your leader', 'Call your preferred tow company to take over', 'Wait until morning, since police handle it', 'Pay the tow company to release the truck'], a: 0, e: 'You may not choose a police rotation tow. Record the company, destination and release contact and tell your team leader: fees grow daily and the load needs protecting.' },
+    { t: 'scenario', q: 'What must a tow request include about the load?', o: ['What happens to it: recovery or transfer', 'The load\'s value, for the tow company', 'Only the trailer number', 'Nothing: the load is dispatch\'s job'], a: 0, e: 'Your team leader needs the plan for the load as well as the truck: recovery, transfer and who tells the customer.' }
+  ],
+  takeaways: ['Brief weight, position, damage, rolling and spills.', 'Request: why tow, company, estimate, destination, load plan.', 'Police tows: record and tell your leader; verify payment demands.'],
+  tips: ['Ask for the estimate in writing, with what it includes.', 'Check the destination shop can take the truck before the tow leaves.'],
+  mistakes: ['Approving a tow yourself when the leader doesn\'t answer.', 'Paying a caller who claims to hold the truck.']
+});
+
+/* ---------- Maintenance Expert: Warranty Claims ---------- */
+deepen('expert.m6.l2', {
+  minutes: 18,
+  body: [
+    { h: 'Spotting a warranty case' },
+    `Every repair over your threshold gets one question before you approve it: **was this part or system repaired recently?** Check the unit's history for the same system in the last 12 months or so, then compare with the warranty terms.`,
+    { table: { head: ['Unit', 'Repair now', 'History', 'Warranty?'], rows: [
+      ['T-126', 'Starter, no-start', 'Starter replaced 4 months / 13,700 mi ago (RO 7731)', 'Likely: ask the shop'],
+      ['T-140', 'Brake pads', 'Pads replaced 2 years ago', 'Unlikely: normal wear'],
+      ['T-133', 'Water pump leak', 'New truck, 60,000 mi, base warranty', 'Likely: manufacturer warranty'],
+      ['TR-415', 'Damaged door after a dock hit', 'None', 'No: damage, not a defect']
+    ] } },
+    { h: 'The call to the shop' },
+    { dialog: [
+      ['You', 'Hi Mike, T-126 is back with a no-start. Your RO 7731 replaced the starter on Feb 14 at 388,400 miles; it\'s at 402,100 now.'],
+      ['Shop', 'Let me pull it up. Yes, that\'s our part, 12 months parts and labor.'],
+      ['You', 'Great. Please diagnose under warranty and confirm coverage before any other work, and keep the failed part.'],
+      ['Shop', 'Will do. I\'ll call with the diagnosis.']
+    ] },
+    { callout: { kind: 'info', title: 'Record the outcome', text: 'Approved, partly approved or denied, the amount recovered and the reason. Denials teach you which vendors or parts fail and why.' } }
+  ],
+  practiceTitle: 'Claim it and track it',
+  practice: [
+    { h: '1. Warranty or not?' },
+    { exercise: { type: 'classify', prompt: 'Is each repair worth a warranty check?', categories: ['Check warranty', 'Not a warranty case'], items: [
+      { text: 'Alternator fails 5 months after a shop replaced it', answer: 'Check warranty', why: 'Recent repair of the same part.' },
+      { text: 'Mirror broken by a driver backing into a pole', answer: 'Not a warranty case', why: 'Damage, not a defect.' },
+      { text: 'Turbo fails on a 9-month-old truck', answer: 'Check warranty', why: 'Likely under manufacturer warranty.' },
+      { text: 'Tires worn after 120,000 miles', answer: 'Not a warranty case', why: 'Normal wear.' }
+    ] } },
+    { h: '2. Build the packet' },
+    { exercise: { type: 'multi', prompt: 'What goes in the claim packet? Select all that apply.', options: [
+      { text: 'VIN and mileage at failure', correct: true, why: 'Proves timing and identity.' },
+      { text: 'The original repair order', correct: true, why: 'Shows the earlier repair.' },
+      { text: 'Technician diagnosis and fault codes', correct: true, why: 'What failed and why.' },
+      { text: 'The failed part, if requested', correct: true, why: 'Many claims need it.' },
+      { text: 'The driver\'s opinion of the shop', correct: false, why: 'Not evidence.' }
+    ] } },
+    { h: '3. Work out the gap' },
+    { exercise: { type: 'extract', sourceLabel: 'Repair history', source: 'Original repair: RO 5521, 03/02, 211,500 mi, water pump. Failure now: 08/02, 236,300 mi.', fields: [
+      { label: 'Months since repair', accept: ['5'] },
+      { label: 'Miles since repair', accept: ['24800', '24,800'] }
+    ] } },
+    { h: '4. Order the claim' },
+    { exercise: { type: 'order', prompt: 'Put the warranty steps in order.', items: ['Check the unit\'s history for the same part', 'Tell the shop the original RO and ask for warranty diagnosis', 'Ask them to keep the failed part', 'Record the outcome and amount recovered'] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Which repair is most likely a warranty case?', o: ['An alternator failing 5 months after a swap', 'Brake pads worn out after two years of use', 'A trailer door bent in a dock collision', 'Drive tires worn down at 120,000 miles'], a: 0, e: 'A recently replaced part failing early is the classic warranty case. Wear and damage usually aren\'t covered.' },
+    { t: 'wwyd', q: 'A shop plans to scrap a failed part from a possible warranty repair. You:', o: ['Ask them to keep it until the claim is decided', 'Let them scrap it, since photos are enough', 'Ask the driver to take it home', 'Have it shipped to the dispatcher'], a: 0, e: 'Many claims need the failed part. Ask the shop up front to keep it.' },
+    { t: 'scenario', q: 'Why record denied warranty claims as well as approved ones?', o: ['Denials show which parts or vendors fail and why', 'Denied claims can be resubmitted every month', 'Insurance requires a list of denials', 'They lower the fleet\'s repair costs'], a: 0, e: 'The reasons for denials teach you which terms, vendors and parts to watch.' }
+  ],
+  takeaways: ['Before approving a repair, check for a recent repair of the same part.', 'Give the shop the original RO and ask to keep the failed part.', 'Record every outcome and amount recovered.'],
+  tips: ['Set a dollar threshold above which every repair gets a warranty check.', 'Keep warranty terms for your main vendors in one place.'],
+  mistakes: ['Approving a repeat repair without checking history.', 'Letting the failed part be scrapped before the claim is settled.']
+});
+
+/* ---------- Security Advanced: Parked Trailers and Yard Checks ---------- */
+deepen('secadvanced.m2.l1', {
+  minutes: 18,
+  body: [
+    { h: 'Running a yard check' },
+    `A yard check compares two lists: what the system says is in the yard, and what is physically there. The differences are your to-do list.`,
+    { table: { head: ['System says', 'Yard check finds', 'What it means'], rows: [
+      ['TR-118 in yard, loaded, seal 44120', 'Not found', 'Missing: start the missing-asset checks now'],
+      ['TR-205 in yard, empty', 'Here, empty', 'Matches'],
+      ['TR-310 at Midway shop', 'Here in the yard', 'Missed move or record error: fix the system'],
+      ['—', 'Unknown trailer, no company markings', 'Report to security: possible stolen or staged unit'],
+      ['TR-402 loaded, seal 55381', 'Here, seal 55318', 'Seal number mismatch: possible tampering']
+    ] } },
+    { h: 'Releasing a unit at a vendor' },
+    `Thieves use vendor pickups: they call a shop, say they are "picking up for the company", and drive away with a repaired truck. Releases go only to the driver your company named, checked against what you sent.`,
+    { dialog: [
+      ['Shop', 'There\'s a driver here for T-640. Says the original guy got sick.'],
+      ['You', 'Thanks for checking. Please don\'t release it yet. What name and company does he give, and is he driving one of our trucks?'],
+      ['Shop', 'Says he\'s Ray from a contract carrier. Came in a pickup.'],
+      ['You', 'That\'s not who we sent. Please keep the truck and keys. I\'ll confirm with dispatch through our own system and call you back within 15 minutes.']
+    ] },
+    { callout: { kind: 'warning', title: 'Change of driver = re-verify', text: 'Any change to who collects a unit is checked again through your own records, not through the person who showed up or a number they give.' } }
+  ],
+  practiceTitle: 'Check the yard',
+  practice: [
+    { h: '1. What does each finding mean?' },
+    { exercise: { type: 'classify', prompt: 'Classify each yard check finding.', categories: ['Matches', 'Fix the record', 'Report to security'], items: [
+      { text: 'Trailer the system lists here is here, empty as recorded', answer: 'Matches', why: 'No action.' },
+      { text: 'Trailer the system lists at a shop is in the yard', answer: 'Fix the record', why: 'A missed move.' },
+      { text: 'Unknown tractor with no plates parked at the back', answer: 'Report to security', why: 'Unknown unit.' },
+      { text: 'Seal number on a loaded trailer differs from the BOL', answer: 'Report to security', why: 'Possible tampering.' },
+      { text: 'Loaded trailer listed here is not found', answer: 'Report to security', why: 'Possibly stolen after quick checks.' }
+    ] } },
+    { h: '2. Lock it right' },
+    { exercise: { type: 'multi', prompt: 'A loaded trailer is dropped in an open lot for the weekend. Which measures help? Select all that apply.', options: [
+      { text: 'Kingpin lock', correct: true, why: 'Stops a tractor coupling.' },
+      { text: 'Glad-hand lock', correct: true, why: 'Brakes can\'t be released.' },
+      { text: 'Doors backed against a wall or another trailer', correct: true, why: 'Doors can\'t open.' },
+      { text: 'A note on the windshield saying it\'s locked', correct: false, why: 'No protection.' },
+      { text: 'Recorded seal number checked on Monday', correct: true, why: 'Shows tampering.' }
+    ] } },
+    { h: '3. Release steps' },
+    { exercise: { type: 'order', prompt: 'A shop says a driver is there to collect your truck. Put your steps in order.', items: ['Ask the shop to hold the truck and keys', 'Get the name, company and vehicle of the person there', 'Compare with the release you sent, using your own records', 'Confirm or refuse the release to the shop', 'Record the result in the case'] } },
+    { h: '4. The sick driver story' },
+    { exercise: { type: 'choose', prompt: 'A caller says the assigned driver is sick and gives a new name for the pickup. You:', options: [
+      { text: 'Check the change with dispatch through your own system', correct: true, why: 'Any change is re-verified independently.' },
+      { text: 'Update the release with the new name', correct: false, why: 'You haven\'t verified who is calling.' },
+      { text: 'Call the number the caller gives to confirm', correct: false, why: 'That number may be the thief\'s.' },
+      { text: 'Release if the new driver has a CDL', correct: false, why: 'A CDL doesn\'t prove they were sent.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'A yard check finds a loaded trailer whose seal number differs from the BOL. What does it suggest?', o: ['Possible tampering: report to security', 'A clerical typo that can wait a week', 'The receiver changed the seal on delivery', 'The trailer is ready for its next load'], a: 0, e: 'A mismatch can mean the trailer was opened and resealed. Report it so security can check before it moves.' },
+    { t: 'wwyd', q: 'A shop says a different driver has come for your repaired truck. You:', o: ['Ask them to hold it while you verify', 'Approve, since the shop knows the truck', 'Ask the driver for their CDL number', 'Release it and tell dispatch afterwards'], a: 0, e: 'Hold the unit and verify through your own records. A changed driver is a known theft method.' },
+    { t: 'scenario', q: 'Why run yard checks after weekends and holidays?', o: ['Units sit unwatched longest then', 'Drivers prefer Monday morning pickups', 'Insurance only covers checked trailers', 'Seals expire after two days'], a: 0, e: 'Long periods without activity give thieves time. Checking right after finds losses early.' }
+  ],
+  takeaways: ['A yard check compares system and yard; differences are the to-do list.', 'Unknown units and seal mismatches go to security.', 'Any change of who collects a unit is re-verified through your own records.'],
+  tips: ['Print the system list before the walk and mark each unit.', 'Record seal numbers on every loaded trailer you drop.'],
+  mistakes: ['Fixing a missing trailer in the system instead of finding it.', 'Accepting a new pickup name from the person asking for the unit.']
+});
+
+/* ---------- Security Advanced: A Missing or Stolen Unit ---------- */
+deepen('secadvanced.m2.l2', {
+  minutes: 18,
+  body: [
+    { h: 'The first 30 minutes' },
+    { table: { head: ['Time', 'Check', 'Result'], rows: [
+      ['07:05', 'Yard check: TR-118 not found', 'Start checks'],
+      ['07:08', 'Tracking: last ping 02:14 Sat, I-55 exit 12, 40 miles away', 'Moved while yard was closed'],
+      ['07:12', 'Dispatch history: last drop Friday 18:30 here, no load since', 'Nobody planned a move'],
+      ['07:18', 'Called the other terminal and the shop: not there', 'Not misplaced'],
+      ['07:25', 'Last driver: dropped it Friday, locked, seal 44120', 'Confirms it was here'],
+      ['07:30', 'Escalate to security as possibly stolen, with the details pack', 'Security calls police']
+    ] } },
+    `Quick, organized checks within your procedure's time limit, then escalation. Every hour lost makes recovery harder.`,
+    { h: 'The report call' },
+    { dialog: [
+      ['You', 'Security, this is the yard desk. TR-118, a loaded 53-foot dry van, is missing from the Memphis yard. Last tracking ping Saturday 02:14 at I-55 exit 12. Load is 22 pallets of small appliances, value about $180,000, seal 44120, BOL 99820.'],
+      ['Security', 'VIN and plate?'],
+      ['You', 'VIN ending 4471, Tennessee plate on the asset record. I\'ve put the full details pack in case 31877.'],
+      ['Security', 'Good. I\'m calling the police now. Don\'t send anyone to the location.']
+    ] },
+    { callout: { kind: 'safety', title: 'Never self-recover', text: 'Tracking may show a stolen trailer nearby. Don\'t send a driver to fetch it: thieves may be present, and police need to handle the scene.' } }
+  ],
+  practiceTitle: 'Confirm and report',
+  practice: [
+    { h: '1. Checks first' },
+    { exercise: { type: 'order', prompt: 'A trailer is missing from the yard check. Put the checks in order.', items: ['Check tracking: last location and time', 'Check dispatch history: last load and drop', 'Call the last customer, yard or vendor', 'Ask the last driver', 'Escalate to security if not found in the time limit'] } },
+    { h: '2. Build the details pack' },
+    { exercise: { type: 'multi', prompt: 'Which belong in the details pack for police and insurers? Select all that apply.', options: [
+      { text: 'VIN and license plate', correct: true, why: 'Go into the national stolen-vehicle database.' },
+      { text: 'Last known location and time', correct: true, why: 'Where to start looking.' },
+      { text: 'Cargo, quantity, value, seal and BOL', correct: true, why: 'Insurers and police need them.' },
+      { text: 'Who last had it and when', correct: true, why: 'The timeline.' },
+      { text: 'The driver\'s guess about who took it', correct: false, why: 'Speculation.' }
+    ] } },
+    { h: '3. Where does each detail come from?' },
+    { exercise: { type: 'classify', prompt: 'Where do you find each detail?', categories: ['Asset record', 'Telematics', 'Dispatch and shipping papers'], items: [
+      { text: 'VIN, make and year', answer: 'Asset record', why: 'Maintenance or asset system.' },
+      { text: 'Last ping location and time', answer: 'Telematics', why: 'Tracking data.' },
+      { text: 'Seal number and BOL', answer: 'Dispatch and shipping papers', why: 'From the load.' },
+      { text: 'Cargo value and quantity', answer: 'Dispatch and shipping papers', why: 'From the BOL and invoice.' }
+    ] } },
+    { h: '4. The tempting offer' },
+    { exercise: { type: 'choose', prompt: 'Tracking shows the stolen trailer in a lot 20 minutes away. A driver offers to go and get it. You:', options: [
+      { text: 'Give the location to security and police; nobody goes', correct: true, why: 'Recovery is for police.' },
+      { text: 'Let the driver go with a colleague', correct: false, why: 'Still unsafe.' },
+      { text: 'Let the driver watch from a distance', correct: false, why: 'Still puts them at risk.' },
+      { text: 'Wait to see if it moves again', correct: false, why: 'Pass it on now.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'A trailer isn\'t in the yard. Tracking shows it moved at 02:14 Saturday with no planned load. What next?', o: ['Finish quick checks, then escalate', 'Fix the record to show it at a customer', 'Wait until Monday for the last driver', 'Send a driver to the last ping location'], a: 0, e: 'An unplanned move while the yard was closed is a strong warning. Finish the quick checks within the time limit and escalate.' },
+    { t: 'wwyd', q: 'Security asks for the stolen trailer\'s details. You give:', o: ['VIN, plate, last location, cargo, seal', 'The trailer number and its last driver', 'The driver\'s phone number and address', 'A photo of a similar trailer in the yard'], a: 0, e: 'VIN and plate go into the national database; location, cargo and seal help police and insurers.' },
+    { t: 'scenario', q: 'You can see a stolen trailer on tracking. Why do police recover it, rather than your driver?', o: ['Thieves may be there; police handle it', 'Drivers aren\'t insured for recoveries', 'The trailer may be evidence-locked', 'Tracking is often wrong by miles'], a: 0, e: 'It can be dangerous, and police need to handle the scene. Give them the live location.' }
+  ],
+  takeaways: ['Check tracking, dispatch history, last vendor and driver quickly.', 'Escalate within your time limit with a full details pack.', 'Never send anyone to recover a stolen unit.'],
+  tips: ['Keep a details-pack template with VIN, plate, cargo and seal fields.', 'Log every check with its time in the case.'],
+  mistakes: ['Waiting days to see if a trailer turns up.', 'Sending a driver to the tracking location.']
+});
+
+/* ---------- Safety Expert: Reading Trends ---------- */
+deepen('safexpert.m2.l2', {
+  minutes: 18,
+  body: [
+    { h: 'Normalize before you compare' },
+    `Counts grow when the fleet grows. Compare **rates**, usually incidents per million miles, so a bigger year doesn\'t look worse just because trucks drove more.`,
+    { table: { head: ['Year', 'Crashes', 'Miles', 'Per million miles'], rows: [
+      ['Last year', '12', '6.0 million', '2.0'],
+      ['This year', '15', '9.0 million', '1.7']
+    ] } },
+    `More crashes, but a lower rate: the fleet drove 50% more miles. The honest summary is "slightly better", not "25% worse".`,
+    { h: 'Presenting it to leadership' },
+    { tabs: [
+      { label: 'Alarm', body: [
+        { dialog: [['Safety lead', 'Crashes are up 25%. We have a serious problem.'], ['Ops director', 'So what do we cut?']] },
+        { ul: ['Count without miles.', 'No cause, no plan.'] }
+      ] },
+      { label: 'Evidence', body: [
+        { dialog: [['Safety lead', 'Crash count rose from 12 to 15, but miles rose 50%, so the rate per million miles fell from 2.0 to 1.7. The biggest cost is rear-ends: 48% of claims from 6 crashes. I propose following-distance coaching for the drivers with the most forward-collision alerts, and we review in six months.'], ['Ops director', 'Makes sense. What do you need?']] },
+        { ul: ['Normalized, ranked, with a plan and a review date.'] }
+      ] }
+    ] }
+  ],
+  practiceTitle: 'Read the numbers',
+  practice: [
+    { h: '1. Work the rate' },
+    { exercise: { type: 'extract', sourceLabel: 'Fleet data', source: 'This year: 8 preventable crashes in 4.0 million miles. Last year: 6 in 2.5 million miles.', fields: [
+      { label: 'This year per million miles', accept: ['2', '2.0'] },
+      { label: 'Last year per million miles', accept: ['2.4'] }
+    ] } },
+    { accordion: [{ title: 'Show the working', text: '8 ÷ 4.0 = 2.0 per million miles; 6 ÷ 2.5 = 2.4. More crashes this year, but a lower rate.' }] },
+    { h: '2. Trend or noise?' },
+    { exercise: { type: 'classify', prompt: 'Is each a trend worth acting on, or too little data?', categories: ['Act on it', 'Too little data yet'], items: [
+      { text: '2 crashes this month after 0 last month, 30-truck fleet', answer: 'Too little data yet', why: 'Small numbers swing.' },
+      { text: 'Backing incidents up in 9 of the last 12 months', answer: 'Act on it', why: 'A sustained pattern.' },
+      { text: 'One driver with 3 hard-braking events in a day', answer: 'Too little data yet', why: 'Coach, but not a fleet trend.' },
+      { text: 'Rear-ends cause half of claim cost over 12 months', answer: 'Act on it', why: 'Clear cost concentration.' }
+    ] } },
+    { h: '3. Plan steps' },
+    { exercise: { type: 'order', prompt: 'Put the trend-to-plan steps in order.', items: ['Check the data: enough points, normalized, same definitions', 'Rank by severity and frequency', 'Choose controls for the top items', 'Set a review date and a measure'] } },
+    { h: '4. Pick the control' },
+    { exercise: { type: 'choose', prompt: 'Most backing incidents happen at two customer docks at night. Which control fits best?', options: [
+      { text: 'Get-out-and-look rule at those docks, plus asking about lighting', correct: true, why: 'Targets where and when it happens.' },
+      { text: 'Fleet-wide backing video for all drivers', correct: false, why: 'Broad; misses the location cause.' },
+      { text: 'Disciplining any driver who backs into something', correct: false, why: 'Punishes without fixing the cause.' },
+      { text: 'Stop serving those customers', correct: false, why: 'Too drastic before trying controls.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Crashes rose from 12 to 15, while miles rose from 6 to 9 million. What happened to the rate?', o: ['It fell, from 2.0 to 1.7 per million', 'It rose 25%, matching the count', 'It stayed the same at 2.0 per million', 'It can\'t be worked out from this'], a: 0, e: '12 ÷ 6 = 2.0; 15 ÷ 9 ≈ 1.7. The count rose, but the rate per million miles fell.' },
+    { t: 'wwyd', q: 'Leadership asks if safety is getting worse. You present:', o: ['Rates, top causes and a dated plan', 'The raw count of crashes this year', 'A list of drivers involved in crashes', 'Industry averages from a news article'], a: 0, e: 'Normalized rates, ranked causes and a plan let leadership decide. Raw counts mislead and names don\'t explain causes.' },
+    { t: 'scenario', q: 'Why compare incidents per million miles instead of counts?', o: ['Counts rise as the fleet drives more', 'Insurers only accept per-mile figures', 'It makes the numbers look smaller', 'Counts can\'t be split by type'], a: 0, e: 'Normalizing removes the effect of fleet size and miles driven, so years can be compared fairly.' }
+  ],
+  takeaways: ['Compare rates per million miles, not raw counts.', 'Small numbers swing: use rolling 12 months.', 'Present rate, top causes, plan and review date.'],
+  tips: ['Keep the same incident definitions year to year.', 'Show frequency and cost side by side when ranking.'],
+  mistakes: ['Calling a trend from one or two months.', 'Comparing counts across years with different miles.']
+});
+
+/* ---------- Security Expert: Vetting Carriers, Brokers and Vendors ---------- */
+deepen('secexpert.m1.l3', {
+  minutes: 19,
+  body: [
+    { h: 'A vetting call' },
+    { dialog: [
+      ['Caller', 'Hi, Swift Line Logistics here, MC 774512. We\'d like to take your Atlanta load tonight.'],
+      ['You', 'Thanks. I\'ll run our checks. What email and phone will you use?'],
+      ['Caller', 'dispatch.swiftline@gmail.com, 404-555-0182.'],
+      ['You (checking FMCSA)', 'The record for MC 774512 shows a different phone number and a company domain. Contact details changed six days ago.'],
+      ['You', 'I\'ll call you back on the number on your FMCSA registration before we go further.']
+    ] },
+    `Three red flags in one call: a free email address, a phone that doesn\'t match the record, and a very recent contact change. Calling the number on the record reaches the real company, who may not know anything about this call.`,
+    { h: 'Red flags by weight' },
+    { accordion: [
+      { title: 'Stop and verify', text: 'Contact details that don\'t match FMCSA; recent change of contact or address; insurance you can\'t confirm with the agent; requests to change pickup arrangements at the last minute.' },
+      { title: 'Look closer', text: 'Very new authority; free or lookalike email domains; unusually low rates on high-value freight; pressure to skip steps.' },
+      { title: 'Normal', text: 'An established carrier whose details match, insurance confirmed with the agent, and no changes.' }
+    ] },
+    { callout: { kind: 'info', title: 'Record the vetting', text: 'Write what you checked, the result, the date and who checked. If something goes wrong later, it shows the steps were followed.' } }
+  ],
+  practiceTitle: 'Vet before you book',
+  practice: [
+    { h: '1. How serious?' },
+    { exercise: { type: 'classify', prompt: 'Sort each finding.', categories: ['Stop and verify', 'Look closer', 'Normal'], items: [
+      { text: 'Phone in the email differs from the FMCSA record', answer: 'Stop and verify', why: 'Classic identity-theft sign.' },
+      { text: 'Authority granted 5 weeks ago', answer: 'Look closer', why: 'New isn\'t bad, but check more.' },
+      { text: 'Ten-year carrier, details match, insurance confirmed', answer: 'Normal', why: 'All checks pass.' },
+      { text: 'Contact email changed on the record 3 days ago', answer: 'Stop and verify', why: 'Hijacks often start with contact changes.' },
+      { text: 'Lookalike domain: swiftline-logistic.co', answer: 'Look closer', why: 'Compare with the real domain.' }
+    ] } },
+    { h: '2. Verify insurance' },
+    { exercise: { type: 'choose', prompt: 'A new carrier sends a PDF insurance certificate. How do you verify it?', options: [
+      { text: 'Call the agent listed, using a number you look up yourself', correct: true, why: 'Independent confirmation.' },
+      { text: 'Check the PDF looks professional', correct: false, why: 'PDFs are easy to fake.' },
+      { text: 'Call the number printed on the certificate', correct: false, why: 'It may be fake too.' },
+      { text: 'Ask the carrier to confirm by email', correct: false, why: 'Self-confirmation.' }
+    ] } },
+    { h: '3. Vetting steps' },
+    { exercise: { type: 'order', prompt: 'Put the vetting steps in order.', items: ['Look up the USDOT/MC number on FMCSA records', 'Compare the contact details you were given', 'Call the number on the record', 'Verify insurance with the agent', 'Record what you checked and the result'] } },
+    { h: '4. Vendors too' },
+    { exercise: { type: 'multi', prompt: 'A new repair vendor will hold your loaded trailers overnight. What do you check? Select all that apply.', options: [
+      { text: 'The business is real: looked up independently', correct: true, why: 'Not from their own message.' },
+      { text: 'Secure parking: fenced, lit, cameras', correct: true, why: 'Your freight sits there.' },
+      { text: 'How they release units to drivers', correct: true, why: 'A common theft route.' },
+      { text: 'How many social media followers they have', correct: false, why: 'Says nothing about security.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'A carrier\'s MC number is valid, but the phone and email don\'t match the record. What is the risk?', o: ['Someone may be using its identity', 'The company forgot to update its website', 'The authority is about to expire soon', 'FMCSA records are usually out of date'], a: 0, e: 'Valid number, wrong contacts is the classic identity-theft pattern. Call the number on the record.' },
+    { t: 'wwyd', q: 'A long-trusted carrier changed its phone and email on its record last week. Before the next load you:', o: ['Re-verify through the old known contact', 'Book as usual, since you know them well', 'Book them, but only on a lower-value load', 'Remove them from your carrier list now'], a: 0, e: 'Recent contact changes are how hijacks start. Re-verify with someone you know at the company before booking.' },
+    { t: 'scenario', q: 'Why record each vetting check?', o: ['It shows the steps were followed', 'FMCSA requires a copy within 24 hours', 'It speeds up the next load booking', 'Insurers ask for it on every load'], a: 0, e: 'A record of what was checked, when and by whom protects you if something goes wrong.' }
+  ],
+  takeaways: ['Check FMCSA, compare contacts, call the number on the record.', 'Verify insurance with the agent, not a PDF.', 'Recent contact changes call for re-verification.'],
+  tips: ['Save known-good contacts for regular carriers outside email.', 'Use a short vetting checklist and attach it to the load.'],
+  mistakes: ['Calling the number in the email to "verify".', 'Skipping checks for a familiar name.']
+});
+
+/* ---------- Maintenance Expert: Vendor Relationships ---------- */
+deepen('expert.m5.l2', {
+  minutes: 18,
+  body: [
+    { h: 'The performance conversation' },
+    { dialog: [
+      ['You', 'Thanks for taking the call, Dana. First, your turnaround this quarter is the best in our network, 4.1 hours average.'],
+      ['Shop manager', 'Appreciate it.'],
+      ['You', 'One concern: three of our last nine repairs came back within 30 days, T-120, T-126 and TR-540. I sent the case details yesterday.'],
+      ['Shop manager', 'I looked. Two were the same brake adjustment issue on trailers; we\'ve retrained that tech.'],
+      ['You', 'That helps. Can we agree you\'ll call us before closing any brake job on a trailer, and we review the comeback rate in 60 days?'],
+      ['Shop manager', 'Deal.']
+    ] },
+    `Specific cases, the data shared beforehand, an agreed action and a review date. No threats, no vague complaints.`,
+    { h: 'What partners owe each other' },
+    { compare: {
+      yes: { title: 'You give the vendor', items: ['Clear approval rules and limits', 'Fast decisions on estimates', 'Payment on agreed terms', 'Honest feedback, good and bad'] },
+      no: { title: 'The vendor gives you', items: ['Diagnosis and estimate on time', 'Updates before the ETR passes', 'Complaint, cause, correction on every invoice', 'Fixes that stay fixed'] }
+    } }
+  ],
+  practiceTitle: 'Manage the relationship',
+  practice: [
+    { h: '1. Which step on the ladder?' },
+    { exercise: { type: 'classify', prompt: 'Which step fits each situation?', categories: ['Direct feedback', 'Improvement plan', 'Reduced volume'], items: [
+      { text: 'One late diagnosis call this week', answer: 'Direct feedback', why: 'Specific case, same week.' },
+      { text: 'Comebacks at 13% for a quarter after feedback', answer: 'Improvement plan', why: 'Agreed actions and a review date.' },
+      { text: 'The improvement plan missed every target for 3 months', answer: 'Reduced volume', why: 'Fewer referrals until results improve.' }
+    ] } },
+    { h: '2. Write the message' },
+    { exercise: { type: 'choose', prompt: 'Which message to a shop works best?', options: [
+      { text: '"3 of our last 9 repairs came back within 30 days (T-120, T-126, TR-540). Can we review them together this week?"', correct: true, why: 'Specific, with a clear next step.' },
+      { text: '"Your work has been bad lately, fix it."', correct: false, why: 'Vague and hostile.' },
+      { text: '"We\'re thinking of moving our work elsewhere."', correct: false, why: 'A threat with no data.' },
+      { text: '"Some repairs had issues, FYI."', correct: false, why: 'No cases, no ask.' }
+    ] } },
+    { h: '3. Your side' },
+    { exercise: { type: 'multi', prompt: 'What does the fleet owe a good vendor? Select all that apply.', options: [
+      { text: 'Quick decisions on estimates', correct: true, why: 'Slow approvals look like slow repairs.' },
+      { text: 'Payment on agreed terms', correct: true, why: 'Late payment damages priority.' },
+      { text: 'Clear approval rules', correct: true, why: 'Avoids surprise work.' },
+      { text: 'Unlimited approval for any repair', correct: false, why: 'Approvals stay controlled.' }
+    ] } },
+    { h: '4. The review' },
+    { exercise: { type: 'order', prompt: 'Put the quarterly vendor review in order.', items: ['Pull the scorecard data', 'Send it to the vendor before the meeting', 'Meet: strengths first, then concerns with cases', 'Agree actions and a review date', 'Record the outcome'] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'What makes a performance conversation with a shop most likely to work?', o: ['Specific cases, data and a review date', 'A firm warning that work may move away', 'A long list of every past complaint', 'Waiting until the yearly contract talk'], a: 0, e: 'Specifics and data give the shop something to fix; a review date checks it worked.' },
+    { t: 'wwyd', q: 'A shop fixed its comeback problem after an improvement plan. You:', o: ['Tell them, and keep sending work', 'Say nothing, since it\'s their job', 'Reduce their volume anyway', 'Ask for a discount as a reward'], a: 0, e: 'Recognizing improvement builds the relationship. Good and bad feedback both matter.' },
+    { t: 'scenario', q: 'Approvals at the fleet take a day; the shop\'s repair takes two hours. How does it look on the scorecard?', o: ['As slow repair time, unless you split it', 'As fast service, since the work was quick', 'As a communication problem at the shop', 'It doesn\'t affect the scorecard'], a: 0, e: 'Arrival-to-release time includes your approval delay. Split waiting-for-approval out, or fix your side.' }
+  ],
+  takeaways: ['Bring specific cases, shared data, an action and a review date.', 'Climb the ladder only as far as needed.', 'Your side matters: fast approvals and payment on terms.'],
+  tips: ['Start every review with what the vendor does well.', 'Track approval wait time separately from repair time.'],
+  mistakes: ['Threatening to move work without data.', 'Blaming a shop for delays caused by slow approvals.']
+});
+
+/* ---------- After-Hours Beginner: Getting It All in the First Call ---------- */
+deepen('afterhours.m2.l2', {
+  minutes: 17,
+  body: [
+    { h: 'A complete first call' },
+    { dialog: [
+      ['Driver', 'Yeah, I got a flat on the trailer.'],
+      ['You', 'Okay, let\'s get you sorted. Are you safely off the road? Truck and trailer numbers?'],
+      ['Driver', 'On the shoulder, flashers on. T-512, trailer 5340.'],
+      ['You', 'Which highway, which direction, and the nearest mile marker or exit?'],
+      ['Driver', 'I-20 eastbound, just past mile 412.'],
+      ['You', 'Which tire, and is it flat or shredded? Do you know the size?'],
+      ['Driver', 'Right side, rear axle, outside. Shredded. 11R22.5 I think.'],
+      ['You', 'Loaded or empty, and when\'s the delivery?'],
+      ['Driver', 'Loaded, paper goods, 08:00 in Atlanta.'],
+      ['You', 'Hours left today?'],
+      ['Driver', 'About six.'],
+      ['You', 'Let me read it back: T-512, trailer 5340, I-20 eastbound past mile 412, right rear outside trailer tire, shredded, 11R22.5, loaded, delivery 08:00, six hours left. Right?'],
+      ['Driver', 'That\'s it.']
+    ] },
+    `One call, every field filled, read back. A vendor can drive straight there with the right tire.`,
+    { h: 'Locations that work' },
+    { compare: {
+      yes: { title: 'Findable', items: ['I-20 eastbound, mile 412', 'Pilot, exit 87 off I-65, parked in row C', '1450 Industrial Pkwy, Dalton GA, at the back gate'] },
+      no: { title: 'Not findable', items: ['Near Dallas', 'At a truck stop on I-65', 'Behind the warehouse'] }
+    } }
+  ],
+  practiceTitle: 'Take the call',
+  practice: [
+    { h: '1. Take the details' },
+    { exercise: { type: 'extract', sourceLabel: 'What the driver said', source: 'This is Marcus, truck 2207, pulling trailer 8814. I\'m on I-75 southbound around mile marker 186. Air leak, I can hear it hissing at the back. I\'m loaded, deliver at six.', fields: [
+      { label: 'Truck', accept: ['2207'] },
+      { label: 'Trailer', accept: ['8814'] },
+      { label: 'Highway and direction', accept: ['I-75 southbound', 'i75 south', 'I-75 S'] },
+      { label: 'Mile marker', accept: ['186'] }
+    ] } },
+    { h: '2. Findable?' },
+    { exercise: { type: 'classify', prompt: 'Could a vendor drive straight to each location?', categories: ['Findable', 'Ask more'], items: [
+      { text: 'I-40 westbound, mile 287, right shoulder', answer: 'Findable', why: 'Road, direction, mile marker.' },
+      { text: 'Near Amarillo', answer: 'Ask more', why: 'A city, not a spot.' },
+      { text: 'Love\'s at exit 74 off I-10, back row', answer: 'Findable', why: 'Business, exit and where in the lot.' },
+      { text: 'On the highway going home', answer: 'Ask more', why: 'Which highway? Which direction?' }
+    ] } },
+    { h: '3. Fill the gaps' },
+    { msg: { kind: 'note', title: 'Case note', text: 'T-618 · I-55 north mile 92 · reefer alarm · loaded' } },
+    { exercise: { type: 'multi', prompt: 'What does this note still need? Select all that apply.', options: [
+      { text: 'Set point and actual box temperature', correct: true, why: 'Reefer urgency.' },
+      { text: 'Is the reefer running?', correct: true, why: 'Shut down is worse.' },
+      { text: 'Delivery appointment', correct: true, why: 'Sets urgency.' },
+      { text: 'Driver\'s home address', correct: false, why: 'Private and not needed.' },
+      { text: 'Driver\'s hours left', correct: true, why: 'Whether they continue.' }
+    ] } },
+    { h: '4. Read it back' },
+    { exercise: { type: 'choose', prompt: 'When do you read the details back?', options: [
+      { text: 'Before ending the call, so mistakes are caught', correct: true, why: 'One wrong digit sends a vendor to the wrong place.' },
+      { text: 'Only if the line is noisy', correct: false, why: 'Mistakes happen on clear lines too.' },
+      { text: 'After you\'ve called the vendor', correct: false, why: 'Too late if a detail was wrong.' },
+      { text: 'Never: it wastes the driver\'s time', correct: false, why: 'A callback wastes more.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'A driver says they\'re "at a truck stop on I-65". What do you ask?', o: ['Exit, business name and spot in the lot', 'Whether the truck stop sells the right tires', 'How long they plan to stay there', 'What city they are closest to'], a: 0, e: 'Exit, business name and where in the lot let a vendor find the truck. The nearest city is too vague.' },
+    { t: 'wwyd', q: 'You finish taking a flat tire call. Before hanging up you:', o: ['Read back unit, location and tire details', 'Ask the driver to text a summary', 'Tell them you\'ll call back for the rest', 'Hang up to call the vendor faster'], a: 0, e: 'A read-back catches wrong numbers before a vendor drives to the wrong place. It saves a callback at 03:00.' },
+    { t: 'scenario', q: 'Why ask for hours left on a breakdown call?', o: ['It decides if they can continue after repair', 'Vendors charge more when drivers are tired', 'Hours set the delivery appointment time', 'It\'s needed for the fuel card'], a: 0, e: 'After the repair, the driver may need rest before driving on, which changes the plan for the load.' }
+  ],
+  takeaways: ['Unit, caller, location, problem, can it move, load, driver, photos.', 'Road, direction and mile marker or exit, or a full address.', 'Read back before you hang up.'],
+  tips: ['Use the call intake form in Desk Tools so no field is skipped.', 'Ask for a photo of the dash or tire when words aren\'t enough.'],
+  mistakes: ['Writing "near" a city as a location.', 'Ending the call before reading back.']
+});
+
+/* ---------- Security Beginner: Cargo Theft Basics ---------- */
+deepen('security.m2.l1', {
+  minutes: 18,
+  body: [
+    { h: 'Planning around the red zone' },
+    `The first stretch after pickup is where thieves who followed the truck from the shipper wait for it to stop. Plan so the driver can leave with enough fuel and hours to get well clear before stopping, and so the first stop is a secure, busy location.`,
+    { tabs: [
+      { label: 'Risky plan', body: [
+        { msg: { kind: 'bad', title: 'Dispatch plan', text: 'Pickup electronics Fri 16:00. Driver 4.5 h left, fuel 30%. Fuel stop at the truck stop 60 miles out, then park for the night.' } },
+        { ul: ['High-value load, Friday evening.', 'Low fuel forces a stop inside the red zone.', 'An unattended overnight park close to the shipper.'] }
+      ] },
+      { label: 'Safer plan', body: [
+        { msg: { kind: 'good', title: 'Dispatch plan', text: 'Fuel before pickup. Pickup Fri 16:00 with a fresh driver (10+ h). Run 250+ miles to a secure, lit, gated lot. Tracking on, check-in calls at departure and arrival.' } },
+        { ul: ['Leaves full and rested.', 'First stop well past the red zone, at a secure lot.'] }
+      ] }
+    ] },
+    { h: 'Which type is it?' },
+    { accordion: [
+      { title: 'A truck arrives at the shipper using your company name, but you never dispatched it', text: '**Fictitious pickup.** Tell the shipper not to load, and call security.' },
+      { title: 'Pallets are missing at delivery; the seal number differs', text: '**Pilferage**, possibly during a stop. Note it on the BOL and report.' },
+      { title: 'A loaded trailer vanishes from a drop lot over the weekend', text: '**Straight theft.** Start the missing-unit checks and escalate.' },
+      { title: 'A "carrier" takes your broker\'s load and sends it elsewhere', text: '**Identity theft / double brokering.** Vetting failed somewhere.' }
+    ] }
+  ],
+  practiceTitle: 'Spot the risk',
+  practice: [
+    { h: '1. Name the theft' },
+    { exercise: { type: 'classify', prompt: 'Which type of theft is each?', categories: ['Straight theft', 'Pilferage', 'Fictitious pickup'], items: [
+      { text: 'Loaded trailer taken from an unsecured lot', answer: 'Straight theft', why: 'The whole unit is taken.' },
+      { text: '6 of 24 pallets missing at delivery', answer: 'Pilferage', why: 'Part of the load.' },
+      { text: 'Someone using a fake carrier identity collects the load from the shipper', answer: 'Fictitious pickup', why: 'Posing as the carrier.' },
+      { text: 'Tractor and trailer taken while the driver eats', answer: 'Straight theft', why: 'The unit is stolen.' }
+    ] } },
+    { h: '2. Rank the risk' },
+    { exercise: { type: 'order', prompt: 'Rank these loads from highest to lowest theft risk.', items: ['Electronics, parked overnight Saturday in an open lot', 'Food and beverage, Friday evening pickup, first stop 60 miles out', 'Paper goods, Tuesday, secure terminal', 'Empty trailer at a gated yard'] } },
+    { h: '3. Plan the stop' },
+    { exercise: { type: 'multi', prompt: 'A high-value load picks up Friday afternoon. What should dispatch plan? Select all that apply.', options: [
+      { text: 'Driver leaves with full fuel and enough hours', correct: true, why: 'No forced stop in the red zone.' },
+      { text: 'First stop at a secure, lit lot well past the red zone', correct: true, why: 'Lower risk.' },
+      { text: 'Check-in calls at set points', correct: true, why: 'Problems are noticed early.' },
+      { text: 'Share the route on social media for transparency', correct: false, why: 'Never share load or route details.' }
+    ] } },
+    { h: '4. The surprise truck' },
+    { exercise: { type: 'choose', prompt: 'A shipper calls: a driver from "your company" is there for a load you never dispatched. You:', options: [
+      { text: 'Ask them not to load and call security', correct: true, why: 'Fictitious pickup until proven otherwise.' },
+      { text: 'Tell them to load it; maybe dispatch forgot', correct: false, why: 'Check first.' },
+      { text: 'Ask the driver for their company ID', correct: false, why: 'IDs can be faked.' },
+      { text: 'Call the number the driver gives', correct: false, why: 'Use your own records.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Why plan a high-value load to leave the shipper with full fuel?', o: ['So the first stop is well past the red zone', 'Because fuel prices are cheaper near shippers', 'So the driver can skip all breaks', 'Because receivers check fuel levels'], a: 0, e: 'Thieves often follow trucks from the shipper and wait for the first stop. Full fuel avoids a forced stop close by.' },
+    { t: 'wwyd', q: 'Pallets are missing at delivery and the seal number differs from the BOL. You:', o: ['Note it on the BOL, photograph it and report', 'Accept the load and sort it out later', 'Ask the driver to pay for the shortage', 'Tell the receiver to recount it tomorrow morning'], a: 0, e: 'Document the shortage and seal mismatch at delivery and report it. Possible pilferage needs a record now.' },
+    { t: 'scenario', q: 'When are unattended loads at the highest risk?', o: ['Weekends and holidays', 'Weekday mornings', 'Right after a PM service', 'During loading at the shipper'], a: 0, e: 'Over weekends and holidays loads sit unwatched and thefts are found later.' }
+  ],
+  takeaways: ['Know the types: straight theft, pilferage, fictitious pickup, identity theft.', 'Plan high-value loads to clear the red zone before the first stop.', 'An undispatched truck at the shipper is a fictitious pickup until checked.'],
+  tips: ['Fuel before pickup on high-value loads.', 'Keep a list of secure, gated lots on your main lanes.'],
+  mistakes: ['Planning the first stop close to the shipper.', 'Trusting an ID shown by an unexpected driver.']
+});
+
+/* ---------- Safety Beginner: Hours of Service ---------- */
+deepen('safety.m3.l1', {
+  minutes: 18,
+  body: [
+    { h: 'Working the clocks' },
+    `Two clocks run at once. The **14-hour window** starts when the driver comes on duty and doesn\'t stop for waiting or breaks. The **11-hour driving limit** counts only driving time inside that window.`,
+    { table: { head: ['Time', 'Activity', '14-hour window', 'Driving used'], rows: [
+      ['05:00', 'On duty, pre-trip', 'Starts: ends 19:00', '0 h'],
+      ['05:30–09:30', 'Driving', '', '4 h'],
+      ['09:30–12:30', 'Waiting at shipper (on duty)', 'Still running', '4 h'],
+      ['12:30–16:30', 'Driving', '', '8 h: 30-min break needed before more driving'],
+      ['16:30–17:00', 'Break', 'Still running', '8 h'],
+      ['17:00–19:00', 'Driving', 'Ends at 19:00', '10 h']
+    ] } },
+    `At 19:00 the window closes with 1 hour of the 11 unused. The driver can\'t drive again until they have had 10 consecutive hours off duty. The three-hour wait cost three hours of window.`,
+    { h: 'When dispatch pushes' },
+    { dialog: [
+      ['Dispatcher', 'Can you make the hours work for the Chicago load? He\'s only 40 minutes short.'],
+      ['You', 'I can\'t change the logs. The 14-hour window ends at 19:00 for him. Options: a relay driver at the Gary yard, or a 06:00 delivery tomorrow after his 10 hours off.'],
+      ['Dispatcher', 'Let me ask the broker about 06:00.']
+    ] }
+  ],
+  practiceTitle: 'Count the hours',
+  practice: [
+    { h: '1. When does the window end?' },
+    { exercise: { type: 'extract', sourceLabel: 'Driver\'s day', source: 'On duty 06:30. Drove 06:45–10:45. Waited 10:45–13:45. Drove 13:45–17:45.', fields: [
+      { label: '14-hour window ends', accept: ['20:30', '2030'] },
+      { label: 'Driving hours used', accept: ['8'] }
+    ] } },
+    { accordion: [{ title: 'Show the working', text: 'On duty 06:30 + 14 hours = 20:30. Driving: 4 h + 4 h = 8 h. After 8 hours of driving, a 30-minute break is needed before driving again.' }] },
+    { h: '2. Violation or not?' },
+    { exercise: { type: 'classify', prompt: 'Is each a violation?', categories: ['Violation', 'Within the rules'], items: [
+      { text: 'Driving at hour 15 after coming on duty', answer: 'Violation', why: 'Past the 14-hour window.' },
+      { text: '30-minute break after 7 hours of driving', answer: 'Within the rules', why: 'Before the 8-hour mark.' },
+      { text: '9 hours of driving with no break', answer: 'Violation', why: 'Break needed after 8 hours of driving.' },
+      { text: 'Driving 2 hours logged as off duty', answer: 'Violation', why: 'Falsified record.' },
+      { text: '11 hours of driving within a 14-hour window, after 10 hours off', answer: 'Within the rules', why: 'At the limits, not over.' }
+    ] } },
+    { h: '3. Who decides?' },
+    { exercise: { type: 'classify', prompt: 'Who decides each?', categories: ['Driver', 'Dispatch', 'Safety'], items: [
+      { text: 'Whether they are too tired to drive', answer: 'Driver', why: 'Only the driver knows.' },
+      { text: 'Replanning a load that won\'t fit the hours', answer: 'Dispatch', why: 'Planning is theirs.' },
+      { text: 'Whether an exception in the rules applies', answer: 'Safety', why: 'Rule questions go to safety.' }
+    ] } },
+    { h: '4. Unassigned driving' },
+    { exercise: { type: 'choose', prompt: 'A log audit shows 2 hours of driving on a truck with nobody logged in. What happens?', options: [
+      { text: 'It is assigned to the driver who drove, or explained in writing', correct: true, why: 'Unassigned driving must be resolved.' },
+      { text: 'It is deleted as a system error', correct: false, why: 'Not without checking.' },
+      { text: 'It is ignored if under 3 hours', correct: false, why: 'There is no such exemption.' },
+      { text: 'The truck goes out of service', correct: false, why: 'The record needs fixing, not the truck.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'A driver came on duty at 05:00 and waited 3 hours at a shipper. When must they stop driving?', o: ['19:00, when the 14-hour window ends', '22:00, since waiting doesn\'t count', 'After 11 hours of driving, whenever', 'At midnight, the end of the day'], a: 0, e: 'The 14-hour window runs from coming on duty and isn\'t paused by waiting. 05:00 + 14 = 19:00.' },
+    { t: 'wwyd', q: 'A dispatcher asks you to "make the hours work" for a load. You:', o: ['Offer legal options: relay or a new time', 'Adjust the log by 40 minutes', 'Tell the driver to log it as off duty', 'Approve it once, as an exception'], a: 0, e: 'Logs record what happened. Offer real options: a relay or a later delivery after required rest.' },
+    { t: 'scenario', q: 'After how much driving is a 30-minute break required?', o: ['8 cumulative hours of driving', '11 hours of driving in the day', '14 hours on duty since starting', '4 hours of continuous driving'], a: 0, e: '49 CFR 395.3 requires a 30-minute break after 8 cumulative hours of driving.' }
+  ],
+  takeaways: ['The 14-hour window runs from on duty and doesn\'t pause for waiting.', '11 hours driving, 30-min break after 8 hours driving, 60/70 weekly.', 'Offer relays or new times; never adjust logs.'],
+  tips: ['Ask for the driver\'s on-duty time, not just hours left.', 'Count waiting at shippers against the window when planning.'],
+  mistakes: ['Thinking a break or a wait extends the 14-hour window.', 'Deleting unassigned driving without checking.']
+});
+
+/* ---------- Safety Expert: Root Causes and Corrective Actions ---------- */
+deepen('safexpert.m3.l2', {
+  minutes: 18,
+  body: [
+    { h: 'A review meeting' },
+    { dialog: [
+      ['Ops manager', 'The driver backed into a pole. Driver error, write him up.'],
+      ['Safety lead', 'Maybe. Why did he hit it?'],
+      ['Ops manager', 'Didn\'t see it.'],
+      ['Safety lead', 'Why not? The camera shows it was 22:00 and the dock lot is unlit at the back.'],
+      ['Ops manager', 'That\'s the customer\'s lot.'],
+      ['Safety lead', 'Right. It\'s the third backing incident there this year. We can ask the customer about lighting, set a get-out-and-look rule for that site, and coach the driver. Which do we own by Friday?']
+    ] },
+    `"Driver error" was true but not useful. Asking why reached causes the company can change: the site, the rule, the coaching.`,
+    { h: 'The hierarchy of fixes' },
+    { table: { head: ['Strength', 'Type', 'Example'], rows: [
+      ['Strongest', 'Remove the risk', 'Stop scheduling deliveries to the unlit dock at night'],
+      ['Strong', 'Equipment or design', 'Backup cameras; better lighting'],
+      ['Medium', 'Process with a check', 'Get-out-and-look rule, audited monthly'],
+      ['Weaker', 'Training and coaching', 'Backing refresher for drivers'],
+      ['Weakest', 'Reminders', 'Newsletter item, poster']
+    ] } },
+    { callout: { kind: 'info', title: 'Close with evidence', text: 'An action is closed when it is done **and** checked: the light is installed, the rule is audited, the measure moved. "Email sent" is not closed.' } }
+  ],
+  practiceTitle: 'Dig and fix',
+  practice: [
+    { h: '1. Rank the fixes' },
+    { exercise: { type: 'order', prompt: 'Rank these fixes for repeated dock backing incidents, strongest first.', items: ['Stop night deliveries to the unlit dock', 'Install a backup camera on the tractors', 'Get-out-and-look rule with monthly audits', 'Backing refresher training', 'Poster in the break room'] } },
+    { h: '2. Root cause or symptom?' },
+    { exercise: { type: 'classify', prompt: 'Is each a root cause the company can change, or a symptom?', categories: ['Root cause we control', 'Symptom'], items: [
+      { text: 'Driver followed too closely', answer: 'Symptom', why: 'Ask why.' },
+      { text: 'No rule to replan after late pickups', answer: 'Root cause we control', why: 'A process the company owns.' },
+      { text: 'Driver was rushing', answer: 'Symptom', why: 'Why was there pressure?' },
+      { text: 'Appointments booked with no slack on a congested route', answer: 'Root cause we control', why: 'Planning can change.' }
+    ] } },
+    { h: '3. Write the action' },
+    { exercise: { type: 'choose', prompt: 'Which corrective action is written well?', options: [
+      { text: '"Add replan rule for pickups >2 h late. Owner: ops manager. Due 15 Jan. Check: audit 20 late pickups in Feb."', correct: true, why: 'What, who, when and how it is checked.' },
+      { text: '"Drivers to be more careful."', correct: false, why: 'No owner, date or check.' },
+      { text: '"Look into planning issues."', correct: false, why: 'Vague.' },
+      { text: '"Remind dispatch about safety."', correct: false, why: 'A weak reminder.' }
+    ] } },
+    { h: '4. Closed?' },
+    { exercise: { type: 'multi', prompt: 'Which show a corrective action is truly closed? Select all that apply.', options: [
+      { text: 'The change is in place', correct: true, why: 'Done.' },
+      { text: 'A check confirmed it works as intended', correct: true, why: 'Verified.' },
+      { text: 'The measure it targeted has moved', correct: true, why: 'Effective.' },
+      { text: 'An email announced it', correct: false, why: 'Announced, not done.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'A crash review says "driver followed too closely". What next?', o: ['Ask why, until reaching a cause you control', 'Close the review with coaching only', 'Close the review with coaching for the driver', 'Send a fleet-wide reminder email'], a: 0, e: 'Following too closely is a symptom. Ask why: pressure, planning, equipment. Then fix what the company controls, alongside coaching.' },
+    { t: 'wwyd', q: 'Two rear-ends link to late pickups and rushed drivers. The strongest fix is:', o: ['A replan rule for late pickups, audited', 'A newsletter item on safe following distance', 'A poster in the driver lounge', 'A one-off talk at the next meeting'], a: 0, e: 'Changing the process removes the pressure; an audit checks it. Reminders and one-off talks are weaker.' },
+    { t: 'scenario', q: 'When is a corrective action closed?', o: ['When done and checked to work', 'When the owner says it is planned', 'When the review meeting ends', 'When the driver signs the coaching form'], a: 0, e: 'Closed means the change is in place and checked. Planned or discussed isn\'t closed.' }
+  ],
+  takeaways: ['"Driver error" starts a review; ask why until you reach a cause you control.', 'Prefer removing the risk and equipment over reminders.', 'Close actions only when done and checked.'],
+  tips: ['Write every action with an owner, a date and a check.', 'Look for the same site or lane across incidents.'],
+  mistakes: ['Stopping at the first answer.', 'Counting an announcement as a completed action.']
+});
+
+/* ---------- Safety Expert: Leading and Lagging Indicators ---------- */
+deepen('safexpert.m2.l1', {
+  minutes: 17,
+  body: [
+    { h: 'A small dashboard that drives action' },
+    { table: { head: ['Measure', 'Type', 'Owner', 'Response when it moves'], rows: [
+      ['Preventable crashes per million miles', 'Lagging', 'Safety manager', 'Review causes; update plan'],
+      ['Speeding events per 1,000 miles', 'Leading', 'Driver coaches', 'Coach top 10% within a week'],
+      ['Coaching done within 7 days', 'Leading', 'Safety manager', 'Clear backlog; add coach time'],
+      ['DVIR defects repaired before dispatch', 'Leading', 'Maintenance lead', 'Check open defects daily'],
+      ['Unassigned driving reviewed within a week', 'Leading', 'Log auditor', 'Assign or explain backlog']
+    ] } },
+    `Five measures, each with an owner and a response. A number nobody owns is decoration.`,
+    { h: 'Why leading indicators matter' },
+    { dialog: [
+      ['CEO', 'Crashes were down this quarter. Are we safe?'],
+      ['Safety lead', 'Fewer crashes is good, but with our numbers one quarter can be luck. The leading signs are mixed: speeding events per 1,000 miles rose 20%, and coaching within 7 days fell to 60%.'],
+      ['CEO', 'So the risk is building.'],
+      ['Safety lead', 'Yes. I\'d like to clear the coaching backlog this month. If speeding comes back down, we\'re in better shape than the crash count alone says.']
+    ] }
+  ],
+  practiceTitle: 'Choose the measures',
+  practice: [
+    { h: '1. Leading or lagging?' },
+    { exercise: { type: 'classify', prompt: 'Sort each measure.', categories: ['Leading', 'Lagging'], items: [
+      { text: 'Injuries this quarter', answer: 'Lagging', why: 'Harm after it happens.' },
+      { text: 'Hard-braking events per 1,000 miles', answer: 'Leading', why: 'Behavior before harm.' },
+      { text: 'Out-of-service orders at roadside', answer: 'Lagging', why: 'A result.' },
+      { text: 'Coaching sessions done on time', answer: 'Leading', why: 'Activity that prevents harm.' },
+      { text: 'Pre-trip defects reported and repaired', answer: 'Leading', why: 'Checks before harm.' }
+    ] } },
+    { h: '2. Normalize it' },
+    { exercise: { type: 'extract', sourceLabel: 'Inspection data', source: 'Q1: 6 OOS orders in 40 inspections. Q2: 8 OOS orders in 80 inspections.', fields: [
+      { label: 'Q1 OOS rate (%)', accept: ['15', '15%'] },
+      { label: 'Q2 OOS rate (%)', accept: ['10', '10%'] }
+    ] } },
+    { h: '3. Build the dashboard' },
+    { exercise: { type: 'multi', prompt: 'What does each dashboard measure need? Select all that apply.', options: [
+      { text: 'An owner', correct: true, why: 'Someone acts on it.' },
+      { text: 'A response when it moves', correct: true, why: 'Otherwise nothing changes.' },
+      { text: 'Normalized by miles or inspections where it makes sense', correct: true, why: 'Fair comparison.' },
+      { text: 'As many measures as the system can produce', correct: false, why: 'Fewer, better measures.' }
+    ] } },
+    { h: '4. Read the mix' },
+    { exercise: { type: 'choose', prompt: 'Crashes fell this quarter, but speeding events rose and coaching fell behind. What do you tell leadership?', options: [
+      { text: 'Good result, but risk is building; act on coaching', correct: true, why: 'Leading measures warn early.' },
+      { text: 'Safety is improving; no action needed', correct: false, why: 'Ignores the warning signs.' },
+      { text: 'Crashes will certainly rise next quarter', correct: false, why: 'Too certain.' },
+      { text: 'The data is too mixed to say anything', correct: false, why: 'It says something useful.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Why track leading indicators as well as crashes?', o: ['They warn before harm happens', 'They are easier to make look good', 'FMCSA requires them of every carrier', 'They replace the need for crash data'], a: 0, e: 'Leading indicators show behaviors and checks that come before harm, so you can act before crashes rise.' },
+    { t: 'wwyd', q: 'Leadership wants a dashboard with 30 measures. You suggest:', o: ['About five, each with an owner and response', 'The full set of 30, so gaps can\'t hide', 'Crash counts by themselves, to keep it simple', 'A new measure each month to keep it fresh'], a: 0, e: 'A few measures with owners and responses drive action; thirty nobody reads don\'t.' },
+    { t: 'scenario', q: 'Q1: 6 OOS in 40 inspections. Q2: 8 OOS in 80 inspections. What happened?', o: ['The OOS rate fell from 15% to 10%', 'OOS got worse: 8 is more than 6', 'Nothing: the numbers are too small', 'The OOS rate rose from 10% to 15%'], a: 0, e: '6 ÷ 40 = 15%; 8 ÷ 80 = 10%. More orders, but a lower rate per inspection.' }
+  ],
+  takeaways: ['Lagging counts harm; leading shows what comes before it.', 'Normalize by miles or inspections.', 'Keep a few measures, each with an owner and a response.'],
+  tips: ['Pair each lagging measure with one leading measure.', 'Review the dashboard monthly with the owners present.'],
+  mistakes: ['Reading one good quarter as proof of safety.', 'Building dashboards nobody owns.']
+});
+
+/* ---------- Safety Expert: Crash Review Boards ---------- */
+deepen('safexpert.m3.l1', {
+  minutes: 18,
+  body: [
+    { h: 'A board meeting, start to finish' },
+    { dialog: [
+      ['Chair', 'Crash 24-031. Our standard: did our driver do everything reasonable to avoid it? Facts first.'],
+      ['Safety analyst', 'Police report lists both drivers. Forward video shows a car merging from the on-ramp at 52 mph into our lane, 40 feet ahead. Our truck was at 61 in a 65, following distance 5 seconds before the merge. Braking began 0.8 seconds after the cut-in.'],
+      ['Chair', 'Driver\'s account?'],
+      ['Driver', 'I saw him on the ramp. I expected him to yield. When he came over I braked hard.'],
+      ['Board member', 'Could a lane change left have given him space earlier?'],
+      ['Safety analyst', 'The left lane was occupied in the video until two seconds before the merge.'],
+      ['Chair', 'Then by our standard: not preventable. Action: add merge-zone scanning to the defensive driving refresher. Follow up in 60 days. Video eligible for a CPDP request.']
+    ] },
+    `The board used the same standard it uses for everyone, looked at evidence before opinions, heard the driver, and still found something to improve.`,
+    { h: 'Internal finding vs CPDP' },
+    { compare: {
+      yes: { title: 'Internal board decides', items: ['Coaching for the driver', 'Policy, route or equipment changes', 'Whether the company counts it as preventable'] },
+      no: { title: 'It does not decide', items: ['How FMCSA shows the crash in its data', 'Police fault or tickets', 'Insurance liability'] }
+    } }
+  ],
+  practiceTitle: 'Run the board',
+  practice: [
+    { h: '1. Gather the facts' },
+    { exercise: { type: 'multi', prompt: 'What should the board have before deciding? Select all that apply.', options: [
+      { text: 'Police report and photos', correct: true, why: 'Independent facts.' },
+      { text: 'Video and ELD or telematics data', correct: true, why: 'Speed, time, braking.' },
+      { text: 'The driver\'s account', correct: true, why: 'Fairness and context.' },
+      { text: 'The driver\'s manager\'s opinion of their attitude', correct: false, why: 'Opinion, not evidence of the crash.' }
+    ] } },
+    { h: '2. Order the meeting' },
+    { exercise: { type: 'order', prompt: 'Put the board steps in order.', items: ['State the written standard', 'Review the facts and video', 'Hear the driver\'s account', 'Decide the outcome by the standard', 'Record coaching and system fixes with a follow-up date'] } },
+    { h: '3. Fair or not?' },
+    { exercise: { type: 'classify', prompt: 'Does each practice keep the board fair and consistent?', categories: ['Fair', 'Unfair'], items: [
+      { text: 'Same written standard for every driver', answer: 'Fair', why: 'Consistency.' },
+      { text: 'The driver\'s manager decides alone', answer: 'Unfair', why: 'Use members not directly involved.' },
+      { text: 'Outcome depends on the driver\'s tenure', answer: 'Unfair', why: 'Facts, not seniority.' },
+      { text: 'Driver can give their account', answer: 'Fair', why: 'Heard before deciding.' }
+    ] } },
+    { h: '4. What does it change?' },
+    { exercise: { type: 'choose', prompt: 'The board finds a crash not preventable. What changes in FMCSA\'s data?', options: [
+      { text: 'Nothing, unless a CPDP request is accepted', correct: true, why: 'The decisions are separate.' },
+      { text: 'The crash is removed from FMCSA\'s data', correct: false, why: 'Only CPDP affects that.' },
+      { text: 'The police report is amended', correct: false, why: 'Not the board\'s role.' },
+      { text: 'The insurer must close the claim', correct: false, why: 'Liability is separate.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Video shows a car cut in and braked hard in front of your truck. What does the board do first?', o: ['Check the facts against its written standard', 'Find the driver at fault to be consistent', 'Wait for FMCSA to decide preventability', 'Close it, since the video settles it'], a: 0, e: 'The board applies its written standard to all the facts. Video is strong evidence, but the board still decides and looks for improvements.' },
+    { t: 'wwyd', q: 'A board member wants a harsher outcome because the driver "has an attitude". You:', o: ['Keep to the facts and the standard', 'Agree, since attitude predicts crashes', 'Let the driver\'s manager settle it alone', 'Defer the case until the mood improves'], a: 0, e: 'The same written standard and facts for every driver keep outcomes consistent and fair.' },
+    { t: 'scenario', q: 'The board rules a crash non-preventable. Should it still record actions?', o: ['Yes, if it found something to improve', 'No, actions are for preventable crashes', 'No, it would be unfair to the driver', 'Yes, a written warning for the driver'], a: 0, e: 'The board looks for what the company can change. A not-preventable crash can still show a training or system fix.' }
+  ],
+  takeaways: ['One written standard, facts first, neutral members.', 'The board decides coaching and fixes; CPDP decides FMCSA data.', 'Every outcome has actions and a follow-up date.'],
+  tips: ['Preserve video and ELD data as soon as a crash is reported.', 'Keep a record of each decision against the standard.'],
+  mistakes: ['Letting the driver\'s manager decide alone.', 'Treating the board as a trial.']
+});
+
+/* ---------- Safety Expert: Training Programs ---------- */
+deepen('safexpert.m5.l1', {
+  minutes: 18,
+  body: [
+    { h: 'From data to a training module' },
+    { tabs: [
+      { label: '1. Data', body: [
+        { table: { head: ['Loss type (last 12 months)', 'Count', 'Cost'], rows: [
+          ['Backing incidents at docks', '14', '$38,000'],
+          ['Rear-end, our truck striking', '3', '$210,000'],
+          ['Cargo damage, load shift', '9', '$27,000']
+        ] } }
+      ] },
+      { label: '2. Behavior', body: [
+        { ul: ['Backing: get out and look before every backing move at a dock.', 'Rear-end: keep 7+ seconds of following distance above 50 mph.', 'Load shift: check securement after the first 50 miles.'] }
+      ] },
+      { label: '3. Train', body: [
+        { ul: ['10-minute dock walk with a trainer at the terminal.', 'Video review of following distance with each driver flagged.', 'In-cab checklist card for securement checks.'] }
+      ] },
+      { label: '4. Check and record', body: [
+        { ul: ['Backing incidents 6 months later vs before.', 'Following-distance events per 1,000 miles.', 'Sign-in sheet with date, trainer, module version.'] }
+      ] }
+    ] },
+    { h: 'A training record that holds up' },
+    { table: { head: ['Field', 'Example'], rows: [
+      ['Driver', 'Driver 4471'],
+      ['Training', 'Load securement refresher, version 3'],
+      ['Date and length', '12 March, 45 minutes'],
+      ['Trainer', 'Terminal safety coordinator'],
+      ['Result', 'Practical check passed'],
+      ['Signature', 'Driver and trainer']
+    ] } }
+  ],
+  practiceTitle: 'Build the program',
+  practice: [
+    { h: '1. Required or chosen?' },
+    { exercise: { type: 'classify', prompt: 'Is each training required by rule or the carrier\'s choice?', categories: ['Required', 'Company choice'], items: [
+      { text: 'Entry-level driver training before a first Class A CDL', answer: 'Required', why: '49 CFR 380 subpart F.' },
+      { text: 'Hazmat employee training', answer: 'Required', why: '49 CFR 172.704, at least every 3 years.' },
+      { text: 'Reasonable suspicion training for supervisors', answer: 'Required', why: '49 CFR 382.603.' },
+      { text: 'Defensive driving refresher', answer: 'Company choice', why: 'Chosen from your risks.' },
+      { text: 'Dock backing walk-through', answer: 'Company choice', why: 'Chosen from your data.' }
+    ] } },
+    { h: '2. Observable behavior' },
+    { exercise: { type: 'choose', prompt: 'Which training goal is written as observable behavior?', options: [
+      { text: 'Get out and look before every backing move at a dock', correct: true, why: 'Can be seen and checked.' },
+      { text: 'Be more aware when backing', correct: false, why: 'Can\'t be observed.' },
+      { text: 'Have a better safety attitude', correct: false, why: 'Vague.' },
+      { text: 'Understand the importance of backing safely', correct: false, why: 'Not a behavior.' }
+    ] } },
+    { h: '3. Order the steps' },
+    { exercise: { type: 'order', prompt: 'Put the training cycle in order.', items: ['Find your top loss types', 'Write the behavior that should change', 'Train it short and practical', 'Check the data afterwards', 'Record who, what, when and by whom'] } },
+    { h: '4. Prove it' },
+    { exercise: { type: 'multi', prompt: 'An investigator asks for proof of a securement refresher. What helps? Select all that apply.', options: [
+      { text: 'Signed sign-in records with dates', correct: true, why: 'Shows who attended.' },
+      { text: 'The content version used', correct: true, why: 'Shows what was taught.' },
+      { text: 'Results of a practical check', correct: true, why: 'Shows it was learned.' },
+      { text: 'A manager\'s statement that it was done', correct: false, why: 'Not a record.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Backing incidents are your most frequent loss. What goes into the training?', o: ['A behavior like get out and look, practiced', 'A memo reminding drivers to be careful', 'A long video on general road safety', 'Discipline for any further backing incident'], a: 0, e: 'Training should target the behavior behind your losses, short and practical, then be checked in the data.' },
+    { t: 'wwyd', q: 'Six months after backing training, backing incidents haven\'t dropped. You:', o: ['Look at why and change the training', 'Repeat the same training more often', 'Stop measuring backing incidents', 'Mark the training as a success anyway'], a: 0, e: 'Checking the data tells you whether the training worked. If not, find why and change the approach.' },
+    { t: 'scenario', q: 'Which training must come from a provider on FMCSA\'s Training Provider Registry?', o: ['Entry-level driver training', 'Defensive driving refreshers', 'Company onboarding sessions', 'Dock backing walk-throughs'], a: 0, e: 'Since February 7, 2022, entry-level driver training must come from a registered provider (49 CFR 380 subpart F).' }
+  ],
+  takeaways: ['Required: ELDT, hazmat, reasonable suspicion; the rest is chosen from data.', 'Write training goals as observable behavior.', 'Check results in the data and keep records.'],
+  tips: ['Version your training content so records show exactly what was taught.', 'Train in the cab or at the dock where possible.'],
+  mistakes: ['Choosing training topics without looking at losses.', 'Running training without keeping records.']
+});
+
+/* ---------- Safety Advanced: Return to Duty ---------- */
+deepen('safadvanced.m2.l3', {
+  minutes: 18,
+  body: [
+    { h: 'The first hour after a violation' },
+    { dialog: [
+      ['MRO', 'This is the medical review officer. Driver 2290\'s test from Tuesday is verified positive.'],
+      ['Safety', 'Understood. Where is the driver now?'],
+      ['Dispatcher', 'On a load, about 90 miles out.'],
+      ['Safety', 'Have him pull over safely at the next safe place and stop driving. We\'ll recover the load with another driver.'],
+      ['Safety', '(to driver) Your test is verified positive. You\'re removed from safety-sensitive duties now. I\'m sending you a list of substance abuse professionals. Here\'s what happens next.']
+    ] },
+    `Then the violation is reported to the Clearinghouse, and the file is kept separately and securely.`,
+    { h: 'What the carrier decides and what it doesn\'t' },
+    { compare: {
+      yes: { title: 'Carrier decides', items: ['Whether to rehire or keep the driver', 'When to schedule unannounced follow-up tests (within the SAP plan)'] },
+      no: { title: 'Carrier doesn\'t decide', items: ['Whether the driver needs SAP evaluation', 'The number of follow-up tests', 'Letting the driver work before return-to-duty is done'] }
+    } },
+    { accordion: [
+      { title: 'Driver changes carriers during follow-up', text: 'The follow-up plan goes with them. The new carrier\'s full Clearinghouse query shows it, and the new carrier continues the tests.' },
+      { title: 'Driver says they\'ll quit instead', text: 'The violation is still reported. Their Clearinghouse status stays prohibited until they complete return-to-duty, wherever they apply next.' }
+    ] }
+  ],
+  practiceTitle: 'Handle the violation',
+  practice: [
+    { h: '1. Order the steps' },
+    { exercise: { type: 'order', prompt: 'Put the steps after a violation in order.', items: ['Remove from safety-sensitive work', 'Give the driver a list of SAPs', 'SAP evaluation and treatment or education', 'Observed return-to-duty test, negative', 'Follow-up tests per the SAP plan'] } },
+    { h: '2. Is it a violation?' },
+    { exercise: { type: 'classify', prompt: 'Does each start the return-to-duty process?', categories: ['Violation', 'Not a violation'], items: [
+      { text: 'Verified positive drug test', answer: 'Violation', why: 'Verified by the MRO.' },
+      { text: 'Alcohol result of 0.04', answer: 'Violation', why: '0.04 or more.' },
+      { text: 'Refusal to test', answer: 'Violation', why: 'A refusal counts.' },
+      { text: 'Negative drug test', answer: 'Not a violation', why: 'Negative result.' }
+    ] } },
+    { h: '3. Follow-up' },
+    { exercise: { type: 'extract', sourceLabel: 'SAP plan', source: 'Driver 158: follow-up testing, 6 tests in the first 12 months, then 2 per year for the next 2 years. Return to duty: May 2026.', fields: [
+      { label: 'Tests in first 12 months', accept: ['6'] },
+      { label: 'Total follow-up tests', accept: ['10'] }
+    ] } },
+    { accordion: [{ title: 'Show the working', text: '6 in the first year + 2 × 2 later years = 10 tests. The SAP sets the plan, which can last up to 5 years; 6 in 12 months is the minimum.' }] },
+    { h: '4. Rehire' },
+    { exercise: { type: 'choose', prompt: 'A driver completed return-to-duty and asks to come back. Must you rehire them?', options: [
+      { text: 'No; rehiring is company policy', correct: true, why: 'Not required.' },
+      { text: 'Yes; the rules require it', correct: false, why: 'Rehire is not required.' },
+      { text: 'Yes, after a 30-day wait', correct: false, why: 'No such rule.' },
+      { text: 'No; they can never drive again', correct: false, why: 'They can, once return-to-duty is done.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'A driver is on a load when you learn of a verified positive. What first?', o: ['Have them stop driving at the next safe place', 'Let them finish the load, then remove them', 'Wait for the Clearinghouse to update', 'Ask them to retest at the next clinic'], a: 0, e: 'Removal from safety-sensitive work is immediate. Recover the load with another driver.' },
+    { t: 'wwyd', q: 'A driver with a violation quits before seeing a SAP. You:', o: ['Still report the violation to the Clearinghouse', 'Skip reporting, since they left', 'Report it when they ask for a reference later', 'Hold the report until they reapply'], a: 0, e: 'The violation is reported whatever happens next. Their status stays prohibited until return-to-duty is complete.' },
+    { t: 'scenario', q: 'Who sets the number of follow-up tests?', o: ['The substance abuse professional', 'The carrier\'s safety manager', 'The driver\'s state licensing office', 'The collection site'], a: 0, e: 'The SAP sets the follow-up plan: at least 6 tests in the first 12 months, and it can last up to 5 years.' }
+  ],
+  takeaways: ['Remove at once, give a SAP list, report to the Clearinghouse.', 'The SAP sets follow-up; at least 6 tests in 12 months.', 'Rehire is company policy; no safety work until return-to-duty is done.'],
+  tips: ['Schedule follow-up tests unannounced and spread across the year.', 'Run a full Clearinghouse query on every new hire.'],
+  mistakes: ['Letting a driver finish a load after a verified positive.', 'Skipping the report because the driver quit.']
+});
+
+/* ---------- Dispatch Beginner: Dispatch Instructions ---------- */
+deepen('dispatch.m3.l2', {
+  minutes: 17,
+  body: [
+    { h: 'A complete dispatch message' },
+    { msg: { kind: 'good', title: 'Load 40218 · Truck 3102', text: 'Ref: 40218 · Cust PO 77-1190 · Pickup #PU5521\n1) PICKUP: Granite Foods DC, 2200 Mill Rd, Joliet IL · Appt Tue 07:00 · Dock office, ext 14\n2) DELIVERY: Lakeside Market DC, 80 Harbor Dr, Toledo OH · Appt Tue 15:00 · Receiving desk\nTrailer: reefer 5310, set 34°F continuous · Seal at pickup, write # on BOL\nSpecial: check in at guard shack, hi-vis vest, lumper paid by receiver\nPaperwork: signed BOL photo to the app within 1 h of delivery\nCheck-in: loaded call, then if late by 30+ min. Questions: night desk 24/7' } },
+    { msg: { kind: 'bad', title: 'Load 40218', text: 'Joliet → Toledo tomorrow morning, cold load. Call if any issues.' } },
+    `The second message forces at least three calls: which address, what time, what temperature.`,
+    { h: 'When something changes' },
+    { dialog: [
+      ['Receiver', 'We need to push delivery to 17:00.'],
+      ['You', 'Okay, 17:00 Tuesday. Can I get your name and a confirmation number?'],
+      ['Receiver', 'Dana, confirmation R-883.'],
+      ['You', '(message to driver) UPDATE Load 40218: delivery now Tue 17:00, conf R-883 (Dana). Other details unchanged. Can you make it?'],
+      ['Driver', 'Got it, can make 17:00.']
+    ] },
+    `The change is in writing, the driver confirmed, and the TMS is updated so the night desk sees it.`
+  ],
+  practiceTitle: 'Send the load',
+  practice: [
+    { h: '1. What\'s missing?' },
+    { msg: { kind: 'note', title: 'Draft', text: 'Load 51022 · Pickup Acme Paper, 15 Dock St, Macon GA · Delivery 900 Ridge Rd, Columbia SC · dry van' } },
+    { exercise: { type: 'multi', prompt: 'What does this draft still need? Select all that apply.', options: [
+      { text: 'Appointment times for both stops', correct: true, why: 'The driver needs times.' },
+      { text: 'Pickup number and references', correct: true, why: 'Needed at the shipper.' },
+      { text: 'Delivery business name and contact', correct: true, why: 'Who to ask for.' },
+      { text: 'The rate paid to the carrier', correct: false, why: 'Not needed by the driver, and may be private.' }
+    ] } },
+    { h: '2. Order the message' },
+    { exercise: { type: 'order', prompt: 'Put the parts of a dispatch message in the usual order.', items: ['Load and reference numbers', 'Stops in order with times and contacts', 'Equipment and loading', 'Special instructions', 'Paperwork and check-in'] } },
+    { h: '3. Do or don\'t' },
+    { exercise: { type: 'classify', prompt: 'Sort each practice.', categories: ['Do', 'Don\'t'], items: [
+      { text: 'Check the address against the rate confirmation', answer: 'Do', why: 'Catches errors.' },
+      { text: 'Change a stop by phone only', answer: 'Don\'t', why: 'Update the written instructions.' },
+      { text: 'Ask if the plan fits the driver\'s hours', answer: 'Do', why: 'Avoids violations.' },
+      { text: 'Send instructions in a personal chat', answer: 'Don\'t', why: 'Others can\'t see them.' }
+    ] } },
+    { h: '4. Acceptance' },
+    { exercise: { type: 'choose', prompt: 'Which reply is the best record that the driver accepted the load?', options: [
+      { text: '"Got it, can make 07:00 at Joliet."', correct: true, why: 'Confirms they read it and can make the time.' },
+      { text: 'A thumbs-up emoji', correct: false, why: 'Unclear what was accepted.' },
+      { text: 'The message shows as read', correct: false, why: 'Read isn\'t accepted.' },
+      { text: 'No reply, but the truck starts moving', correct: false, why: 'No record.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Why use the same order in every dispatch message?', o: ['Drivers know where to look for each detail', 'It makes the message shorter to send', 'The TMS rejects messages in other orders', 'Receivers ask for it at the gate'], a: 0, e: 'A consistent order means the driver finds times, addresses and references quickly without calling back.' },
+    { t: 'wwyd', q: 'A driver replies "can\'t make 07:00, I\'m out of hours until 09:00". You:', o: ['Replan: new appointment or another driver', 'Ask them to run anyway and log it later', 'Leave it and hope the shipper is late', 'Remove the appointment from the message'], a: 0, e: 'Don\'t push a plan that doesn\'t fit the driver\'s hours. Reschedule or reassign.' },
+    { t: 'scenario', q: 'The receiver changes the time by phone. What else must happen?', o: ['Written update to driver and the TMS', 'Nothing; the phone call is enough', 'The driver calls the receiver to recheck', 'Wait until the driver arrives to tell them'], a: 0, e: 'Update the written instructions, get the driver\'s confirmation and record it so the next person can follow it.' }
+  ],
+  takeaways: ['One complete written message, same order every time.', 'Confirm the driver read it and can make the times.', 'Changes go in writing and in the TMS.'],
+  tips: ['Use a template so no field is missed.', 'Mark updates clearly with "UPDATE" and the load number.'],
+  mistakes: ['Sending a one-line message with no times or references.', 'Changing plans by phone without updating the record.']
+});
+
+/* ---------- Safety Advanced: Record Retention ---------- */
+deepen('safadvanced.m4.l2', {
+  minutes: 18,
+  body: [
+    { h: 'Shredding day, worked through' },
+    `Each January the safety team reviews the retention map before anything is destroyed. Here is part of their list for January 2027.`,
+    { table: { head: ['Record', 'Date', 'Rule', 'Decision'], rows: [
+      ['DVIR, truck 211', 'Sept 2026', '3 months', 'Destroy'],
+      ['Hours records, driver 330', 'March 2026', '6 months', 'Destroy'],
+      ['Hours records, driver 418', 'May 2026', '6 months; crash claim open', 'Keep: legal hold'],
+      ['Annual inspection, truck 107', 'Dec 2025', '14 months', 'Keep until Feb 2027'],
+      ['Negative drug test, driver 502', 'Nov 2025', '1 year', 'Destroy'],
+      ['Refusal record, driver 158', 'March 2023', '5 years', 'Keep until March 2028']
+    ] } },
+    { callout: { kind: 'safety', title: 'Destroy securely', text: 'Shred paper and wipe digital copies, including backups and email attachments, so private driver data can\'t be read.' } },
+    { h: 'Questions that come up' },
+    { accordion: [
+      { title: 'A driver left 2 years ago. Can we destroy the qualification file?', text: 'No. Keep it for 3 years after employment ends.' },
+      { title: 'A truck was sold last month. What about its maintenance records?', text: 'Keep them for 6 months after the truck leaves your control.' },
+      { title: 'Can drug test results sit in the driver\'s qualification file?', text: 'No. Drug and alcohol records are kept separately and securely, with limited access.' }
+    ] }
+  ],
+  practiceTitle: 'Keep or destroy',
+  practice: [
+    { h: '1. Match the period' },
+    { exercise: { type: 'classify', prompt: 'How long is each kept?', categories: ['3 months', '6 months', '1 year', '5 years'], items: [
+      { text: 'DVIRs', answer: '3 months', why: '396.11.' },
+      { text: 'Hours of service records', answer: '6 months', why: '395.8(k).' },
+      { text: 'Negative drug test results', answer: '1 year', why: '382.401.' },
+      { text: 'Verified positive results', answer: '5 years', why: '382.401.' },
+      { text: 'Refusal records', answer: '5 years', why: '382.401.' }
+    ] } },
+    { h: '2. Keep or destroy?' },
+    { exercise: { type: 'classify', prompt: 'It is January 2027. Keep or destroy?', categories: ['Keep', 'Destroy'], items: [
+      { text: 'DVIR from August 2026', answer: 'Destroy', why: 'Past 3 months.' },
+      { text: 'Hours records tied to an open lawsuit', answer: 'Keep', why: 'Legal hold.' },
+      { text: 'Qualification file, driver left in 2025', answer: 'Keep', why: 'Employment + 3 years.' },
+      { text: 'Accident register entry from 2025', answer: 'Keep', why: '3 years.' }
+    ] } },
+    { h: '3. Work out the date' },
+    { exercise: { type: 'extract', sourceLabel: 'Record', source: 'Driver 640 left the company on 30 June 2026. Truck 715 was sold on 15 January 2027.', fields: [
+      { label: 'Keep DQ file until (year)', accept: ['2029'] },
+      { label: 'Keep truck 715 maintenance records until (month)', accept: ['July', 'July 2027', 'Jul'] }
+    ] } },
+    { accordion: [{ title: 'Show the working', text: 'DQ file: employment end June 2026 + 3 years = June 2029. Maintenance: 6 months after the truck leaves your control, 15 January + 6 months = 15 July 2027.' }] },
+    { h: '4. Store it right' },
+    { exercise: { type: 'choose', prompt: 'Where are drug and alcohol records kept?', options: [
+      { text: 'Separately and securely, with limited access', correct: true, why: 'Private records.' },
+      { text: 'In the driver\'s qualification file', correct: false, why: 'Keep them separate.' },
+      { text: 'In the shared dispatch folder', correct: false, why: 'Too many people can see it.' },
+      { text: 'With the driver\'s payroll file', correct: false, why: 'Not secure for this.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'A driver left in March 2025. When can their qualification file be destroyed?', o: ['After March 2028, without a legal hold', 'Right away, as they no longer work here', 'After 6 months, like hours records', 'Never; these files are kept forever'], a: 0, e: 'Driver qualification files are kept for employment + 3 years (391.51), unless a legal hold applies.' },
+    { t: 'wwyd', q: 'Records are due for shredding, but a crash claim involving them is likely. You:', o: ['Place them on hold and keep them', 'Shred them on schedule as the map says', 'Shred only the paper copies', 'Ask the driver whether to keep them'], a: 0, e: 'A legal hold overrides every retention period when a claim, lawsuit or investigation is open or likely.' },
+    { t: 'scenario', q: 'What is the risk of keeping every record forever?', o: ['It costs money and creates legal risk', 'FMCSA fines carriers that keep records', 'Old records become legally invalid', 'Insurers refuse to cover old records'], a: 0, e: 'Keeping everything costs storage and keeps private data exposed for longer. Use the map.' }
+  ],
+  takeaways: ['Use a retention map: DQ employment + 3 years, HOS 6 months, DVIR 3 months.', 'A legal hold overrides every period.', 'Keep drug and alcohol records separate; destroy securely.'],
+  tips: ['Review the map every January before destroying anything.', 'Record what was destroyed and when.'],
+  mistakes: ['Destroying records tied to an open claim.', 'Filing drug test results in the DQ file.']
 });
