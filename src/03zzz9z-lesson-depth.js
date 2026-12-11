@@ -7020,3 +7020,394 @@ deepen('advanced.m9.l2', {
   tips: ['Stock batteries before winter.', 'Watch fill rate for delays.'],
   mistakes: ['Shelves of parts for units you no longer run.', 'Leaving cores unreturned.']
 });
+
+/* ---------- Expert: Strategy, Lifecycle and Budget ---------- */
+deepen('expert.m1.l1', {
+  minutes: 18,
+  body: [
+    { h: 'A plan is a mix' },
+    { table: { head: ['Item', 'Strategy', 'Why'], rows: [
+      ['Fluids and inspections', 'Interval-based', 'Simple, predictable'],
+      ['Brakes and tires', 'Condition-based', 'Measurements show actual wear'],
+      ['Aftertreatment and engine', 'Predictive', 'Fault trends anticipate failures'],
+      ['Low-cost, non-critical items', 'Run-to-failure', 'Avoids unnecessary work'],
+      ['Safety systems', 'Never run-to-failure', 'Consequence too high']
+    ] } },
+    { dialog: [
+      ['Manager', 'Let\'s run more items to failure to cut PM cost.'],
+      ['Coordinator', 'Fine for low-cost, non-critical items. Brakes, steering and lights stay on a plan: safety systems are never run until they fail.']
+    ] },
+    { compare: {
+      yes: { title: 'Availability thinking', items: ['Planned downtime counts too', 'Schedule PMs to fit loads and home time', 'No breakdowns but long PMs still lowers availability'] },
+      no: { title: 'Reliability only', items: ['"No breakdowns, so we\'re fine"', 'Ignoring hours lost in the shop'] }
+    } }
+  ],
+  practiceTitle: 'Choose the strategy',
+  practice: [
+    { h: '1. Which strategy?' },
+    { exercise: { type: 'classify', prompt: 'Match the approach.', categories: ['Interval-based', 'Condition-based', 'Predictive', 'Run-to-failure'], items: [
+      { text: 'Oil every fixed mileage', answer: 'Interval-based', why: 'Fixed.' },
+      { text: 'Brake linings replaced when measurement shows wear', answer: 'Condition-based', why: 'Actual wear.' },
+      { text: 'Fault trends flag a failing DPF early', answer: 'Predictive', why: 'Data.' },
+      { text: 'Interior light bulb replaced when it fails', answer: 'Run-to-failure', why: 'Low impact.' }
+    ] } },
+    { h: '2. Three goals' },
+    { exercise: { type: 'classify', prompt: 'Which goal does each measure?', categories: ['Reliability', 'Availability', 'Cost'], items: [
+      { text: 'Breakdown frequency, MTBF', answer: 'Reliability', why: 'How rarely it fails.' },
+      { text: 'Share of time ready to work', answer: 'Availability', why: 'Lost to downtime.' },
+      { text: 'Cost per mile, hidden failure costs', answer: 'Cost', why: 'Spend.' }
+    ] } },
+    { h: '3. Limits of each' },
+    { exercise: { type: 'classify', prompt: 'Match the limitation.', categories: ['Interval-based', 'Condition-based', 'Predictive'], items: [
+      { text: 'May service too early or too late', answer: 'Interval-based', why: 'Fixed timing.' },
+      { text: 'Needs good data and discipline', answer: 'Condition-based', why: 'Measurements.' },
+      { text: 'Requires data systems and analysis', answer: 'Predictive', why: 'Telematics.' }
+    ] } },
+    { h: '4. Run-to-failure' },
+    { exercise: { type: 'choose', prompt: 'When is run-to-failure acceptable?', options: [
+      { text: 'For non-critical, low-cost items', correct: true, why: 'Low consequence.' },
+      { text: 'For brakes, when the budget is tight this year', correct: false, why: 'Safety system.' },
+      { text: 'For any item the driver can easily check', correct: false, why: 'Consequence matters.' },
+      { text: 'For engines nearing the end of their life', correct: false, why: 'High cost.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'No breakdowns last month, but availability fell. Likely reason?', o: ['Planned downtime rose', 'MTBF went down a lot', 'CPM rose sharply', 'Fewer road calls'], a: 0, e: 'Every hour of downtime, planned or not, reduces availability.' },
+    { t: 'wwyd', q: 'Brake linings are changed on a fixed schedule regardless of wear. You propose:', o: ['Replacing them based on measured wear', 'Running them until they fail instead', 'A longer fixed interval for all units', 'Leaving the schedule as it stands'], a: 0, e: 'Condition-based: measurements for brakes.' },
+    { t: 'scenario', q: 'Strong fleets use:', o: ['A mix of strategies by item', 'One strategy across the fleet', 'Predictive for each system', 'Run-to-failure to save cost'], a: 0, e: 'A plan is a set of choices.' }
+  ],
+  takeaways: ['Balance reliability, availability and cost.', 'Mix interval, condition, predictive and run-to-failure.', 'Safety systems are never run to failure.'],
+  tips: ['Choose by consequence and predictability.', 'Count planned downtime in availability.'],
+  mistakes: ['One strategy for everything.', 'Run-to-failure on safety items.']
+});
+
+deepen('expert.m1.l2', {
+  minutes: 18,
+  body: [
+    { h: 'The expensive old unit' },
+    { table: { head: ['', 'T-101 (8 yrs, 890,000 mi)', 'Newer units (avg)'], rows: [
+      ['Maintenance last year', '$31,000', '$11,000'],
+      ['Downtime', '41 days', '6 days'],
+      ['Trend', 'CPM rising; value falling', 'Stable']
+    ] } },
+    { compare: {
+      yes: { title: 'What the coordinator brings', items: ['Clean cost and downtime history per unit', 'Repeat and major-component failures', 'Upcoming major repairs', 'Which specs perform best'] },
+      no: { title: 'Not the coordinator\'s call', items: ['The final keep-or-replace decision', 'Financing and purchase choices'] }
+    } },
+    { h: 'Trends across the fleet' },
+    { table: { head: ['Pattern', 'Likely systemic issue'], rows: [
+      ['Same component fails across a model year', 'Design or spec issue'],
+      ['A vendor\'s repairs don\'t hold', 'Vendor quality'],
+      ['A route wears tires fast', 'Route conditions']
+    ] } }
+  ],
+  practiceTitle: 'Lifecycle and replacement',
+  practice: [
+    { h: '1. Order the process' },
+    { exercise: { type: 'order', prompt: 'Order the path to a replacement decision.', items: ['Clean history', 'Trend CPM and downtime by age', 'Forecast upcoming major repairs', 'Business case: keep vs replace', 'Leadership and finance decide'] } },
+    { h: '2. Your contribution' },
+    { exercise: { type: 'multi', prompt: 'What do you bring to a replacement review? Select all that apply.', options: [
+      { text: 'CPM trend', correct: true, why: 'Rising cost.' },
+      { text: 'Downtime per unit', correct: true, why: 'Availability.' },
+      { text: 'Major repairs, past and upcoming', correct: true, why: 'Forecast.' },
+      { text: 'The final decision', correct: false, why: 'Leadership and finance decide.' }
+    ] } },
+    { h: '3. Read the gap' },
+    { exercise: { type: 'extract', prompt: 'Compare T-101 to newer units.', sourceLabel: 'Annual review', source: 'T-101: $31,000 maintenance, 41 days down.\nNewer units average: $11,000, 6 days down.', fields: [
+      { label: 'Extra cost vs average ($)', accept: ['20000', '20,000', '$20,000', '$20000'] },
+      { label: 'Extra days down', accept: ['35', '35 days'] }
+    ] } },
+    { h: '4. Spot the trend' },
+    { exercise: { type: 'classify', prompt: 'What does each pattern point to?', categories: ['Model year', 'Vendor', 'Route'], items: [
+      { text: 'EGR coolers failing on most 2019 units', answer: 'Model year', why: 'Same component, same year.' },
+      { text: 'Shop D\'s brake jobs come back', answer: 'Vendor', why: 'Repairs don\'t hold.' },
+      { text: 'Tires wear early on one lane', answer: 'Route', why: 'Route conditions.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'As a unit ages, generally:', o: ['CPM rises while value falls', 'CPM falls while value rises', 'Both CPM and value rise', 'Both stay roughly flat'], a: 0, e: 'At some point, replacing costs less than keeping.' },
+    { t: 'wwyd', q: 'Who decides T-101 moves up the replacement schedule?', o: ['Fleet leadership and finance', 'The maintenance coordinator', 'The shop that services it', 'The driver assigned to it'], a: 0, e: 'Your data makes their decision sound.' },
+    { t: 'scenario', q: 'Why does clean data win replacement debates?', o: ['It makes the business case sound', 'It removes the need for finance', 'It decides the purchase price', 'It replaces the yearly budget'], a: 0, e: 'Data wins.' }
+  ],
+  takeaways: ['CPM rises with age while value falls.', 'Bring clean cost, downtime and repair history.', 'Leadership and finance decide.'],
+  tips: ['Flag units with rising CPM early.', 'Look for model-year, vendor and route patterns.'],
+  mistakes: ['Opinions instead of data in replacement talks.', 'Missing upcoming major repairs in the case.']
+});
+
+deepen('expert.m1.l3', {
+  minutes: 18,
+  body: [
+    { h: 'Forecast, worked' },
+    { table: { head: ['Step', 'Calculation', 'Result'], rows: [
+      ['Baseline', '1,200,000 mi × $0.17', '$204,000'],
+      ['Known major repairs', '+ engine overhaul', '+$24,000'],
+      ['Adjusted forecast', '', '$228,000']
+    ] } },
+    { h: 'Variance, worked' },
+    { table: { head: ['Month', 'Budget', 'Actual', 'Variance', '%'], rows: [
+      ['February', '$56,000', '$63,900', '+$7,900', '+14.1%']
+    ] } },
+    { compare: {
+      yes: { title: 'Explained variance', items: ['"Two engine repairs ($11,800) caused the overrun."', '"One is a warranty claim in progress."', '"Without them, CPM was 3% under plan."'] },
+      no: { title: 'Number only', items: ['"We were 14% over."', 'No cause, no plan'] }
+    } }
+  ],
+  practiceTitle: 'Budget and forecast',
+  practice: [
+    { h: '1. Calculate a forecast' },
+    { exercise: { type: 'extract', prompt: 'Build the forecast.', sourceLabel: 'Next quarter', source: 'Planned miles: 300,000. CPM: $0.20. Known repair: $8,000 transmission.', fields: [
+      { label: 'Baseline ($)', accept: ['60000', '60,000', '$60,000', '$60000'] },
+      { label: 'Adjusted forecast ($)', accept: ['68000', '68,000', '$68,000', '$68000'] }
+    ] } },
+    { accordion: [{ title: 'Show the working', text: '300,000 × 0.20 = $60,000. Plus $8,000 = $68,000.' }] },
+    { h: '2. Variance' },
+    { exercise: { type: 'extract', prompt: 'Calculate the variance.', sourceLabel: 'April', source: 'Budget: $50,000. Actual: $46,000.', fields: [
+      { label: 'Variance ($)', accept: ['-4000', '-4,000', '−4,000', '-$4,000', '−$4,000'] },
+      { label: 'Variance %', accept: ['-8', '-8%', '−8%', '−8'] }
+    ] } },
+    { accordion: [{ title: 'Show the working', text: '46,000 − 50,000 = −4,000. −4,000 ÷ 50,000 × 100 = −8%: under budget.' }] },
+    { h: '3. Budget or forecast?' },
+    { exercise: { type: 'classify', prompt: 'Sort each statement.', categories: ['Budget', 'Forecast'], items: [
+      { text: 'Set at the start of the year', answer: 'Budget', why: 'The plan.' },
+      { text: 'Updated with what is actually happening', answer: 'Forecast', why: 'Current view.' },
+      { text: 'Adds a newly known overhaul', answer: 'Forecast', why: 'Adjusted.' }
+    ] } },
+    { h: '4. Explain it' },
+    { exercise: { type: 'multi', prompt: 'What makes a variance explanation useful? Select all that apply.', options: [
+      { text: 'The specific events that caused it', correct: true, why: 'Cause.' },
+      { text: 'Any recoveries in progress, like warranty', correct: true, why: 'Context.' },
+      { text: 'The underlying trend without one-offs', correct: true, why: 'True picture.' },
+      { text: 'A general apology for the overrun', correct: false, why: 'Not information.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Finance asks for "the forecast." They want:', o: ['The plan updated with actuals', 'The original budget, unchanged', 'Last year\'s total spend again', 'Next year\'s budget request'], a: 0, e: 'A forecast updates the plan.' },
+    { t: 'scenario', q: 'A positive variance means:', o: ['Over budget', 'Under budget', 'On budget', 'Budget not set'], a: 0, e: 'Variance = actual − budget.' },
+    { t: 'wwyd', q: 'You\'re 14% over budget from two engine repairs. You report:', o: ['The cause, recoveries and trend without them', 'The 14% figure, with no more detail', 'A request to raise next year\'s budget', 'That the shop overcharged on the repairs'], a: 0, e: 'Explain, not just report.' }
+  ],
+  takeaways: ['Forecast = planned miles × CPM + known major repairs.', 'Variance = actual − budget; % = ÷ budget × 100.', 'Explain variance with causes, not just numbers.'],
+  tips: ['Separate one-off events from the trend.', 'Update the forecast monthly.'],
+  mistakes: ['Reporting a variance with no cause.', 'Leaving known overhauls out of the forecast.']
+});
+
+/* ---------- Expert: KPIs ---------- */
+deepen('expert.m2.l1', {
+  minutes: 18,
+  body: [
+    { h: 'PM compliance, worked' },
+    { table: { head: ['Item', 'Count'], rows: [
+      ['PMs due', '40'],
+      ['Done on time', '34'],
+      ['Done late', '4'],
+      ['Not done', '2'],
+      ['PM compliance', '34 ÷ 40 = 85%']
+    ] } },
+    { msg: { kind: 'note', title: 'Late isn\'t on time', text: 'The 4 late PMs were done, but they don\'t count toward compliance. Compliance measures discipline: on time.' } },
+    { compare: {
+      yes: { title: 'Defined first', items: ['"Repeat = same system within 30 days."', '"Downtime includes PMs."', '"On time = within the due window."'] },
+      no: { title: 'Undefined', items: ['One coordinator uses 30 days, another 90', 'Downtime sometimes includes PMs', 'Results not comparable'] }
+    } },
+    { msg: { kind: 'bad', title: 'Repeat rate up, breakdowns flat', text: 'Repeat-repair rate 4% → 11% with breakdown frequency flat. Points to diagnosis or repair quality, not reliability in service.' } }
+  ],
+  practiceTitle: 'Calculate the KPIs',
+  practice: [
+    { h: '1. Downtime %' },
+    { exercise: { type: 'extract', prompt: 'Calculate.', sourceLabel: 'Month', source: 'Available hours: 20,000. Downtime hours: 1,000.', fields: [
+      { label: 'Downtime %', accept: ['5', '5%'] }
+    ] } },
+    { h: '2. Breakdown frequency' },
+    { exercise: { type: 'extract', prompt: 'Road calls per 100,000 miles.', sourceLabel: 'Quarter', source: 'Road calls: 12. Miles: 400,000.', fields: [
+      { label: 'Per 100,000 mi', accept: ['3', '3.0'] }
+    ] } },
+    { accordion: [{ title: 'Show the working', text: 'Downtime: 1,000 ÷ 20,000 × 100 = 5%. Breakdowns: 12 ÷ 400,000 × 100,000 = 3.' }] },
+    { h: '3. What it tells you' },
+    { exercise: { type: 'classify', prompt: 'Match KPI to what it shows.', categories: ['Spend efficiency', 'PM discipline', 'Repair quality', 'In-service reliability'], items: [
+      { text: 'Cost per mile', answer: 'Spend efficiency', why: 'Comparable.' },
+      { text: 'PM compliance', answer: 'PM discipline', why: 'On time.' },
+      { text: 'Repeat repair rate', answer: 'Repair quality', why: 'Diagnosis and repair.' },
+      { text: 'Breakdown frequency', answer: 'In-service reliability', why: 'Road calls.' }
+    ] } },
+    { h: '4. Define first' },
+    { exercise: { type: 'multi', prompt: 'What must be defined before measuring? Select all that apply.', options: [
+      { text: 'Whether downtime includes PMs', correct: true, why: 'Consistency.' },
+      { text: 'The repeat window', correct: true, why: 'E.g. 30 days.' },
+      { text: 'What "on time" means for a PM', correct: true, why: 'Compliance.' },
+      { text: 'The colour of the dashboard', correct: false, why: 'Not a definition.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: '40 PMs due; 34 on time, 4 late. PM compliance?', o: ['85%', '95%', '90%', '80%'], a: 0, e: '34 ÷ 40 × 100 = 85%. Late ones don\'t count.' },
+    { t: 'wwyd', q: 'Two coordinators use different repeat windows. You:', o: ['Agree one definition before comparing', 'Average their two repeat rates together', 'Use whichever rate looks lower to leaders', 'Drop the repeat KPI altogether'], a: 0, e: 'Inconsistent definitions make KPIs meaningless.' },
+    { t: 'scenario', q: 'Repeat rate 4% → 11%, breakdowns flat. Most likely:', o: ['Diagnosis or repair quality slipped', 'Units are failing more on the road', 'PM compliance improved this quarter', 'Cost per mile fell across the fleet'], a: 0, e: 'Repeats measure repair quality.' }
+  ],
+  takeaways: ['Know each KPI\'s formula and what it shows.', 'Define terms before you measure.', 'Read KPIs together, not alone.'],
+  tips: ['Count late PMs separately from on-time.', 'Write definitions on the dashboard.'],
+  mistakes: ['Comparing KPIs with different definitions.', 'Counting late PMs as compliant.']
+});
+
+deepen('expert.m2.l2', {
+  minutes: 18,
+  body: [
+    { h: 'Two problems, two fixes' },
+    { table: { head: ['Change', 'KPI', 'Before', 'After'], rows: [
+      ['Fixed recurring aftertreatment issue', 'MTBF', '3,100 h', '3,900 h'],
+      ['Approvals moved to 24/7 on-call', 'MTTR', '26 h', '18 h']
+    ] } },
+    { h: 'Worked numbers' },
+    { tabs: [
+      { label: 'MTBF', body: ['60,000 operating hours ÷ 20 failures = 3,000 h. Higher is better.'] },
+      { label: 'MTTR', body: ['Total repair hours ÷ number of repairs. Lower is better.'] },
+      { label: 'Availability', body: ['(1,000 − 60) ÷ 1,000 × 100 = 94%. Higher is better.'] }
+    ] },
+    { compare: {
+      yes: { title: 'Vendor performance', items: ['Turnaround time', 'Cost vs estimate', 'Comeback rate', 'Communication'] },
+      no: { title: 'Not enough alone', items: ['Labor rate only', 'Distance only'] }
+    } }
+  ],
+  practiceTitle: 'Read the dashboard',
+  practice: [
+    { h: '1. Which KPI moves?' },
+    { exercise: { type: 'classify', prompt: 'Which KPI does each improvement most directly affect?', categories: ['MTBF', 'MTTR', 'PM compliance'], items: [
+      { text: 'Pre-approving common repairs up to a limit', answer: 'MTTR', why: 'Faster approval.' },
+      { text: 'Eliminating a recurring sensor failure', answer: 'MTBF', why: 'Fewer failures.' },
+      { text: 'Scheduling PMs during home time', answer: 'PM compliance', why: 'More on time.' },
+      { text: 'Stocking common parts at terminals', answer: 'MTTR', why: 'Fewer parts delays.' }
+    ] } },
+    { h: '2. MTBF' },
+    { exercise: { type: 'extract', prompt: 'Calculate MTBF.', sourceLabel: 'Quarter', source: 'Operating hours: 45,000. Failures: 15.', fields: [
+      { label: 'MTBF (hours)', accept: ['3000', '3,000'] }
+    ] } },
+    { h: '3. MTTR' },
+    { exercise: { type: 'extract', prompt: 'Calculate MTTR.', sourceLabel: 'Quarter', source: 'Repair hours: 360. Repairs: 18.', fields: [
+      { label: 'MTTR (hours)', accept: ['20'] }
+    ] } },
+    { accordion: [{ title: 'Show the working', text: 'MTBF: 45,000 ÷ 15 = 3,000 h. MTTR: 360 ÷ 18 = 20 h.' }] },
+    { h: '4. Vendor scorecard' },
+    { exercise: { type: 'multi', prompt: 'What belongs on a vendor scorecard? Select all that apply.', options: [
+      { text: 'Turnaround time', correct: true, why: 'Speed.' },
+      { text: 'Cost vs estimate', correct: true, why: 'Accuracy.' },
+      { text: 'Comeback rate', correct: true, why: 'Quality.' },
+      { text: 'Communication', correct: true, why: 'Updates.' },
+      { text: 'Owner\'s favourite truck brand', correct: false, why: 'Irrelevant.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: '60,000 operating hours, 20 failures. MTBF?', o: ['3,000 h', '1,200 h', '300 h', '20,000 h'], a: 0, e: '60,000 ÷ 20.' },
+    { t: 'scenario', q: '1,000 available hours, 60 downtime hours. Availability?', o: ['94%', '96%', '60%', '6%'], a: 0, e: '(1,000 − 60) ÷ 1,000.' },
+    { t: 'wwyd', q: 'MTTR is high but MTBF is fine. You look first at:', o: ['Approvals, parts and shop waits', 'The recurring failures on units', 'The PM intervals for the fleet', 'Replacing the oldest units'], a: 0, e: 'MTTR is about repair speed.' }
+  ],
+  takeaways: ['MTBF: fewer failures. MTTR: faster repairs.', 'Availability = (available − downtime) ÷ available.', 'Match the fix to the KPI that moved.'],
+  tips: ['Track vendors on turnaround, accuracy, comebacks, communication.', 'Read MTBF and MTTR together.'],
+  mistakes: ['Fixing failures when the problem is repair speed.', 'Judging vendors on rate alone.']
+});
+
+/* ---------- Expert: Root Cause ---------- */
+deepen('expert.m3.l1', {
+  minutes: 18,
+  body: [
+    { h: 'Three levels' },
+    { table: { head: ['Level', 'Belt case', 'Fix'], rows: [
+      ['Symptom', 'Warning lamp, squeal', 'Observed'],
+      ['Failure', 'Belt broke', 'New belt: returns truck to service'],
+      ['Root cause', 'Misaligned pulley wearing the belt', 'Fix alignment: prevents repeat']
+    ] } },
+    { compare: {
+      yes: { title: 'Evidence', items: ['"Coolant tests showed contamination and wrong mix."', '"Repair history: three turbos, three shops."', '"Telematics: idle 40% of engine hours."'] },
+      no: { title: 'Assumption', items: ['"The driver must have been abusing it."', '"That shop is useless."', '"Bad luck."'] }
+    } },
+    { msg: { kind: 'good', title: 'Root cause and fix', text: 'No top-off standard. Fix: approved coolant in trucks, driver guidance, coolant testing at PM.' } }
+  ],
+  practiceTitle: 'Find the root cause',
+  practice: [
+    { h: '1. Which level?' },
+    { exercise: { type: 'classify', prompt: 'Sort each finding.', categories: ['Symptom', 'Failure', 'Root cause'], items: [
+      { text: 'Truck overheating', answer: 'Symptom', why: 'Observed.' },
+      { text: 'Water pump leaking', answer: 'Failure', why: 'Component.' },
+      { text: 'Wrong coolant mix degrading seals', answer: 'Root cause', why: 'Why it failed.' },
+      { text: 'Drivers had no approved coolant', answer: 'Root cause', why: 'Actionable.' }
+    ] } },
+    { h: '2. Order the 5 Whys' },
+    { exercise: { type: 'order', prompt: 'Order the T-114 chain.', items: ['Truck overheated', 'Water pump leaked', 'Seal failed early', 'Coolant contaminated and mixed', 'No top-off standard'] } },
+    { h: '3. Data sources' },
+    { exercise: { type: 'multi', prompt: 'Where do you get evidence? Select all that apply.', options: [
+      { text: 'Repair history', correct: true, why: 'Dates, miles, vendors.' },
+      { text: 'Driver reports and DVIRs', correct: true, why: 'Observations.' },
+      { text: 'Returned parts', correct: true, why: 'Physical evidence.' },
+      { text: 'Fault code history', correct: true, why: 'Telematics.' },
+      { text: 'A supervisor\'s hunch', correct: false, why: 'Assumption.' }
+    ] } },
+    { h: '4. Keep it honest' },
+    { exercise: { type: 'choose', prompt: 'Someone says "the driver must have abused it." You:', options: [
+      { text: 'Ask what evidence shows that', correct: true, why: 'Evidence, not assumption.' },
+      { text: 'Accept it and close the review today', correct: false, why: 'Unproven.' },
+      { text: 'Add it as the root cause for now', correct: false, why: 'Unproven.' },
+      { text: 'Change the driver and move on', correct: false, why: 'Unproven.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'What does fixing the root cause do that fixing the failure doesn\'t?', o: ['Prevents recurrence across the fleet', 'Returns this truck to service faster', 'Lowers this month\'s invoice total', 'Removes the need for PM inspections'], a: 0, e: 'Failure fix returns the truck; root-cause fix keeps it running.' },
+    { t: 'wwyd', q: 'T-114 had three turbos at three shops. Next step?', o: ['Review the full history for a root cause', 'Send it to a fourth shop for another', 'Fit a new OEM turbo and release it again', 'Clear the codes and release the unit'], a: 0, e: 'Repeat failures across shops point to an unfound cause.' },
+    { t: 'scenario', q: 'When do you stop asking why?', o: ['At a cause you can act on', 'After exactly five questions', 'When someone gets blamed', 'When the truck is running'], a: 0, e: 'Five is a guide; stop at an actionable cause.' }
+  ],
+  takeaways: ['Symptom, failure, root cause are different.', 'Ask why until you reach something you can fix.', 'Ground each answer in evidence.'],
+  tips: ['Send returned parts for inspection.', 'Use repair history across vendors.'],
+  mistakes: ['Stopping at the failed part.', 'Accepting blame without evidence.']
+});
+
+deepen('expert.m3.l2', {
+  minutes: 18,
+  body: [
+    { h: 'T-120: three vendors, one story' },
+    { table: { head: ['Date', 'Vendor', 'What they saw', 'What they missed'], rows: [
+      ['04/02', 'Mobile A', 'Derate; ran parked regen', 'Why the DPF loaded'],
+      ['04/28', 'Shop B', 'Loaded DPF; cleaned it', 'Earlier regen and codes'],
+      ['05/30', 'Dealer C', 'Failed outlet sensor', 'Idle profile'],
+      ['06/05', 'Driver report', 'Excess idling', '—']
+    ] } },
+    { compare: {
+      yes: { title: 'Corrective actions', items: ['Monitor regen data to verify the repair holds', 'Idling guidance with operations and drivers', 'Send full history with every repair', 'Check warranty on April/May work', 'Review units with similar idle profiles'] },
+      no: { title: 'Not corrective', items: ['Clear codes and release again', 'Another DPF cleaning without asking why', 'New vendor with no history'] }
+    } },
+    { dialog: [
+      ['Shop', 'We\'ll clear the codes and send it out.'],
+      ['Coordinator', 'This is the third derate in 60 days. Here\'s the full history: please check the sensor and regen data before release.']
+    ] }
+  ],
+  practiceTitle: 'Run the RCA',
+  practice: [
+    { h: '1. Contributing factors' },
+    { exercise: { type: 'multi', prompt: 'Which were contributing factors for T-120? Select all that apply.', options: [
+      { text: 'High idle time limiting passive regen', correct: true, why: 'Low exhaust temperatures.' },
+      { text: 'Clearing codes without finding the cause', correct: true, why: 'Masked it.' },
+      { text: 'A failing sensor since April', correct: true, why: 'Possible.' },
+      { text: 'Three vendors, no shared history', correct: true, why: 'Nobody saw the whole picture.' }
+    ] } },
+    { h: '2. Read the pattern' },
+    { exercise: { type: 'extract', prompt: 'Read the history.', sourceLabel: 'T-120', source: '04/02 · 401,220 mi · derate\n04/28 · 407,900 mi · derate\n05/30 · 415,300 mi · derate', fields: [
+      { label: 'Number of derates', accept: ['3', 'three'] },
+      { label: 'Roughly how many miles apart?', accept: ['7000', '7,000', 'about 7,000', '~7,000', '7000 miles'] }
+    ] } },
+    { h: '3. Action type' },
+    { exercise: { type: 'classify', prompt: 'What does each action address?', categories: ['Verify the fix', 'Contributing factor', 'Recover cost', 'Prevent elsewhere'], items: [
+      { text: 'Monitor regen data', answer: 'Verify the fix', why: 'Did it hold?' },
+      { text: 'Idling guidance', answer: 'Contributing factor', why: 'Idle time.' },
+      { text: 'Check warranty on April/May work', answer: 'Recover cost', why: 'Prior repairs.' },
+      { text: 'Review similar idle profiles', answer: 'Prevent elsewhere', why: 'Fleet-wide.' }
+    ] } },
+    { h: '4. Send the history' },
+    { exercise: { type: 'choose', prompt: 'Why do repeat failures persist across vendors?', options: [
+      { text: 'Each shop sees only today\'s complaint', correct: true, why: 'Send history.' },
+      { text: 'Vendors don\'t know how to clean a DPF', correct: false, why: 'Not the issue.' },
+      { text: 'Drivers report faults too late each time', correct: false, why: 'Not the pattern.' },
+      { text: 'Codes can\'t be read by most shops', correct: false, why: 'Not true here.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Why did T-120\'s repairs keep failing?', o: ['They fixed the loaded DPF, not why it loaded', 'The DPF cleaning was done poorly each time', 'The driver ignored the regen requests', 'The dealer fitted the wrong sensor'], a: 0, e: 'Each fixed the immediate failure.' },
+    { t: 'wwyd', q: 'A shop wants to clear codes on the third derate in 60 days. You:', o: ['Share the history; ask for root-cause checks', 'Agree, since it gets the truck moving today', 'Move the truck to a fourth vendor at once', 'Ask the driver to avoid idling and go'], a: 0, e: 'Clearing codes isn\'t a repair.' },
+    { t: 'scenario', q: 'Which action addresses a contributing factor?', o: ['Idling guidance with operations', 'Monitoring regen data after repair', 'Checking warranty on prior work', 'Filing the RCA in the unit folder'], a: 0, e: 'Idling limited passive regen.' }
+  ],
+  takeaways: ['Read history across vendors for the pattern.', 'Name contributing factors, then the probable root cause.', 'Actions: verify, fix factors, recover cost, prevent elsewhere.'],
+  tips: ['Send relevant history with every repair.', 'Check similar units for the same factor.'],
+  mistakes: ['Clearing codes on a repeat failure.', 'Changing vendors without sharing history.']
+});
