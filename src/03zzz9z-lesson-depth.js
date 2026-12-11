@@ -3873,3 +3873,1348 @@ deepen('safexpert.m5.l3', {
   tips: ['Normalize claims by miles before comparing years.', 'Link every ask to cost, risk or customers.'],
   mistakes: ['Reading raw claim counts without miles.', 'Promising a premium cut.']
 });
+
+/* ===================== Round 4: Maintenance Beginner ===================== */
+
+/* ---------- Beginner: How a Trucking Company Works ---------- */
+deepen('beginner.m1.l1', {
+  minutes: 17,
+  body: [
+    { h: 'What one day of downtime costs' },
+    { table: { head: ['Item', 'Example figure'], rows: [
+      ['Revenue per mile', '$2.40'],
+      ['Miles a day when running', '500'],
+      ['Revenue lost per day down', '$1,200'],
+      ['Repair cost (a sensor)', '$310'],
+      ['Total cost of a 2-day wait for that sensor', '$2,710']
+    ] } },
+    `The figures are an example, but the point holds everywhere: the time a truck sits often costs more than the repair. That is why speed and clear updates matter in your job.`,
+    { h: 'Which unit is it?' },
+    { dialog: [
+      ['Driver', 'Hi, it\'s Reyes. Low tire on the trailer.'],
+      ['You', 'Thanks. You\'re in T-114, pulling TR-532?'],
+      ['Driver', 'Right.'],
+      ['You', 'Which side and axle on TR-532?'],
+      ['Driver', 'Driver side, rear axle, outside.'],
+      ['You', 'Got it. I\'m opening the case on TR-532.']
+    ] },
+    `The problem is on the trailer, so the case goes on the trailer\'s unit number, not the tractor\'s.`
+  ],
+  practiceTitle: 'Know the fleet',
+  practice: [
+    { h: '1. Tractor or trailer?' },
+    { exercise: { type: 'classify', prompt: 'Is each part of the tractor or the trailer?', categories: ['Tractor', 'Trailer'], items: [
+      { text: 'Engine', answer: 'Tractor', why: 'The power unit.' },
+      { text: 'Reefer unit cooling the freight', answer: 'Trailer', why: 'Mounted on the trailer.' },
+      { text: 'Sleeper bunk', answer: 'Tractor', why: 'In the cab.' },
+      { text: 'Landing gear', answer: 'Trailer', why: 'Holds the trailer up when unhooked.' },
+      { text: 'Drive axles', answer: 'Tractor', why: 'Power goes to them.' }
+    ] } },
+    { h: '2. Trailer types' },
+    { exercise: { type: 'classify', prompt: 'Which trailer type fits each load?', categories: ['Dry van', 'Reefer', 'Flatbed', 'Tanker'], items: [
+      { text: 'Frozen chicken', answer: 'Reefer', why: 'Needs cooling.' },
+      { text: 'Boxed paper towels', answer: 'Dry van', why: 'Enclosed, no cooling.' },
+      { text: 'Steel beams', answer: 'Flatbed', why: 'Loaded from the side or top.' },
+      { text: 'Liquid fuel', answer: 'Tanker', why: 'Liquid bulk.' }
+    ] } },
+    { h: '3. Downtime math' },
+    { exercise: { type: 'extract', sourceLabel: 'Example', source: 'A truck earns $1,200 a day when running. It waits 3 days for a part that costs $400.', fields: [
+      { label: 'Lost revenue ($)', accept: ['3600', '3,600'] },
+      { label: 'Total cost ($)', accept: ['4000', '4,000'] }
+    ] } },
+    { accordion: [{ title: 'Show the working', text: '3 days × $1,200 = $3,600 lost. Add the $400 part: $4,000. The wait cost nine times the part.' }] },
+    { h: '4. The right ID' },
+    { exercise: { type: 'choose', prompt: 'A dealer needs to confirm the exact vehicle for a warranty claim. What do you give them?', options: [
+      { text: 'The 17-character VIN', correct: true, why: 'Unique to that vehicle.' },
+      { text: 'The unit number only', correct: false, why: 'Internal to your company.' },
+      { text: 'The driver\'s name', correct: false, why: 'Drivers change trucks.' },
+      { text: 'The license plate only', correct: false, why: 'Plates can change.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'A driver in T-220 pulling TR-718 reports a broken trailer door. Which unit gets the case?', o: ['TR-718', 'T-220', 'Both units', 'The driver'], a: 0, e: 'Open the case on the unit with the problem: the trailer, TR-718.' },
+    { t: 'wwyd', q: 'A shop says a cheap part will take 3 days to arrive. What do you consider?', o: ['The cost of 3 days of downtime too', 'Only the part price, since it\'s cheap', 'Waiting, since cheap parts aren\'t urgent', 'Telling dispatch nothing until it arrives'], a: 0, e: 'Downtime often costs more than the part. Look for faster options and tell dispatch.' },
+    { t: 'scenario', q: 'Which trailer type carries frozen food?', o: ['Reefer', 'Dry van', 'Flatbed', 'Tanker'], a: 0, e: 'A reefer is a refrigerated trailer.' }
+  ],
+  takeaways: ['Carriers earn when trucks run; downtime costs money.', 'Unit numbers name tractors and trailers; the VIN is unique.', 'Open the case on the unit that has the problem.'],
+  tips: ['Always confirm both the tractor and trailer numbers on a call.', 'Learn your fleet\'s unit numbering pattern.'],
+  mistakes: ['Opening a trailer problem on the tractor\'s case.', 'Judging urgency by the part price alone.']
+});
+
+/* ---------- Beginner: Who's Who ---------- */
+deepen('beginner.m1.l2', {
+  minutes: 17,
+  body: [
+    { h: 'A breakdown, around the loop' },
+    { table: { head: ['Time', 'Who', 'What happens'], rows: [
+      ['08:10', 'Driver → you', 'T-120 won\'t build air pressure'],
+      ['08:15', 'You → dispatch', 'T-120 down near Abilene; load at risk; update by 09:00'],
+      ['08:25', 'You → vendor', 'Mobile service booked, ETA 09:30'],
+      ['10:15', 'Technician → you', 'Air compressor failed; 6 hours with part'],
+      ['10:20', 'You → fleet manager', 'Estimate $2,150, over your limit: approval needed'],
+      ['10:40', 'Parts → you', 'Compressor in stock at a dealer 20 miles away'],
+      ['10:45', 'You → dispatch', 'Ready about 17:00; please re-power the load']
+    ] } },
+    { h: 'Who decides?' },
+    { dialog: [
+      ['Driver', 'It\'s the alternator, I know it.'],
+      ['Dispatcher', 'Can\'t we just swap it?'],
+      ['You', 'I\'ll have the technician test it. If it\'s the batteries, a swap won\'t fix it. I\'ll update you both after the test.']
+    ] },
+    `The technician decides what is wrong. You make sure they get the facts and everyone hears the result.`
+  ],
+  practiceTitle: 'Know who to call',
+  practice: [
+    { h: '1. Who does it?' },
+    { exercise: { type: 'classify', prompt: 'Who does each?', categories: ['Driver', 'Dispatcher', 'Technician', 'Fleet manager'], items: [
+      { text: 'Reports a defect after a pre-trip', answer: 'Driver', why: 'Eyes on the truck.' },
+      { text: 'Reassigns a load to another truck', answer: 'Dispatcher', why: 'Plans loads.' },
+      { text: 'Decides what is mechanically wrong', answer: 'Technician', why: 'Qualified to diagnose.' },
+      { text: 'Approves a large repair', answer: 'Fleet manager', why: 'Budgets and approvals.' }
+    ] } },
+    { h: '2. What do they need?' },
+    { exercise: { type: 'classify', prompt: 'What does each person most need from you?', categories: ['Dispatch', 'Shop', 'Parts'], items: [
+      { text: 'When the truck can move again', answer: 'Dispatch', why: 'To plan loads.' },
+      { text: 'The driver\'s complaint in detail', answer: 'Shop', why: 'To diagnose.' },
+      { text: 'Unit, VIN and part needed', answer: 'Parts', why: 'Right part first time.' },
+      { text: 'Updates when the ETA changes', answer: 'Dispatch', why: 'To replan.' }
+    ] } },
+    { h: '3. Order the loop' },
+    { exercise: { type: 'order', prompt: 'Put a typical breakdown loop in order.', items: ['Driver reports the problem', 'You open the case and tell dispatch', 'You book a vendor', 'Technician diagnoses', 'You get approval and update dispatch with the ETA'] } },
+    { h: '4. The parts request' },
+    { exercise: { type: 'choose', prompt: 'Which parts request gets the right part the first time?', options: [
+      { text: '"Water pump for T-114, VIN 1XKYD49X8MJ441234, to Lone Star Dallas by 13:00"', correct: true, why: 'Unit, VIN, where and when.' },
+      { text: '"Need a water pump ASAP"', correct: false, why: 'Which truck?' },
+      { text: '"Water pump for a Kenworth"', correct: false, why: 'Too vague.' },
+      { text: '"Same pump as last time"', correct: false, why: 'Which time?' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'T-120 will be in the shop 6 hours and its load delivers today. Who do you tell first?', o: ['Dispatch, with the ready time', 'The fleet manager, with the cost', 'The customer, with an apology', 'The parts department, with the VIN'], a: 0, e: 'Dispatch needs the ready time to protect the load.' },
+    { t: 'wwyd', q: 'The driver says alternator, dispatch says swap it, you suspect batteries. You:', o: ['Have the technician test and decide', 'Order an alternator to save time', 'Go with the dispatcher\'s plan', 'Ask the driver to swap it themselves'], a: 0, e: 'The technician diagnoses. You get facts to them and share the result.' },
+    { t: 'scenario', q: 'Who knows part lead times and alternatives?', o: ['The parts department', 'The dispatcher on shift', 'The safety and compliance team', 'The driver who reported it'], a: 0, e: 'Parts sources, stocks and tracks parts.' }
+  ],
+  takeaways: ['You sit in the middle: driver, dispatch, shop, parts, managers.', 'Technicians decide what\'s wrong; managers approve large spend.', 'Give each person what they need: dispatch gets times, shops get details.'],
+  tips: ['Keep a contact list for each department.', 'Include the VIN in every parts request.'],
+  mistakes: ['Letting a driver or dispatcher decide the diagnosis.', 'Updating the customer before dispatch.']
+});
+
+/* ---------- Beginner: A Coordinator's Day ---------- */
+deepen('beginner.m2.l1', {
+  minutes: 17,
+  body: [
+    { h: 'The 07:00 fleet review' },
+    { msg: { kind: 'note', title: 'Fleet review · 07:00', text: 'DOWN: T-108 at Lone Star (diag promised Mon, nothing since) · T-131 at mobile vendor, ETA 10:00\nALERTS: T-140 fault code overnight (coolant level) · T-152 DEF level low\nDVIRs: TR-610 brake light out · T-118 cracked mirror\nPM DUE: T-102, T-119 this week' } },
+    { ol: ['Call Lone Star about T-108: it has had no next step since Monday.', 'Call T-140\'s driver about coolant before they leave.', 'Open cases for the DVIR defects.', 'Book PMs into home time with dispatch.'] },
+    { h: 'Turning a vague report into a case' },
+    { dialog: [
+      ['Driver', 'Truck\'s acting weird.'],
+      ['You', 'Okay. What does it do?'],
+      ['Driver', 'Loses power going uphill.'],
+      ['You', 'Any warning lights or messages?'],
+      ['Driver', 'Yellow engine light.'],
+      ['You', 'Where are you, and how many miles on the truck?'],
+      ['Driver', 'I-10 east, mile 612. About 412,000 miles.']
+    ] }
+  ],
+  practiceTitle: 'Run the morning',
+  practice: [
+    { h: '1. Where do requests come from?' },
+    { exercise: { type: 'multi', prompt: 'Where can today\'s first case come from before anyone calls? Select all that apply.', options: [
+      { text: 'Overnight telematics fault alerts', correct: true, why: 'Alerts arrive any time.' },
+      { text: 'DVIRs from yesterday\'s post-trips', correct: true, why: 'Defects reported.' },
+      { text: 'Open cases with no update', correct: true, why: 'Need a next step.' },
+      { text: 'The weather forecast for next month', correct: false, why: 'Not a case.' }
+    ] } },
+    { h: '2. Order the morning' },
+    { exercise: { type: 'order', prompt: 'Put the 07:00 review in a sensible order.', items: ['Units that are down', 'Overnight fault alerts', 'New DVIR defects', 'PMs due this week'] } },
+    { h: '3. Fill the case' },
+    { exercise: { type: 'extract', sourceLabel: 'Driver says', source: 'T-140 here. Coolant light came on at 05:40. I\'m at the Pilot, exit 87 off I-65. Truck has 388,200 miles.', fields: [
+      { label: 'Unit', accept: ['T-140', 't140', '140'] },
+      { label: 'Complaint', accept: ['coolant light', 'coolant'] },
+      { label: 'Mileage', accept: ['388200', '388,200'] }
+    ] } },
+    { h: '4. Owning it' },
+    { exercise: { type: 'choose', prompt: 'You opened a case Monday. It\'s Wednesday and nothing has moved. Whose job was it to notice?', options: [
+      { text: 'Yours: you own the case until it closes', correct: true, why: 'Owning the case.' },
+      { text: 'The shop\'s', correct: false, why: 'You follow up.' },
+      { text: 'The driver\'s', correct: false, why: 'You own it.' },
+      { text: 'Dispatch\'s', correct: false, why: 'You own it.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'What goes in a new maintenance case?', o: ['Unit, complaint, location, mileage, time, urgency', 'Unit and the driver\'s phone number, nothing else', 'The vendor\'s invoice, payment terms and tax ID', 'The driver\'s opinion of how to fix the truck'], a: 0, e: 'Those fields let anyone pick up the case and act.' },
+    { t: 'wwyd', q: 'A driver says "the truck\'s acting weird". You:', o: ['Ask what it does, lights, location, miles', 'Send it to the nearest shop right away', 'Tell them to call back when they know more', 'Open a case with "acting weird"'], a: 0, e: 'Structured questions turn a vague report into a clear complaint.' },
+    { t: 'scenario', q: 'What are you measured on?', o: ['Return to service, and keeping people informed', 'How many calls you answer every single day', 'How low you keep each individual repair bill', 'How few new cases you open each week'], a: 0, e: 'Return to service, correctness and keeping everyone informed.' }
+  ],
+  takeaways: ['Start with a fleet review: down units, alerts, DVIRs, PMs.', 'Ask structured questions to build a clear case.', 'You own each case until it closes.'],
+  tips: ['Give every open case a next step and a time.', 'Check overnight alerts before drivers leave.'],
+  mistakes: ['Writing vague complaints like "acting weird".', 'Waiting for the shop to call you.']
+});
+
+/* ---------- Beginner: Follow-up and Downtime ---------- */
+deepen('beginner.m2.l2', {
+  minutes: 17,
+  body: [
+    { h: 'A case timeline' },
+    { table: { head: ['Event', 'Time', 'Hours since down'], rows: [
+      ['Lost power on the road (down)', '06:20', '0'],
+      ['Towed in to shop', '09:00', '2.7'],
+      ['Diagnosed', '11:30', '5.2'],
+      ['Repaired and released', '17:10', '10.8']
+    ] } },
+    `Downtime starts when the unit went down (06:20), not when it reached the shop. This truck was down 10 hours 50 minutes.`,
+    { h: 'A follow-up call' },
+    { dialog: [
+      ['You', 'Hi, it\'s the maintenance desk about T-131. You expected the diagnosis by 14:00. Any update?'],
+      ['Service writer', 'Tech got pulled onto another job. He\'s on it now.'],
+      ['You', 'Thanks. When can I expect it?'],
+      ['Service writer', 'By 15:30.'],
+      ['You', 'Great. I\'ll check back at 15:30 and let dispatch know.']
+    ] },
+    { msg: { kind: 'note', title: 'Case note', text: '14:50 called Lone Star (Jen) re T-131 diag: tech delayed, new ETA 15:30. Dispatch told 14:52. Next check 15:30.' } }
+  ],
+  practiceTitle: 'Keep it moving',
+  practice: [
+    { h: '1. Does or doesn\'t?' },
+    { exercise: { type: 'classify', prompt: 'Does a coordinator do each?', categories: ['Does', 'Does not'], items: [
+      { text: 'Route an estimate for approval', answer: 'Does', why: 'Per procedure.' },
+      { text: 'Tell a technician how to repair the truck', answer: 'Does not', why: 'Technicians decide.' },
+      { text: 'Track downtime', answer: 'Does', why: 'Core job.' },
+      { text: 'Approve spend over their limit', answer: 'Does not', why: 'Beyond authority.' },
+      { text: 'Tell a driver to keep driving with a safety defect', answer: 'Does not', why: 'Never.' }
+    ] } },
+    { h: '2. Downtime' },
+    { exercise: { type: 'extract', sourceLabel: 'Case', source: 'T-126 broke down at 05:00. Towed in at 07:30. Released at 15:00.', fields: [
+      { label: 'Downtime start', accept: ['05:00', '0500'] },
+      { label: 'Hours down', accept: ['10'] }
+    ] } },
+    { h: '3. Close it?' },
+    { exercise: { type: 'multi', prompt: 'Before closing a case, confirm: Select all that apply.', options: [
+      { text: 'The repair is complete', correct: true, why: 'Done.' },
+      { text: 'The driver has the unit', correct: true, why: 'Back in service.' },
+      { text: 'The complaint is resolved', correct: true, why: 'Fixed what was reported.' },
+      { text: 'The invoice is paid', correct: false, why: 'Billing can follow separately.' }
+    ] } },
+    { h: '4. The shop\'s question' },
+    { exercise: { type: 'choose', prompt: 'Shop: "Driver says it\'s the turbo. Want us to just replace it?" You:', options: [
+      { text: '"Please diagnose first and send the estimate."', correct: true, why: 'Diagnosis before parts.' },
+      { text: '"Yes, the driver knows the truck."', correct: false, why: 'Guess, not a diagnosis.' },
+      { text: '"Replace it and anything else you find."', correct: false, why: 'Blank check.' },
+      { text: '"Ask the dispatcher."', correct: false, why: 'Not their call.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'wwyd', q: 'A diagnosis promised by 14:00 hasn\'t come by 14:45. You:', o: ['Call the shop, get a new time, update dispatch', 'Wait, since the shop is busy and will call', 'Move the truck to another shop right away', 'Email the shop and wait until tomorrow morning'], a: 0, e: 'A polite, timely follow-up keeps the unit moving. Record it and tell dispatch.' },
+    { t: 'scenario', q: 'Why is downtime one of the most watched fleet numbers?', o: ['A truck earns nothing while down', 'It sets the driver\'s pay rate for the week', 'FMCSA publishes it each month', 'It decides the fuel budget'], a: 0, e: 'Down trucks can\'t earn, and loads must be moved.' },
+    { t: 'scenario', q: 'What should every open case have?', o: ['A next action and a follow-up time', 'A vendor invoice attached to the record', 'A manager\'s written approval to stay open', 'A photo of the problem from the driver'], a: 0, e: 'Never let a case sit without a next step.' }
+  ],
+  takeaways: ['Downtime starts when the unit goes down.', 'Every case has a follow-up time; follow up without being asked.', 'Diagnose first; never override safety or your authority.'],
+  tips: ['Write who you spoke to and the new time in every note.', 'Tell dispatch each time an ETA changes.'],
+  mistakes: ['Starting downtime at shop arrival.', 'Letting a shop replace parts on a guess.']
+});
+
+/* ---------- Beginner: Powertrain Basics ---------- */
+deepen('beginner.m3.l1', {
+  minutes: 17,
+  body: [
+    { h: 'Symptom to system' },
+    { table: { head: ['Driver says', 'Likely system', 'Ask next'], rows: [
+      ['"Sweet smell, temperature climbing, steam"', 'Cooling', 'Pull over safely and shut down? Coolant level?'],
+      ['"Won\'t go over 5 mph, DEF message"', 'Aftertreatment (SCR/DEF)', 'DEF level? Any other lights? Exact message?'],
+      ['"Clunk on take-off behind the transmission"', 'Driveshaft / U-joint', 'Vibration? Leaks? Any noise when turning?'],
+      ['"Hard to start, loses power, just fueled"', 'Fuel', 'Where fueled? Water in fuel light?'],
+      ['"Stuck in gear, warning on dash"', 'Transmission', 'Exact message? Can it shift into neutral?']
+    ] } },
+    { callout: { kind: 'safety', title: 'Overheating', text: 'If the temperature is climbing and there is steam, the driver should pull over safely and shut down. Driving on can badly damage the engine.' } },
+    { h: 'Understanding the technician' },
+    { dialog: [
+      ['Technician', 'DPF differential pressure is high. It couldn\'t complete a regen.'],
+      ['You', 'So the filter is clogged with soot and couldn\'t burn it off?'],
+      ['Technician', 'Right. We\'ll try a parked regen first. If that fails, the filter needs cleaning.'],
+      ['You', 'How long for each option?']
+    ] }
+  ],
+  practiceTitle: 'Name the system',
+  practice: [
+    { h: '1. Which system?' },
+    { exercise: { type: 'classify', prompt: 'Which system is each part in?', categories: ['Cooling', 'Fuel', 'Aftertreatment', 'Drivetrain'], items: [
+      { text: 'Water pump', answer: 'Cooling', why: 'Moves coolant.' },
+      { text: 'Injectors', answer: 'Fuel', why: 'Deliver fuel.' },
+      { text: 'DPF', answer: 'Aftertreatment', why: 'Traps soot.' },
+      { text: 'Differential', answer: 'Drivetrain', why: 'Lets wheels turn at different speeds.' },
+      { text: 'DEF tank', answer: 'Aftertreatment', why: 'Feeds the SCR.' }
+    ] } },
+    { h: '2. Symptoms' },
+    { exercise: { type: 'classify', prompt: 'Which system does each symptom point to?', categories: ['Cooling', 'Aftertreatment', 'Transmission'], items: [
+      { text: 'Temperature gauge climbing', answer: 'Cooling', why: 'Overheating.' },
+      { text: 'Derate with a DEF message', answer: 'Aftertreatment', why: 'SCR/DEF fault.' },
+      { text: 'Won\'t shift out of 3rd', answer: 'Transmission', why: 'Gear problem.' },
+      { text: 'Regen won\'t complete', answer: 'Aftertreatment', why: 'DPF.' }
+    ] } },
+    { h: '3. Ask the right questions' },
+    { exercise: { type: 'multi', prompt: 'Driver: "Truck won\'t go over 5 mph, DEF message." What do you ask? Select all that apply.', options: [
+      { text: 'What is the DEF level?', correct: true, why: 'Low DEF causes derates.' },
+      { text: 'What exactly does the message say?', correct: true, why: 'Helps the technician.' },
+      { text: 'Any other warning lights?', correct: true, why: 'More clues.' },
+      { text: 'What did you have for lunch?', correct: false, why: 'Not relevant.' }
+    ] } },
+    { h: '4. Safe first' },
+    { exercise: { type: 'choose', prompt: 'Driver: "Steam from the hood and the temperature is in the red." First?', options: [
+      { text: 'Pull over safely and shut down', correct: true, why: 'Protects the driver and engine.' },
+      { text: 'Keep driving to the next exit 20 miles on', correct: false, why: 'Engine damage.' },
+      { text: 'Add water while the engine is hot', correct: false, why: 'Burn risk.' },
+      { text: 'Turn up the AC to cool it', correct: false, why: 'Wrong.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'What does a DPF do?', o: ['Traps soot from the exhaust', 'Cools the engine coolant', 'Filters fuel before injection', 'Shifts the transmission'], a: 0, e: 'The diesel particulate filter traps soot and burns it off in regens.' },
+    { t: 'wwyd', q: 'A technician uses a term you don\'t know. You:', o: ['Ask them to explain in plain words', 'Nod along and look it up after the call', 'Guess the meaning and tell dispatch', 'Ask the driver what the word means'], a: 0, e: 'You need to understand to update others correctly. Asking is part of the job.' },
+    { t: 'scenario', q: 'Faults in which system commonly cause engine derates?', o: ['Exhaust aftertreatment', 'Cab heating and air', 'Trailer marker lights', 'Fifth wheel coupling'], a: 0, e: 'DPF, SCR/DEF and EGR faults commonly cause derates.' }
+  ],
+  takeaways: ['Know the systems: engine, transmission, drivetrain, cooling, fuel, aftertreatment.', 'Match symptoms to systems to ask good questions.', 'Overheating: pull over and shut down.'],
+  tips: ['Keep a symptom-to-system cheat sheet.', 'Ask technicians for time estimates for each option.'],
+  mistakes: ['Pretending to understand a technician.', 'Letting a driver drive on while overheating.']
+});
+
+/* ---------- Beginner: Loads and Weights ---------- */
+deepen('beginner.m1.l3', {
+  minutes: 17,
+  body: [
+    { h: 'Reading a scale ticket' },
+    { table: { head: ['Axle group', 'Weight', 'Federal Interstate limit', 'OK?'], rows: [
+      ['Steer', '11,800 lb', '(set by tire and axle ratings; states vary)', 'Check ratings'],
+      ['Drive tandem', '35,200 lb', '34,000 lb', 'Over by 1,200'],
+      ['Trailer tandem', '32,400 lb', '34,000 lb', 'OK'],
+      ['Gross', '79,400 lb', '80,000 lb', 'OK']
+    ] } },
+    `The gross is legal, but the drive tandem is over. The fix is usually sliding the trailer tandem or the fifth wheel to move weight, not unloading. Gross alone doesn\'t tell you a truck is legal.`,
+    { h: 'Load type changes the urgency' },
+    { dialog: [
+      ['Dispatcher', 'TR-410 broke down between terminals. It\'s the 22:00 linehaul.'],
+      ['You', 'LTL, so dozens of shipments are on it and it\'ll miss its departure. I\'ll get the nearest mobile service and ask if we can swap tractors.'],
+      ['Dispatcher', 'And T-205 with the dropped trailer at the DC?'],
+      ['You', 'Drop and hook: the trailer\'s already at the customer, so that one can wait for the morning.']
+    ] }
+  ],
+  practiceTitle: 'Read the load',
+  practice: [
+    { h: '1. FTL, LTL or partial?' },
+    { exercise: { type: 'classify', prompt: 'Which load type is each?', categories: ['FTL', 'LTL', 'Partial'], items: [
+      { text: 'One shipper fills the trailer, direct to one receiver', answer: 'FTL', why: 'Full truckload.' },
+      { text: 'Freight from 30 shippers moving through terminals', answer: 'LTL', why: 'Shared, hub-and-spoke.' },
+      { text: 'Two large shipments sharing a trailer, few stops', answer: 'Partial', why: 'Volume, not rehandled.' }
+    ] } },
+    { h: '2. Legal?' },
+    { exercise: { type: 'classify', prompt: 'On the Interstate, is each axle group within the federal limit?', categories: ['Within limit', 'Over'], items: [
+      { text: 'Tandem at 33,600 lb', answer: 'Within limit', why: 'Under 34,000.' },
+      { text: 'Tandem at 34,800 lb', answer: 'Over', why: 'Over 34,000.' },
+      { text: 'Gross at 80,400 lb', answer: 'Over', why: 'Over 80,000.' },
+      { text: 'Single axle at 19,500 lb', answer: 'Within limit', why: 'Under 20,000.' }
+    ] } },
+    { h: '3. Which first?' },
+    { exercise: { type: 'order', prompt: 'Three tractors lose an alternator the same morning. Rank who needs a mobile tech first.', items: ['Loaded reefer with produce, delivery in 4 hours', 'LTL linehaul due to depart at noon', 'Empty truck heading to a drop-and-hook pickup tomorrow'] } },
+    { h: '4. Drop and hook' },
+    { exercise: { type: 'choose', prompt: 'A customer switches from live loading to drop and hook. What does maintenance plan for?', options: [
+      { text: 'More trailers in the pool, with PMs and checks', correct: true, why: 'Trailers sit at customers.' },
+      { text: 'Fewer trailers overall', correct: false, why: 'Usually more.' },
+      { text: 'Longer driver waits at docks', correct: false, why: 'Drop and hook cuts waits.' },
+      { text: 'Nothing changes', correct: false, why: 'Trailer pool changes.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'A driver says "78,900 gross, so I\'m legal". What do you ask?', o: ['What each axle group weighs', 'What the fuel level is', 'How long they waited to load', 'What the reefer is set to'], a: 0, e: 'A truck can be under 80,000 gross and still over on an axle group.' },
+    { t: 'scenario', q: 'An LTL linehaul trailer breaks down. Why is it urgent?', o: ['Many shipments miss their schedule', 'LTL freight is usually hazmat freight', 'LTL trailers can\'t legally be towed', 'The driver is paid by the hour'], a: 0, e: 'A late linehaul can miss its departure and delay every shipment on it.' },
+    { t: 'scenario', q: 'What is the federal Interstate limit for a tandem axle group?', o: ['34,000 lb', '20,000 lb', '40,000 lb', '80,000 lb'], a: 0, e: '34,000 lb tandem, 20,000 lb single, 80,000 lb gross, on the Interstate.' }
+  ],
+  takeaways: ['FTL, LTL and partial affect how many customers a breakdown hits.', 'Drop and hook needs a bigger trailer pool.', 'Check each axle group, not just gross.'],
+  tips: ['Ask "loaded or empty, and what?" on every breakdown call.', 'Ask for axle weights, not only gross.'],
+  mistakes: ['Assuming legal gross means legal axles.', 'Treating an LTL linehaul like a single delivery.']
+});
+
+/* ---------- Beginner: Brakes, Tires and Trailer Parts ---------- */
+deepen('beginner.m3.l2', {
+  minutes: 17,
+  body: [
+    { h: 'A low-air call' },
+    { dialog: [
+      ['Driver', 'Low-air buzzer\'s going and the gauge drops when I brake.'],
+      ['You', 'Find the first safe place to pull off and stop now. Are you able to?'],
+      ['Driver', 'Shoulder, half a mile ahead.'],
+      ['You', 'Okay. Set the parking brake, flashers on, triangles out. I\'ll get a mobile tech. Can you hear a leak anywhere?'],
+      ['Driver', 'Hissing near the rear drive axle.']
+    ] },
+    `Low air is a stop-now call: if pressure falls far enough the spring brakes apply on their own, maybe in traffic.`,
+    { h: 'Stop now or plan it?' },
+    { compare: {
+      yes: { title: 'Stop safely now', items: ['Low-air warning, gauge falling', 'Brakes pull hard or won\'t release', 'Loose steering, wheel wandering', 'Damaged kingpin or fifth wheel'] },
+      no: { title: 'Plan a repair soon', items: ['Marker light out (fix before the next trip)', 'Small cab trim damage', 'Mudflap missing', 'Seat adjuster stiff'] }
+    } }
+  ],
+  practiceTitle: 'Know the parts',
+  practice: [
+    { h: '1. Which part?' },
+    { exercise: { type: 'classify', prompt: 'Which system is each part in?', categories: ['Brakes', 'Steering', 'Coupling', 'Trailer'], items: [
+      { text: 'Slack adjuster', answer: 'Brakes', why: 'Keeps drum brakes adjusted.' },
+      { text: 'Tie rod', answer: 'Steering', why: 'Connects the steer wheels.' },
+      { text: 'Fifth wheel', answer: 'Coupling', why: 'On the tractor; holds the kingpin.' },
+      { text: 'Landing gear', answer: 'Trailer', why: 'Supports the trailer when dropped.' },
+      { text: 'Brake chamber', answer: 'Brakes', why: 'Turns air into braking force.' }
+    ] } },
+    { h: '2. Urgency' },
+    { exercise: { type: 'classify', prompt: 'Sort each complaint.', categories: ['Stop now', 'Plan soon'], items: [
+      { text: 'Gauge drops each time the driver brakes', answer: 'Stop now', why: 'Air loss.' },
+      { text: 'Extra play in the steering wheel', answer: 'Stop now', why: 'Steering is safety-critical.' },
+      { text: 'Cracked mirror housing, mirror still usable', answer: 'Plan soon', why: 'Not immediately unsafe.' },
+      { text: 'Brakes won\'t release on one axle', answer: 'Stop now', why: 'Brake fault.' }
+    ] } },
+    { h: '3. Drum or disc?' },
+    { exercise: { type: 'choose', prompt: 'A shop quotes "pads and rotors" for a trailer you thought had drum brakes. You:', options: [
+      { text: 'Confirm the brake type before approving', correct: true, why: 'Different parts.' },
+      { text: 'Approve; pads and shoes are the same', correct: false, why: 'They aren\'t.' },
+      { text: 'Order shoes as well, to be safe', correct: false, why: 'Confirm first.' },
+      { text: 'Ask the driver to check', correct: false, why: 'The shop can confirm.' }
+    ] } },
+    { h: '4. The damaged pin' },
+    { exercise: { type: 'choose', prompt: '"The trailer won\'t couple; the pin under its nose is damaged." Which unit gets the case?', options: [
+      { text: 'The trailer: the kingpin is on the trailer', correct: true, why: 'Kingpin is trailer equipment.' },
+      { text: 'The tractor: it does the coupling', correct: false, why: 'The fifth wheel is on the tractor, the pin isn\'t.' },
+      { text: 'Both units', correct: false, why: 'Problem is on the trailer.' },
+      { text: 'The yard', correct: false, why: 'Equipment case.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Why are low-air warnings a stop-now call?', o: ['Spring brakes can apply on their own', 'The air conditioning will stop working', 'The engine will shut off at once', 'The ELD will stop recording'], a: 0, e: 'If pressure drops too low, spring brakes apply, possibly in traffic.' },
+    { t: 'wwyd', q: 'A driver says the truck wanders with extra wheel play but "drives okay at 50". You:', o: ['Stop safely and get it inspected', 'Let them run at 50 to the next terminal', 'Book it for the next PM', 'Ask them to tighten the wheel'], a: 0, e: 'Steering problems are safety-critical, whatever the speed.' },
+    { t: 'scenario', q: 'What does ABS prevent?', o: ['Wheel lock-up in hard braking', 'Air leaks at the chambers', 'Brakes drifting out of adjustment', 'Tire blowouts at speed'], a: 0, e: 'ABS prevents wheels locking under hard braking.' }
+  ],
+  takeaways: ['Air brakes: low air means stop now.', 'Brakes, steering and coupling defects are safety-critical.', 'Confirm drum or disc before approving brake parts.'],
+  tips: ['Ask where the driver hears a leak.', 'Open coupling problems on the unit that has the damaged part.'],
+  mistakes: ['Letting a truck with steering play keep running.', 'Assuming every trailer has drum brakes.']
+});
+
+/* ---------- Beginner: Gauges and Warning Lamps ---------- */
+deepen('beginner.m3.l3', {
+  minutes: 17,
+  body: [
+    { h: 'Three calls, three colors' },
+    { table: { head: ['Call', 'Color', 'Your response'], rows: [
+      ['"HEST lamp on, idling, no other lamps, power normal"', 'Info', 'Normal during regen; make sure nothing flammable is near the exhaust'],
+      ['"Amber check engine, power is fine"', 'Amber', 'Note the message; book a diagnosis soon; call back if anything changes'],
+      ['"Amber lamp and the truck won\'t pull over 45"', 'Amber + power loss', 'Get to a safe place; arrange prompt diagnosis'],
+      ['"Red STOP ENGINE, oil pressure falling"', 'Red', 'Stop safely now and shut down; tow if needed']
+    ] } },
+    { h: 'Even if the shop is close' },
+    { dialog: [
+      ['Driver', 'Red stop engine light, oil pressure dropping. The shop is 8 miles ahead, I can make it.'],
+      ['You', 'Please pull over safely now and shut it down. Eight miles with low oil pressure can destroy the engine. I\'ll arrange a tow to the shop.'],
+      ['Driver', 'Okay, pulling onto the shoulder.']
+    ] }
+  ],
+  practiceTitle: 'Read the dash',
+  practice: [
+    { h: '1. What does the color mean?' },
+    { exercise: { type: 'classify', prompt: 'Sort each lamp.', categories: ['Information', 'Attention soon', 'Stop safely'], items: [
+      { text: 'Green cruise control lamp', answer: 'Information', why: 'System on.' },
+      { text: 'Amber check engine, power normal', answer: 'Attention soon', why: 'Diagnose soon.' },
+      { text: 'Red STOP ENGINE', answer: 'Stop safely', why: 'Serious.' },
+      { text: 'Low-air warning', answer: 'Stop safely', why: 'Brakes.' }
+    ] } },
+    { h: '2. Ask about any lamp' },
+    { exercise: { type: 'multi', prompt: 'What do you ask about any warning? Select all that apply.', options: [
+      { text: 'What exactly does it say, and what color?', correct: true, why: 'Symbols vary.' },
+      { text: 'Is the reading steady, climbing or falling?', correct: true, why: 'Trend matters.' },
+      { text: 'Did anything else change: power, noise, smoke?', correct: true, why: 'More clues.' },
+      { text: 'Has it happened before?', correct: true, why: 'Repeat problems.' },
+      { text: 'Can you cover it with tape?', correct: false, why: 'Never.' }
+    ] } },
+    { h: '3. Two gauges' },
+    { exercise: { type: 'choose', prompt: '"One air gauge reads normal, the other keeps dropping." What does it tell you?', options: [
+      { text: 'One air system is leaking: stop safely', correct: true, why: 'Air loss in one circuit.' },
+      { text: 'The gauge is broken; carry on', correct: false, why: 'Don\'t assume.' },
+      { text: 'Normal: the gauges always differ', correct: false, why: 'Not a falling reading.' },
+      { text: 'Fuel is low', correct: false, why: 'Air gauge.' }
+    ] } },
+    { h: '4. HEST' },
+    { exercise: { type: 'choose', prompt: 'Driver idling at a truck stop: "HEST lamp on. No other lamps, power normal." Best response?', options: [
+      { text: 'Normal during regen; keep the exhaust area clear', correct: true, why: 'High exhaust temperature during regen.' },
+      { text: 'Shut down at once and call a tow', correct: false, why: 'Not a fault by itself.' },
+      { text: 'Book an engine replacement', correct: false, why: 'Not a fault.' },
+      { text: 'Pour water on the exhaust', correct: false, why: 'Never.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'wwyd', q: 'Red STOP ENGINE, oil pressure falling, shop 8 miles ahead. You:', o: ['Stop safely now, shut down, arrange a tow', 'Drive slowly to the shop 8 miles ahead', 'Add oil and drive on to the shop', 'Wait 10 minutes and restart it'], a: 0, e: 'Low oil pressure can destroy an engine in minutes. Stop and tow.' },
+    { t: 'scenario', q: 'What is the most reliable first clue from a warning lamp?', o: ['Its color', 'Its shape', 'Its brightness', 'Its position'], a: 0, e: 'Symbols vary by maker; color is the most reliable first clue. Then ask the exact message.' },
+    { t: 'scenario', q: 'An amber lamp plus power loss usually means:', o: ['A derate: get safe, diagnose promptly', 'A regen in progress, so keep driving on', 'A low-fuel warning from the fuel sensor', 'The ELD needs a restart to clear the lamp'], a: 0, e: 'Amber with power loss is likely a derate.' }
+  ],
+  takeaways: ['Green/blue info, amber soon, red stop safely.', 'Oil pressure, temperature and air come first.', 'Always ask the exact message and whether it is changing.'],
+  tips: ['Ask the driver to read the message word for word.', 'Ask for a photo of the dash when unsure.'],
+  mistakes: ['Letting a truck drive on with falling oil pressure.', 'Treating a HEST lamp as a breakdown.']
+});
+
+/* ---------- Beginner: Equipment Types ---------- */
+deepen('beginner.m3.l4', {
+  minutes: 17,
+  body: [
+    { h: 'Matching the vendor to the equipment' },
+    { table: { head: ['Equipment', 'Example problem', 'Vendor to ask for'], rows: [
+      ['Reefer trailer', 'Unit won\'t hold set point', 'Reefer (refrigeration) service, not a truck shop'],
+      ['Straight truck with liftgate', 'Liftgate won\'t lower', 'Liftgate-capable shop or mobile'],
+      ['Day cab, local work', 'Clutch slipping', 'Truck shop; heavy stop-start wear'],
+      ['Flatbed / step deck', 'Broken deck board', 'Trailer shop'],
+      ['Yard tractor', 'Hydraulic fifth wheel won\'t lift', 'Yard equipment service']
+    ] } },
+    { h: 'Hours, not miles' },
+    { dialog: [
+      ['Technician', 'Reefer on TR-612 is at 3,100 hours. PM is every 3,000 hours.'],
+      ['You', 'And the trailer itself is at 41,000 miles since its last PM, with a 50,000-mile interval.'],
+      ['Technician', 'Right, the refrigeration unit runs on hours. It\'s due now even though the trailer isn\'t.']
+    ] }
+  ],
+  practiceTitle: 'Name the equipment',
+  practice: [
+    { h: '1. Day cab or sleeper?' },
+    { exercise: { type: 'classify', prompt: 'Which power unit fits each job?', categories: ['Day cab', 'Sleeper', 'Straight truck', 'Yard tractor'], items: [
+      { text: 'Five-day run from Texas to Oregon', answer: 'Sleeper', why: 'Driver sleeps on the road.' },
+      { text: 'Local deliveries with a box body and liftgate', answer: 'Straight truck', why: 'Body on one chassis.' },
+      { text: 'Moving trailers around a warehouse yard', answer: 'Yard tractor', why: 'Spotter.' },
+      { text: 'Regional runs, home every night', answer: 'Day cab', why: 'No sleeper needed.' }
+    ] } },
+    { h: '2. Which trailer?' },
+    { exercise: { type: 'classify', prompt: 'Which trailer fits each load?', categories: ['Flatbed', 'Step deck', 'Reefer', 'Dry van'], items: [
+      { text: 'Machinery too tall for a flatbed under the height limit', answer: 'Step deck', why: 'Lower deck.' },
+      { text: 'Lumber, loaded from the side', answer: 'Flatbed', why: 'Open deck.' },
+      { text: 'Ice cream', answer: 'Reefer', why: 'Frozen.' },
+      { text: 'Boxed electronics', answer: 'Dry van', why: 'Enclosed.' }
+    ] } },
+    { h: '3. Traction' },
+    { exercise: { type: 'choose', prompt: 'A 6x2 tractor spins its wheels on an icy ramp. Most likely reason?', options: [
+      { text: 'Only one drive axle is powered', correct: true, why: 'Less traction than a 6x4.' },
+      { text: 'The trailer brakes are off', correct: false, why: 'Not a traction cause.' },
+      { text: 'Wrong fuel', correct: false, why: 'Not related.' },
+      { text: 'Reefer is running', correct: false, why: 'Not related.' }
+    ] } },
+    { h: '4. Which reading?' },
+    { exercise: { type: 'choose', prompt: 'Reefer trailer: 41,000 miles since PM; refrigeration unit 3,100 hours (interval 3,000). Which drives the reefer PM?', options: [
+      { text: 'Engine hours on the refrigeration unit', correct: true, why: 'Reefer units run on hours.' },
+      { text: 'Trailer miles', correct: false, why: 'Trailer PM is separate.' },
+      { text: 'Calendar days only', correct: false, why: 'Hours drive it.' },
+      { text: 'The driver\'s opinion', correct: false, why: 'Use the reading.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'A reefer won\'t hold temperature. Who do you call?', o: ['A refrigeration service vendor', 'A tire service vendor nearby', 'A general truck and body shop', 'A towing company to the yard first'], a: 0, e: 'Reefer units need refrigeration specialists.' },
+    { t: 'scenario', q: 'What license does a straight truck of 26,001 lb GVWR or more need?', o: ['Class B CDL', 'Class A CDL', 'No CDL', 'Class C CDL'], a: 0, e: 'A straight truck with GVWR of 26,001 lb or more needs a Class B CDL.' },
+    { t: 'wwyd', q: 'A shop asks "is it a 6x4 or 6x2?" and you don\'t know. You:', o: ['Check the unit record or ask the driver', 'Guess 6x4, since most trucks are', 'Tell the shop it doesn\'t really matter', 'Ask the dispatcher on shift to decide'], a: 0, e: 'Axle configuration affects parts and traction. Check the record.' }
+  ],
+  takeaways: ['Day cab, sleeper, straight truck and yard tractor do different work.', 'Trailer type sets the vendor: reefer, flatbed, van.', 'Reefer units run on engine hours.'],
+  tips: ['Keep equipment type in every case note.', 'Track reefer hours separately from trailer miles.'],
+  mistakes: ['Sending a truck shop to fix a reefer unit.', 'Using trailer miles for reefer PMs.']
+});
+
+/* ---------- Beginner: Tires ---------- */
+deepen('beginner.m3.l5', {
+  minutes: 17,
+  body: [
+    { h: 'A tire call done right' },
+    { dialog: [
+      ['Driver', 'Flat tire on the tractor\'s rear.'],
+      ['You', 'Which axle, the front drive or rear drive? Which side, inside or outside?'],
+      ['Driver', 'Rear drive, passenger side, outside.'],
+      ['You', 'Can you read the size on the sidewall?'],
+      ['Driver', '11R22.5.'],
+      ['You', 'Got it: drive tire, rear drive axle, passenger side, outside dual, 11R22.5. I\'ll send a road service truck.']
+    ] },
+    { h: 'Reading a sidewall' },
+    { table: { head: ['Marking', 'Means'], rows: [
+      ['11R22.5', '11 in wide, radial, fits a 22.5 in wheel'],
+      ['445/50R22.5', 'Wide-base single: 445 mm wide, 50% profile, 22.5 in wheel'],
+      ['Load range H', 'How much load the tire can carry'],
+      ['Tread depth 3/32', 'Legal on drive or trailer (2/32 min), not on steer (4/32 min)']
+    ] } }
+  ],
+  practiceTitle: 'Get the right tire',
+  practice: [
+    { h: '1. Legal tread?' },
+    { exercise: { type: 'classify', prompt: 'Is each tire at or above the U.S. minimum?', categories: ['Legal', 'Below minimum'], items: [
+      { text: 'Steer at 5/32', answer: 'Legal', why: 'Steer minimum 4/32.' },
+      { text: 'Steer at 3/32', answer: 'Below minimum', why: 'Under 4/32.' },
+      { text: 'Drive at 2/32', answer: 'Legal', why: 'Drive minimum 2/32.' },
+      { text: 'Trailer at 1/32', answer: 'Below minimum', why: 'Under 2/32.' }
+    ] } },
+    { h: '2. Which position?' },
+    { exercise: { type: 'classify', prompt: 'Which position does each tread suggest?', categories: ['Steer', 'Drive', 'Trailer'], items: [
+      { text: 'Deep blocky lugs, on the tractor\'s rear axles', answer: 'Drive', why: 'Traction.' },
+      { text: 'Rib tread, front axle of the tractor', answer: 'Steer', why: 'Steering.' },
+      { text: 'Rib tread, free-rolling axle at the back of the trailer', answer: 'Trailer', why: 'Load only.' }
+    ] } },
+    { h: '3. Record it' },
+    { exercise: { type: 'extract', sourceLabel: 'Driver says', source: 'Trailer TR-532, rear axle, driver side, inside dual is flat. Size says 295/75R22.5.', fields: [
+      { label: 'Unit', accept: ['TR-532', 'tr532', '532'] },
+      { label: 'Position', accept: ['rear axle driver side inside', 'rear axle, driver side, inside dual', 'rear driver side inside'] },
+      { label: 'Size', accept: ['295/75R22.5', '295/75r22.5'] }
+    ] } },
+    { h: '4. Wrong tire' },
+    { exercise: { type: 'choose', prompt: 'A vendor arrives with an 11R22.5 for a trailer running 445/50R22.5. What went wrong?', options: [
+      { text: 'The size wasn\'t confirmed: it\'s a wide-base single', correct: true, why: 'Different tire and wheel.' },
+      { text: 'Nothing; the sizes are interchangeable', correct: false, why: 'They aren\'t.' },
+      { text: 'The vendor should carry every size', correct: false, why: 'Confirm the size.' },
+      { text: 'The trailer has the wrong tires', correct: false, why: 'The order was wrong.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'What is the U.S. minimum tread depth on a steer tire?', o: ['4/32 in', '2/32 in', '6/32 in', '1/32 in'], a: 0, e: 'Steer tires need 4/32 in; drive and trailer tires need 2/32 in.' },
+    { t: 'scenario', q: 'Regrooved tires are banned on which wheels of heavy trucks and tractors?', o: ['The front (steer) wheels', 'The trailer axle wheels', 'The rear drive axle wheels', 'The inside dual wheels'], a: 0, e: '393.75: regrooved tires aren\'t allowed on the front wheels of heavy trucks and tractors.' },
+    { t: 'wwyd', q: 'A driver can\'t read the tire size at night. You:', o: ['Check the unit record for the size', 'Send the most common size', 'Wait until morning to send help', 'Ask the vendor to guess'], a: 0, e: 'Unit records often list tire sizes. Confirm before sending.' }
+  ],
+  takeaways: ['Steer 4/32, drive and trailer 2/32 minimum.', 'Record position: axle, side, inside or outside.', 'Confirm the size before the vendor leaves.'],
+  tips: ['Keep tire sizes in each unit record.', 'Ask for a sidewall photo.'],
+  mistakes: ['Not confirming wide-base vs dual sizes.', 'Writing "rear tire" without the axle and side.']
+});
+
+/* ---------- Beginner: The Seven Questions ---------- */
+deepen('beginner.m4.l1', {
+  minutes: 17,
+  body: [
+    { h: 'From "weird noise" to a clear complaint' },
+    { dialog: [
+      ['Driver', 'Truck\'s making a grinding noise.'],
+      ['You', 'Are you safe, and can you steer and stop normally?'],
+      ['Driver', 'Yeah, I\'m parked at a fuel stop.'],
+      ['You', 'Where does the noise come from?'],
+      ['Driver', 'Front, driver side, I think.'],
+      ['You', 'When does it happen?'],
+      ['Driver', 'Only when I brake. Started this morning, getting louder.'],
+      ['You', 'Any lights on the dash?'],
+      ['Driver', 'No. I think the pads are gone.']
+    ] },
+    { msg: { kind: 'good', title: 'Complaint sent to the shop', text: 'T-144: grinding noise from front left (steer axle, driver side) when braking only. Started this morning, getting louder. No warning lamps. Driver thinks brake pads are worn (driver\'s opinion).' } },
+    { msg: { kind: 'bad', title: 'Complaint sent to the shop', text: 'T-144 needs new brake pads.' } },
+    `The good version describes symptoms and labels the guess as the driver\'s opinion. The shop diagnoses.`
+  ],
+  practiceTitle: 'Ask the seven',
+  practice: [
+    { h: '1. Which question?' },
+    { exercise: { type: 'classify', prompt: 'Which of the seven questions does each answer?', categories: ['What happened', 'When', 'Where', 'Getting worse'], items: [
+      { text: '"Grinding noise when I brake"', answer: 'What happened', why: 'The symptom.' },
+      { text: '"Started after I fueled this morning"', answer: 'When', why: 'Timing.' },
+      { text: '"Front, driver side"', answer: 'Where', why: 'Location on the truck.' },
+      { text: '"Louder every mile"', answer: 'Getting worse', why: 'Trend.' }
+    ] } },
+    { h: '2. Fact or guess?' },
+    { exercise: { type: 'classify', prompt: 'Sort each statement.', categories: ['Fact (symptom)', 'Guess (opinion)'], items: [
+      { text: '"I hear hissing near the rear axle"', answer: 'Fact (symptom)', why: 'Observed.' },
+      { text: '"It\'s probably the turbo"', answer: 'Guess (opinion)', why: 'Diagnosis guess.' },
+      { text: '"Amber light says Check Engine"', answer: 'Fact (symptom)', why: 'Observed.' },
+      { text: '"Must be bad fuel"', answer: 'Guess (opinion)', why: 'Guess.' }
+    ] } },
+    { h: '3. Safety first' },
+    { exercise: { type: 'choose', prompt: 'Which of the seven questions can change everything in one answer?', options: [
+      { text: 'Is the vehicle safe?', correct: true, why: 'If not, stop now.' },
+      { text: 'When did it start?', correct: false, why: 'Useful, not decisive.' },
+      { text: 'Is performance affected?', correct: false, why: 'Useful, not decisive.' },
+      { text: 'Where is it?', correct: false, why: 'Useful, not decisive.' }
+    ] } },
+    { h: '4. Write it' },
+    { exercise: { type: 'choose', prompt: 'Which description should you send the shop?', options: [
+      { text: '"Vibration in steering wheel above 55 mph since hitting a pothole 1 h ago; no lamps"', correct: true, why: 'Symptom, when, where, lamps.' },
+      { text: '"Needs alignment"', correct: false, why: 'A guess, no symptoms.' },
+      { text: '"Driver says it feels bad"', correct: false, why: 'Too vague.' },
+      { text: '"Same issue as last month"', correct: false, why: 'Describe it again.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'A driver says: "Grinding noise." What is your first question?', o: ['Are you safe, and can you steer and stop?', 'What part do you think has failed?', 'How many miles until your next PM is due?', 'Which shop would you like to use?'], a: 0, e: 'Safety first. Then where, when and whether it is getting worse.' },
+    { t: 'wwyd', q: 'A driver says "I think it\'s the alternator". You record:', o: ['The symptoms, plus the guess as their opinion', 'Alternator failure as the confirmed complaint', 'Nothing, since drivers often guess wrong', 'An order for a new alternator'], a: 0, e: 'Record facts as the complaint; label the guess as the driver\'s opinion.' },
+    { t: 'scenario', q: 'Why ask whether a problem is getting worse?', o: ['It changes the urgency', 'It sets the repair price', 'It decides the vendor\'s pay', 'It is needed for the ELD'], a: 0, e: 'A worsening problem may need help now rather than later.' }
+  ],
+  takeaways: ['What, when, where, worse, safe, lights, performance.', 'Facts as the complaint; guesses labelled as opinion.', 'Safety answers can change urgency at once.'],
+  tips: ['Write while the driver talks.', 'Read the complaint back before you send it.'],
+  mistakes: ['Sending the driver\'s guess as the complaint.', 'Skipping the safety question.']
+});
+
+/* ---------- Beginner: Real Calls ---------- */
+deepen('beginner.m4.l2', {
+  minutes: 18,
+  body: [
+    { h: 'When an answer changes everything' },
+    { dialog: [
+      ['Driver', 'Got a hissing sound near the drive axles. I\'m at Plains Fuel Center, I-40 exit 76.'],
+      ['You', 'Okay. Unit number?'],
+      ['Driver', 'T-127.'],
+      ['You', 'Any warning lights or buzzer?'],
+      ['Driver', 'Hang on... there\'s smoke coming from the wheel now.'],
+      ['You', 'Get away from the truck and keep others back. If there\'s any flame, call 911. I\'m calling for help now.']
+    ] },
+    `Smoke from a wheel can mean a dragging brake or a hot hub, with fire risk. One answer turned a routine leak call into an emergency.`,
+    { h: 'Building the case log' },
+    { table: { head: ['Field', 'Call 1 (vibration)', 'Call 2 (amber lamp)'], rows: [
+      ['Unit', 'T-133', 'T-109'],
+      ['Location', 'I-20 W mile 88', 'TA, exit 112 off I-35'],
+      ['Symptom', 'Steering wheel vibration above 55 after pothole', 'Amber Check Engine, normal driving'],
+      ['Safe?', 'Inspect before continuing at speed', 'Yes'],
+      ['Urgency', 'Now', 'Schedule a diagnosis soon']
+    ] } }
+  ],
+  practiceTitle: 'Take the calls',
+  practice: [
+    { h: '1. Urgency' },
+    { exercise: { type: 'classify', prompt: 'Sort each call.', categories: ['Act now', 'Schedule soon'], items: [
+      { text: 'Steering wheel shakes above 55 after hitting a pothole', answer: 'Act now', why: 'Steer tire/front end.' },
+      { text: 'Amber Check Engine, driving normally', answer: 'Schedule soon', why: 'Diagnose soon.' },
+      { text: 'Smoke from a wheel', answer: 'Act now', why: 'Fire risk.' },
+      { text: 'Driver seat won\'t recline', answer: 'Schedule soon', why: 'Not urgent.' }
+    ] } },
+    { h: '2. Missing fact' },
+    { exercise: { type: 'extract', sourceLabel: 'Call log', source: 'T-127, Plains Fuel Center I-40 exit 76, hissing near drive axles, 09:42.', fields: [
+      { label: 'Missing core fact', accept: ['warning lights', 'lights', 'is it safe', 'safety', 'warning lamps'] }
+    ] } },
+    { accordion: [{ title: 'Show the working', text: 'Unit, location, symptom and time are there. Missing: whether there are warning lamps or a low-air buzzer, and whether the vehicle is safe. Either answer can change the urgency.' }] },
+    { h: '3. Plan the amber lamp' },
+    { exercise: { type: 'choose', prompt: 'Amber check engine, driving normally, load due tonight. Your plan?', options: [
+      { text: 'Let them deliver; book a diagnosis after; call back if anything changes', correct: true, why: 'Amber, normal operation.' },
+      { text: 'Stop now and tow', correct: false, why: 'Over-reaction for amber with normal driving.' },
+      { text: 'Ignore it until the next PM', correct: false, why: 'Needs a diagnosis.' },
+      { text: 'Tell the driver to clear the code', correct: false, why: 'Hides the problem.' }
+    ] } },
+    { h: '4. Stay calm' },
+    { exercise: { type: 'multi', prompt: 'What helps on a messy call? Select all that apply.', options: [
+      { text: 'Short questions, one at a time', correct: true, why: 'Clear.' },
+      { text: 'Writing while you listen', correct: true, why: 'Nothing lost.' },
+      { text: 'Reading back the key facts', correct: true, why: 'Catches errors.' },
+      { text: 'Talking over a stressed driver', correct: false, why: 'Makes it worse.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'wwyd', q: 'Mid-call the driver says: "There\'s smoke coming from the wheel." First action?', o: ['Driver moves away from the truck; 911 if flame', 'Ask which axle the smoke is coming from first', 'Book a mobile tire service for later today', 'Ask them to drive to the next exit'], a: 0, e: 'Smoke from a wheel is a fire risk. People first.' },
+    { t: 'scenario', q: 'Steering wheel vibration after hitting a pothole points to:', o: ['Steer tires, wheels or front end', 'The reefer unit on the trailer', 'The fuel system', 'The trailer landing gear'], a: 0, e: 'Inspect the steer tires and front end before continuing at speed.' },
+    { t: 'scenario', q: 'What turns an amber lamp call into an urgent one?', o: ['Power loss, smoke or temperature rising', 'The lamp has been on for more than an hour', 'The truck is still under its warranty', 'The driver is new to the company'], a: 0, e: 'A change in power, smoke or temperature raises urgency.' }
+  ],
+  takeaways: ['Stay calm: short questions, write as you listen.', 'One answer can change urgency.', 'Log unit, location, symptom, safety, lamps and time.'],
+  tips: ['Keep a call template open during every call.', 'Ask the safety question again if the situation changes.'],
+  mistakes: ['Missing the lamp question.', 'Letting a smoke report wait while you finish the form.']
+});
+
+/* ---------- Beginner: Breakdown or Maintenance? ---------- */
+deepen('beginner.m5.l1', {
+  minutes: 17,
+  body: [
+    { h: 'A DVIR with four items' },
+    { table: { head: ['Item', 'Category', 'Decision'], rows: [
+      ['Brake light out on trailer', 'Lighting (safety-critical)', 'Hold until repaired'],
+      ['Cab dome light out', 'Interior', 'Schedule'],
+      ['Small chip in windshield, not in view', 'Glass', 'Schedule; watch it'],
+      ['Mudflap bracket loose', 'Body', 'Schedule']
+    ] } },
+    { h: 'Holding the line' },
+    { dialog: [
+      ['Dispatcher', 'Brakes feel soft, the driver says, but he\'s 3 hours from delivery. Can he finish?'],
+      ['You', 'No. Soft brakes are safety-critical. He stops safely and a tech checks them. I\'ll get you a time within the hour.'],
+      ['Dispatcher', 'Okay. I\'ll warn the customer.']
+    ] }
+  ],
+  practiceTitle: 'Sort the defects',
+  practice: [
+    { h: '1. Breakdown or maintenance?' },
+    { exercise: { type: 'classify', prompt: 'Sort each case.', categories: ['Breakdown', 'Maintenance issue'], items: [
+      { text: 'Engine won\'t start', answer: 'Breakdown', why: 'Can\'t continue.' },
+      { text: 'Blowout on a steer tire', answer: 'Breakdown', why: 'Can\'t continue.' },
+      { text: 'Amber lamp, normal operation', answer: 'Maintenance issue', why: 'Schedule.' },
+      { text: 'PM due next week', answer: 'Maintenance issue', why: 'Planned.' }
+    ] } },
+    { h: '2. Safety-critical?' },
+    { exercise: { type: 'classify', prompt: 'Which category is each?', categories: ['Brakes', 'Steering', 'Tires & wheels', 'Lighting'], items: [
+      { text: 'Missing lug nuts', answer: 'Tires & wheels', why: 'Wheel can come off.' },
+      { text: 'Turn signal out', answer: 'Lighting', why: 'Be seen.' },
+      { text: 'Truck pulls hard to one side', answer: 'Steering', why: 'Control.' },
+      { text: 'Brakes dragging', answer: 'Brakes', why: 'Stopping.' }
+    ] } },
+    { h: '3. Hold or schedule?' },
+    { exercise: { type: 'multi', prompt: 'Which defects hold the unit until repaired? Select all that apply.', options: [
+      { text: 'Headlight out', correct: true, why: 'Lighting.' },
+      { text: 'Bulge on a tire sidewall', correct: true, why: 'Tire.' },
+      { text: 'Fifth wheel jaw not locking', correct: true, why: 'Coupling.' },
+      { text: 'Radio not working', correct: false, why: 'Not safety-critical.' }
+    ] } },
+    { h: '4. Pressure' },
+    { exercise: { type: 'choose', prompt: 'Dispatch wants a truck with a brake warning light to finish a run. You:', options: [
+      { text: 'Hold it for inspection and replan the load', correct: true, why: 'Safety first.' },
+      { text: 'Let it finish if the driver agrees', correct: false, why: 'Not their decision alone.' },
+      { text: 'Let it finish at a lower speed', correct: false, why: 'Still unsafe.' },
+      { text: 'Clear the light and continue', correct: false, why: 'Hides the problem.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Which is a breakdown rather than a maintenance issue?', o: ['Engine shut down and won\'t restart', 'Amber lamp, truck driving normally', 'Seat adjuster is stiff and sticking', 'PM due in another 2,000 miles'], a: 0, e: 'A breakdown means the truck can\'t or shouldn\'t continue.' },
+    { t: 'wwyd', q: 'A driver has soft brakes, 3 hours from delivery. Dispatch wants them to finish. You:', o: ['Stop safely and get the brakes inspected', 'Let them finish, then book a repair', 'Let them finish at a reduced speed', 'Swap in a new driver to finish the run'], a: 0, e: 'Brakes are safety-critical, whatever the schedule.' },
+    { t: 'scenario', q: 'Safety-critical defects affect the ability to:', o: ['Steer, stop or be seen, or risk fire', 'Keep the cab warm and comfortable', 'Play the radio or use the CB', 'Track fuel use accurately per trip'], a: 0, e: 'Steer, stop, be seen, fire risk and coupling or cargo securement.' }
+  ],
+  takeaways: ['Breakdown: can\'t or shouldn\'t continue. Maintenance: can schedule.', 'Brakes, steering, tires, lights, fire risk and coupling are safety-critical.', 'Schedule pressure never overrides safety.'],
+  tips: ['Sort DVIR items into hold and schedule straight away.', 'Give dispatch a time when you hold a unit.'],
+  mistakes: ['Letting a run finish with brake problems.', 'Treating a lighting defect as cosmetic.']
+});
+
+/* ---------- Beginner: Common Roadside Events ---------- */
+deepen('beginner.m5.l2', {
+  minutes: 17,
+  body: [
+    { h: 'Match the help to the problem' },
+    { table: { head: ['Problem', 'Help that fits'], rows: [
+      ['Flat or blown tire', 'Mobile tire service'],
+      ['Air leak, low air', 'Mobile brake service, or tow to a capable shop'],
+      ['Engine knocked and shut down, won\'t restart', 'Tow to a shop that can diagnose engines'],
+      ['Reefer unit stopped cooling, tractor fine', 'Reefer service vendor (mobile)'],
+      ['Overheating, steam', 'Stop, cool down; mobile tech or tow']
+    ] } },
+    { h: 'Safety guidance without a diagnosis' },
+    { dialog: [
+      ['Driver', 'Steam from the hood, temp rising. Shop\'s 10 miles ahead.'],
+      ['You', 'Please stop safely now and shut the engine off. Don\'t open the radiator cap while it\'s hot. I\'ll get a tech to you.'],
+      ['Driver', 'Should I add water?'],
+      ['You', 'Let the tech decide that once it has cooled. Stay clear of the hot engine.']
+    ] }
+  ],
+  practiceTitle: 'Get the right help',
+  practice: [
+    { h: '1. Which help?' },
+    { exercise: { type: 'classify', prompt: 'Which help fits each problem?', categories: ['Mobile tire', 'Mobile mechanic', 'Tow', 'Reefer service'], items: [
+      { text: 'Flat drive tire on the shoulder', answer: 'Mobile tire', why: 'Tire.' },
+      { text: 'Reefer unit shut down, tractor fine', answer: 'Reefer service', why: 'Refrigeration.' },
+      { text: 'Engine knocked and won\'t restart', answer: 'Tow', why: 'Needs a shop.' },
+      { text: 'Small air line leak, repairable on site', answer: 'Mobile mechanic', why: 'On-site repair.' }
+    ] } },
+    { h: '2. Order the pattern' },
+    { exercise: { type: 'order', prompt: 'Put the roadside pattern in order.', items: ['Make it safe', 'Gather facts', 'Get the right help', 'Communicate'] } },
+    { h: '3. What you may say' },
+    { exercise: { type: 'classify', prompt: 'Is each okay for a coordinator to tell the driver?', categories: ['Safety guidance (okay)', 'Mechanical decision (no)'], items: [
+      { text: '"Stop safely and shut down."', answer: 'Safety guidance (okay)', why: 'Safety.' },
+      { text: '"Don\'t open a hot radiator cap."', answer: 'Safety guidance (okay)', why: 'Safety.' },
+      { text: '"It\'s the water pump; replace it."', answer: 'Mechanical decision (no)', why: 'Technician decides.' },
+      { text: '"Bypass the sensor and drive on."', answer: 'Mechanical decision (no)', why: 'Never.' }
+    ] } },
+    { h: '4. Reefer down' },
+    { exercise: { type: 'choose', prompt: 'T-230\'s reefer stops cooling with ice cream aboard; the tractor runs fine. Which help?', options: [
+      { text: 'A mobile reefer service vendor, fast', correct: true, why: 'Cargo at risk; refrigeration specialists.' },
+      { text: 'A tow for the whole truck', correct: false, why: 'Tractor is fine.' },
+      { text: 'A tire service', correct: false, why: 'Wrong vendor.' },
+      { text: 'Wait until delivery', correct: false, why: 'Cargo will melt.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'wwyd', q: 'Steam from the hood, temperature rising, shop 10 miles away. First instruction?', o: ['Stop safely now and shut down', 'Drive gently to the shop 10 miles on', 'Open the radiator cap to check it', 'Turn the heater on full and continue'], a: 0, e: 'Continuing can destroy the engine. Never open a hot radiator cap.' },
+    { t: 'scenario', q: 'An engine knocked, shut down and won\'t restart. Which help?', o: ['A tow to a capable shop', 'A mobile tire service', 'A jump start from the driver', 'A reefer service vendor'], a: 0, e: 'A knocking engine that shut down needs a shop diagnosis.' },
+    { t: 'scenario', q: 'What may a coordinator give a driver at the roadside?', o: ['Safety guidance, not repair decisions', 'Step-by-step repair instructions', 'Permission to bypass faulty sensors', 'A diagnosis from the symptoms'], a: 0, e: 'You guide on safety; technicians make mechanical decisions.' }
+  ],
+  takeaways: ['Safe, facts, help, communicate.', 'Match the vendor to the problem.', 'Give safety guidance; leave mechanical decisions to technicians.'],
+  tips: ['Keep a vendor list sorted by type and area.', 'Tell the vendor the cargo if it is at risk.'],
+  mistakes: ['Telling a driver to open a hot radiator cap.', 'Sending a truck shop for a reefer fault.']
+});
+
+/* ---------- Beginner: The First Ten Minutes ---------- */
+deepen('beginner.m5.l3', {
+  minutes: 17,
+  body: [
+    { h: 'A night shoulder stop' },
+    { dialog: [
+      ['Driver', 'Blew a drive tire on I-35 north, I\'m on the shoulder.'],
+      ['You', 'Are you okay? Flashers on?'],
+      ['Driver', 'I\'m fine. Turning them on now.'],
+      ['You', 'Good. Put your triangles out within 10 minutes, behind the truck, and wear your vest. Stay away from the traffic side.'],
+      ['Driver', 'Okay. Mile marker 241.'],
+      ['You', 'Got it. I\'m sending tire service. Call me when the triangles are out.']
+    ] },
+    { h: 'Order matters' },
+    { table: { head: ['Step', 'When'], rows: [
+      ['Pull off as far from traffic as possible', 'First'],
+      ['Hazard flashers on', 'Immediately'],
+      ['Warning devices out', 'Within 10 minutes (392.22)'],
+      ['Call the coordinator with location and facts', 'Once safe'],
+      ['Help requested', 'After the facts']
+    ] } },
+    { callout: { kind: 'safety', title: 'Someone hurt?', text: 'If anyone is injured, 911 comes before anything else.' } }
+  ],
+  practiceTitle: 'The first ten minutes',
+  practice: [
+    { h: '1. Order it' },
+    { exercise: { type: 'order', prompt: 'Put the first steps in order.', items: ['Pull off safely', 'Hazard flashers on', 'Warning devices out', 'Call with location and facts', 'Help requested'] } },
+    { h: '2. Work out the time' },
+    { exercise: { type: 'extract', sourceLabel: 'Stop', source: 'A driver stopped on the I-35 shoulder at 23:40 with a blown tire.', fields: [
+      { label: 'Triangles out by', accept: ['23:50', '2350'] }
+    ] } },
+    { h: '3. Numbers to know' },
+    { exercise: { type: 'classify', prompt: 'Match each number.', categories: ['18', '4/32', '10'], items: [
+      { text: 'Tires on a standard five-axle tractor-trailer', answer: '18', why: '18 wheels.' },
+      { text: 'Minimum steer tread depth (in)', answer: '4/32', why: '393.75.' },
+      { text: 'Minutes to place warning devices', answer: '10', why: '392.22.' }
+    ] } },
+    { h: '4. Flashers first' },
+    { exercise: { type: 'choose', prompt: 'A driver calls from the shoulder without flashers on. You:', options: [
+      { text: 'Ask them to turn the flashers on now, then continue', correct: true, why: 'Required immediately.' },
+      { text: 'Finish the questions first', correct: false, why: 'Safety first.' },
+      { text: 'Tell them to wait for the vendor', correct: false, why: 'Flashers now.' },
+      { text: 'Ask them to put triangles out first', correct: false, why: 'Flashers come first.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'When must warning devices be out after a stop on a highway shoulder?', o: ['Within 10 minutes', 'Within 30 minutes', 'Within 1 hour', 'Only at night'], a: 0, e: '392.22: hazard flashers immediately, warning devices within 10 minutes.' },
+    { t: 'wwyd', q: 'A driver is on a narrow shoulder with traffic close, and someone is hurt. First?', o: ['911', 'Triangles out', 'Call the tire vendor', 'Photos of the scene'], a: 0, e: 'Injuries mean 911 first.' },
+    { t: 'scenario', q: 'Why do the first ten minutes matter?', o: ['They decide if it becomes a safety incident', 'Vendors charge more after ten minutes', 'The ELD records the stop at that point', 'Dispatch closes the load after ten minutes'], a: 0, e: 'Good first steps keep a breakdown from becoming a crash.' }
+  ],
+  takeaways: ['Pull off, flashers, triangles within 10 minutes, then call.', '911 first if anyone is hurt.', 'Support the driver calmly, in order.'],
+  tips: ['Ask "flashers on?" in the first seconds.', 'Ask the driver to call back once triangles are out.'],
+  mistakes: ['Asking for details before the scene is safe.', 'Forgetting the 10-minute triangle rule at night.']
+});
+
+/* ---------- Beginner: The 12-Step Workflow ---------- */
+deepen('beginner.m6.l1', {
+  minutes: 17,
+  body: [
+    { h: 'One case through the steps' },
+    { table: { head: ['Step', 'T-126 (air leak)'], rows: [
+      ['Driver reports', '09:10 hissing near rear drive'],
+      ['Gather facts', 'Unit, location, no lamps, gauge steady'],
+      ['Set urgency', 'Brakes: today'],
+      ['Open the case', 'Case 44813'],
+      ['Find a vendor', 'Mobile mechanic, 40 min'],
+      ['Notify operations', 'Dispatch told 09:20'],
+      ['Send details to the vendor', 'Complaint and location sent'],
+      ['Confirm arrival', '10:05 on site'],
+      ['Obtain diagnosis', 'Cause: cracked air line; $280; ETR 11:00'],
+      ['Approve and track', 'Within limit; approved 10:20'],
+      ['Confirm repair', 'Driver: no hiss, gauge holds'],
+      ['Record and close', 'Invoice, parts, labor, downtime 2 h']
+    ] } },
+    { h: 'Confirming the repair' },
+    { dialog: [
+      ['Shop', 'T-126 is done, driver can pick it up.'],
+      ['You', 'Thanks. Driver, before you leave: any hissing, and does the air hold?'],
+      ['Driver', 'Quiet, and it holds at 120.'],
+      ['You', 'Great. I\'ll close the case with the invoice and times.']
+    ] }
+  ],
+  practiceTitle: 'Run the workflow',
+  practice: [
+    { h: '1. Order the steps' },
+    { exercise: { type: 'order', prompt: 'Put these workflow steps in order.', items: ['Gather facts', 'Set urgency', 'Open the case', 'Find a vendor', 'Obtain diagnosis', 'Confirm repair', 'Record and close'] } },
+    { h: '2. The diagnosis call' },
+    { exercise: { type: 'multi', prompt: 'What do you need from the diagnosis call? Select all that apply.', options: [
+      { text: 'The cause', correct: true, why: 'For the record.' },
+      { text: 'The estimate', correct: true, why: 'To approve or send up.' },
+      { text: 'The ETR (estimated time of repair)', correct: true, why: 'For dispatch.' },
+      { text: 'The technician\'s home address', correct: false, why: 'Not needed.' }
+    ] } },
+    { h: '3. What goes wrong?' },
+    { exercise: { type: 'classify', prompt: 'Which skipped step causes each problem?', categories: ['Set urgency', 'Confirm repair', 'Record'], items: [
+      { text: 'A brake issue treated like a light bulb', answer: 'Set urgency', why: 'Urgency skipped.' },
+      { text: 'The problem returns 50 miles later', answer: 'Confirm repair', why: 'Not confirmed.' },
+      { text: 'Nobody knows the part was already replaced', answer: 'Record', why: 'Not recorded.' }
+    ] } },
+    { h: '4. Next step' },
+    { exercise: { type: 'choose', prompt: 'You have unit, location, symptoms and lamps. Next step?', options: [
+      { text: 'Set urgency', correct: true, why: 'Comes after gathering facts.' },
+      { text: 'Close the case', correct: false, why: 'Far too early.' },
+      { text: 'Pay the vendor', correct: false, why: 'No vendor yet.' },
+      { text: 'Confirm the repair', correct: false, why: 'Nothing repaired.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'The shop says T-126 is done. Before closing you:', o: ['Have the driver confirm the complaint is gone', 'Pay the invoice and close the case at once', 'Ask dispatch if they\'re happy with it', 'Wait a week to see if it returns'], a: 0, e: 'The driver confirms the complaint is resolved, then you record and close.' },
+    { t: 'wwyd', q: 'Your company\'s approval limit differs from a colleague\'s old company. You follow:', o: ['Your company\'s procedure', 'Your colleague\'s old limit', 'Whichever is higher', 'The vendor\'s suggestion'], a: 0, e: 'The workflow stays the same; details follow your company\'s procedure.' },
+    { t: 'scenario', q: 'What is the ETR used for?', o: ['Telling dispatch when the unit is ready', 'Approving the repair cost on the estimate', 'Setting the driver\'s pay for the downtime', 'Choosing which vendor gets the next job'], a: 0, e: 'The estimated time of repair lets dispatch plan.' }
+  ],
+  takeaways: ['Every case follows the same 12 steps.', 'Diagnosis gives cause, estimate and ETR.', 'Confirm with the driver before closing.'],
+  tips: ['Use the workflow as a checklist on busy days.', 'Record downtime when you close.'],
+  mistakes: ['Closing a case on the shop\'s word alone.', 'Skipping the urgency step.']
+});
+
+/* ---------- Beginner: A Full Case ---------- */
+deepen('beginner.m6.l2', {
+  minutes: 17,
+  body: [
+    { h: 'Decision points in the TR-518 case' },
+    { table: { head: ['Moment', 'Decision', 'Why'], rows: [
+      ['10:05', 'Case on TR-518, not T-133', 'The ABS lamp is for the trailer'],
+      ['10:08', 'Urgent: inspect before long distance', 'Brake-system warning'],
+      ['10:15', 'Mobile tech with trailer ABS tools', 'Right skills, close by'],
+      ['11:25', 'Approve within limit', 'Estimate inside your authority'],
+      ['11:40', 'Extra work recommended: send to manager', 'Above your limit']
+    ] } },
+    { h: 'When the shop recommends more' },
+    { dialog: [
+      ['Shop', 'Connector\'s fixed. We\'d also recommend replacing all six brake chambers: $2,900.'],
+      ['You', 'Thanks. Is anything wrong with them now, or is it preventive?'],
+      ['Shop', 'Preventive. They\'re older but working.'],
+      ['You', 'That\'s above my limit. Please release TR-518 with the approved repair, and send the chamber quote in writing. I\'ll pass it to the fleet manager.']
+    ] }
+  ],
+  practiceTitle: 'Follow the case',
+  practice: [
+    { h: '1. Who\'s involved?' },
+    { exercise: { type: 'classify', prompt: 'Who acts at each step?', categories: ['Driver', 'Coordinator', 'Technician'], items: [
+      { text: 'Reports the ABS lamp after coupling', answer: 'Driver', why: 'First report.' },
+      { text: 'Sets urgency and finds the vendor', answer: 'Coordinator', why: 'Your steps.' },
+      { text: 'Finds a damaged sensor connector', answer: 'Technician', why: 'Diagnosis.' },
+      { text: 'Confirms the lamp is off after repair', answer: 'Driver', why: 'Confirms the fix.' }
+    ] } },
+    { h: '2. Downtime' },
+    { exercise: { type: 'extract', sourceLabel: 'Case log', source: 'TR-518: reported 10:02. Released 12:10.', fields: [
+      { label: 'Downtime (minutes)', accept: ['128'] }
+    ] } },
+    { accordion: [{ title: 'Show the working', text: '10:02 to 12:02 = 120 minutes, plus 8 minutes to 12:10 = 128 minutes (2 h 8 min). The answer comes from your time-stamped case log.' }] },
+    { h: '3. Extra work' },
+    { exercise: { type: 'choose', prompt: 'The shop recommends $2,900 of preventive work above your limit. You:', options: [
+      { text: 'Release with the approved fix; send the quote to the manager', correct: true, why: 'Within authority; manager decides the rest.' },
+      { text: 'Approve it; it\'s preventive', correct: false, why: 'Above your limit.' },
+      { text: 'Hold the trailer until the manager decides', correct: false, why: 'The approved repair is done.' },
+      { text: 'Decline it permanently', correct: false, why: 'Not your call.' }
+    ] } },
+    { h: '4. Order the case' },
+    { exercise: { type: 'order', prompt: 'Put the TR-518 case in order.', items: ['Driver reports ABS lamp', 'Case opened on TR-518; urgency set', 'Mobile tech on site', 'Diagnosis and approval', 'Driver confirms lamp off; case closed'] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'The driver in T-133 reports the trailer ABS lamp on TR-518. Which unit?', o: ['TR-518', 'T-133', 'Both units', 'Neither'], a: 0, e: 'The trailer ABS lamp is for the trailer. Open the case on TR-518.' },
+    { t: 'scenario', q: 'Dispatch asks how long TR-518 was down. Where does the answer come from?', o: ['Your time-stamped case log', 'The shop\'s guess on the phone', 'The driver\'s memory of the day', 'The vendor\'s invoice total'], a: 0, e: 'Your log has the reported and released times.' },
+    { t: 'wwyd', q: 'A shop recommends extra work above your limit. You:', o: ['Send it to the manager with the quote', 'Approve it since it\'s preventive', 'Ask the driver whether it\'s needed', 'Split it into smaller approvals'], a: 0, e: 'Stay within your authority. Never split work to get under a limit.' }
+  ],
+  takeaways: ['Each step has a decision; log it with a time.', 'Open the case on the unit with the problem.', 'Extra work above your limit goes to the manager.'],
+  tips: ['Ask whether recommended work is needed now or preventive.', 'Get extra quotes in writing.'],
+  mistakes: ['Approving recommended work above your limit.', 'Splitting a job to stay under a limit.']
+});
+
+/* ---------- Beginner: Talking to Drivers and Dispatch ---------- */
+deepen('beginner.m7.l1', {
+  minutes: 17,
+  body: [
+    { h: 'A complete dispatch update' },
+    { msg: { kind: 'good', title: 'To dispatch · 10:40', text: 'T-214 · DOWN at Lone Star Dallas · coolant leak, pressure test due 11:30 · ETR unknown until then · load 88102 (16:00 pickup) at risk · next update 11:35' } },
+    { msg: { kind: 'bad', title: 'To dispatch', text: 'Truck\'s at the shop, should be soon.' } },
+    { h: 'Ending a call well' },
+    { dialog: [
+      ['Driver', 'So what now? I\'ve been sitting here an hour.'],
+      ['You', 'I know, it\'s frustrating. Southwest Tire is on the way, ETA 3:30. The tech is Luis; he\'ll call when he\'s close. Stay safe off the road. If I haven\'t heard from you by 3:30, I\'ll call you.'],
+      ['Driver', 'Okay. Thanks.']
+    ] }
+  ],
+  practiceTitle: 'Say it clearly',
+  practice: [
+    { h: '1. Which principle?' },
+    { exercise: { type: 'classify', prompt: 'Which principle does each follow?', categories: ['Specific', 'Timely', 'Honest', 'Respectful'], items: [
+      { text: '"T-214 at Lone Star Dallas, ETR 15:00"', answer: 'Specific', why: 'Names and times.' },
+      { text: 'Updating dispatch the moment the ETA slips', answer: 'Timely', why: 'Before they ask.' },
+      { text: '"I don\'t know yet; I\'ll know by 11:30"', answer: 'Honest', why: 'Says when.' },
+      { text: '"I know it\'s frustrating; here\'s the plan"', answer: 'Respectful', why: 'Acknowledges the driver.' }
+    ] } },
+    { h: '2. The dispatch update' },
+    { exercise: { type: 'multi', prompt: 'What goes in every dispatch update? Select all that apply.', options: [
+      { text: 'Unit', correct: true, why: 'Which truck.' },
+      { text: 'Status and short cause', correct: true, why: 'What\'s happening.' },
+      { text: 'ETR', correct: true, why: 'When.' },
+      { text: 'Impact on the load', correct: true, why: 'Planning.' },
+      { text: 'The technician\'s life story', correct: false, why: 'Not needed.' }
+    ] } },
+    { h: '3. Unknown ETR' },
+    { exercise: { type: 'choose', prompt: 'The pressure test is due 11:30. Dispatch needs an answer for a 16:00 load. You send:', options: [
+      { text: '"ETR unknown until 11:30; I\'ll update at 11:35. Consider a backup."', correct: true, why: 'Honest, timely, helpful.' },
+      { text: '"Should be fine."', correct: false, why: 'Guess.' },
+      { text: '"It\'ll be ready at noon."', correct: false, why: 'Not known.' },
+      { text: 'Nothing until the test is done', correct: false, why: 'Dispatch needs to plan.' }
+    ] } },
+    { h: '4. Driver message' },
+    { exercise: { type: 'choose', prompt: 'Which message to a stranded driver is best?', options: [
+      { text: '"Tire tech Luis from Southwest Tire, ETA 3:30. He\'ll call when close. I\'ll check at 3:30."', correct: true, why: 'Who, when, next contact.' },
+      { text: '"Someone is coming."', correct: false, why: 'No details.' },
+      { text: '"Help is on the way, be patient."', correct: false, why: 'No time.' },
+      { text: '"Call the vendor yourself."', correct: false, why: 'Your job.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Which dispatch update is complete?', o: ['Unit, status, cause, ETR, impact, next update', 'Truck is at the shop and should be ready soon', 'Waiting on the shop for news, will let you know', 'Shop says it\'s a coolant thing, nothing major'], a: 0, e: 'Dispatch plans loads from complete updates.' },
+    { t: 'wwyd', q: 'You don\'t know when the truck will be ready. You tell dispatch:', o: ['That you don\'t know yet and when you will', 'A rough guess so they can keep planning', 'Nothing at all until you know for sure', 'To call the shop themselves for the time'], a: 0, e: 'Honest: say you don\'t know and when you will.' },
+    { t: 'scenario', q: 'Best way to end a call with a stranded driver?', o: ['Next step, who is coming, when you\'ll call', 'Tell them to sit tight and wait for help', 'Ask them to call you back in about an hour', 'Promise them it\'ll all be quick today'], a: 0, e: 'Give clear next steps and a time they will hear from you.' }
+  ],
+  takeaways: ['Specific, timely, honest, respectful.', 'Dispatch: unit, status, cause, ETR, impact, next update.', 'Drivers: who\'s coming, when, and when you\'ll call.'],
+  tips: ['Use a dispatch update template.', 'Set the next update time in every message.'],
+  mistakes: ['Saying "soon".', 'Guessing an ETR to sound helpful.']
+});
+
+/* ---------- Beginner: Shops, Parts and Managers ---------- */
+deepen('beginner.m7.l2', {
+  minutes: 17,
+  body: [
+    { h: 'One case, three audiences' },
+    { tabs: [
+      { label: 'To the shop', body: [{ msg: { kind: 'good', title: 'Repair request', text: 'T-114 (VIN ending 48213) · 512,340 mi · Coolant leak front of engine; temp reached warning before driver stopped · No codes · Water pump replaced 14 months ago (warranty?) · Call with diagnosis and estimate before work beyond diagnosis · PO on approval' } }] },
+      { label: 'To parts', body: [{ msg: { kind: 'good', title: 'Parts inquiry', text: 'Water pump, VIN attached, qty 1, deliver to Lone Star Dallas by 13:00. Please confirm price, core charge, availability and lead time.' } }] },
+      { label: 'To the manager', body: [{ msg: { kind: 'good', title: 'Approval request', text: 'Approval needed: T-114 water pump, $1,475 (parts $620, labor 4.5 h × $190). Down since 08:10. Prior pump 14 months: checking warranty. ETR 16:00 if approved by 11:00.' } }] }
+    ] },
+    { h: 'Lead with the ask' },
+    { dialog: [
+      ['Fleet manager', 'What\'s going on with T-114?'],
+      ['You', 'I need your approval for $1,475 on a water pump by 11:00 to make a 16:00 ETR. It may be under warranty; I\'m checking with the dealer.']
+    ] }
+  ],
+  practiceTitle: 'Write for the reader',
+  practice: [
+    { h: '1. Who needs it?' },
+    { exercise: { type: 'classify', prompt: 'Who needs each detail most?', categories: ['Shop', 'Parts vendor', 'Fleet manager'], items: [
+      { text: 'Complaint, codes and history', answer: 'Shop', why: 'To diagnose.' },
+      { text: 'VIN, quantity, needed-by time and delivery place', answer: 'Parts vendor', why: 'Right part, right place.' },
+      { text: 'Decision, cost and risk', answer: 'Fleet manager', why: 'To approve.' },
+      { text: '"Call before work beyond diagnosis"', answer: 'Shop', why: 'Authorization rule.' }
+    ] } },
+    { h: '2. Before ordering' },
+    { exercise: { type: 'multi', prompt: 'A parts vendor quotes a pump. What do you ask before ordering? Select all that apply.', options: [
+      { text: 'Core charge', correct: true, why: 'Added cost unless the old part is returned.' },
+      { text: 'Availability and lead time', correct: true, why: 'Affects ETR.' },
+      { text: 'Does it match the VIN?', correct: true, why: 'Right part.' },
+      { text: 'Their favorite sports team', correct: false, why: 'Not relevant.' }
+    ] } },
+    { h: '3. Authorization line' },
+    { exercise: { type: 'choose', prompt: 'Which authorization line belongs in a repair request?', options: [
+      { text: '"Call with diagnosis and estimate before work beyond diagnosis."', correct: true, why: 'Controls spend.' },
+      { text: '"Fix whatever you find."', correct: false, why: 'Blank check.' },
+      { text: '"No need to call, just bill us."', correct: false, why: 'No control.' },
+      { text: '"Do the cheapest fix."', correct: false, why: 'Diagnose first.' }
+    ] } },
+    { h: '4. Manager message' },
+    { exercise: { type: 'choose', prompt: 'The manager asks "What\'s going on with T-114?" Lead with:', options: [
+      { text: 'The approval you need, the cost and the deadline', correct: true, why: 'Lead with the ask.' },
+      { text: 'The driver\'s full call transcript', correct: false, why: 'Too much.' },
+      { text: 'The shop\'s history', correct: false, why: 'Not the point.' },
+      { text: '"It\'s complicated."', correct: false, why: 'Unhelpful.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Why mention a part replaced 14 months ago in a repair request?', o: ['The new failure may be under warranty', 'The shop charges less for repeat parts', 'It proves the driver caused the failure', 'The manager needs it for payroll'], a: 0, e: 'Recent repairs may be covered by warranty.' },
+    { t: 'wwyd', q: 'A vendor quotes a part but doesn\'t mention a core charge. You:', o: ['Ask about the core charge before ordering', 'Order now and sort out any charges later', 'Assume there isn\'t a core charge on it', 'Ask the shop to pay any core charge'], a: 0, e: 'Core charges add to the cost unless the old part is returned.' },
+    { t: 'scenario', q: 'What do fleet managers want first?', o: ['The decision, the cost and the risk', 'Every call detail in time order', 'The vendor\'s full price list', 'The driver\'s opinion of the shop'], a: 0, e: 'Lead with the ask.' }
+  ],
+  takeaways: ['Shops get complaint, codes, history and authorization rules.', 'Parts get VIN, quantity, place and time; ask about cores.', 'Managers get the ask first: decision, cost, risk.'],
+  tips: ['Keep templates for each audience.', 'Mention possible warranty every time.'],
+  mistakes: ['Telling a shop to "fix whatever you find".', 'Burying the ask at the end.']
+});
+
+/* ---------- Beginner: Records and Repair Orders ---------- */
+deepen('beginner.m8.l1', {
+  minutes: 17,
+  body: [
+    { h: 'Reading a repair order' },
+    { table: { head: ['Field', 'RO 88213'], rows: [
+      ['Complaint', 'Coolant leak front of engine'],
+      ['Cause', 'Water pump seal failure'],
+      ['Correction', 'Replaced water pump; pressure tested cooling system'],
+      ['Odometer', '512,340'],
+      ['Engine hours', '18,420'],
+      ['Parts / labor', '$620 / 4.5 h']
+    ] } },
+    `All three Cs are there. If the cause were missing, nobody could tell later whether a repeat failure was the same problem.`,
+    { h: 'A handover note' },
+    { msg: { kind: 'good', title: 'Handover · 17:00', text: 'T-114: released 15:58, closed. T-131: at Lone Star, diag due 08:00, call Jen if not by 08:15. TR-610: brake light; parts arrive 09:00; driver waiting at yard. T-140: coolant level alert; driver checking at 06:00 pre-trip.' } }
+  ],
+  practiceTitle: 'Keep the record',
+  practice: [
+    { h: '1. Which C?' },
+    { exercise: { type: 'classify', prompt: 'Which of the three Cs is each line?', categories: ['Complaint', 'Cause', 'Correction'], items: [
+      { text: '"Driver reports grinding when braking"', answer: 'Complaint', why: 'What was reported.' },
+      { text: '"Brake linings worn to metal"', answer: 'Cause', why: 'What was found.' },
+      { text: '"Replaced linings and drums, both sides"', answer: 'Correction', why: 'What was done.' }
+    ] } },
+    { h: '2. Miles or hours?' },
+    { exercise: { type: 'classify', prompt: 'Which reading should drive each unit\'s PM?', categories: ['Miles', 'Engine hours'], items: [
+      { text: 'Long-haul sleeper, 2,500 miles a week', answer: 'Miles', why: 'Highway use.' },
+      { text: 'Yard tractor, 9,000 miles and 6,500 hours', answer: 'Engine hours', why: 'Idles and moves slowly.' },
+      { text: 'Reefer unit on a trailer', answer: 'Engine hours', why: 'Unit runs on hours.' }
+    ] } },
+    { h: '3. Handover' },
+    { exercise: { type: 'multi', prompt: 'What does the next shift need from your handover? Select all that apply.', options: [
+      { text: 'Each open case and its next step', correct: true, why: 'Continuity.' },
+      { text: 'Times and who to call', correct: true, why: 'Act without asking.' },
+      { text: 'Anything waiting on parts or drivers', correct: true, why: 'Follow-ups.' },
+      { text: 'Closed cases from last month', correct: false, why: 'Not needed.' }
+    ] } },
+    { h: '4. Missing C' },
+    { exercise: { type: 'choose', prompt: 'An RO reads: "Complaint: coolant leak. Correction: replaced water pump." What is missing?', options: [
+      { text: 'The cause', correct: true, why: 'What the technician found.' },
+      { text: 'The complaint', correct: false, why: 'It\'s there.' },
+      { text: 'The correction', correct: false, why: 'It\'s there.' },
+      { text: 'Nothing', correct: false, why: 'Cause is missing.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Why record mileage at every repair?', o: ['For PM intervals and warranty', 'To work out the driver\'s pay', 'For the fuel tax report only', 'Because shops won\'t work without it'], a: 0, e: 'Mileage drives PMs and warranty coverage.' },
+    { t: 'wwyd', q: 'A shop\'s RO has no cause listed. You:', o: ['Ask the shop to add the cause', 'File it as it is', 'Write in a cause you guess', 'Ask the driver what the cause was'], a: 0, e: 'Ask the shop for all three Cs.' },
+    { t: 'scenario', q: '"If it isn\'t documented..." finish the rule.', o: ['...it didn\'t happen', '...it was not important', '...the shop will remember it', '...dispatch will know'], a: 0, e: 'Records are how the company knows what was done.' }
+  ],
+  takeaways: ['Complaint, cause, correction on every RO.', 'Record miles and engine hours.', 'Handover notes: each open case, next step, time, contact.'],
+  tips: ['Check every RO for the three Cs before filing.', 'Use hours for units that idle a lot.'],
+  mistakes: ['Filing ROs without a cause.', 'Handover notes that say "all good".']
+});
+
+/* ---------- Beginner: Costs and Downtime ---------- */
+deepen('beginner.m8.l2', {
+  minutes: 17,
+  body: [
+    { h: 'Checking an invoice' },
+    { table: { head: ['Line', 'Approved estimate', 'Invoice'], rows: [
+      ['Parts', '$620', '$620'],
+      ['Labor', '4.5 h × $190 = $855', '6 h × $190 = $1,140'],
+      ['Shop supplies', '$0', '$45'],
+      ['Total', '$1,475', '$1,805']
+    ] } },
+    `The invoice is $330 over. Labor is 1.5 hours higher and supplies were added. Ask the shop to explain before it is paid.`,
+    { h: 'The call' },
+    { dialog: [
+      ['You', 'Hi, about RO 88213. We approved 4.5 hours; the invoice shows 6. What happened?'],
+      ['Service writer', 'A seized bolt on the pump. Took extra time.'],
+      ['You', 'Okay. Our procedure is to call for approval before going over the estimate. I\'ll send this to my manager with your explanation.']
+    ] }
+  ],
+  practiceTitle: 'Get the numbers right',
+  practice: [
+    { h: '1. Downtime' },
+    { exercise: { type: 'extract', sourceLabel: 'Case', source: 'Unit down at 21:40 Tuesday. Released at 04:15 Wednesday.', fields: [
+      { label: 'Hours', accept: ['6'] },
+      { label: 'Minutes', accept: ['35'] }
+    ] } },
+    { accordion: [{ title: 'Show the working', text: '21:40 to 04:40 is 7 hours; 04:15 is 25 minutes earlier: 6 h 35 min.' }] },
+    { h: '2. What to record' },
+    { exercise: { type: 'classify', prompt: 'Where does each detail belong?', categories: ['Parts', 'Labor', 'Invoice'], items: [
+      { text: 'Core charge', answer: 'Parts', why: 'Part cost.' },
+      { text: 'Hours billed and rate', answer: 'Labor', why: 'Labor.' },
+      { text: 'PO number and total', answer: 'Invoice', why: 'Billing.' },
+      { text: 'Warranty status of the part', answer: 'Parts', why: 'Part record.' }
+    ] } },
+    { h: '3. Invoice gap' },
+    { exercise: { type: 'extract', sourceLabel: 'Invoice', source: 'Approved $1,475. Invoice $1,805.', fields: [
+      { label: 'Over by ($)', accept: ['330'] }
+    ] } },
+    { h: '4. Over the estimate' },
+    { exercise: { type: 'choose', prompt: 'The final invoice is $240 over the approved estimate. You:', options: [
+      { text: 'Ask the shop why and route it per procedure', correct: true, why: 'Don\'t pay unexplained extras.' },
+      { text: 'Pay it; small differences are normal', correct: false, why: 'Check first.' },
+      { text: 'Refuse to pay anything', correct: false, why: 'Ask and route.' },
+      { text: 'Change the estimate to match', correct: false, why: 'Falsifying.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'An invoice is $2,210 against $1,475 approved. What lets accounting challenge it?', o: ['Your note with the approved amount and PO', 'The driver\'s memory of the repair', 'The shop\'s published website price list', 'Photos of the truck after the repair'], a: 0, e: 'Recorded approvals and PO numbers support a challenge.' },
+    { t: 'wwyd', q: 'Your note says "truck fixed, sent back out". A manager asks what was done. You:', o: ['Rebuild it from the RO and write full notes', 'Say it was fixed and the case is closed', 'Ask the driver what the shop did to it', 'Fill in the details from memory as best you can'], a: 0, e: 'Good notes include cause, correction, costs, approval and downtime.' },
+    { t: 'scenario', q: 'Why does accurate documentation matter?', o: ['Warranty, costs, repeats and audits', 'It makes every case take a bit longer', 'Shops require it before they get paid', 'It is mainly a training aid for new staff'], a: 0, e: 'Accurate records support warranty claims, cost control and audits.' }
+  ],
+  takeaways: ['Record parts, labor, invoice and PO.', 'Downtime runs from down to returned to service.', 'Compare invoices with approvals; ask about gaps.'],
+  tips: ['Note who approved and when.', 'Check labor hours against the estimate.'],
+  mistakes: ['Paying an over-estimate invoice without asking.', 'Notes too short to rebuild the case.']
+});
+
+/* ---------- Beginner: DVIRs ---------- */
+deepen('beginner.m9.l1', {
+  minutes: 17,
+  body: [
+    { h: 'The overnight DVIR pile' },
+    { table: { head: ['DVIR item', 'Safety-related?', 'Before 06:00 dispatch'], rows: [
+      ['Cracked windshield in the driver\'s view', 'Yes', 'Repair or hold the unit'],
+      ['Broken cup holder', 'No', 'Schedule'],
+      ['Flickering sleeper light', 'No', 'Schedule'],
+      ['Left marker light out (bulb replaced, not certified)', 'Yes', 'Certify the repair; next driver reviews']
+    ] } },
+    { h: 'Certify before it leaves' },
+    { dialog: [
+      ['Night tech', 'Replaced the marker bulb on TR-610.'],
+      ['You', 'Thanks. Can you sign the repair certification on the DVIR?'],
+      ['Night tech', 'Done.'],
+      ['You', '(06:00, to the driver) Please review the DVIR and sign it before you leave.']
+    ] }
+  ],
+  practiceTitle: 'Close the loop',
+  practice: [
+    { h: '1. Order the loop' },
+    { exercise: { type: 'order', prompt: 'Put the DVIR loop in order.', items: ['Driver inspects', 'Defect reported on the DVIR', 'Repair', 'Repair certified', 'Next driver reviews and signs'] } },
+    { h: '2. What drivers check' },
+    { exercise: { type: 'multi', prompt: 'Which do drivers check on inspections? Select all that apply.', options: [
+      { text: 'Brakes and air system', correct: true, why: 'Listed.' },
+      { text: 'Lighting and reflectors', correct: true, why: 'Listed.' },
+      { text: 'Tires, wheels and rims', correct: true, why: 'Listed.' },
+      { text: 'Coupling devices', correct: true, why: 'Listed.' },
+      { text: 'The radio presets', correct: false, why: 'Not a safety item.' }
+    ] } },
+    { h: '3. Hold or schedule?' },
+    { exercise: { type: 'classify', prompt: 'Before dispatch, hold the unit or schedule?', categories: ['Hold until repaired', 'Schedule'], items: [
+      { text: 'Cracked air line', answer: 'Hold until repaired', why: 'Brakes.' },
+      { text: 'Torn seat cover', answer: 'Schedule', why: 'Not safety.' },
+      { text: 'Brake light out', answer: 'Hold until repaired', why: 'Lighting.' },
+      { text: 'Broken cup holder', answer: 'Schedule', why: 'Not safety.' }
+    ] } },
+    { h: '4. Who does what?' },
+    { exercise: { type: 'classify', prompt: 'Cracked air line on a post-trip DVIR. Who does each?', categories: ['Driver', 'Coordinator', 'Technician'], items: [
+      { text: 'Reports it on the DVIR', answer: 'Driver', why: 'Inspection.' },
+      { text: 'Opens a case and arranges the repair', answer: 'Coordinator', why: 'Your step.' },
+      { text: 'Repairs and certifies', answer: 'Technician', why: 'Qualified repair.' },
+      { text: 'Reviews and signs before driving', answer: 'Driver', why: 'Next driver.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'wwyd', q: 'A bulb was replaced overnight but the repair isn\'t certified. Before the driver leaves:', o: ['Certify the repair, then the driver signs', 'Let the driver go, since the bulb works', 'Certify it yourself with the tech\'s name', 'Start a fresh DVIR without the old defect'], a: 0, e: 'The loop closes with certification and the next driver\'s review.' },
+    { t: 'scenario', q: 'Where do many of your cases start?', o: ['On a DVIR', 'In the fuel report', 'On the payroll system', 'In the customer contract'], a: 0, e: 'DVIRs report defects found on inspections.' },
+    { t: 'scenario', q: 'A cracked windshield in the driver\'s view is on a DVIR. Before dispatch:', o: ['Repair or hold the unit', 'Dispatch; it\'s just glass', 'Schedule it for next month', 'Ask the driver to tape it'], a: 0, e: 'Vision is safety-related. Repair or hold.' }
+  ],
+  takeaways: ['Inspect, report, repair, certify, next driver reviews.', 'Safety-related defects are fixed before the unit runs.', 'Check overnight DVIRs before morning dispatch.'],
+  tips: ['Sort DVIR items into hold and schedule first thing.', 'Ask night techs to certify as they finish.'],
+  mistakes: ['Letting a repaired unit leave without certification.', 'Treating vision defects as cosmetic.']
+});
+
+/* ---------- Beginner: Records and Roadside Inspections ---------- */
+deepen('beginner.m9.l2', {
+  minutes: 17,
+  body: [
+    { h: 'After a roadside inspection' },
+    { dialog: [
+      ['Driver', 'Level II at the scale. They wrote up a trailer stop lamp and a loose mudflap. Not out of service.'],
+      ['You', 'Thanks. Please send me a photo of the report now.'],
+      ['You', '(to maintenance) TR-540: stop lamp and mudflap from today\'s inspection. Fix at the next stop today.'],
+      ['You', '(to safety) Inspection report for TR-540 in the folder. Corrections to be certified and returned within 15 days.']
+    ] },
+    { h: 'Out of service means stop' },
+    { compare: {
+      yes: { title: 'Allowed', items: ['Mobile repair at the scale', 'Tow to the shop', 'A move the inspector allows'] },
+      no: { title: 'Not allowed', items: ['"Creep" 3 miles to the shop', 'Drive it after dark when fewer officers are out', 'Swap drivers and carry on'] }
+    } }
+  ],
+  practiceTitle: 'Keep it on record',
+  practice: [
+    { h: '1. How long?' },
+    { exercise: { type: 'classify', prompt: 'How long is each record kept?', categories: ['3 months', '14 months', '1 year + 6 months after it leaves'], items: [
+      { text: 'DVIR with repair certification', answer: '3 months', why: '396.11.' },
+      { text: 'Annual inspection report', answer: '14 months', why: '396.21.' },
+      { text: 'Vehicle maintenance file', answer: '1 year + 6 months after it leaves', why: '396.3.' }
+    ] } },
+    { h: '2. Which level?' },
+    { exercise: { type: 'classify', prompt: 'Which inspection level is each?', categories: ['Level I', 'Level II', 'Level III'], items: [
+      { text: 'Full inspection including under the truck', answer: 'Level I', why: 'North American Standard.' },
+      { text: 'Walk-around without going underneath', answer: 'Level II', why: 'Walk-around.' },
+      { text: 'Driver documents only', answer: 'Level III', why: 'Driver-only.' }
+    ] } },
+    { h: '3. Which BASIC?' },
+    { exercise: { type: 'choose', prompt: 'A trailer stop lamp is written up at a Level II. Which BASIC takes the hit?', options: [
+      { text: 'Vehicle Maintenance', correct: true, why: 'Equipment defect.' },
+      { text: 'Unsafe Driving', correct: false, why: 'Driving behavior.' },
+      { text: 'HOS Compliance', correct: false, why: 'Hours.' },
+      { text: 'Driver Fitness', correct: false, why: 'Licence and medical.' }
+    ] } },
+    { h: '4. Creep to the shop?' },
+    { exercise: { type: 'choose', prompt: 'A trailer brake is OOS at the scale; the shop is 3 miles away. Dispatch asks if the driver can creep there. You:', options: [
+      { text: 'No: mobile repair or tow, unless the inspector allows a move', correct: true, why: 'OOS means stop.' },
+      { text: 'Yes, at walking speed', correct: false, why: 'Still moving an OOS vehicle.' },
+      { text: 'Yes, with flashers on', correct: false, why: 'Still not allowed.' },
+      { text: 'Yes, after dark', correct: false, why: 'Never.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'An auditor asks for TR-540\'s last annual inspection report. How long must it be kept?', o: ['14 months', '3 months', '6 months', '12 months'], a: 0, e: '396.21: 14 months.' },
+    { t: 'wwyd', q: 'A roadside report lists two vehicle violations, neither OOS. You:', o: ['Fix, certify and return it within 15 days', 'File the report, since nothing was OOS', 'Fix them at the next annual inspection', 'Wait for FMCSA to ask about the report'], a: 0, e: 'Repair, certify and return the report within 15 days (396.9).' },
+    { t: 'scenario', q: 'Why do inspection results matter to the company?', o: ['They follow the company in its safety record', 'They set the driver\'s pay rate for the year', 'They decide the fuel prices the fleet pays', 'They stay private to the driver involved'], a: 0, e: 'Inspection results feed the company\'s CSA data.' }
+  ],
+  takeaways: ['Maintenance file, annual report (14 months), DVIRs (3 months).', 'Levels I, II, III; OOS means stop.', 'Return corrected reports within 15 days.'],
+  tips: ['Ask drivers to photo every inspection report.', 'Share clean inspections too: they help the record.'],
+  mistakes: ['Letting an OOS truck creep to a shop.', 'Forgetting to return the corrected report.']
+});
