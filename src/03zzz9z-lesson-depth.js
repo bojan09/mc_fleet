@@ -1995,3 +1995,871 @@ deepen('safadvanced.m4.l2', {
   tips: ['Review the map every January before destroying anything.', 'Record what was destroyed and when.'],
   mistakes: ['Destroying records tied to an open claim.', 'Filing drug test results in the DQ file.']
 });
+
+/* ===================== Round 3: Safety and After-Hours Advanced ===================== */
+
+/* ---------- After-Hours Advanced: Weather and Road Conditions ---------- */
+deepen('afhadvanced.m3.l1', {
+  minutes: 18,
+  body: [
+    { h: 'A snow night, call by call' },
+    { dialog: [
+      ['Driver', 'Snow\'s getting heavy on I-80 west of Laramie. I can barely see the lines.'],
+      ['You', 'Okay. Your call on stopping is the right one to make. What do you see ahead?'],
+      ['Driver', 'Trucks pulling over. I\'m doing 30.'],
+      ['You', 'The state road map shows I-80 westbound closed at the next exit for a crash. There\'s a truck stop at exit 290, about 4 miles. Can you get there safely?'],
+      ['Driver', 'Yeah, I\'ll take it.'],
+      ['You', 'Good. Call me when you\'re parked. I\'ll tell dispatch now so the receiver hears tonight, not at 08:00.'],
+      ['You', '(to dispatch) T-447 stopping at exit 290 for weather and closure. Earliest restart after the road reopens; check 06:00. Delivery tomorrow 10:00 is at risk.']
+    ] },
+    `You gave facts from an official source, backed the driver\'s judgment and told dispatch while there was time to move the appointment.`,
+    { h: 'Words that help and words that push' },
+    { compare: {
+      yes: { title: 'Supports the decision', items: ['"Your call. What are you seeing?"', '"The 511 map shows a closure at exit 290."', '"Stop where it\'s safe; I\'ll handle dispatch."'] },
+      no: { title: 'Pressure (never)', items: ['"Everybody else is getting through."', '"The customer will cancel us if you stop."', '"Just push through to the next state."'] }
+    } }
+  ],
+  practiceTitle: 'Work the weather',
+  practice: [
+    { h: '1. Pick the source' },
+    { exercise: { type: 'classify', prompt: 'Which source answers each question best?', categories: ['511 / DOT map', 'Weather Service', 'Telematics', 'The driver'], items: [
+      { text: 'Is the interstate closed ahead?', answer: '511 / DOT map', why: 'Official closures.' },
+      { text: 'Is a blizzard warning issued for tonight?', answer: 'Weather Service', why: 'Official warnings.' },
+      { text: 'Which of our trucks are near the storm?', answer: 'Telematics', why: 'Truck positions.' },
+      { text: 'What does the road look like right now?', answer: 'The driver', why: 'Eyes on the road.' }
+    ] } },
+    { h: '2. Support or pressure?' },
+    { exercise: { type: 'classify', prompt: 'Sort what an agent might say.', categories: ['Supports', 'Pressure'], items: [
+      { text: '"Find a safe place and stop if you need to."', answer: 'Supports', why: 'The driver decides.' },
+      { text: '"Other trucks are getting through fine."', answer: 'Pressure', why: 'Pushes the driver on.' },
+      { text: '"The truck stop at exit 290 is 4 miles ahead."', answer: 'Supports', why: 'Useful facts.' },
+      { text: '"This delivery can\'t be late, keep going."', answer: 'Pressure', why: 'Never pressure (390.6).' }
+    ] } },
+    { h: '3. Tell dispatch' },
+    { exercise: { type: 'multi', prompt: 'A driver stops for weather at 23:30. What goes in your message to dispatch? Select all that apply.', options: [
+      { text: 'Unit and exact location', correct: true, why: 'Where the truck is.' },
+      { text: 'Reason: weather and any closure', correct: true, why: 'For the customer.' },
+      { text: 'Expected restart or next check time', correct: true, why: 'So appointments can move.' },
+      { text: 'Your opinion of the driver\'s skill in snow', correct: false, why: 'Not relevant.' }
+    ] } },
+    { h: '4. Chains' },
+    { exercise: { type: 'choose', prompt: 'A driver asks if chains are required on the pass ahead. You:', options: [
+      { text: 'Check the state\'s official source and company procedure', correct: true, why: 'Chain rules vary by state.' },
+      { text: 'Say yes, chains are always required in snow', correct: false, why: 'Rules vary.' },
+      { text: 'Say no, chains are only for passenger cars', correct: false, why: 'Wrong.' },
+      { text: 'Tell them to ask another driver at the truck stop', correct: false, why: 'Use official sources.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'wwyd', q: 'A driver says fog is so thick they can\'t see 50 feet. Dispatch wants the load on time. You:', o: ['Back the driver\'s decision to stop safely', 'Ask them to try for another 30 minutes', 'Tell them to follow a truck ahead closely', 'Pass dispatch\'s number so they can decide'], a: 0, e: 'In dangerous conditions the driver decides and must stop until it is safe (392.14). Never pressure them (390.6).' },
+    { t: 'scenario', q: 'A driver stops for weather at night. Why tell dispatch right away, rather than at the morning handoff?', o: ['The customer and appointments can move in time', 'Dispatch must approve each weather stop first', 'The driver can\'t restart without dispatch', 'Night stops are billed at a higher rate'], a: 0, e: 'Early notice lets dispatch tell the customer and move appointments while there is still time.' },
+    { t: 'scenario', q: 'Where do you check for a road closure on the driver\'s route?', o: ['State 511 or DOT road-condition maps', 'A post on a trucking social media group', 'A map app\'s traffic colors alone', 'The last driver who used the route'], a: 0, e: 'Official state 511 and DOT maps show closures, chain controls and crashes.' }
+  ],
+  takeaways: ['The driver decides to stop; never pressure them.', 'Use 511, DOT maps, Weather Service alerts and telematics.', 'Tell dispatch early with location and restart time.'],
+  tips: ['Keep the 511 links for your main lanes bookmarked.', 'Suggest a specific safe place to stop, from the map.'],
+  mistakes: ['Repeating dispatch\'s pressure to the driver.', 'Guessing chain rules instead of checking.']
+});
+
+/* ---------- After-Hours Advanced: Night Verification ---------- */
+deepen('afhadvanced.m4.l1', {
+  minutes: 18,
+  body: [
+    { h: 'An impersonation call' },
+    { dialog: [
+      ['Caller', 'Hey, this is Mike from the Dallas terminal. My phone died, I\'m on a friend\'s phone. Where\'s trailer 6612 parked? The driver needs it and he\'s not answering.'],
+      ['You', 'I can help. I\'ll call you back on the terminal number in our directory.'],
+      ['Caller', 'No, the terminal line is off at night, just tell me the lot.'],
+      ['You', 'I\'m not able to share locations on an unverified call. I\'ll reach the driver myself and have them call the terminal.'],
+      ['Caller', 'This is ridiculous.'],
+      ['You', 'I understand. That\'s the procedure. Have a good night.']
+    ] },
+    `Three warning signs: a new phone, urgency, and pushback against the callback. Then you log it and tell security, because someone is interested in trailer 6612 tonight.`,
+    { h: 'Polite refusals that work' },
+    { table: { head: ['Request', 'What you say'], rows: [
+      ['Location of a trailer', '"I\'ll call you back on the number in our file."'],
+      ['Gate code', '"I can\'t share codes on this call. I\'ll contact the yard to let the driver in."'],
+      ['Change a phone number', '"Changes are done in office hours by the owner of the record."'],
+      ['Release a unit', '"I need the documented authorization. I\'ll escalate to my team leader."']
+    ] } }
+  ],
+  practiceTitle: 'Verify at night',
+  practice: [
+    { h: '1. Share, verify or never?' },
+    { exercise: { type: 'classify', prompt: 'How do you handle each request at night?', categories: ['Verify first', 'Never at night'], items: [
+      { text: 'Where a loaded trailer is parked', answer: 'Verify first', why: 'Only to a verified person who needs it.' },
+      { text: 'Change a vendor\'s bank details', answer: 'Never at night', why: 'Escalate to the owner in working hours.' },
+      { text: 'Gate code for the yard', answer: 'Verify first', why: 'Only after verification.' },
+      { text: 'A driver\'s login password', answer: 'Never at night', why: 'Never, to anyone.' },
+      { text: 'Seal number for a load', answer: 'Verify first', why: 'Only what is needed.' }
+    ] } },
+    { h: '2. Spot the signs' },
+    { exercise: { type: 'multi', prompt: 'Which are warning signs in a night call? Select all that apply.', options: [
+      { text: '"My phone died, I\'m on a friend\'s phone"', correct: true, why: 'Common impersonation opener.' },
+      { text: 'Pushback against a callback', correct: true, why: 'A real caller can wait.' },
+      { text: 'Strong urgency', correct: true, why: 'Used to rush you.' },
+      { text: 'Caller gives a unit number that matches the file', correct: false, why: 'Not a warning by itself, but not proof either.' }
+    ] } },
+    { h: '3. Report it' },
+    { exercise: { type: 'extract', sourceLabel: 'Call', source: 'At 01:12 a caller from 555-0147 asked where trailer 6612 was parked and refused a callback.', fields: [
+      { label: 'Time', accept: ['01:12', '0112'] },
+      { label: 'Number', accept: ['555-0147', '5550147'] },
+      { label: 'Trailer asked about', accept: ['6612'] }
+    ] } },
+    { h: '4. Nothing shared' },
+    { exercise: { type: 'choose', prompt: 'You refused the caller and shared nothing. Do you report it?', options: [
+      { text: 'Yes: time, number, exact words, to security', correct: true, why: 'The load may be at risk tonight.' },
+      { text: 'No, since nothing was shared', correct: false, why: 'The attempt still matters.' },
+      { text: 'Only if they call a second time', correct: false, why: 'Report the first one.' },
+      { text: 'Only in the morning handoff', correct: false, why: 'The risk is tonight.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'wwyd', q: 'A caller says they\'re a manager and gives a new number to call back on. You:', o: ['Call back on the number in your directory', 'Call the number they gave, since it\'s new', 'Share the info, since managers are trusted', 'Ask for their employee ID and then share'], a: 0, e: 'Call back on the number in the file, never on one the caller gives.' },
+    { t: 'scenario', q: 'Why are night calls about load locations higher risk?', o: ['The office is thin and thieves know it', 'Night calls are recorded less often', 'Drivers lose their phones more at night', 'Locations change more often at night'], a: 0, e: 'Criminals target the hours when fewer people can check a story.' },
+    { t: 'scenario', q: 'At 02:00 a vendor asks to update their payment details. What happens?', o: ['Escalate to the owner for working hours', 'Update it if they give the invoice number', 'Update it after a callback on their number', 'Update it and email the vendor to confirm'], a: 0, e: 'Payment, phone and email changes are never done at night. Escalate to the owner in working hours.' }
+  ],
+  takeaways: ['Call back on the number on file, never one the caller gives.', 'Some things are never done at night: payment changes, passwords.', 'Report every attempt, even if nothing was shared.'],
+  tips: ['Keep a few polite refusal lines ready.', 'Note exact words: they help security spot patterns.'],
+  mistakes: ['Trusting a caller because they know a unit number.', 'Not reporting an attempt because it failed.']
+});
+
+/* ---------- After-Hours Advanced: Theft at Night ---------- */
+deepen('afhadvanced.m4.l2', {
+  minutes: 18,
+  body: [
+    { h: 'Reading the screen' },
+    { tabs: [
+      { label: '01:40', body: [{ msg: { kind: 'note', title: 'Telematics', text: 'Trailer 8830 (loaded, electronics) · dropped at Lot B since 18:00 · status: MOVING 22 mph · no tractor assigned' } }] },
+      { label: '01:42', body: [{ ul: ['Check: is any driver dispatched to 8830? No.', 'Call security on-call: answered. Gave trailer, location, speed, heading.', 'Security calls police with live location.'] }] },
+      { label: '01:55', body: [{ msg: { kind: 'note', title: 'Telematics', text: 'Trailer 8830 · tracker last report 01:51 · signal lost' } }, { ul: ['Record the last position and time.', 'Tell security the signal dropped.'] }] },
+      { label: '02:30', body: [{ msg: { kind: 'good', title: 'Your log', text: '01:40 8830 moving no tractor · 01:42 security on-call (J.) · 01:51 last ping I-35 N mi 214 · 01:55 told security signal lost · 02:30 police located trailer per security.' } }] }
+    ] },
+    { h: 'A driver under duress' },
+    { dialog: [
+      ['Driver', 'Good evening, sir. This is unit 4117. Everything is fine.'],
+      ['You', '(the driver is T-1417 and never calls you sir) Okay, thanks for checking in. Talk later.'],
+      ['You', '(to security on-call) Possible duress: T-1417 driver called using the wrong unit number and an unusual tone. Last position I-10 E mile 612 at 03:04.']
+    ] },
+    `You kept your tone normal so nobody near the driver noticed, then escalated straight away.`
+  ],
+  practiceTitle: 'Spot and respond',
+  practice: [
+    { h: '1. Is it a warning sign?' },
+    { exercise: { type: 'classify', prompt: 'Sort each event.', categories: ['Warning sign', 'Normal'], items: [
+      { text: 'Loaded trailer moving, no tractor assigned', answer: 'Warning sign', why: 'Possible hook-and-go.' },
+      { text: 'Tracker goes dark right after a stop off route', answer: 'Warning sign', why: 'Devices can be unplugged.' },
+      { text: 'Truck parked at its planned 10-hour stop', answer: 'Normal', why: 'As planned.' },
+      { text: 'Seal number differs from the paperwork', answer: 'Warning sign', why: 'Possible tampering.' }
+    ] } },
+    { h: '2. Order the response' },
+    { exercise: { type: 'order', prompt: 'A loaded trailer is moving with no tractor. Put your steps in order.', items: ['Check whether anyone is dispatched to it', 'Call security on-call with location and heading', 'If unreachable, call your after-hours team leader', 'Record times, positions and calls'] } },
+    { h: '3. Never' },
+    { exercise: { type: 'multi', prompt: 'Which should nobody do? Select all that apply.', options: [
+      { text: 'Have a nearby driver follow the trailer', correct: true, why: 'Never chase.' },
+      { text: 'Block the thieves at the gate', correct: true, why: 'Never confront.' },
+      { text: 'Post about the theft in a drivers\' group chat', correct: true, why: 'Don\'t share outside the response.' },
+      { text: 'Give police the live location through security', correct: false, why: 'That is the right move.' }
+    ] } },
+    { h: '4. Duress' },
+    { exercise: { type: 'choose', prompt: 'A driver sounds oddly formal and gives a wrong unit number. You:', options: [
+      { text: 'End the call normally, then escalate at once', correct: true, why: 'Don\'t alert anyone nearby.' },
+      { text: 'Ask "Are you being forced to say this?"', correct: false, why: 'Could put the driver in danger.' },
+      { text: 'Correct the unit number and carry on', correct: false, why: 'It may be a signal.' },
+      { text: 'Wait until they call again', correct: false, why: 'Act now.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'wwyd', q: 'A tracker goes dark 20 minutes after a high-value pickup, at an off-route stop. You:', o: ['Record the last position and call security', 'Wait an hour for the tracker to come back', 'Ask a nearby driver to drive past it', 'Email the morning team to check it'], a: 0, e: 'An off-route stop near pickup plus a dark tracker is a theft warning. Record the last position and escalate now.' },
+    { t: 'scenario', q: 'Who handles recovering a stolen trailer?', o: ['Police, with information from security', 'The nearest company driver on the route', 'The after-hours agent on the desk', 'The customer who owns the freight'], a: 0, e: 'Nobody chases or confronts. Police handle recovery.' },
+    { t: 'scenario', q: 'Why record times and readings during a possible theft?', o: ['Security and police need an accurate timeline', 'The log is used to bill the customer later', 'It proves the agent was awake on shift', 'Trackers delete their data after an hour'], a: 0, e: 'A precise timeline of positions and calls helps security and police act.' }
+  ],
+  takeaways: ['Watch for movement without a tractor, dark trackers, off-route stops and duress.', '911 if anyone is in danger; then security on-call, then your leader.', 'Never chase or confront; record everything.'],
+  tips: ['Know who is dispatched to each loaded trailer before you escalate.', 'Keep your voice normal on a possible duress call.'],
+  mistakes: ['Asking a driver to follow a stolen trailer.', 'Waiting to see if a dark tracker comes back.']
+});
+
+/* ---------- After-Hours Advanced: Busy Night Triage ---------- */
+deepen('afhadvanced.m1.l1', {
+  minutes: 18,
+  body: [
+    { h: 'Ten minutes, three calls' },
+    { table: { head: ['Time', 'Call', 'Priority', 'First action'], rows: [
+      ['02:10', 'T-305 flat tire, parked at a truck stop, delivery 09:00', '4', 'Note it; vendor after the others'],
+      ['02:14', 'TR-918 reefer alarm, box 41°F vs 34°F, loaded produce', '3', 'Driver checks unit; call reefer vendor'],
+      ['02:17', 'T-122 crash, driver says the other driver is hurt', '1', '911 confirmed; team leader and safety now']
+    ] } },
+    `Arrival order was 305, 918, 122. Work order: 122, 918, 305. The tire waits because it gets no worse while parked.`,
+    { msg: { kind: 'note', title: 'Running board · 02:30', text: '1 T-122 crash, injury · 911, police on scene · safety told 02:19 · check 02:45\n2 TR-918 reefer 41°F · vendor ETA 03:30 · driver restarting unit · check 02:50\n3 T-305 flat, parked safe · vendor called 02:28 ETA 04:00 · check 04:00' } },
+    { h: 'Asking for help' },
+    { dialog: [
+      ['You', 'It\'s Priya on the desk. I\'ve got a crash with an injury, a warm reefer and a flat. A fourth just came in: a truck stuck in a lane. I need help.'],
+      ['Team leader', 'Okay. I\'ll take the reefer and the flat. You keep the crash and the stuck truck.']
+    ] }
+  ],
+  practiceTitle: 'Run the board',
+  practice: [
+    { h: '1. Prioritize' },
+    { exercise: { type: 'order', prompt: 'Rank these open cases, highest priority first.', items: ['Driver reports smoke from the engine in a travel lane', 'Truck stopped on a narrow shoulder with a stop-now warning', 'Loaded reefer warming 3°F an hour', 'Driver stranded but safe, delivery at risk', 'Mirror cracked, truck parked for the night'] } },
+    { h: '2. Which level?' },
+    { exercise: { type: 'classify', prompt: 'Which priority level is each?', categories: ['Life and safety', 'Cargo at risk', 'Can wait'], items: [
+      { text: 'Hazmat leak reported at a fuel stop', answer: 'Life and safety', why: 'Minutes matter.' },
+      { text: 'High-value load parked in an unlit, empty lot', answer: 'Cargo at risk', why: 'Loss grows over time.' },
+      { text: 'Amber warning lamp, truck parked for 10-hour break', answer: 'Can wait', why: 'Morning handoff.' },
+      { text: 'Driver says they feel chest pain', answer: 'Life and safety', why: '911 first.' }
+    ] } },
+    { h: '3. Write the board line' },
+    { exercise: { type: 'multi', prompt: 'What goes on each running board line? Select all that apply.', options: [
+      { text: 'Unit and problem', correct: true, why: 'What the case is.' },
+      { text: 'Priority', correct: true, why: 'So you know the order.' },
+      { text: 'What you are waiting for', correct: true, why: 'Vendor, police, driver.' },
+      { text: 'Next check time', correct: true, why: 'So nothing is forgotten.' },
+      { text: 'The driver\'s home phone and address', correct: false, why: 'Private and not needed.' }
+    ] } },
+    { h: '4. When to call for help' },
+    { exercise: { type: 'choose', prompt: 'You have three priority 1–3 cases and a fourth arrives. You:', options: [
+      { text: 'Call your team leader for help now', correct: true, why: 'Ask early.' },
+      { text: 'Work them one by one in arrival order', correct: false, why: 'Order by risk, and get help.' },
+      { text: 'Put the newest case on hold until morning', correct: false, why: 'It may be the most urgent.' },
+      { text: 'Wait until something slips, then call', correct: false, why: 'Too late.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'A flat tire at a truck stop came in before a reefer alarm on a loaded produce trailer. Which first?', o: ['The reefer: losses grow by the hour', 'The tire: it arrived first', 'Both together on one vendor call', 'Neither until the morning shift'], a: 0, e: 'Work by what gets worse fastest. A parked flat doesn\'t get worse; warming produce does.' },
+    { t: 'wwyd', q: 'A vendor gives a 03:40 ETA for a reefer tech. What do you write on the board?', o: ['A check time of 03:40 for that case', 'Nothing, the vendor will call you', 'A note to check at the morning handoff', 'Case closed, since a vendor is booked'], a: 0, e: 'Write the check time and keep it, so the case isn\'t forgotten if the vendor is late.' },
+    { t: 'scenario', q: 'When should you re-sort the running board?', o: ['After every call or update', 'Once an hour, on the hour', 'At the start of the shift', 'Only when a case is closed'], a: 0, e: 'Priorities change with each call. Re-sort after every call.' }
+  ],
+  takeaways: ['Work by what gets worse fastest, not arrival order.', 'Keep a running board with check times; re-sort after every call.', 'Call your team leader before the desk is overloaded.'],
+  tips: ['Write the check time the moment a vendor gives an ETA.', 'Say the number of open priority cases when you ask for help.'],
+  mistakes: ['Working calls in the order they arrived.', 'Waiting until something slips before asking for help.']
+});
+
+/* ---------- After-Hours Advanced: Crash Calls ---------- */
+deepen('afhadvanced.m2.l1', {
+  minutes: 18,
+  body: [
+    { h: 'The first five minutes' },
+    { dialog: [
+      ['Driver', '(shaken) I hit a car. It pulled out in front of me.'],
+      ['You', 'Okay, I\'m here. Is anyone hurt? Are you hurt?'],
+      ['Driver', 'The other driver\'s holding his arm. I\'m okay.'],
+      ['You', 'Has 911 been called?'],
+      ['Driver', 'Somebody\'s calling now.'],
+      ['You', 'Good. Are your flashers on? Can you put out your triangles safely and stay away from traffic?'],
+      ['Driver', 'Yeah.'],
+      ['You', 'Where are you exactly?'],
+      ['Driver', 'US-287 north at the light by the Walmart in Decatur.'],
+      ['You', 'I\'m letting my team leader and safety know now. Stay with police, take photos when it\'s safe, and don\'t argue about who caused it. I\'ll call you back in ten minutes.']
+    ] },
+    `People, scene, notify, facts, evidence: in that order, and calm all the way through.`,
+    { h: 'The note safety receives' },
+    { msg: { kind: 'good', title: 'Crash notice · 21:48', text: 'T-260 · US-287 N at the light by the Walmart, Decatur TX · 21:41 · car pulled out, our truck struck it · other driver arm injury, 911 called, EMS en route · our driver OK · police on scene (Decatur PD), report # pending · truck drivable, car needs tow · load: dry, no hazmat · photos to follow · safety told 21:46' } }
+  ],
+  practiceTitle: 'Take the crash call',
+  practice: [
+    { h: '1. Order the steps' },
+    { exercise: { type: 'order', prompt: 'Put the crash call steps in order.', items: ['Anyone hurt? 911 called?', 'Make the scene safe: flashers, triangles, away from traffic', 'Notify team leader and safety', 'Collect the facts', 'Photos, if safe'] } },
+    { h: '2. Tell the driver' },
+    { exercise: { type: 'classify', prompt: 'What do you tell the driver?', categories: ['Do', 'Don\'t'], items: [
+      { text: 'Cooperate with police', answer: 'Do', why: 'Required and right.' },
+      { text: 'Argue about who caused it', answer: 'Don\'t', why: 'Never admit or argue fault.' },
+      { text: 'Post about it on social media', answer: 'Don\'t', why: 'Never.' },
+      { text: 'Take photos when it\'s safe', answer: 'Do', why: 'Evidence.' },
+      { text: 'Leave before police allow it', answer: 'Don\'t', why: 'Stay until released.' }
+    ] } },
+    { h: '3. Collect the facts' },
+    { exercise: { type: 'extract', sourceLabel: 'Driver says', source: 'It\'s T-260 on US-287 north in Decatur. Happened at 21:41. One car, the guy hurt his arm. Decatur PD is here.', fields: [
+      { label: 'Unit', accept: ['T-260', 't260', '260'] },
+      { label: 'Time', accept: ['21:41', '2141'] },
+      { label: 'Police agency', accept: ['Decatur PD', 'Decatur police', 'Decatur'] }
+    ] } },
+    { h: '4. Testing' },
+    { exercise: { type: 'choose', prompt: 'Does this crash need a post-accident test?', options: [
+      { text: 'Safety decides; you tell them now', correct: true, why: 'Strict time limits apply.' },
+      { text: 'Yes, you book a test right away', correct: false, why: 'Safety decides.' },
+      { text: 'No, only if the driver was cited', correct: false, why: 'Not your call.' },
+      { text: 'Ask the driver if they want one', correct: false, why: 'Safety decides.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'wwyd', q: 'A driver calls after a crash with an injury at 22:00. When does safety hear?', o: ['Right now, by phone', 'At the morning handoff', 'After you\'ve collected every fact', 'When the police report is ready'], a: 0, e: 'Some crashes need reports and testing with strict time limits. Safety must know immediately.' },
+    { t: 'scenario', q: 'What is your first question on a crash call?', o: ['Is anyone hurt, and has 911 been called?', 'Who caused the crash, and was anyone cited?', 'Is the truck still drivable after the crash?', 'What is the load\'s delivery appointment?'], a: 0, e: 'People first. Then the scene, notify, facts and evidence.' },
+    { t: 'scenario', q: 'The other driver demands our driver sign a statement. What do you advise?', o: ['Don\'t sign; cooperate with police', 'Sign it to calm the situation', 'Sign it if police are watching', 'Rewrite it first, then sign'], a: 0, e: 'The driver cooperates with police but doesn\'t sign statements or admit fault at the scene.' }
+  ],
+  takeaways: ['People, scene, notify, facts, evidence.', 'Safety hears at once and decides on reports and testing.', 'Drivers cooperate with police and don\'t argue fault or sign statements.'],
+  tips: ['Keep your voice slow and steady; it calms the driver.', 'Set a callback time before you hang up.'],
+  mistakes: ['Saving the crash for the morning handoff.', 'Asking about delivery before asking about injuries.']
+});
+
+/* ---------- Safety Beginner: What the Safety Team Does ---------- */
+deepen('safety.m1.l1', {
+  minutes: 17,
+  body: [
+    { h: 'A day on the safety desk' },
+    { table: { head: ['Time', 'What comes in', 'Safety\'s part'], rows: [
+      ['07:30', 'Expiry list: 3 medical certificates due in 30 days', 'Qualify: tell dispatch to plan exams into home time'],
+      ['09:10', 'Random selection list for this quarter', 'Test: notify selected drivers to go for testing right away'],
+      ['11:00', 'Roadside inspection: truck out of service for brakes', 'Inspect: confirm repair before the truck moves'],
+      ['14:20', 'Speeding alerts from telematics', 'Monitor: coach the top drivers'],
+      ['16:45', 'Crash call from the field', 'Respond: decide on reports and testing']
+    ] } },
+    { h: 'Bringing something to safety' },
+    { dialog: [
+      ['Dispatcher', 'Quick one: driver 412 told me his license got suspended last week. He\'s due out tomorrow.'],
+      ['Safety specialist', 'Thanks for telling me straight away. I\'ll pull his driving record now. Until I confirm, don\'t dispatch him.'],
+      ['Dispatcher', 'Okay. I\'ll find another driver for the load.']
+    ] },
+    `The dispatcher brought the fact quickly and acted on safety\'s decision. Safety decided whether the driver was qualified.`
+  ],
+  practiceTitle: 'Who owns it?',
+  practice: [
+    { h: '1. Who sets the rule?' },
+    { exercise: { type: 'classify', prompt: 'Who is behind each?', categories: ['FMCSA', 'State', 'CVSA', 'PHMSA'], items: [
+      { text: 'Writes the federal motor carrier safety regulations', answer: 'FMCSA', why: 'The FMCSRs.' },
+      { text: 'Issues CDLs', answer: 'State', why: 'States license drivers.' },
+      { text: 'Out-of-service criteria for inspectors', answer: 'CVSA', why: 'CVSA sets them.' },
+      { text: 'Hazardous materials rules', answer: 'PHMSA', why: 'PHMSA writes them.' }
+    ] } },
+    { h: '2. Which safety job?' },
+    { exercise: { type: 'classify', prompt: 'Which part of safety\'s work is each?', categories: ['Qualify', 'Test', 'Monitor', 'Respond'], items: [
+      { text: 'Checking a new driver\'s medical status', answer: 'Qualify', why: 'Driver qualification.' },
+      { text: 'Random drug test selection', answer: 'Test', why: 'Drug and alcohol program.' },
+      { text: 'Reviewing hours-of-service logs', answer: 'Monitor', why: 'Hours and logs.' },
+      { text: 'Handling an audit notice', answer: 'Respond', why: 'Audits and crashes.' }
+    ] } },
+    { h: '3. Your part' },
+    { exercise: { type: 'multi', prompt: 'What does every department owe safety? Select all that apply.', options: [
+      { text: 'Follow the rules for its own work', correct: true, why: 'Everyone does.' },
+      { text: 'Pass safety facts on quickly and accurately', correct: true, why: 'Safety acts on them.' },
+      { text: 'Stop work that looks unsafe and ask', correct: true, why: 'Stop and ask.' },
+      { text: 'Decide whether a driver is qualified', correct: false, why: 'Safety decides.' }
+    ] } },
+    { h: '4. Quick fact' },
+    { exercise: { type: 'choose', prompt: 'A dispatcher hears a driver\'s license was suspended. What first?', options: [
+      { text: 'Tell safety now; don\'t dispatch until they confirm', correct: true, why: 'Safety checks qualification.' },
+      { text: 'Dispatch the load; check later', correct: false, why: 'Could put an unqualified driver on the road.' },
+      { text: 'Ask the driver to show their license', correct: false, why: 'Safety checks the record.' },
+      { text: 'Wait for the annual review', correct: false, why: 'Too late.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Who writes the conditions inspectors use to put a truck out of service?', o: ['CVSA', 'FMCSA', 'The state DMV', 'The carrier'], a: 0, e: 'CVSA sets the inspection procedures and out-of-service criteria used across North America.' },
+    { t: 'wwyd', q: 'A driver mentions to you they started a new medication. You:', o: ['Tell safety so they can check qualification', 'Ask the driver what the medication is for', 'Wait to see if it affects their driving first', 'Tell dispatch to take them off the board'], a: 0, e: 'Pass safety facts on quickly. Safety decides what it means for qualification.' },
+    { t: 'scenario', q: 'Who owns the safety program at a carrier?', o: ['The safety manager', 'Each driver for themselves', 'The dispatch supervisor', 'The insurance company'], a: 0, e: 'Tasks are shared differently at each company, but the safety manager owns the program.' }
+  ],
+  takeaways: ['Safety qualifies, tests, monitors, inspects and responds.', 'FMCSA, states, CVSA and PHMSA set and enforce the rules.', 'Bring facts to safety quickly; safety decides.'],
+  tips: ['Learn who covers safety after hours at your company.', 'When in doubt, ask safety before acting.'],
+  mistakes: ['Deciding a driver is fine to drive without asking safety.', 'Sitting on a safety fact until the next meeting.']
+});
+
+/* ---------- Safety Beginner: Finding the Rule ---------- */
+deepen('safety.m1.l2', {
+  minutes: 17,
+  body: [
+    { h: 'From a question to the part' },
+    { dialog: [
+      ['Coordinator', 'A driver wants to know if he can do a 34-hour restart this weekend. Who do I ask?'],
+      ['Safety specialist', 'That\'s hours of service, Part 395. I can answer it. What were his last 8 days?'],
+      ['Coordinator', 'And another one: the shop asks how long to keep DVIRs.'],
+      ['Safety specialist', 'That\'s Part 396. Three months. You can read 396.11 on eCFR.gov if you want the exact words.']
+    ] },
+    { h: 'Reading eCFR' },
+    { ol: ['Go to eCFR.gov and choose Title 49.', 'Open the part (for example 396), then the section (396.11).', 'Read the whole section, including exceptions.', 'Check FMCSA guidance for common questions.', 'If the decision matters, confirm with your safety manager.'] },
+    { callout: { kind: 'info', title: 'Summaries simplify', text: 'Training, posters and online posts leave out exceptions. The rule text and official guidance are the authority.' } }
+  ],
+  practiceTitle: 'Find the part',
+  practice: [
+    { h: '1. Match the question' },
+    { exercise: { type: 'classify', prompt: 'Which part covers each question?', categories: ['382', '391', '393', '395', '396'], items: [
+      { text: 'When is a random drug test due?', answer: '382', why: 'Drug and alcohol testing.' },
+      { text: 'What goes in a driver qualification file?', answer: '391', why: 'Driver qualification.' },
+      { text: 'How many tie-downs does this load need?', answer: '393', why: 'Cargo securement.' },
+      { text: 'Can the driver use personal conveyance?', answer: '395', why: 'Hours of service.' },
+      { text: 'When is the annual inspection due?', answer: '396', why: 'Inspection and maintenance.' }
+    ] } },
+    { h: '2. More parts' },
+    { exercise: { type: 'classify', prompt: 'Which part covers each?', categories: ['383', '387', '390', '392'], items: [
+      { text: 'CDL classes and endorsements', answer: '383', why: 'CDLs.' },
+      { text: 'Minimum insurance', answer: '387', why: 'Financial responsibility.' },
+      { text: 'Definition of an "accident"', answer: '390', why: 'General rules and definitions.' },
+      { text: 'Rules on distracted driving', answer: '392', why: 'Driving rules.' }
+    ] } },
+    { h: '3. Where to read' },
+    { exercise: { type: 'choose', prompt: 'Where do you read the current text of 49 CFR 395.3?', options: [
+      { text: 'eCFR.gov', correct: true, why: 'The current official text, free.' },
+      { text: 'A trucking forum thread', correct: false, why: 'Not authoritative.' },
+      { text: 'Last year\'s training slides', correct: false, why: 'May be out of date.' },
+      { text: 'A driver\'s memory of the rule', correct: false, why: 'Not reliable.' }
+    ] } },
+    { h: '4. Ask well' },
+    { exercise: { type: 'choose', prompt: 'Which question gets the fastest answer from safety?', options: [
+      { text: '"A 395 question: can driver 214 restart after 34 hours off?"', correct: true, why: 'Names the part and the facts.' },
+      { text: '"Quick question about a driver."', correct: false, why: 'No facts.' },
+      { text: '"Is this legal?"', correct: false, why: 'Too vague.' },
+      { text: '"Can you call me?"', correct: false, why: 'No facts.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'The shop asks how long DVIRs are kept. Which part?', o: ['Part 396', 'Part 395', 'Part 391', 'Part 382'], a: 0, e: 'Part 396 covers inspection, repair and maintenance, including DVIRs (396.11).' },
+    { t: 'scenario', q: 'Which part covers cargo securement?', o: ['Part 393', 'Part 392', 'Part 390', 'Part 387'], a: 0, e: 'Part 393, parts and accessories, includes cargo securement.' },
+    { t: 'wwyd', q: 'A training summary and the rule text on eCFR seem to differ. You:', o: ['Follow the rule text and ask safety', 'Follow the training summary instead', 'Use whichever answer is stricter', 'Ask a senior driver which one is right'], a: 0, e: 'Summaries simplify. The rule text is the authority; confirm with your safety manager.' }
+  ],
+  takeaways: ['382 testing, 391 qualification, 393 securement, 395 hours, 396 maintenance.', 'eCFR.gov has the current text; FMCSA guidance answers common questions.', 'Name the part when you ask safety.'],
+  tips: ['Bookmark eCFR Title 49 Parts 382–396.', 'Keep a one-page part list at your desk.'],
+  mistakes: ['Relying on a forum post for a rule.', 'Asking safety a vague question without facts.']
+});
+
+/* ---------- Safety Beginner: Driver Qualification File ---------- */
+deepen('safety.m2.l1', {
+  minutes: 18,
+  body: [
+    { h: 'A DQ file audit' },
+    { table: { head: ['Item', 'Driver 318 (hired March 2025)', 'OK?'], rows: [
+      ['Employment application', 'Signed 3 March 2025', 'Yes'],
+      ['MVR at hire, each state in past 3 years', 'Texas only; driver lived in Oklahoma until 2024', 'Missing Oklahoma'],
+      ['Safety performance history', 'Two previous employers, both answered', 'Yes'],
+      ['Road test or CDL equivalent', 'Copy of valid Class A CDL', 'Yes'],
+      ['Medical status', 'State record checked, valid to Aug 2026', 'Yes'],
+      ['Annual review', 'Due March 2026: not done', 'Overdue']
+    ] } },
+    `Two gaps: the Oklahoma driving record and the annual review. Both are fixed now and noted, so an auditor sees the gap was found and closed.`,
+    { h: 'When the previous employer doesn\'t answer' },
+    { dialog: [
+      ['Coordinator', 'One previous employer hasn\'t replied about driver 318.'],
+      ['Safety specialist', 'They must respond within 30 days. Record every attempt with dates. If they still don\'t, we document our good-faith effort in the file.']
+    ] }
+  ],
+  practiceTitle: 'Check the file',
+  practice: [
+    { h: '1. In the file or not?' },
+    { exercise: { type: 'classify', prompt: 'Does each go in the DQ file?', categories: ['DQ file', 'Kept elsewhere'], items: [
+      { text: 'Employment application', answer: 'DQ file', why: '391.21.' },
+      { text: 'Annual driving record review', answer: 'DQ file', why: '391.25.' },
+      { text: 'Drug test results', answer: 'Kept elsewhere', why: 'Kept separately under Part 382.' },
+      { text: 'Road test certificate or CDL copy', answer: 'DQ file', why: '391.31, 391.33.' }
+    ] } },
+    { h: '2. Order the checks' },
+    { exercise: { type: 'order', prompt: 'Put the qualification steps in order.', items: ['Employment application', 'Driving records, past employers, Clearinghouse', 'Medical and road test or CDL', 'New driving record and review every 12 months'] } },
+    { h: '3. Work out the date' },
+    { exercise: { type: 'extract', sourceLabel: 'Driver record', source: 'Driver 520 was hired on 10 April 2025 and still drives for you. Driver 521 left the company on 31 January 2026.', fields: [
+      { label: 'Driver 520 first annual review due (month and year)', accept: ['April 2026', 'Apr 2026'] },
+      { label: 'Keep driver 521\'s DQ file until (year)', accept: ['2029'] }
+    ] } },
+    { accordion: [{ title: 'Show the working', text: 'Driver 520: a new driving record and review every 12 months from hire, so April 2026. Driver 521: the file is kept for 3 years after leaving, so January 2029.' }] },
+    { h: '4. Find the gap' },
+    { exercise: { type: 'choose', prompt: 'A driver lived in two states in the past 3 years. At hire, how many driving record checks are needed?', options: [
+      { text: 'One from each state', correct: true, why: 'Each state with a license in the past 3 years.' },
+      { text: 'Only the current state', correct: false, why: 'All states in the past 3 years.' },
+      { text: 'None if they have a valid CDL', correct: false, why: 'Records are still checked.' },
+      { text: 'Only if they had a violation', correct: false, why: 'Always required.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'An auditor asks for proof a driver was qualified. Where do you look?', o: ['The driver qualification file', 'The driver\'s payroll record', 'The dispatch notes for their loads', 'The drug testing file'], a: 0, e: 'The DQ file (391.51) holds the proof of qualification.' },
+    { t: 'wwyd', q: 'You find a DQ file missing a driving record from a prior state. You:', o: ['Order it now and note the gap was fixed', 'Leave it, since the driver is already hired', 'Back-date a note saying it was done', 'Remove the driver\'s file from the audit'], a: 0, e: 'Fix the gap and record it honestly. Never back-date records.' },
+    { t: 'scenario', q: 'How often is a driver\'s record reviewed after hire?', o: ['Every 12 months', 'Every 24 months', 'Only after a crash', 'Every 6 months'], a: 0, e: '391.25 requires a new driving record and review every 12 months.' }
+  ],
+  takeaways: ['Application, records, history, road test or CDL, medical, annual review.', 'Keep the file during employment and 3 years after.', 'Fix gaps honestly and record the fix.'],
+  tips: ['Run a monthly report of annual reviews due.', 'Log every attempt to reach a previous employer.'],
+  mistakes: ['Checking only the current state\'s driving record.', 'Filing drug test results in the DQ file.']
+});
+
+/* ---------- Safety Beginner: Medical Qualification ---------- */
+deepen('safety.m2.l2', {
+  minutes: 17,
+  body: [
+    { h: 'Planning an exam' },
+    { dialog: [
+      ['Safety specialist', 'Driver 117\'s medical expires on the 14th. Can you build the exam into his home time?'],
+      ['Dispatcher', 'He\'s home the 9th and 10th. I\'ll route him back by the 8th.'],
+      ['Safety specialist', 'Good. I\'ll book a registry examiner near him for the 9th and check the state record after.'],
+      ['Dispatcher', 'And if the exam gives him a shorter card?'],
+      ['Safety specialist', 'Then I\'ll update the expiry list and tell you the new date.']
+    ] },
+    { h: 'Expiry list' },
+    { table: { head: ['Driver', 'Certificate expires', 'Status', 'Action'], rows: [
+      ['117', '14 May', '30 days', 'Exam booked in home time 9 May'],
+      ['204', '2 May', '18 days', 'Not booked: plan this week'],
+      ['331', '20 April', 'Expired', 'Off the board until new exam'],
+      ['415', '30 June', '12-month card for blood pressure', 'Watch list']
+    ] } }
+  ],
+  practiceTitle: 'Keep drivers qualified',
+  practice: [
+    { h: '1. Who decides?' },
+    { exercise: { type: 'classify', prompt: 'Who is responsible for each?', categories: ['Dispatch', 'Safety', 'Medical examiner'], items: [
+      { text: 'Planning the exam into home time', answer: 'Dispatch', why: 'Planning.' },
+      { text: 'Deciding if the driver is physically qualified', answer: 'Medical examiner', why: 'The examiner decides.' },
+      { text: 'Deciding when the driver returns to the board', answer: 'Safety', why: 'Safety decides.' },
+      { text: 'Setting a shorter certificate period', answer: 'Medical examiner', why: 'To monitor a condition.' }
+    ] } },
+    { h: '2. Read the list' },
+    { exercise: { type: 'multi', prompt: 'Which of these drivers need action this week? Select all that apply.', options: [
+      { text: 'Driver 204: 18 days, not booked', correct: true, why: 'Plan the exam now.' },
+      { text: 'Driver 331: expired', correct: true, why: 'Off the board until a new exam.' },
+      { text: 'Driver 117: booked for 9 May', correct: false, why: 'Already planned.' },
+      { text: 'Driver 415: valid to 30 June', correct: false, why: 'Watch, no action yet.' }
+    ] } },
+    { h: '3. Where to check' },
+    { exercise: { type: 'choose', prompt: 'Since June 23, 2025, where does a carrier check a CDL driver\'s medical status?', options: [
+      { text: 'The state driving record', correct: true, why: 'Results go electronically through FMCSA to the state.' },
+      { text: 'A paper card the driver brings in', correct: false, why: 'No longer the main source.' },
+      { text: 'The driver\'s doctor', correct: false, why: 'Not the official record.' },
+      { text: 'The Clearinghouse', correct: false, why: 'That is for drug and alcohol.' }
+    ] } },
+    { h: '4. Variance' },
+    { exercise: { type: 'choose', prompt: 'A driver has a vision exemption. What must they carry?', options: [
+      { text: 'The variance document', correct: true, why: 'Variances must still be carried.' },
+      { text: 'Nothing; it\'s all on the state record', correct: false, why: 'The variance is still carried.' },
+      { text: 'Their eye doctor\'s phone number', correct: false, why: 'Not the requirement.' },
+      { text: 'A copy of the DQ file', correct: false, why: 'Not required.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'How long can a medical certificate be valid at most?', o: ['24 months', '12 months', '36 months', '6 months'], a: 0, e: 'Up to 24 months. The examiner may set a shorter period to monitor a condition.' },
+    { t: 'wwyd', q: 'A driver\'s certificate expired yesterday. Dispatch has a load for them. You:', o: ['Keep them off and replan the load', 'Let them run if the exam is booked', 'Let them finish this week, then exam', 'Let them drive empty miles only'], a: 0, e: 'Expired means not medically qualified. They can\'t drive a CMV until a new exam.' },
+    { t: 'scenario', q: 'A driver mentions a new heart condition. What do you do?', o: ['Tell safety at once', 'Note it for their next medical exam', 'Ask them to see a doctor next year', 'Take them off the board yourself'], a: 0, e: 'Tell safety at once; safety decides what it means for qualification.' }
+  ],
+  takeaways: ['A registry examiner certifies for up to 24 months.', 'Medical status is on the state driving record for CDL drivers.', 'Expired means off the board; plan exams into home time.'],
+  tips: ['Work the expiry list 30 days ahead.', 'Book exams near the driver\'s home.'],
+  mistakes: ['Letting a driver run on an expired certificate.', 'Waiting until expiry week to plan the exam.']
+});
+
+/* ---------- Safety Beginner: Drug and Alcohol Basics ---------- */
+deepen('safety.m2.l3', {
+  minutes: 18,
+  body: [
+    { h: 'Random selection, handled right' },
+    { dialog: [
+      ['DER', 'Driver 309 was selected for a random drug test. Where is he?'],
+      ['Dispatcher', 'About 40 minutes from the yard, empty.'],
+      ['DER', 'Please have him come straight in; there\'s a collection site near the yard. Just tell him he\'s needed for a test, no detail on the radio.'],
+      ['Dispatcher', 'Okay. And his next load?'],
+      ['DER', 'Plan it for after the collection. I\'ll tell you if anything changes, but not why.']
+    ] },
+    `Once notified, the driver goes to the collection site straight away. Dispatch learns only whether the driver is available.`,
+    { h: 'Clearinghouse queries' },
+    { table: { head: ['Query', 'When', 'If a record shows'], rows: [
+      ['Full', 'Before a driver starts; driver consents in the Clearinghouse', 'Driver can\'t perform safety-sensitive work'],
+      ['Limited', 'At least once a year for every driver', 'Full query within 24 hours, or driver comes off safety-sensitive work']
+    ] } }
+  ],
+  practiceTitle: 'Run the program',
+  practice: [
+    { h: '1. Which test?' },
+    { exercise: { type: 'classify', prompt: 'Which test type fits each?', categories: ['Pre-employment', 'Random', 'Reasonable suspicion', 'Follow-up'], items: [
+      { text: 'New hire before their first load', answer: 'Pre-employment', why: 'Negative result first.' },
+      { text: 'Unannounced selection from the pool', answer: 'Random', why: 'Through the year.' },
+      { text: 'Supervisor observes slurred speech and smell of alcohol', answer: 'Reasonable suspicion', why: 'Trained supervisor, specific signs.' },
+      { text: 'Driver returned after a violation and SAP program', answer: 'Follow-up', why: 'Set by the SAP.' }
+    ] } },
+    { h: '2. Confidential?' },
+    { exercise: { type: 'classify', prompt: 'Who may know each?', categories: ['Dispatch may know', 'DER only'], items: [
+      { text: 'Driver 309 is unavailable today', answer: 'Dispatch may know', why: 'Needed for planning.' },
+      { text: 'Driver 309\'s test result', answer: 'DER only', why: 'Confidential.' },
+      { text: 'Driver 309 is available again', answer: 'Dispatch may know', why: 'Planning.' },
+      { text: 'Why driver 309 was removed', answer: 'DER only', why: 'Confidential.' }
+    ] } },
+    { h: '3. Work out the numbers' },
+    { exercise: { type: 'extract', sourceLabel: 'Testing pool', source: 'The carrier has 200 drivers in its 2026 random pool. Minimum rates: 50% drugs, 10% alcohol.', fields: [
+      { label: 'Minimum drug tests in 2026', accept: ['100'] },
+      { label: 'Minimum alcohol tests in 2026', accept: ['20'] }
+    ] } },
+    { h: '4. Limited query hit' },
+    { exercise: { type: 'choose', prompt: 'A limited annual query shows a record for a driver. What must happen?', options: [
+      { text: 'Full query within 24 hours, or driver comes off', correct: true, why: 'The rule.' },
+      { text: 'Nothing until next year\'s query', correct: false, why: 'Must act within 24 hours.' },
+      { text: 'Fire the driver immediately', correct: false, why: 'Run the full query first.' },
+      { text: 'Ask the driver what the record is', correct: false, why: 'Run the full query.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'What are the 2026 FMCSA minimum random testing rates?', o: ['50% drugs, 10% alcohol', '25% drugs, 10% alcohol', '50% drugs, 50% alcohol', '10% drugs, 25% alcohol'], a: 0, e: 'For 2026: 50% of drivers for drugs and 10% for alcohol.' },
+    { t: 'wwyd', q: 'A coworker asks why a driver left mid-route for a clinic. You:', o: ['Say you can\'t discuss it', 'Explain it was a random test', 'Say it was probably a failed test', 'Tell them to ask the driver'], a: 0, e: 'Testing is confidential. Coworkers don\'t learn why a driver is unavailable.' },
+    { t: 'scenario', q: 'Since November 18, 2024, what happens to a driver in prohibited status?', o: ['The state removes CDL privileges', 'The carrier pays a fine for them', 'They may drive only intrastate', 'Nothing until their next medical'], a: 0, e: 'States remove CDL privileges until the driver completes return-to-duty.' }
+  ],
+  takeaways: ['Test types: pre-employment, random, post-accident, reasonable suspicion, return-to-duty, follow-up.', 'Full query before hire; at least a limited query yearly.', 'Results go to the DER; dispatch learns availability only.'],
+  tips: ['Notify random selections when the driver can go straight to a site.', 'Keep the DER\'s number in the dispatch contact list.'],
+  mistakes: ['Telling a driver why on an open radio channel.', 'Sharing test reasons with coworkers.']
+});
+
+/* ---------- Safety Beginner: ELD Records and Coercion ---------- */
+deepen('safety.m3.l2', {
+  minutes: 18,
+  body: [
+    { h: 'Correcting a log the right way' },
+    { dialog: [
+      ['Log auditor', 'Driver 207\'s ELD shows him on duty not driving at the Dalton shipper from 14:00 to 16:00, but the bill of lading says he loaded and left at 14:40.'],
+      ['Log auditor', 'I\'ll propose an edit: driving from 14:40, with the note "per BOL 55821, departed 14:40".'],
+      ['Driver', '(next morning) I see the proposed edit. Yeah, that\'s right, I forgot to change status.'],
+      ['Log auditor', 'Thanks. Once you accept it, it\'s in the record with the note.']
+    ] },
+    `The carrier proposed; the driver accepted and certified. The note explains why, and the supporting document backs it up.`,
+    { h: 'Question or coercion?' },
+    { compare: {
+      yes: { title: 'A fair question', items: ['"Can you make 08:00 legally, or should I move it?"', '"Your clock ends at 19:00. Want me to set up a relay?"', '"Tell me if you\'re too tired, and I\'ll replan."'] },
+      no: { title: 'Possible coercion (390.6)', items: ['"Make it or you\'re off next week\'s loads."', '"Log it as off duty and keep going."', '"Other drivers don\'t complain about hours."'] }
+    } }
+  ],
+  practiceTitle: 'Keep logs true',
+  practice: [
+    { h: '1. Who does what?' },
+    { exercise: { type: 'classify', prompt: 'Who does each?', categories: ['Driver', 'Carrier'], items: [
+      { text: 'Certifies the day\'s log', answer: 'Driver', why: 'Drivers certify their own logs.' },
+      { text: 'Proposes an edit with a note', answer: 'Carrier', why: 'Carrier proposes.' },
+      { text: 'Accepts or rejects a proposed edit', answer: 'Driver', why: 'Takes effect only if accepted.' },
+      { text: 'Gets a broken ELD fixed within 8 days', answer: 'Carrier', why: '395.34.' }
+    ] } },
+    { h: '2. ELD down' },
+    { exercise: { type: 'order', prompt: 'An ELD fails on the road. Put the steps in order.', items: ['Driver notes the malfunction and tells the carrier', 'Driver rebuilds the current day and previous 7 days on paper', 'Driver keeps paper logs going', 'Carrier repairs or replaces the ELD within 8 days'] } },
+    { h: '3. Spot coercion' },
+    { exercise: { type: 'classify', prompt: 'Is each message a fair question or possible coercion?', categories: ['Fair question', 'Possible coercion'], items: [
+      { text: '"Can you make it legally?"', answer: 'Fair question', why: 'Asks, doesn\'t threaten.' },
+      { text: '"Run it or lose your truck."', answer: 'Possible coercion', why: 'Threat of loss of work.' },
+      { text: '"Do you want a relay at Gary?"', answer: 'Fair question', why: 'Offers a legal option.' },
+      { text: '"Change your status to off duty while waiting."', answer: 'Possible coercion', why: 'Falsifying.' }
+    ] } },
+    { h: '4. Supporting documents' },
+    { exercise: { type: 'multi', prompt: 'Which help audit a log? Select all that apply.', options: [
+      { text: 'Fuel receipts', correct: true, why: 'Time and place.' },
+      { text: 'Bills of lading', correct: true, why: 'Pickup and delivery times.' },
+      { text: 'Toll records', correct: true, why: 'Time and place.' },
+      { text: 'The driver\'s pay rate', correct: false, why: 'Not evidence of duty status.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'An ELD fails on Monday. By when must the carrier repair or replace it?', o: ['Within 8 days, unless FMCSA extends it', 'Within 24 hours of the malfunction', 'At the truck\'s next annual inspection', 'Within 30 days of the driver\'s report'], a: 0, e: '395.34: within 8 days, or the carrier asks FMCSA for more time.' },
+    { t: 'wwyd', q: 'A manager asks you to change a driver\'s log to hide a violation. You:', o: ['Refuse and tell the safety manager', 'Change it, since it\'s the manager\'s call', 'Change it and add a note explaining why', 'Ask the driver to change it themselves'], a: 0, e: 'Nobody may change records to hide a violation. Since April 1, 2026, ELD tampering is an OOS violation.' },
+    { t: 'scenario', q: 'How long are records of duty status and supporting documents kept?', o: ['6 months', '3 months', '1 year', '3 years'], a: 0, e: '395.8(k): 6 months.' }
+  ],
+  takeaways: ['Drivers certify; carriers propose edits with notes.', 'ELD down: paper logs, rebuild 7 days, fix within 8 days.', 'Ask, don\'t threaten: coercion is prohibited (390.6).'],
+  tips: ['Check logs against fuel and BOL times.', 'Offer a legal option whenever you ask about hours.'],
+  mistakes: ['Editing a log without the driver\'s acceptance.', 'Threatening loads or pay over hours.']
+});
+
+/* ---------- Safety Beginner: DVIRs and Annual Inspections ---------- */
+deepen('safety.m4.l1', {
+  minutes: 17,
+  body: [
+    { h: 'One defect, start to finish' },
+    { table: { head: ['Step', 'Who', 'Record'], rows: [
+      ['18:10: "left brake chamber leaking" on DVIR', 'Driver', 'DVIR, signed'],
+      ['18:30: truck tagged, no dispatch', 'Maintenance', 'Hold in the system'],
+      ['07:15: chamber replaced', 'Technician', 'Work order 33127'],
+      ['07:40: repair certified on the DVIR', 'Maintenance', 'Signature and date'],
+      ['08:05: next driver reviews and signs', 'Driver', 'Signature on the DVIR']
+    ] } },
+    `The loop is only closed when all five lines are there. A repaired truck with no certification looks, to an auditor, like a truck that ran with a defect.`,
+    { h: 'Annual inspection dates' },
+    { dialog: [
+      ['Safety', 'Trailer 5521\'s annual was done on 12 March 2025. When\'s it due?'],
+      ['Maintenance', 'By 12 March 2026. It\'s on the 30-day warning list now.'],
+      ['Safety', 'And the report?'],
+      ['Maintenance', 'Kept until May 2026: 14 months. The decal\'s on the trailer.']
+    ] }
+  ],
+  practiceTitle: 'Close the loop',
+  practice: [
+    { h: '1. Order the DVIR loop' },
+    { exercise: { type: 'order', prompt: 'Put the DVIR steps in order.', items: ['Driver reports the defect on the DVIR', 'Repair, or certify none is needed', 'Carrier certifies the fix', 'Next driver reviews and signs'] } },
+    { h: '2. DVIR needed?' },
+    { exercise: { type: 'classify', prompt: 'For a property carrier, is a written DVIR needed?', categories: ['DVIR needed', 'Not needed'], items: [
+      { text: 'Driver finds a cracked windshield at end of day', answer: 'DVIR needed', why: 'Safety defect found.' },
+      { text: 'No defects found or reported', answer: 'Not needed', why: 'Property carriers: only with defects.' },
+      { text: 'Another driver tells them the brake light is out', answer: 'DVIR needed', why: 'Told of a defect.' }
+    ] } },
+    { h: '3. Work out the dates' },
+    { exercise: { type: 'extract', sourceLabel: 'Inspection', source: 'Truck 811 annual inspection completed 20 June 2025.', fields: [
+      { label: 'Next annual due by (month and year)', accept: ['June 2026', 'Jun 2026'] },
+      { label: 'Keep the report until (month and year)', accept: ['August 2026', 'Aug 2026'] }
+    ] } },
+    { accordion: [{ title: 'Show the working', text: 'Annual at least every 12 months: June 2026. Report kept 14 months: June 2025 + 14 = August 2026.' }] },
+    { h: '4. Who owns it?' },
+    { exercise: { type: 'classify', prompt: 'Who owns each?', categories: ['Maintenance', 'Safety'], items: [
+      { text: 'Repairing and certifying DVIR defects', answer: 'Maintenance', why: 'Repairs.' },
+      { text: 'Auditing that every defect was closed before the unit ran', answer: 'Safety', why: 'Audit.' },
+      { text: 'Scheduling annual inspections', answer: 'Maintenance', why: 'Scheduling.' },
+      { text: 'Checking no annual is overdue', answer: 'Safety', why: 'Audit.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'wwyd', q: 'A truck was repaired but nobody signed the DVIR certification. You:', o: ['Get the repair certified before it runs', 'Let it run, since the repair was done', 'Sign it yourself with the driver\'s name', 'Throw the DVIR away and start fresh'], a: 0, e: 'The loop closes with the carrier\'s certification and the next driver\'s review. Never sign for someone else.' },
+    { t: 'scenario', q: 'How long is an annual inspection report kept?', o: ['14 months', '12 months', '3 months', '3 years'], a: 0, e: '396.21: 14 months.' },
+    { t: 'scenario', q: 'A trailer\'s last annual was 13 months ago. What is it?', o: ['A violation on the carrier\'s record', 'Fine until the report\'s 14-month mark', 'Fine if the decal is still on', 'Only a problem for hazmat loads'], a: 0, e: 'Annual inspections are due at least every 12 months (396.17).' }
+  ],
+  takeaways: ['Report, repair, certify, next driver signs.', 'Annual at least every 12 months; keep the report 14 months.', 'DVIRs and certifications are kept 3 months.'],
+  tips: ['Give maintenance a 30-day warning on annual due dates.', 'Hold units with open DVIR defects in the system.'],
+  mistakes: ['Running a repaired truck without the certification.', 'Counting the decal as proof the annual isn\'t overdue.']
+});
+
+/* ---------- Safety Beginner: Roadside Inspections ---------- */
+deepen('safety.m4.l2', {
+  minutes: 18,
+  body: [
+    { h: 'An out-of-service call' },
+    { dialog: [
+      ['Driver', 'Got a Level I at the scale. They put me out of service for a brake out of adjustment.'],
+      ['You', 'Okay. You\'re safe and parked at the scale?'],
+      ['Driver', 'Yeah. The shop is only 5 miles away. Dispatch says just run it there.'],
+      ['You', 'No. Out of service means it doesn\'t move until it\'s fixed, unless the inspector allows it. I\'ll get a mobile tech to you. Send me a photo of the report.'],
+      ['You', '(to maintenance) T-602 OOS at the Ehrenberg scale, brake adjustment. Mobile repair needed. Report photo attached.'],
+      ['You', '(to safety) T-602 Level I, OOS brakes. Report in the folder; 15-day return due.']
+    ] },
+    { h: 'After the inspection' },
+    { table: { head: ['Step', 'Who', 'When'], rows: [
+      ['Send the report to the carrier', 'Driver', 'Same day'],
+      ['Repair vehicle violations', 'Maintenance', 'Before it moves (OOS) or promptly'],
+      ['Handle driver violations', 'Safety', 'Promptly'],
+      ['Certify corrections and return the report', 'Carrier', 'Within 15 days (396.9)'],
+      ['Check the record; challenge real errors in DataQs', 'Safety', 'When it posts']
+    ] } }
+  ],
+  practiceTitle: 'After the inspection',
+  practice: [
+    { h: '1. Which level?' },
+    { exercise: { type: 'classify', prompt: 'Which inspection level is each?', categories: ['Level I', 'Level II', 'Level III', 'Level V'], items: [
+      { text: 'Driver documents and the vehicle, including underneath', answer: 'Level I', why: 'Full inspection.' },
+      { text: 'Walk-around of driver and vehicle, no crawling under', answer: 'Level II', why: 'Walk-around.' },
+      { text: 'License, medical, hours and records only', answer: 'Level III', why: 'Driver only.' },
+      { text: 'Vehicle only, at the carrier\'s terminal', answer: 'Level V', why: 'Vehicle only.' }
+    ] } },
+    { h: '2. Order the follow-up' },
+    { exercise: { type: 'order', prompt: 'Put the steps after an inspection with violations in order.', items: ['Driver sends the report the same day', 'Maintenance repairs vehicle violations', 'Carrier certifies corrections and returns the report', 'Safety checks the record when it posts'] } },
+    { h: '3. OOS or not?' },
+    { exercise: { type: 'choose', prompt: 'A truck is OOS for brakes 5 miles from your shop. What is allowed?', options: [
+      { text: 'Repair on site or tow, unless the inspector allows a move', correct: true, why: 'OOS means it doesn\'t move.' },
+      { text: 'Drive slowly to the shop with flashers on', correct: false, why: 'Serious violation.' },
+      { text: 'Wait 10 hours and then drive it', correct: false, why: 'Time only applies to some driver OOS.' },
+      { text: 'Send another driver to move it', correct: false, why: 'Still OOS.' }
+    ] } },
+    { h: '4. Challenge it?' },
+    { exercise: { type: 'choose', prompt: 'A report lists a violation for a part your truck doesn\'t have. Safety:', options: [
+      { text: 'Files a DataQs request with evidence', correct: true, why: 'Real errors are challenged there.' },
+      { text: 'Ignores it; it will fall off', correct: false, why: 'It affects your record.' },
+      { text: 'Calls the inspector to argue', correct: false, why: 'Use DataQs.' },
+      { text: 'Deletes it from the carrier\'s copy', correct: false, why: 'Never alter records.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'When are CVSA\'s out-of-service criteria updated?', o: ['Every April 1', 'Every January 1', 'Every 5 years', 'When FMCSA writes a new part'], a: 0, e: 'The OOS criteria are updated each April 1. The 2026 edition added ELD tampering.' },
+    { t: 'wwyd', q: 'Dispatch wants an OOS truck "just driven to the shop". You:', o: ['Say no and arrange repair on site or a tow', 'Agree if it\'s under 10 miles', 'Agree if the driver feels it\'s safe', 'Agree at night when fewer police are out'], a: 0, e: 'Moving an OOS vehicle before the condition is fixed is a serious violation, unless the inspector allows it.' },
+    { t: 'scenario', q: 'Within how many days is a corrected inspection report returned?', o: ['15 days', '30 days', '7 days', '90 days'], a: 0, e: '396.9: the carrier certifies corrections and returns the report as the form directs within 15 days.' }
+  ],
+  takeaways: ['Level I full, II walk-around, III driver, V vehicle.', 'OOS means stop until fixed.', 'Report same day; return certified within 15 days; challenge real errors in DataQs.'],
+  tips: ['Keep a folder for inspection reports with a 15-day tracker.', 'Ask the driver for a photo of the report straight away.'],
+  mistakes: ['Driving an OOS vehicle "just to the shop".', 'Forgetting to return the corrected report.']
+});
+
+/* ---------- Safety Beginner: Crash First Steps ---------- */
+deepen('safety.m5.l1', {
+  minutes: 18,
+  body: [
+    { h: 'Recordable or not?' },
+    { table: { head: ['Crash', 'Fatality?', 'Injury treated away from scene?', 'Tow for disabling damage?', 'Accident under 390.5?'], rows: [
+      ['Truck clips a mirror in a parking lot', 'No', 'No', 'No', 'No'],
+      ['Car rear-ends trailer, car towed', 'No', 'No', 'Yes', 'Yes'],
+      ['Driver of car taken to hospital', 'No', 'Yes', 'No', 'Yes'],
+      ['Truck backs into a pole at a private dock', 'No', 'No', 'No', 'No (and not on a public road)']
+    ] } },
+    { h: 'The clock' },
+    { table: { head: ['Test', 'Should be done', 'Attempts stop'], rows: [
+      ['Post-accident alcohol', 'Within 2 hours', '8 hours'],
+      ['Post-accident drug', 'As soon as possible', '32 hours']
+    ] } },
+    `A crash at 23:00 that waits until 08:00 is already past the 8-hour alcohol limit. That is why safety must hear at once.`,
+    { dialog: [
+      ['Agent', 'Safety on-call isn\'t answering. Crash with a tow at 23:05.'],
+      ['Team leader', 'Use the backup on the call list. Keep trying both, and log every attempt with the time.']
+    ] }
+  ],
+  practiceTitle: 'First steps',
+  practice: [
+    { h: '1. Order the steps' },
+    { exercise: { type: 'order', prompt: 'Put the crash call steps in order.', items: ['Injuries? 911 first', 'Protect the scene: flashers, warning devices', 'Record: photos, names, police report number', 'Tell safety at once'] } },
+    { h: '2. Accident or not?' },
+    { exercise: { type: 'classify', prompt: 'Does each meet the 390.5 accident definition?', categories: ['Accident', 'Not an accident'], items: [
+      { text: 'Car driver taken to hospital for treatment', answer: 'Accident', why: 'Injury treated away from the scene.' },
+      { text: 'Minor scrape, both drive away', answer: 'Not an accident', why: 'No fatality, treated injury or tow.' },
+      { text: 'Pickup truck towed with a broken axle', answer: 'Accident', why: 'Disabling damage, tow.' },
+      { text: 'Bandage given at the scene, no hospital', answer: 'Not an accident', why: 'Treated at the scene only.' }
+    ] } },
+    { h: '3. The clock' },
+    { exercise: { type: 'extract', sourceLabel: 'Crash', source: 'The crash happened at 22:30.', fields: [
+      { label: 'Alcohol test attempts stop at', accept: ['06:30', '0630'] },
+      { label: 'Drug test attempts stop at (time)', accept: ['06:30', '0630'] }
+    ] } },
+    { accordion: [{ title: 'Show the working', text: 'Alcohol: 22:30 + 8 hours = 06:30 the next morning. Drug: 22:30 + 32 hours = 06:30 the day after next.' }] },
+    { h: '4. Facts, not fault' },
+    { exercise: { type: 'choose', prompt: 'How do you record what happened?', options: [
+      { text: 'In the driver\'s words, with facts and times', correct: true, why: 'Fault is for others.' },
+      { text: 'With your view of who caused it', correct: false, why: 'Leave fault to safety and insurers.' },
+      { text: 'Only after the police report arrives', correct: false, why: 'Record now.' },
+      { text: 'In a group chat for speed', correct: false, why: 'Use the proper record.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'A towed-vehicle crash goes in the accident register. How long is the register kept?', o: ['3 years', '1 year', '6 months', '5 years'], a: 0, e: '390.15: 3 years.' },
+    { t: 'wwyd', q: 'Safety on-call doesn\'t answer after a crash with a tow at 23:00. You:', o: ['Call the backup and log every attempt', 'Leave a voicemail and wait until morning', 'Email safety for the morning', 'Decide on testing yourself'], a: 0, e: 'Testing time limits are short. Use the backup on the call list and keep trying.' },
+    { t: 'scenario', q: 'When do post-accident alcohol test attempts stop?', o: ['8 hours after the crash', '2 hours after the crash', '32 hours after the crash', '24 hours after the crash'], a: 0, e: 'Alcohol tests should be done within 2 hours; attempts stop at 8 hours (382.303).' }
+  ],
+  takeaways: ['People first, then scene, record, safety.', 'Accident = fatality, injury treated away, or tow for disabling damage.', 'Alcohol test by 8 hours, drug by 32: safety hears at once.'],
+  tips: ['Keep the safety on-call list with a backup at the desk.', 'Write down times as they happen.'],
+  mistakes: ['Holding a night crash for the morning.', 'Recording your own opinion of fault.']
+});
+
+/* ---------- Safety Beginner: Everyone's Part ---------- */
+deepen('safety.m5.l2', {
+  minutes: 17,
+  body: [
+    { h: 'A refusal handled well' },
+    { dialog: [
+      ['Driver', 'I can\'t take the Memphis load. I\'d run out of hours two hours short.'],
+      ['Dispatcher', 'Thanks for saying so. I\'ll find another driver. Is there anything legal you can take today?'],
+      ['Driver', 'Something under 300 miles.'],
+      ['Dispatcher', 'I\'ve got Little Rock. I\'ll send it.']
+    ] },
+    `The driver refused a load that would break the hours rules. That refusal is protected under 49 U.S.C. 31105. The dispatcher replanned without pressure.`,
+    { h: 'Wrong record, right fix' },
+    { compare: {
+      yes: { title: 'Right', items: ['Add a dated correction through the proper process', 'Note who corrected it and why', 'Keep the original visible'] },
+      no: { title: 'Wrong', items: ['White-out or overwrite the date', 'Back-date a new copy', 'Delete the record and start again'] }
+    } }
+  ],
+  practiceTitle: 'Your part',
+  practice: [
+    { h: '1. Decide or bring to safety?' },
+    { exercise: { type: 'classify', prompt: 'For a dispatcher, is each theirs to decide or to bring to safety?', categories: ['Dispatcher decides', 'Bring to safety'], items: [
+      { text: 'Replanning a load for a tired driver', answer: 'Dispatcher decides', why: 'Planning is theirs.' },
+      { text: 'A doubt about whether hours are legal', answer: 'Bring to safety', why: 'Rule question.' },
+      { text: 'A crash call', answer: 'Bring to safety', why: 'Safety decides reports and tests.' },
+      { text: 'A plan that fits the hours', answer: 'Dispatcher decides', why: 'Planning.' }
+    ] } },
+    { h: '2. Who brings what?' },
+    { exercise: { type: 'classify', prompt: 'Who usually brings each to safety?', categories: ['Maintenance coordinator', 'After-hours agent', 'Manager'], items: [
+      { text: 'A recurring brake defect on several trucks', answer: 'Maintenance coordinator', why: 'Recurring defects.' },
+      { text: 'A crash with an injury at 01:00', answer: 'After-hours agent', why: 'Night crashes.' },
+      { text: 'A target that would need bending a rule', answer: 'Manager', why: 'Priorities and resources.' }
+    ] } },
+    { h: '3. Fix the record' },
+    { exercise: { type: 'choose', prompt: 'A DVIR has the wrong date. What is right?', options: [
+      { text: 'A dated correction through the proper process', correct: true, why: 'Records stay true.' },
+      { text: 'Overwrite the date', correct: false, why: 'Never change records.' },
+      { text: 'Make a new copy with the right date', correct: false, why: 'That\'s back-dating.' },
+      { text: 'Delete it', correct: false, why: 'Never delete records.' }
+    ] } },
+    { h: '4. Speaking up' },
+    { exercise: { type: 'multi', prompt: 'Which are protected? Select all that apply.', options: [
+      { text: 'Reporting a safety violation to the safety manager', correct: true, why: 'STAA protection.' },
+      { text: 'Refusing to drive in violation of safety rules', correct: true, why: 'STAA protection.' },
+      { text: 'A good-faith safety stop', correct: true, why: 'Nobody is punished for it.' },
+      { text: 'Skipping a load because it is inconvenient', correct: false, why: 'Not a safety reason.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'What law protects a driver who refuses a load that breaks the hours rules?', o: ['49 U.S.C. 31105 (STAA)', '49 CFR 395.8', '49 CFR 391.51', 'The CVSA OOS criteria'], a: 0, e: 'The STAA, 49 U.S.C. 31105, protects drivers from retaliation for refusing to drive in violation of safety rules.' },
+    { t: 'wwyd', q: 'You see a truck about to leave with a flat steer tire. You:', o: ['Say stop and bring in safety', 'Mention it at the next team meeting', 'Leave it to the driver to notice', 'Email maintenance for tomorrow'], a: 0, e: 'Anyone can say stop. Nobody is punished for a good-faith safety stop.' },
+    { t: 'scenario', q: 'Who decides resources and priorities on safety?', o: ['Managers', 'Dispatchers', 'After-hours agents', 'Drivers'], a: 0, e: 'Managers decide resources and priorities, and bring anything that would bend a rule to safety.' }
+  ],
+  takeaways: ['Each department owns part of compliance and brings facts to safety.', 'Records stay true: dated corrections, never overwrite.', 'Speaking up and safety stops are protected.'],
+  tips: ['Know your company\'s anonymous reporting line.', 'Thank people who speak up; it keeps them doing it.'],
+  mistakes: ['Overwriting a wrong date on a record.', 'Pressuring a driver who refused a load for hours.']
+});
