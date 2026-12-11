@@ -5902,3 +5902,1121 @@ deepen('afhexpert.m3.l2', {
   tips: ['Pair speed with quality.', 'Share results and ask the team.'],
   mistakes: ['Targets on fewer escalations.', 'Tracking measures nobody defined.']
 });
+
+/* ===================== Round 4c: Maintenance Advanced and Expert ===================== */
+/* ---------- Advanced: Preventive Maintenance ---------- */
+deepen('advanced.m1.l1', {
+  minutes: 17,
+  body: [
+    { h: 'Whichever comes first, worked' },
+    { table: { head: ['Unit', 'Interval', 'Since last PM', 'Due?'], rows: [
+      ['T-140 (long haul)', '25,000 mi or 6 months', '14,000 mi, 6 months', 'Yes: time limit reached'],
+      ['T-152 (long haul)', '25,000 mi or 6 months', '25,300 mi, 4 months', 'Yes: mileage reached'],
+      ['RF-08 reefer unit', 'Engine hours', 'Hours at the limit', 'Yes: hours, not miles'],
+      ['TR-702 trailer', 'Annual inspection', '13 months', 'Overdue: compliance issue']
+    ] } },
+    { compare: {
+      yes: { title: 'Interval fits the duty cycle', items: ['Heavy idling or PTO work: engine hours', 'Steady over-the-road miles: mileage', 'Low-mileage units and trailers: time', 'Set from manufacturer advice, duty cycle and oil analysis'] },
+      no: { title: 'Interval copied blindly', items: ['Long-haul miles on short-haul, idling trucks', 'Mileage only on a trailer that barely moves', 'Another fleet\'s schedule with no review'] }
+    } },
+    { tabs: [
+      { label: 'PM A', body: ['Oil and filter, lube, safety inspection of brakes, tires, lights.'] },
+      { label: 'PM B', body: ['PM A plus additional filters (fuel, air) and more detailed inspections.'] },
+      { label: 'PM C', body: ['Comprehensive: may include coolant or transmission fluids, valve adjustment, per manufacturer schedule.'] }
+    ] }
+  ],
+  practiceTitle: 'Plan the PM',
+  practice: [
+    { h: '1. Which trigger fits?' },
+    { exercise: { type: 'classify', prompt: 'Match each unit to the best PM trigger.', categories: ['Mileage', 'Time', 'Engine hours'], items: [
+      { text: 'Over-the-road tractor running steady miles', answer: 'Mileage', why: 'Miles track wear.' },
+      { text: 'Trailer that sits at a drop yard', answer: 'Time', why: 'Low miles.' },
+      { text: 'Reefer unit', answer: 'Engine hours', why: 'Runs while parked.' },
+      { text: 'Truck running PTO equipment', answer: 'Engine hours', why: 'Wear without miles.' }
+    ] } },
+    { h: '2. Which PM level?' },
+    { exercise: { type: 'classify', prompt: 'Which PM level usually includes each item?', categories: ['PM A', 'PM B', 'PM C'], items: [
+      { text: 'Oil and filter, lube, brake and tire check', answer: 'PM A', why: 'Basic service.' },
+      { text: 'Fuel and air filters added', answer: 'PM B', why: 'PM A plus filters.' },
+      { text: 'Valve adjustment per manufacturer schedule', answer: 'PM C', why: 'Comprehensive.' }
+    ] } },
+    { h: '3. Due or not?' },
+    { exercise: { type: 'extract', prompt: 'Read the record and answer.', sourceLabel: 'PM record', source: 'T-161 PM A: every 15,000 miles or 4 months, whichever comes first.\nLast PM A: 4 months ago.\nMiles since: 9,800.', fields: [
+      { label: 'Is it due? (yes/no)', accept: ['yes', 'y'] },
+      { label: 'Which limit was reached? (miles/time)', accept: ['time', 'months', 'the time limit'] }
+    ] } },
+    { h: '4. Why PM?' },
+    { exercise: { type: 'choose', prompt: 'Why does a planned PM usually cost less than a reactive repair?', options: [
+      { text: 'Failures come at a worse time, place and price', correct: true, why: 'Reactive repairs cost more.' },
+      { text: 'Shops give large discounts on planned work', correct: false, why: 'Not the reason given.' },
+      { text: 'PMs remove the need for annual inspections', correct: false, why: 'Inspections still apply.' },
+      { text: 'Drivers prefer planned stops to breakdowns', correct: false, why: 'True, but not the cost reason.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'T-152\'s PM B is 25,000 miles or 6 months. It has run 25,300 miles in 4 months. Is it due?', o: ['Yes, the mileage limit came first', 'No, six months haven\'t passed yet', 'Only once both limits are reached', 'No, a 300-mile margin is allowed'], a: 0, e: 'Whichever comes first: the mileage limit.' },
+    { t: 'scenario', q: 'A reefer unit\'s PM is best triggered by:', o: ['Engine hours', 'Trailer miles', 'Calendar year end', 'Driver request'], a: 0, e: 'Reefer units run while the trailer is parked.' },
+    { t: 'wwyd', q: 'Where should a fleet\'s PM intervals come from?', o: ['Manufacturer advice, duty cycle and oil analysis', 'A long-haul fleet\'s published schedule, as is', 'The shop that charges the lowest rate', 'What the drivers think feels about right'], a: 0, e: 'Intervals vary by fleet; set them from evidence.' }
+  ],
+  takeaways: ['PM is planned service before failure; reactive costs more.', 'Mileage, time or engine hours, whichever comes first.', 'An expired annual inspection is a compliance issue.'],
+  tips: ['Match the trigger to the duty cycle.', 'Check trailers and low-mileage units by date.'],
+  mistakes: ['Copying another fleet\'s intervals.', 'Tracking only miles on units that idle.']
+});
+
+deepen('advanced.m1.l2', {
+  minutes: 17,
+  body: [
+    { h: 'Work the board right to left' },
+    { table: { head: ['Unit', 'Status', 'Issue', 'Action'], rows: [
+      ['TR-415', 'Overdue', 'Annual inspection expired yesterday', 'First: may not be permitted to operate'],
+      ['T-109', 'Overdue', 'Oil change 3,000 mi over', 'Next: cost risk, schedule now'],
+      ['T-122', 'Due', 'PM A at interval', 'Schedule this week'],
+      ['T-130', 'Due soon', 'PM in ~2,000 mi', 'Plan around loads and home time']
+    ] } },
+    { dialog: [
+      ['Coordinator', 'T-109 is 4,000 miles overdue. It keeps getting long runs.'],
+      ['Dispatcher', 'It\'s my best truck for those lanes.'],
+      ['Coordinator', 'Can we route its next load past the shop, or swap it for a run that ends near home time? I\'ll book the bay.']
+    ] },
+    { compare: {
+      yes: { title: 'Find why it\'s overdue', items: ['Dispatch couldn\'t release it: plan with dispatch', 'Shop had no capacity: book another slot or shop', 'Driver never came in: confirm with the driver'] },
+      no: { title: 'Just chase it', items: ['"Bring it in" with no plan', 'Same reminder every week', 'Escalating without knowing the cause'] }
+    } },
+    { msg: { kind: 'note', title: 'History pays', text: 'T-133 needs a starter; history shows one fitted 9 months ago. Repeat failure, possibly under parts warranty. Check before approving.' } }
+  ],
+  practiceTitle: 'Run the PM board',
+  practice: [
+    { h: '1. Status' },
+    { exercise: { type: 'classify', prompt: 'Which status fits?', categories: ['OK', 'Due soon', 'Due', 'Overdue'], items: [
+      { text: 'Not due for months', answer: 'OK', why: 'Monitor.' },
+      { text: 'Within the next 2,000 mi or 2 weeks', answer: 'Due soon', why: 'Planning window.' },
+      { text: 'At interval now', answer: 'Due', why: 'Schedule this week.' },
+      { text: 'Past interval', answer: 'Overdue', why: 'Prioritise.' }
+    ] } },
+    { h: '2. Order the board' },
+    { exercise: { type: 'order', prompt: 'Order these units by priority.', items: ['Expired annual inspection', 'Oil change 3,000 mi overdue', 'PM due this week', 'PM due soon'] } },
+    { h: '3. Fix the cause' },
+    { exercise: { type: 'classify', prompt: 'Match the reason a unit is overdue to the fix.', categories: ['Plan with dispatch', 'Find shop capacity', 'Confirm with the driver'], items: [
+      { text: 'Truck kept on long runs', answer: 'Plan with dispatch', why: 'Release needed.' },
+      { text: 'Shop fully booked', answer: 'Find shop capacity', why: 'Another slot or shop.' },
+      { text: 'Driver missed the appointment', answer: 'Confirm with the driver', why: 'Find out why.' }
+    ] } },
+    { h: '4. Use the history' },
+    { exercise: { type: 'multi', prompt: 'What can service history tell you? Select all that apply.', options: [
+      { text: 'What is coming due', correct: true, why: 'Planning.' },
+      { text: 'What keeps failing', correct: true, why: 'Repeat failures.' },
+      { text: 'What might be under warranty', correct: true, why: 'Recent parts.' },
+      { text: 'Which driver caused a failure', correct: false, why: 'Not what history shows.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Why does an expired annual inspection outrank a late oil change?', o: ['It is a compliance issue; the unit may not run', 'Inspections cost more than oil changes do, by far', 'Oil changes can wait as long as needed', 'The safety team sets the PM board order'], a: 0, e: 'Late oil is cost risk; expired inspection is compliance.' },
+    { t: 'wwyd', q: 'A unit is overdue because the shop had no capacity. You:', o: ['Book another slot or another shop', 'Ask dispatch to stop giving it loads', 'Remind the driver to come in sooner', 'Mark it OK until the shop is free'], a: 0, e: 'Fix depends on the cause.' },
+    { t: 'scenario', q: 'In a typical example, "due soon" means within the next:', o: ['2,000 miles or 2 weeks', '200 miles or 2 days', '20,000 miles or a year', 'Shift, before the driver leaves'], a: 0, e: 'A planning window to fit around loads.' }
+  ],
+  takeaways: ['Work the board: overdue, due, then due soon.', 'Overdue inspections are compliance; late oil is cost.', 'Find why a unit is overdue; fix that.'],
+  tips: ['Plan due-soon units into next week\'s loads.', 'Check history for repeat parts before approving.'],
+  mistakes: ['Sending the same reminder each week.', 'Ignoring a part fitted months ago.']
+});
+
+/* ---------- Advanced: Diagnostics ---------- */
+deepen('advanced.m2.l1', {
+  minutes: 17,
+  body: [
+    { h: 'A code call, done well' },
+    { dialog: [
+      ['Driver', 'Amber lamp just came on. Says DPF something.'],
+      ['Coordinator', 'Can you read me the full code text? Is it active?'],
+      ['Driver', 'SPN 3251, FMI 0. Active. No speed limit yet.'],
+      ['Coordinator', 'When did it start, and what were you doing?'],
+      ['Driver', 'About ten minutes ago, climbing a grade.'],
+      ['Coordinator', 'Thanks. I\'ll pull the telematics snapshot and call the shop.']
+    ] },
+    { table: { head: ['Part', 'Means', 'Example'], rows: [
+      ['SPN', 'What is affected', '3251'],
+      ['FMI', 'How it is out of range', '0'],
+      ['Active / inactive', 'Happening now, or stored from before', 'Active'],
+      ['Lamp colour', 'Urgency', 'Amber: diagnose soon']
+    ] } },
+    { compare: {
+      yes: { title: 'Code as a clue', items: ['"Code points to the DPF sensor area; please test before replacing."', 'Collect code, status, lamp, derate, timing and snapshot'] },
+      no: { title: 'Code as a diagnosis', items: ['"Code says sensor, fit a new sensor."', 'Ordering parts before anyone tests'] }
+    } }
+  ],
+  practiceTitle: 'Read the lamp and code',
+  practice: [
+    { h: '1. Lamp colours' },
+    { exercise: { type: 'classify', prompt: 'How urgent is each lamp?', categories: ['Red', 'Amber', 'Green / blue'], items: [
+      { text: 'STOP ENGINE', answer: 'Red', why: 'Stop safely as soon as possible.' },
+      { text: 'CHECK ENGINE', answer: 'Amber', why: 'Diagnose soon.' },
+      { text: 'DEF warning', answer: 'Amber', why: 'Attention needed.' },
+      { text: 'A system is on or active', answer: 'Green / blue', why: 'Information.' }
+    ] } },
+    { h: '2. Collect the facts' },
+    { exercise: { type: 'multi', prompt: 'What do you collect with a code? Select all that apply.', options: [
+      { text: 'Exact SPN and FMI', correct: true, why: 'The code itself.' },
+      { text: 'Active or inactive', correct: true, why: 'Now or historical.' },
+      { text: 'Derate or speed limit', correct: true, why: 'Affects the plan.' },
+      { text: 'When it started and what the driver was doing', correct: true, why: 'Context.' },
+      { text: 'The driver\'s guess at the part to replace', correct: false, why: 'Not a diagnosis.' }
+    ] } },
+    { h: '3. Read the code' },
+    { exercise: { type: 'extract', prompt: 'Read the telematics line.', sourceLabel: 'Telematics alert', source: 'T-120 · SPN 3251 · FMI 0 · ACTIVE · amber lamp · no derate', fields: [
+      { label: 'SPN', accept: ['3251'] },
+      { label: 'FMI', accept: ['0'] },
+      { label: 'Active or inactive?', accept: ['active'] }
+    ] } },
+    { h: '4. The vendor\'s offer' },
+    { exercise: { type: 'choose', prompt: 'The vendor wants to fit a new sensor based on the code alone. You:', options: [
+      { text: 'Ask them to test first; a code is a clue', correct: true, why: 'Wiring or connectors can cause it.' },
+      { text: 'Approve it, since the code names the sensor', correct: false, why: 'Code isn\'t a diagnosis.' },
+      { text: 'Clear the code and send the truck on its way', correct: false, why: 'Doesn\'t fix anything.' },
+      { text: 'Order two sensors to be safe on stock levels', correct: false, why: 'Parts before testing.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'What does the SPN part of a J1939 code tell you?', o: ['What is affected', 'How it is out of range', 'How urgent the lamp is', 'Which shop must repair it'], a: 0, e: 'SPN: what. FMI: how.' },
+    { t: 'scenario', q: 'An inactive code means:', o: ['It was stored earlier, not happening now', 'The engine control module itself has failed', 'The truck must stop immediately', 'The repair was already completed'], a: 0, e: 'Inactive codes are historical.' },
+    { t: 'wwyd', q: 'A red STOP ENGINE lamp comes on. You tell the driver:', o: ['Stop safely as soon as possible', 'Drive to the next shop on the list', 'Read the code and keep driving', 'Wait for the lamp to turn amber'], a: 0, e: 'Red is serious.' }
+  ],
+  takeaways: ['Lamp colour is the first clue to urgency.', 'SPN is what; FMI is how.', 'A code is a clue, not a diagnosis.'],
+  tips: ['Ask for the code text exactly as shown.', 'Pull the telematics snapshot before calling the shop.'],
+  mistakes: ['Approving parts from a code alone.', 'Forgetting to ask about derate.']
+});
+
+deepen('advanced.m2.l2', {
+  minutes: 17,
+  body: [
+    { h: 'Symptom to cause' },
+    { table: { head: ['Layer', 'T-120 example', 'Who confirms'], rows: [
+      ['Symptom', 'Low power, amber DPF lamp', 'Driver'],
+      ['Code', 'SPN 3251 FMI 0, high DPF pressure', 'Telematics / ECM'],
+      ['Finding', 'DPF heavily loaded', 'Technician'],
+      ['Cause', 'Failed regens due to faulty sensor', 'Technician, after tests']
+    ] } },
+    { h: 'Turning the report into an update' },
+    { compare: {
+      yes: { title: 'Strong dispatch update', items: ['"Two cases: if the regen works, ready 17:00 today. If not, the DPF comes off for cleaning and I\'ll get a new ETR."'] },
+      no: { title: 'Weak dispatch update', items: ['"Ready 17:00." (drops plan B)', '"Shop is working on it." (no ETR)'] }
+    } },
+    { dialog: [
+      ['Coordinator', 'Is the sensor confirmed, or still being tested?'],
+      ['Technician', 'Confirmed failed. The DPF load is the result.'],
+      ['Coordinator', 'Parts in stock? And any other findings before release?'],
+      ['Technician', 'Sensor\'s here. Nothing else so far.']
+    ] }
+  ],
+  practiceTitle: 'Read the report',
+  practice: [
+    { h: '1. Symptom or cause?' },
+    { exercise: { type: 'classify', prompt: 'Sort each item.', categories: ['Symptom', 'Cause'], items: [
+      { text: 'Low power', answer: 'Symptom', why: 'Observed.' },
+      { text: 'Failed outlet temperature sensor', answer: 'Cause', why: 'Produced the problem.' },
+      { text: 'Amber DPF lamp', answer: 'Symptom', why: 'Observed.' },
+      { text: 'Cracked hose', answer: 'Cause', why: 'Produced the problem.' }
+    ] } },
+    { h: '2. Pull from the report' },
+    { exercise: { type: 'extract', prompt: 'Read the report and answer.', sourceLabel: 'Diagnostic report T-120', source: 'Findings: DPF outlet temperature sensor failed. DPF loaded.\nRecommendation: Replace sensor, perform parked regen. If pressure remains high, remove DPF for cleaning.\nEst.: 3.2 h labor + sensor. ETR: today 17:00 (if regen successful).', fields: [
+      { label: 'Labor hours estimated', accept: ['3.2', '3.2 h', '3.2 hours'] },
+      { label: 'ETR if the regen works', accept: ['17:00', '17:00 today', 'today 17:00', '5 pm', '5pm'] },
+      { label: 'Plan B part removed for cleaning', accept: ['dpf', 'the dpf'] }
+    ] } },
+    { h: '3. Your role' },
+    { exercise: { type: 'classify', prompt: 'Is each question yours to ask?', categories: ['Coordinator question', 'Technician\'s job'], items: [
+      { text: 'What is confirmed versus still being tested?', answer: 'Coordinator question', why: 'Plan and ETR.' },
+      { text: 'Are parts in stock?', answer: 'Coordinator question', why: 'Drives the ETR.' },
+      { text: 'How exactly will you test the sensor?', answer: 'Technician\'s job', why: 'Stay in your lane.' },
+      { text: 'Is this related to a prior repair?', answer: 'Coordinator question', why: 'Warranty or repeat.' }
+    ] } },
+    { h: '4. Safe to release?' },
+    { exercise: { type: 'choose', prompt: 'Before release, which question still matters most?', options: [
+      { text: 'Are there other findings that affect safety?', correct: true, why: 'Safe to operate after repair.' },
+      { text: 'Which brand of sensor did you choose to fit?', correct: false, why: 'Not your call.' },
+      { text: 'Could you test the sensor a different way?', correct: false, why: 'Technician\'s job.' },
+      { text: 'Can the invoice be split into two parts?', correct: false, why: 'Not relevant.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'One symptom, low power, can have:', o: ['Many different causes', 'One cause, the DPF', 'No cause unless coded', 'A cause the driver names'], a: 0, e: 'Same symptom, many causes.' },
+    { t: 'wwyd', q: 'The report has a plan A and a plan B. Your dispatch update gives:', o: ['Both ETRs, with the condition', 'Plan A\'s ETR as if it were certain', 'No ETR until the job is finished', 'Plan B\'s ETR, since it is safer'], a: 0, e: 'Share both cases.' },
+    { t: 'scenario', q: 'Why ask whether a repair relates to prior work?', o: ['Possible warranty or repeat failure', 'To decide which technician to blame', 'To make the invoice look smaller', 'So the shop can skip diagnostics'], a: 0, e: 'Repeats and warranty change the decision.' }
+  ],
+  takeaways: ['Symptom is observed; cause produced it.', 'Read reports for confirmed vs tested, plan B and ETR.', 'Ask coordinator questions; leave testing to technicians.'],
+  tips: ['Give dispatch both ETRs when there is a plan B.', 'Ask about other findings before release.'],
+  mistakes: ['Passing plan A\'s ETR as certain.', 'Telling technicians how to test.']
+});
+
+deepen('advanced.m2.l3', {
+  minutes: 17,
+  body: [
+    { h: 'Which units load their DPF?' },
+    { compare: {
+      yes: { title: 'Helps passive regen', items: ['Long, steady highway runs', 'Hot exhaust for long periods'] },
+      no: { title: 'Works against it', items: ['Heavy idling', 'Short hauls and stop-start work'] }
+    } },
+    { h: 'Three calls, three answers' },
+    { table: { head: ['Call', 'Likely meaning', 'Your answer'], rows: [
+      ['Regen or HEST lamp while driving', 'Active regen, usually normal', 'Reassure; note it'],
+      ['Dash asks for a parked regen', 'Stationary regen requested', 'Do it; ignoring can lead to a derate'],
+      ['DEF warning and low power at 5°F after start-up', 'Possible frozen DEF; tanks and lines are heated', 'Ask about warm-up time and coordinate with the shop'],
+      ['DEF put in the fuel tank', 'Contamination', 'Do not run it; costly repair']
+    ] } },
+    { dialog: [
+      ['Driver', 'Dash wants a parked regen. I\'ve got an appointment in two hours.'],
+      ['Coordinator', 'Please do the regen now. If it\'s ignored, a derate can follow and you\'ll miss the appointment anyway. I\'ll tell dispatch.']
+    ] },
+    { msg: { kind: 'bad', title: 'Cleared, not fixed', text: 'Third forced regen this month on T-120. If the DPF keeps loading, something upstream is wrong: a sensor, an injector, EGR or the duty cycle.' } }
+  ],
+  practiceTitle: 'Aftertreatment calls',
+  practice: [
+    { h: '1. Which regen?' },
+    { exercise: { type: 'classify', prompt: 'Match each description.', categories: ['Passive', 'Active', 'Parked'], items: [
+      { text: 'Soot burns off on a steady highway run', answer: 'Passive', why: 'Hot exhaust.' },
+      { text: 'System raises exhaust temperature while driving', answer: 'Active', why: 'Regen lamp may show.' },
+      { text: 'Started while the truck is stationary', answer: 'Parked', why: 'Takes time.' }
+    ] } },
+    { h: '2. DEF facts' },
+    { exercise: { type: 'extract', prompt: 'Fill in the DEF facts.', sourceLabel: 'DEF card', source: 'DEF is 32.5% urea; the rest is deionized water. It freezes at about 12°F (−11°C). Tanks and lines are heated.', fields: [
+      { label: 'Urea percentage', accept: ['32.5', '32.5%'] },
+      { label: 'Freezing point in °F', accept: ['12', '12°f', '12 f', 'about 12'] }
+    ] } },
+    { h: '3. Repeat loading' },
+    { exercise: { type: 'multi', prompt: 'A DPF keeps loading after regens. What could be upstream? Select all that apply.', options: [
+      { text: 'A sensor', correct: true, why: 'Listed.' },
+      { text: 'An injector', correct: true, why: 'Listed.' },
+      { text: 'An EGR problem', correct: true, why: 'Listed.' },
+      { text: 'The duty cycle', correct: true, why: 'Idling, short hauls.' },
+      { text: 'The colour of the DEF cap', correct: false, why: 'Not a cause.' }
+    ] } },
+    { h: '4. Driver wants to skip' },
+    { exercise: { type: 'choose', prompt: 'The driver wants to skip a requested parked regen. You say:', options: [
+      { text: 'Do it now; ignoring it can lead to a derate', correct: true, why: 'Protects the trip.' },
+      { text: 'Keep driving; a highway run will clear it', correct: false, why: 'A parked regen was requested.' },
+      { text: 'Clear the code at the next truck stop instead', correct: false, why: 'Not a repair.' },
+      { text: 'Skip it this once and report it next week', correct: false, why: 'Derate risk.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'A regen lamp shows while driving and the truck runs normally. Usually:', o: ['Active regen, normal', 'A failing DPF, stop now', 'Frozen DEF in the tank', 'An expired inspection'], a: 0, e: 'Active regen can show a lamp; usually normal.' },
+    { t: 'wwyd', q: 'A driver says they put DEF in the fuel tank. You:', o: ['Tell them not to run it; call the shop', 'Tell them to top up with diesel and go', 'Ask them to drive to a shop to drain it', 'Have them run a parked regen to clear it'], a: 0, e: 'Contamination is a costly repair; don\'t make it worse.' },
+    { t: 'scenario', q: 'A third forced regen in a month tells you:', o: ['Something upstream may still be wrong', 'The regens are fixing the problem well', 'The DEF has frozen in the lines', 'The driver must stop idling'], a: 0, e: 'Clearing codes isn\'t a repair.' }
+  ],
+  takeaways: ['Highway runs help; idling and short hauls load the DPF.', 'A requested parked regen should be done.', 'Repeat loading means look upstream.'],
+  tips: ['Know DEF freezes around 12°F.', 'Track repeat regens per unit.'],
+  mistakes: ['Treating a cleared code as a repair.', 'Letting a driver skip a requested regen.']
+});
+
+/* ---------- Advanced: Estimates and Approvals ---------- */
+deepen('advanced.m3.l1', {
+  minutes: 18,
+  body: [
+    { h: 'Check the maths' },
+    { table: { head: ['Line', 'Shown', 'Check', 'Result'], rows: [
+      ['Labor: 3.5 h @ $185', '$647.50', '3.5 × 185 = 647.50', 'Correct'],
+      ['Labor: 3.5 h @ $185 (other estimate)', '$740.00', '3.5 × 185 = 647.50', 'Error: ask'],
+      ['Core charge', '$75.00', 'Refund when old pump returned', 'Track the return'],
+      ['Diagnostics at Shop B', '2.0 h', 'Shop A already diagnosed', 'Question it']
+    ] } },
+    { compare: {
+      yes: { title: 'Fair', items: ['Diagnostic time billed once, reasonable', 'Book time for a standard job', 'Core charge refunded when the part goes back', 'Shop supplies capped'] },
+      no: { title: 'Question it', items: ['Diagnostics repeated after another shop\'s diagnosis', 'Line totals that don\'t match hours × rate', 'Cores never returned', 'Part prices far from typical'] }
+    } },
+    { dialog: [
+      ['Coordinator', 'Is the water pump new, remanufactured or used? And what warranty comes with it?'],
+      ['Shop', 'Remanufactured, 12-month warranty.'],
+      ['Coordinator', 'Thanks. I\'ll note it, and make sure the old pump goes back for the core.']
+    ] }
+  ],
+  practiceTitle: 'Read the estimate',
+  practice: [
+    { h: '1. Which line?' },
+    { exercise: { type: 'classify', prompt: 'Sort each item.', categories: ['Labor', 'Parts', 'Core charge', 'Fees'], items: [
+      { text: '3.5 h @ $185/h', answer: 'Labor', why: 'Hours × rate.' },
+      { text: 'Water pump assembly', answer: 'Parts', why: 'Part.' },
+      { text: 'Refundable when old pump is returned', answer: 'Core charge', why: 'Deposit.' },
+      { text: 'Fluid disposal', answer: 'Fees', why: 'Environmental fee.' }
+    ] } },
+    { h: '2. Do the maths' },
+    { exercise: { type: 'extract', prompt: 'Check the labor line.', sourceLabel: 'Estimate line', source: 'Replace water pump: 4.0 h @ $185/h. Line total: $740.00', fields: [
+      { label: 'Correct labor total ($)', accept: ['740', '740.00', '$740', '$740.00'] },
+      { label: 'Is the line right? (yes/no)', accept: ['yes', 'y'] }
+    ] } },
+    { accordion: [{ title: 'Show the working', text: '4.0 × 185 = 740.00. The line matches. On the other estimate, 3.5 h × $185 = $647.50, so $740 was wrong.' }] },
+    { h: '3. Questions on parts' },
+    { exercise: { type: 'multi', prompt: 'What do you ask about parts? Select all that apply.', options: [
+      { text: 'New, remanufactured or used?', correct: true, why: 'Affects price and life.' },
+      { text: 'What warranty comes with it?', correct: true, why: 'Protects later.' },
+      { text: 'Is the price close to typical?', correct: true, why: 'Check pricing.' },
+      { text: 'Which technician will fit it?', correct: false, why: 'Not your question.' }
+    ] } },
+    { h: '4. Repeated diagnostics' },
+    { exercise: { type: 'choose', prompt: 'Shop B bills 2.0 h of diagnostics on a truck Shop A already diagnosed. You:', options: [
+      { text: 'Ask why; share Shop A\'s diagnosis', correct: true, why: 'Diagnostics shouldn\'t be duplicated.' },
+      { text: 'Approve it, since diagnostic time is legitimate', correct: false, why: 'Not when duplicated.' },
+      { text: 'Refuse to pay Shop A for its diagnosis instead', correct: false, why: 'Shop A did the work.' },
+      { text: 'Pay half, as a compromise with Shop B', correct: false, why: 'Ask first.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'How is a labor line calculated?', o: ['Hours × shop rate', 'Parts × shop rate', 'Hours × parts cost', 'A flat fee per job'], a: 0, e: 'Labor = hours × rate.' },
+    { t: 'scenario', q: 'Why make sure cores are returned?', o: ['Unreturned cores are lost money', 'The shop needs them for its records', 'Cores must be kept for one year', 'The driver gets the refund money'], a: 0, e: 'The deposit is refunded only when returned.' },
+    { t: 'wwyd', q: 'Roadside work comes with a higher rate than the local shop. This is:', o: ['Common; check it is reasonable', 'Fraud; refuse to pay it at once', 'Not allowed under fleet rules', 'A core charge under a new name'], a: 0, e: 'Roadside and after-hours often carry premiums.' }
+  ],
+  takeaways: ['Check hours × rate on every labor line.', 'Diagnostics: legitimate, reasonable, not duplicated.', 'Return cores to get the deposit back.'],
+  tips: ['Ask new, reman or used, and the warranty.', 'Compare part prices with typical pricing.'],
+  mistakes: ['Approving totals without checking the maths.', 'Forgetting to return cores.']
+});
+
+deepen('advanced.m3.l2', {
+  minutes: 18,
+  body: [
+    { h: 'Sort the findings' },
+    { table: { head: ['Finding on T-150 brake job', 'Type', 'Handling'], rows: [
+      ['Lining below minimum', 'Safety-critical', 'Fix before release; route approval fast'],
+      ['Leaking air chamber', 'Safety-critical', 'Fix before release'],
+      ['Wiper blades worn', 'Recommended', 'Defer to next PM if safe; document'],
+      ['"Replace all four shocks, $1,150", no photos', 'Questionable', 'Ask for photos or measurements']
+    ] } },
+    { dialog: [
+      ['Shop', 'Total is $3,900. We can split it into two invoices under your limit.'],
+      ['Coordinator', 'No. My limit is $2,500, so this goes to the fleet manager. I\'ll send it now.']
+    ] },
+    { compare: {
+      yes: { title: 'Warranty, checked early', items: ['Before work starts: age, mileage, component terms', 'Recent parts: possible parts or labor warranty', 'Authorized dealer if the warranty requires it'] },
+      no: { title: 'Warranty, too late', items: ['Found after the repair is paid', 'Work at a non-authorized shop that could void it'] }
+    } },
+    { msg: { kind: 'good', title: 'Approval record', text: 'Who: fleet manager. When: 10:42. How much: $3,900. PO issued.' } }
+  ],
+  practiceTitle: 'Approve it right',
+  practice: [
+    { h: '1. Finding type' },
+    { exercise: { type: 'classify', prompt: 'Sort each finding.', categories: ['Safety-critical', 'Related / required', 'Recommended', 'Questionable'], items: [
+      { text: 'Brake lining below minimum', answer: 'Safety-critical', why: 'Fix before release.' },
+      { text: 'Hose damaged while replacing water pump', answer: 'Related / required', why: 'Approve with main repair.' },
+      { text: 'Minor oil seep', answer: 'Recommended', why: 'Defer if safe.' },
+      { text: 'All belts "while we\'re in there" at low mileage', answer: 'Questionable', why: 'Ask for evidence.' }
+    ] } },
+    { h: '2. Record the approval' },
+    { exercise: { type: 'multi', prompt: 'What does every approval record show? Select all that apply.', options: [
+      { text: 'Who approved', correct: true, why: 'Accountability.' },
+      { text: 'When', correct: true, why: 'Timeline.' },
+      { text: 'How much', correct: true, why: 'Matches invoice.' },
+      { text: 'The shop\'s opinion of the driver', correct: false, why: 'Not relevant.' }
+    ] } },
+    { h: '3. Check warranty' },
+    { exercise: { type: 'multi', prompt: 'Before approving, what do you check for warranty? Select all that apply.', options: [
+      { text: 'Vehicle age and mileage', correct: true, why: 'Base warranty.' },
+      { text: 'Component warranty terms', correct: true, why: 'Extended coverage.' },
+      { text: 'Whether the part was replaced recently', correct: true, why: 'Parts warranty.' },
+      { text: 'The shop\'s hourly rate', correct: false, why: 'Not warranty.' }
+    ] } },
+    { h: '4. Over the limit' },
+    { exercise: { type: 'choose', prompt: 'A repair is over your approval limit. You:', options: [
+      { text: 'Send it to the manager who can approve it', correct: true, why: 'Follow the limit.' },
+      { text: 'Ask the shop to split it into two invoices', correct: false, why: 'Gets around the control.' },
+      { text: 'Approve it and tell the manager afterwards', correct: false, why: 'Over your authority.' },
+      { text: 'Hold it until the manager asks about it', correct: false, why: 'Route it now.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Worn wiper blades found during a PM, truck otherwise safe. Typical handling:', o: ['Defer to next PM; document', 'Hold the truck until fixed', 'Approve with no record at all', 'Ask for photos and measurements'], a: 0, e: 'Recommended items can wait if safe.' },
+    { t: 'scenario', q: 'Why identify warranty before the repair?', o: ['Claims are easier; some need authorized dealers', 'The shop will charge less for the labor hours', 'Warranty only applies to new vehicles', 'It lets you skip the approval limit'], a: 0, e: 'A non-authorized shop could void it.' },
+    { t: 'wwyd', q: 'A hose was damaged while replacing the water pump. You usually:', o: ['Approve it with the main repair', 'Defer it to the next PM visit', 'Ask for photos before deciding', 'Refuse, since it wasn\'t the complaint'], a: 0, e: 'Related or required work goes with the main repair.' }
+  ],
+  takeaways: ['Sort findings: safety, related, recommended, questionable.', 'Respect approval limits; never split invoices.', 'Check warranty before work starts.'],
+  tips: ['Ask for photos or measurements on doubtful items.', 'Record who, when and how much on every approval.'],
+  mistakes: ['Splitting an invoice to stay under a limit.', 'Finding warranty after paying.']
+});
+
+/* ---------- Advanced: Vendors and Tires ---------- */
+deepen('advanced.m4.l1', {
+  minutes: 17,
+  body: [
+    { h: 'Closest isn\'t fastest' },
+    { table: { head: ['Shop', 'Distance', 'Can start', 'Note'], rows: [
+      ['Shop A', '8 mi', 'Tomorrow afternoon', 'Close, but a long wait'],
+      ['Shop B', '35 mi', 'In an hour', 'Add tow cost; compare total downtime'],
+      ['Dealer', '20 mi', 'Tomorrow', 'Warranty authority for engine emissions repair']
+    ] } },
+    { dialog: [
+      ['Shop', 'Sure, bring it in, we work on those all the time.'],
+      ['Coordinator', 'When can you look at it, and how many units are ahead of it?'],
+      ['Shop', 'Three ahead. Maybe Thursday.'],
+      ['Coordinator', 'Do you have the diagnostic software for this engine? And who will call me with the diagnosis?']
+    ] },
+    { compare: {
+      yes: { title: 'Pick by the job', items: ['Warranty repair: dealer', 'General repair, fast start: independent', 'Tire or minor fix at the unit: mobile', 'Own terminal nearby: in-house'] },
+      no: { title: 'Pick by habit', items: ['Nearest shop every time', 'Independent for a warranty repair', 'Mobile service for work needing a lift'] }
+    } }
+  ],
+  practiceTitle: 'Choose the vendor',
+  practice: [
+    { h: '1. Vendor type' },
+    { exercise: { type: 'classify', prompt: 'Which vendor type fits?', categories: ['In-house', 'Dealer', 'Independent', 'Mobile'], items: [
+      { text: 'Company terminal shop, lowest cost', answer: 'In-house', why: 'Full control.' },
+      { text: 'Warranty authority, factory tools', answer: 'Dealer', why: 'Brand-specific.' },
+      { text: 'Often faster and cheaper for general repairs', answer: 'Independent', why: 'Capabilities vary.' },
+      { text: 'Comes to the unit, no lift', answer: 'Mobile', why: 'Minor work.' }
+    ] } },
+    { h: '2. Five questions' },
+    { exercise: { type: 'classify', prompt: 'Which area does each question check?', categories: ['Capability', 'Availability', 'Parts', 'Pricing', 'Communication'], items: [
+      { text: 'Do you have the diagnostic software?', answer: 'Capability', why: 'Can they do it?' },
+      { text: 'How many units are ahead?', answer: 'Availability', why: 'When.' },
+      { text: 'Can you get the likely parts quickly?', answer: 'Parts', why: 'Stock.' },
+      { text: 'After-hours premium?', answer: 'Pricing', why: 'Cost.' },
+      { text: 'When will I hear the diagnosis?', answer: 'Communication', why: 'Contact.' }
+    ] } },
+    { h: '3. Compare downtime' },
+    { exercise: { type: 'choose', prompt: 'Shop A is 10 mi with a 3-day backlog; Shop B is 45 mi and can start today. Both can do it. You:', options: [
+      { text: 'Compare total downtime, including the tow', correct: true, why: 'Closest isn\'t fastest.' },
+      { text: 'Choose Shop A because the tow is shortest', correct: false, why: 'Three days waiting.' },
+      { text: 'Wait for Shop A to free up an earlier slot', correct: false, why: 'Hope isn\'t a plan.' },
+      { text: 'Choose by which shop answers the phone first', correct: false, why: 'Not a criterion.' }
+    ] } },
+    { h: '4. Warranty work' },
+    { exercise: { type: 'choose', prompt: 'An emissions repair is covered by engine warranty. Independent starts today, dealer tomorrow.', options: [
+      { text: 'Dealer, to keep the warranty claim', correct: true, why: 'Warranty authority.' },
+      { text: 'Independent, since speed always wins', correct: false, why: 'Could void the warranty.' },
+      { text: 'Mobile service, to save the tow cost', correct: false, why: 'Not mobile work.' },
+      { text: 'Whichever shop quotes the lower labor rate', correct: false, why: 'Warranty pays.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Which vendor type holds warranty authority?', o: ['Dealer', 'Independent shop', 'Mobile service', 'Tire network'], a: 0, e: 'Dealers have brand tools and warranty authority.' },
+    { t: 'wwyd', q: 'A shop says "we work on those all the time." You still ask:', o: ['When can you start, and how many are ahead?', 'Could you lower your labor rate this time?', 'Would you send a mobile truck out instead?', 'Can you skip the diagnosis to save time?'], a: 0, e: 'Availability matters as much as capability.' },
+    { t: 'scenario', q: 'What limits mobile service?', o: ['No lift or heavy equipment', 'It can\'t work at night', 'It can\'t change tires', 'It is the slowest option'], a: 0, e: 'Mobile is for work done at the unit.' }
+  ],
+  takeaways: ['Match vendor type to the job.', 'Ask capability, availability, parts, pricing, communication.', 'Compare total downtime, not distance.'],
+  tips: ['Ask how many units are ahead.', 'Send warranty work to an authorized dealer.'],
+  mistakes: ['Choosing the nearest shop by habit.', 'Sending warranty work to an independent.']
+});
+
+deepen('advanced.m4.l2', {
+  minutes: 17,
+  body: [
+    { h: 'Mobile or shop?' },
+    { compare: {
+      yes: { title: 'Mobile works', items: ['Tire replacement', 'Lights, connectors, minor air leaks', 'Batteries and jump starts', 'Some laptop diagnostics', 'Minor fluid leaks and hoses'] },
+      no: { title: 'Needs a shop', items: ['Major engine or transmission work', 'Work needing a lift or heavy tools', 'Complex electrical or aftertreatment repairs', 'Anything unsafe on a roadside'] }
+    } },
+    { h: 'Ordering the tow' },
+    { msg: { kind: 'good', title: 'Tow request', text: 'Location: I-30 WB, mile 118, right shoulder.\nUnit: tractor + loaded 53\' dry van, ~72,000 lb gross.\nProblem: brakes won\'t release after air loss.\nDestination: confirmed shop.\nBilling: per company procedure.' } },
+    { msg: { kind: 'bad', title: 'Tow request', text: '"Truck broke down on I-30, need a tow ASAP."' } },
+    { table: { head: ['Option', 'Repair saving', 'Tow billing', 'Decision'], rows: [
+      ['Preferred shop, 140 mi', '$300 cheaper', 'Hookup + 140 mi + hours', 'Compare total cost'],
+      ['Local shop, 10 mi', '—', 'Hookup + 10 mi', 'Often cheaper overall']
+    ] } }
+  ],
+  practiceTitle: 'Mobile, tow and network',
+  practice: [
+    { h: '1. Mobile or shop?' },
+    { exercise: { type: 'classify', prompt: 'Sort each job.', categories: ['Mobile', 'Shop'], items: [
+      { text: 'Flat steer tire', answer: 'Mobile', why: 'Tire replacement.' },
+      { text: 'Transmission failure', answer: 'Shop', why: 'Major work.' },
+      { text: 'Dead battery', answer: 'Mobile', why: 'Jump or replace.' },
+      { text: 'Complex aftertreatment repair', answer: 'Shop', why: 'Needs equipment.' }
+    ] } },
+    { h: '2. Tow request' },
+    { exercise: { type: 'multi', prompt: 'What does the tow company need? Select all that apply.', options: [
+      { text: 'Exact location and direction of travel', correct: true, why: 'Find the unit.' },
+      { text: 'Tractor only or with loaded trailer', correct: true, why: 'Right wrecker.' },
+      { text: 'Approximate weight', correct: true, why: 'Equipment.' },
+      { text: 'What\'s wrong', correct: true, why: 'E.g. brakes won\'t release.' },
+      { text: 'Destination and billing', correct: true, why: 'Where and who pays.' }
+    ] } },
+    { h: '3. Total cost' },
+    { exercise: { type: 'choose', prompt: 'The preferred shop is 140 miles away and $300 cheaper. You:', options: [
+      { text: 'Compare tow cost plus repair at both shops', correct: true, why: 'A long tow can cost more.' },
+      { text: 'Go to the preferred shop, since it is cheaper', correct: false, why: 'Ignores tow cost.' },
+      { text: 'Go local without checking any of the costs', correct: false, why: 'Compare first.' },
+      { text: 'Ask the driver which shop they would prefer', correct: false, why: 'Your decision.' }
+    ] } },
+    { h: '4. Build the network' },
+    { exercise: { type: 'multi', prompt: 'What goes in a lane vendor list? Select all that apply.', options: [
+      { text: 'Shops, tire services, mobile mechanics, towers', correct: true, why: 'Full coverage.' },
+      { text: 'Hours', correct: true, why: 'Night calls.' },
+      { text: 'Capabilities', correct: true, why: 'Right vendor.' },
+      { text: 'Contacts', correct: true, why: 'Fast calls.' },
+      { text: 'Drivers\' home addresses', correct: false, why: 'Private; not vendor data.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'How is towing often billed?', o: ['Hookup, mileage and hourly time', 'A flat fee per tow, any distance', 'By the weight of the cargo only', 'By the value of the repair job'], a: 0, e: 'Long tows add up.' },
+    { t: 'wwyd', q: 'A new lane starts next month. You build its vendor list:', o: ['Before the first load runs', 'After the first breakdown on it', 'When a driver asks for one', 'At the end of the first quarter'], a: 0, e: 'A prepared list saves time at 02:00.' },
+    { t: 'scenario', q: 'Loaded tractor-trailer combinations need:', o: ['Heavy-duty wreckers, maybe special gear', 'A light-duty tow truck and a wheel dolly', 'A mobile mechanic instead of a tow', 'A trailer swap before any tow'], a: 0, e: 'Heavy-duty wreckers are needed for tractors.' }
+  ],
+  takeaways: ['Mobile for minor work at the unit; shop for the rest.', 'A complete tow request gets the right wrecker.', 'Build vendor lists along lanes before you need them.'],
+  tips: ['Give weight and loaded status on every tow.', 'Compare tow plus repair, not repair alone.'],
+  mistakes: ['Vague tow requests.', 'Long tows to save a small repair difference.']
+});
+
+deepen('advanced.m4.l3', {
+  minutes: 18,
+  body: [
+    { h: 'Tread limits' },
+    { table: { head: ['Position', 'Minimum tread', 'T-140 reading', 'Result'], rows: [
+      ['Steer', '4/32 in', '3/32 in', 'Replace'],
+      ['Trailer', '2/32 in', '3/32 in', 'Legal; plan replacement'],
+      ['Drive', '2/32 in', '5/32 in', 'Legal']
+    ] } },
+    { h: 'Wear tells a story' },
+    { compare: {
+      yes: { title: 'Ask about', items: ['Both shoulders worn: inflation (under)', 'Centre wear: inflation (over)', 'Feathered: alignment', 'Cupping: suspension, balance, bearings', 'Flat spot: brake lock-up or skid'] },
+      no: { title: 'Don\'t stop at', items: ['"Just replace the tire"', 'Ignoring the cost still waiting: alignment, suspension, inflation'] }
+    } },
+    { dialog: [
+      ['Driver', 'Tire looks low, right side, drive axle 2.'],
+      ['Coordinator', 'Inside or outside dual? And what\'s the tire size on the sidewall?'],
+      ['Driver', 'Outside. 295/75R22.5.'],
+      ['Coordinator', 'Thanks. Sending the tire vendor now with that position.']
+    ] }
+  ],
+  practiceTitle: 'Tires on the desk',
+  practice: [
+    { h: '1. Wear patterns' },
+    { exercise: { type: 'classify', prompt: 'What does each pattern often suggest?', categories: ['Inflation', 'Alignment', 'Suspension / balance', 'Brake lock-up'], items: [
+      { text: 'Both shoulders worn', answer: 'Inflation', why: 'Under-inflation.' },
+      { text: 'Centre wear', answer: 'Inflation', why: 'Over-inflation.' },
+      { text: 'Feathered, one side', answer: 'Alignment', why: 'Toe or camber.' },
+      { text: 'Cupping', answer: 'Suspension / balance', why: 'Or bearings.' },
+      { text: 'Flat spot', answer: 'Brake lock-up', why: 'Or a skid.' }
+    ] } },
+    { h: '2. Legal or not?' },
+    { exercise: { type: 'classify', prompt: 'Is each tire below the minimum?', categories: ['Replace', 'Legal'], items: [
+      { text: 'Steer at 3/32 in', answer: 'Replace', why: 'Steer minimum 4/32.' },
+      { text: 'Trailer at 3/32 in', answer: 'Legal', why: 'Minimum 2/32.' },
+      { text: 'Drive at 1/32 in', answer: 'Replace', why: 'Below 2/32.' },
+      { text: 'Steer at 5/32 in', answer: 'Legal', why: 'Above 4/32.' }
+    ] } },
+    { h: '3. Read the DOT date' },
+    { exercise: { type: 'extract', prompt: 'Read the DOT code ending.', sourceLabel: 'Sidewall', source: 'DOT … 1523', fields: [
+      { label: 'Week of manufacture', accept: ['15', 'week 15'] },
+      { label: 'Year of manufacture', accept: ['2023', '23'] }
+    ] } },
+    { h: '4. Bulge' },
+    { exercise: { type: 'choose', prompt: 'A driver sees a bulge with cords showing on a trailer tire. You:', options: [
+      { text: 'Treat it as a replacement; blowout risk', correct: true, why: 'Internal damage.' },
+      { text: 'Let it run to the next PM and check it there', correct: false, why: 'Blowout risk.' },
+      { text: 'Have the driver add air and keep watching it', correct: false, why: 'Doesn\'t fix damage.' },
+      { text: 'Swap it to a steer position to even the wear', correct: false, why: 'Worse.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'How many tires are on a standard five-axle tractor-trailer?', o: ['18', '10', '22', '14'], a: 0, e: 'Eighteen.' },
+    { t: 'wwyd', q: 'A tire wore out early. Beyond the tire, you ask about:', o: ['Alignment, suspension or inflation', 'A cheaper brand for the next one', 'Whether the driver was speeding', 'Moving it to a different axle'], a: 0, e: 'Early wear means another cost is waiting.' },
+    { t: 'scenario', q: 'Who is the authority on how tread rules apply to your fleet?', o: ['Your safety department', 'The tire vendor on the call', 'The driver at the roadside', 'The shop doing the work'], a: 0, e: 'Safety is the authority.' }
+  ],
+  takeaways: ['Steer 4/32 in; other positions 2/32 in.', 'Wear patterns are clues for a technician.', 'Give axle, side and inside/outside dual.'],
+  tips: ['Ask for the tire size from the sidewall.', 'Read the DOT code: week then year.'],
+  mistakes: ['Replacing tires without fixing the cause.', 'Sending a vendor without exact position.']
+});
+
+/* ---------- Advanced: Downtime and ETRs ---------- */
+deepen('advanced.m5.l1', {
+  minutes: 18,
+  body: [
+    { h: 'Where did 31 hours go?' },
+    { table: { head: ['Stage', 'Hours', 'In your control?'], rows: [
+      ['Waiting for the shop', '9', 'Partly: choose shops by availability'],
+      ['Waiting overnight for approval', '11', 'Yes: route and escalate'],
+      ['Repair', '4', 'Little'],
+      ['Waiting for a driver', '2', 'Yes: plan pickup with dispatch'],
+      ['Other stages', '5', 'Varies']
+    ] } },
+    { msg: { kind: 'bad', title: 'Downtime report', text: 'T-120: 4 hours (repair time only).' } },
+    { msg: { kind: 'good', title: 'Downtime report', text: 'T-120: down 08:00, back in service 20:00. 12 hours total; 4 h repair, 8 h other stages.' } },
+    { compare: {
+      yes: { title: 'Standard measure', items: ['Unit down → back in service', 'Every timestamp on every case', 'Gaps compared across vendors, terminals, months'] },
+      no: { title: 'Misleading measure', items: ['Repair time only', 'Clock stops at "repair complete"', 'Missing timestamps filled from memory'] }
+    } }
+  ],
+  practiceTitle: 'Measure downtime',
+  practice: [
+    { h: '1. Lever for each stage' },
+    { exercise: { type: 'classify', prompt: 'Match the stage to your lever.', categories: ['Prepared vendor list', 'Route approvals fast', 'Source parts', 'Plan pickup'], items: [
+      { text: 'Breakdown to vendor arrival', answer: 'Prepared vendor list', why: 'Fast decisions.' },
+      { text: 'Approval wait', answer: 'Route approvals fast', why: 'Know limits; escalate.' },
+      { text: 'Parts delay', answer: 'Source parts', why: 'Alternatives, expedite.' },
+      { text: 'Waiting for pickup', answer: 'Plan pickup', why: 'Dispatch before release.' }
+    ] } },
+    { h: '2. Order the timestamps' },
+    { exercise: { type: 'order', prompt: 'Order the timestamps.', items: ['Unit down', 'Vendor contacted', 'Unit at shop', 'Diagnosed', 'Work approved', 'Parts in hand', 'Repair complete', 'Back in service'] } },
+    { h: '3. Calculate' },
+    { exercise: { type: 'extract', prompt: 'Read the case and answer.', sourceLabel: 'Case T-127', source: 'Unit down 06:00. Repair complete 15:00. Back in service 18:00. Repair took 3 h.', fields: [
+      { label: 'Total downtime (hours)', accept: ['12', '12 h', '12 hours'] },
+      { label: 'Hours after repair complete', accept: ['3', '3 h', '3 hours'] }
+    ] } },
+    { accordion: [{ title: 'Show the working', text: '06:00 to 18:00 = 12 h total. 15:00 to 18:00 = 3 h waiting after the repair: a pickup stage you can plan away.' }] },
+    { h: '4. Invisible downtime' },
+    { exercise: { type: 'multi', prompt: 'Which stages are fully in the coordinator\'s control? Select all that apply.', options: [
+      { text: 'Approval waits', correct: true, why: 'Route and escalate.' },
+      { text: 'Pickup waits', correct: true, why: 'Plan with dispatch.' },
+      { text: 'Repair time', correct: false, why: 'Limited lever.' },
+      { text: 'Shipping time on parts', correct: false, why: 'Partly, via alternatives.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Downtime is measured from unit down until:', o: ['Back in service', 'Repair complete', 'Parts in hand', 'Work approved'], a: 0, e: 'The standard stops when the unit returns to work.' },
+    { t: 'wwyd', q: 'An approval waited overnight for 11 hours. Next time you:', o: ['Route at once and escalate if stuck', 'Wait for the manager to check emails', 'Ask the shop to start without approval', 'Leave it for the next day\'s shift'], a: 0, e: 'Approval waits are in your control.' },
+    { t: 'scenario', q: 'Why record every timestamp?', o: ['Each gap is a stage you can measure', 'The shop asks for them on invoices', 'Drivers are paid from these times', 'Timestamps replace the case note'], a: 0, e: 'Compare stages across vendors and months.' }
+  ],
+  takeaways: ['Downtime runs from unit down to back in service.', 'Each stage has its own lever.', 'Approval and pickup waits are yours to remove.'],
+  tips: ['Record every timestamp as it happens.', 'Compare stages across vendors and months.'],
+  mistakes: ['Reporting repair time as downtime.', 'Leaving approvals overnight.']
+});
+
+deepen('advanced.m5.l2', {
+  minutes: 18,
+  body: [
+    { h: 'Build the ETR from stages' },
+    { table: { head: ['Stage', 'Start', 'End'], rows: [
+      ['Diagnosis', '08:00', '10:00'],
+      ['Approval (parallel)', '10:00', '10:30'],
+      ['Part in transit (critical path)', '10:00', '13:00'],
+      ['Repair', '13:00', '16:00'],
+      ['Road test', '16:00', '16:30'],
+      ['ETR', '', '16:30']
+    ] } },
+    { h: 'Say it with confidence' },
+    { tabs: [
+      { label: 'High', body: ['Parts on hand, repair underway: "ETR 15:00, confirmed with the tech."'] },
+      { label: 'Medium', body: ['Parts in transit, tracking available: "ETR tomorrow 10:00 if the part arrives on the 07:00 delivery."'] },
+      { label: 'Low', body: ['Diagnosis not complete: "No ETR until diagnosis, expected by 13:00. Plan for at least tomorrow."'] }
+    ] },
+    { compare: {
+      yes: { title: 'Shortens downtime', items: ['Order likely parts during diagnosis', 'Alternate supplier with a courier', 'Pickup arranged for release time', 'Defer safe, non-critical repairs to PM'] },
+      no: { title: 'Adds downtime', items: ['Ordering parts after diagnosis ends', 'Waiting two days for the usual supplier', 'Looking for a driver after release'] }
+    } }
+  ],
+  practiceTitle: 'Build the ETR',
+  practice: [
+    { h: '1. Confidence' },
+    { exercise: { type: 'classify', prompt: 'How confident is each ETR?', categories: ['High', 'Medium', 'Low'], items: [
+      { text: 'Parts on hand, repair underway', answer: 'High', why: 'Confirmed.' },
+      { text: 'Part in transit with tracking', answer: 'Medium', why: 'Depends on delivery.' },
+      { text: 'Diagnosis not complete', answer: 'Low', why: 'Range only.' }
+    ] } },
+    { h: '2. Order the stages' },
+    { exercise: { type: 'order', prompt: 'Order the ETR stages.', items: ['Diagnosis', 'Approval', 'Parts ETA', 'Repair hours', 'Road test'] } },
+    { h: '3. Calculate the ETR' },
+    { exercise: { type: 'extract', prompt: 'Build the ETR.', sourceLabel: 'T-135 plan', source: 'Diagnosis done 09:00. Part arrives 12:00 (approval done 09:30). Repair 2 h. Road test 30 min.', fields: [
+      { label: 'Repair ends', accept: ['14:00', '2 pm', '2pm'] },
+      { label: 'ETR', accept: ['14:30', '2:30 pm', '2:30pm'] }
+    ] } },
+    { accordion: [{ title: 'Show the working', text: 'The part sets the critical path: repair starts 12:00, ends 14:00; road test to 14:30.' }] },
+    { h: '4. Two-day part' },
+    { exercise: { type: 'choose', prompt: 'Usual supplier: 2 days. Another 60 miles away has it; courier $140. You:', options: [
+      { text: 'Weigh $140 against two days of downtime', correct: true, why: 'Alternate supplier shortens downtime.' },
+      { text: 'Wait the two days to avoid any extra cost', correct: false, why: 'Downtime costs too.' },
+      { text: 'Ask the shop to repair it without the part', correct: false, why: 'Not possible.' },
+      { text: 'Give dispatch the two-day ETR and move on', correct: false, why: 'Look for alternatives.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'wwyd', q: 'Diagnosis isn\'t finished; expected by 13:00. Dispatch asks for an ETR. You say:', o: ['No ETR until diagnosis; plan for tomorrow', 'ETR 15:00 today, if all goes to plan', 'ETR end of the day, give or take a bit', 'Ask the shop to guess an ETR right now'], a: 0, e: 'Low confidence: give a range, not a time.' },
+    { t: 'scenario', q: 'A part is very likely needed and diagnosis takes 3 hours. Best step?', o: ['Ask the shop to order it during diagnosis', 'Wait for the full diagnosis to be written', 'Approve the repair before any diagnosis', 'Ask dispatch to find a different truck'], a: 0, e: 'Parallel steps shorten downtime.' },
+    { t: 'scenario', q: 'Approval runs alongside shipping. What sets the ETR?', o: ['The part, on the critical path', 'The approval, since it comes first', 'The road test at the very end', 'The diagnosis start time'], a: 0, e: 'The longest chain sets the ETR.' }
+  ],
+  takeaways: ['Build ETRs from stages, not hope.', 'State confidence: high, medium or low.', 'Run steps in parallel to shorten downtime.'],
+  tips: ['Name the condition in a medium-confidence ETR.', 'Arrange the pickup before release.'],
+  mistakes: ['Giving a time before diagnosis.', 'Ordering parts only after diagnosis ends.']
+});
+
+/* ---------- Advanced: Maintenance and Operations ---------- */
+deepen('advanced.m6.l1', {
+  minutes: 18,
+  body: [
+    { h: 'The 14-hour trap' },
+    { table: { head: ['Time', 'Event', 'Window left'], rows: [
+      ['06:00', 'Driver starts; 14-hour window opens', 'Ends 20:00'],
+      ['11:00', 'Breakdown after 5 h driving', '9 h'],
+      ['16:30', 'Repair ends', '3.5 h'],
+      ['—', 'Delivery is 5 h away', 'Can\'t finish legally']
+    ] } },
+    { dialog: [
+      ['Coordinator', 'ETR on T-131 moved to 10:00. It was due at a 07:00 pickup.'],
+      ['Dispatcher', 'It\'s 05:30, good that you called now. I\'ll move the pickup or send another truck.']
+    ] },
+    { compare: {
+      yes: { title: 'Ask dispatch first', items: ['"What matters most for this load: time, location or driver hours?"', 'Share the ETR as soon as it changes'] },
+      no: { title: 'Decide alone', items: ['Picking the nearest shop without asking', 'Telling dispatch after the appointment is missed'] }
+    } },
+    { msg: { kind: 'note', title: 'Deadhead', text: 'T-140 runs 50 miles empty to recover a trailer. Those are deadhead miles: no revenue.' } }
+  ],
+  practiceTitle: 'Think like operations',
+  practice: [
+    { h: '1. What\'s affected' },
+    { exercise: { type: 'classify', prompt: 'Which impact is each?', categories: ['Loads', 'Appointments', 'Driver schedules', 'Deadhead'], items: [
+      { text: 'Loaded trailer stuck with a broken tractor', answer: 'Loads', why: 'Load affected.' },
+      { text: 'Delivery window missed', answer: 'Appointments', why: 'Fees, trust.' },
+      { text: 'Driver loses a home-time day', answer: 'Driver schedules', why: 'Hours, plans.' },
+      { text: 'Truck driven empty to a shop', answer: 'Deadhead', why: 'No revenue.' }
+    ] } },
+    { h: '2. Hours left' },
+    { exercise: { type: 'extract', prompt: 'Work out the hours.', sourceLabel: 'Driver day', source: 'On duty from 07:00 after 10 hours off. 14-hour window. Repair ends 17:00. Delivery is 4 h away.', fields: [
+      { label: 'Window ends at', accept: ['21:00', '9 pm', '9pm'] },
+      { label: 'Can the driver finish legally? (yes/no)', accept: ['yes', 'y'] }
+    ] } },
+    { accordion: [{ title: 'Show the working', text: '07:00 + 14 h = 21:00. 17:00 + 4 h = 21:00, so it just fits, if driving hours also allow and nothing slips. Dispatch and safety confirm.' }] },
+    { h: '3. Tell dispatch when?' },
+    { exercise: { type: 'choose', prompt: 'At 05:30, a tractor due at 07:00 gets an ETR of 10:00. You tell dispatch:', options: [
+      { text: 'Now, so they can move the load', correct: true, why: 'Early warning keeps options open.' },
+      { text: 'At 07:00, when the pickup is missed', correct: false, why: 'Too late.' },
+      { text: 'Once the repair is complete at 10:00', correct: false, why: 'Too late.' },
+      { text: 'Only if the customer phones to complain', correct: false, why: 'Too late.' }
+    ] } },
+    { h: '4. Who owns HOS?' },
+    { exercise: { type: 'choose', prompt: 'Who manages hours of service?', options: [
+      { text: 'Dispatch and safety, using your ETRs', correct: true, why: 'Your ETRs feed their plan.' },
+      { text: 'The maintenance coordinator directly', correct: false, why: 'Not your role.' },
+      { text: 'The shop doing the repair work', correct: false, why: 'Not theirs.' },
+      { text: 'The customer receiving the load', correct: false, why: 'Not theirs.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'The HOS example limit is 11 hours driving within:', o: ['A 14-hour window after 10 hours off', 'A 24-hour day after 8 hours off', 'A 12-hour window after 6 hours off', 'Any period, once rested'], a: 0, e: 'As described in the lesson; safety owns the detail.' },
+    { t: 'wwyd', q: 'Fast-but-far shop or slow-but-near shop? First you:', o: ['Ask dispatch what matters most for this load', 'Pick the faster one, as speed helps most', 'Pick the nearer one to avoid deadhead', 'Ask the driver which shop they prefer'], a: 0, e: 'Time, location or hours: dispatch knows.' },
+    { t: 'scenario', q: 'Time waiting at a shop can:', o: ['Count against the on-duty window', 'Reset the driver\'s 14-hour window', 'Be logged as driving time', 'Add hours to the driving limit'], a: 0, e: 'Depending on how it is logged.' }
+  ],
+  takeaways: ['Every maintenance decision is an operations decision.', 'A long repair can leave a driver unable to finish legally.', 'Tell dispatch about ETR changes at once.'],
+  tips: ['Ask what matters most: time, location or hours.', 'Count deadhead in recovery plans.'],
+  mistakes: ['Telling dispatch after an appointment is missed.', 'Ignoring the driver\'s window.']
+});
+
+deepen('advanced.m6.l2', {
+  minutes: 18,
+  body: [
+    { h: 'Power swap in Little Rock' },
+    { dialog: [
+      ['Coordinator', 'T-118 ETR is tomorrow afternoon, low confidence. Load is time-sensitive.'],
+      ['Dispatcher', 'T-140 is empty 50 miles away. I\'ll send it for the trailer.'],
+      ['Coordinator', 'I\'ll arrange where they meet, the keys and paperwork, and T-118\'s path to the shop.']
+    ] },
+    { table: { head: ['Situation', 'Option', 'Trade-off'], rows: [
+      ['Short ETR, flexible delivery', 'Wait', 'Lowest cost; risk if ETR slips'],
+      ['Tractor down, trailer fine', 'Power swap', 'Deadhead; needs a driver'],
+      ['Trailer can\'t move, cargo intact', 'Trailer swap / transload', 'Labor and time'],
+      ['Long repair, no spare', 'Rental / loaner', 'Rental cost; setup'],
+      ['Customer allows', 'Reschedule', 'Relationship impact']
+    ] } },
+    { compare: {
+      yes: { title: 'Decide early', items: ['Low confidence ETR: raise recovery now', 'Facts to dispatch: ETR, confidence, location, trailer mobile?'] },
+      no: { title: 'Decide late', items: ['Waiting to see if the ETR holds', 'Fewer options left by morning'] }
+    } }
+  ],
+  practiceTitle: 'Recover the load',
+  practice: [
+    { h: '1. Choose the option' },
+    { exercise: { type: 'classify', prompt: 'Which recovery option fits?', categories: ['Wait', 'Power swap', 'Trailer swap', 'Rental'], items: [
+      { text: 'ETR in 2 h, delivery flexible', answer: 'Wait', why: 'Lowest cost.' },
+      { text: 'Tractor down, trailer fine, freight urgent', answer: 'Power swap', why: 'Another tractor.' },
+      { text: 'Trailer axle damaged, cargo intact', answer: 'Trailer swap', why: 'Transload.' },
+      { text: 'Week-long repair, no spare units', answer: 'Rental', why: 'Cover the gap.' }
+    ] } },
+    { h: '2. Four questions' },
+    { exercise: { type: 'order', prompt: 'Order the recovery decision.', items: ['ETR confidence?', 'Load deadline?', 'Spare equipment?', 'Choose'] } },
+    { h: '3. Swap logistics' },
+    { exercise: { type: 'multi', prompt: 'For a power swap, what do you still arrange? Select all that apply.', options: [
+      { text: 'Where the swap happens', correct: true, why: 'Meeting point.' },
+      { text: 'Keys and paperwork', correct: true, why: 'Handover.' },
+      { text: 'The broken unit\'s path to repair', correct: true, why: 'Still needs fixing.' },
+      { text: 'The new load\'s rate with the customer', correct: false, why: 'Not your role.' }
+    ] } },
+    { h: '4. Facts for dispatch' },
+    { exercise: { type: 'multi', prompt: 'What facts do you give dispatch? Select all that apply.', options: [
+      { text: 'ETR', correct: true, why: 'Timing.' },
+      { text: 'Confidence', correct: true, why: 'Risk.' },
+      { text: 'Location', correct: true, why: 'For swaps.' },
+      { text: 'Whether the trailer is mobile', correct: true, why: 'Shapes options.' },
+      { text: 'Your guess at the customer\'s reaction', correct: false, why: 'Dispatch owns that.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Why raise recovery early when ETR confidence is low?', o: ['Fewer options remain later', 'Dispatch prefers early calls', 'The shop works faster then', 'Rentals are cheaper at night'], a: 0, e: 'Decide early.' },
+    { t: 'wwyd', q: 'Who chooses the recovery option?', o: ['Dispatch, from your facts', 'The shop, from its ETR', 'The driver, on the spot', 'The tow company, on arrival'], a: 0, e: 'You give facts; dispatch chooses.' },
+    { t: 'scenario', q: 'A power swap costs:', o: ['Deadhead miles and a driver', 'Labor to transfer the cargo', 'A rental agreement and setup', 'A new delivery appointment'], a: 0, e: 'Another tractor drives to the trailer.' }
+  ],
+  takeaways: ['Wait, swap, rent or reschedule: match the facts.', 'Give dispatch ETR, confidence, location, trailer status.', 'Decide early; options shrink.'],
+  tips: ['Arrange keys, paperwork and meeting point.', 'Plan the broken unit\'s path to repair.'],
+  mistakes: ['Waiting to see if a low-confidence ETR holds.', 'Forgetting the broken unit after the swap.']
+});
+
+/* ---------- Advanced: Fleet Data, Cost and Parts ---------- */
+deepen('advanced.m7.l1', {
+  minutes: 17,
+  body: [
+    { h: 'Reading the warning signs' },
+    { table: { head: ['Pattern', 'What it may mean', 'First look'], rows: [
+      ['Same unit, same complaint twice in 30 days', 'Root cause not fixed', 'Repeat-failure review; warranty'],
+      ['A vendor\'s repairs keep coming back', 'Quality problem', 'Comebacks by vendor'],
+      ['PM compliance dropping', 'Failures ahead', 'Why units miss PMs'],
+      ['Downtime up 30%, repair count flat', 'Process problem', 'Stage timestamps: approvals, parts, pickup']
+    ] } },
+    { compare: {
+      yes: { title: 'Data that drives a decision', items: ['PM due report: book shop slots, plan with dispatch', 'Downtime by system: find the few units driving a big bar', 'Repeat failures: root cause and warranty'] },
+      no: { title: 'Data for its own sake', items: ['Reports nobody acts on', 'Totals without units or dates', 'One bad week read as a trend'] }
+    } },
+    { msg: { kind: 'note', title: 'One bar dominates', text: 'Aftertreatment is the biggest downtime bar this month. One tractor logged 64 h of it. Start there.' } }
+  ],
+  practiceTitle: 'Read the fleet data',
+  practice: [
+    { h: '1. What each data point supports' },
+    { exercise: { type: 'classify', prompt: 'Match the data to the decision it supports.', categories: ['PM scheduling', 'Root cause', 'Vendor choice', 'Availability'], items: [
+      { text: 'Mileage and engine hours', answer: 'PM scheduling', why: 'And warranty checks.' },
+      { text: 'Repeat failures', answer: 'Root cause', why: 'And warranty claims.' },
+      { text: 'Vendor activity', answer: 'Vendor choice', why: 'Cost, speed, quality.' },
+      { text: 'Truck status and location', answer: 'Availability', why: 'What\'s up and what\'s down.' }
+    ] } },
+    { h: '2. Warning sign or normal?' },
+    { exercise: { type: 'classify', prompt: 'Sort each pattern.', categories: ['Warning sign', 'Normal'], items: [
+      { text: 'T-120 back for the same DPF fault in 3 weeks', answer: 'Warning sign', why: 'Repeat in 30 days.' },
+      { text: 'Six units due for PM in two weeks', answer: 'Normal', why: 'Plan them.' },
+      { text: 'Downtime rising, repairs flat', answer: 'Warning sign', why: 'Process problem.' },
+      { text: 'One tire replaced at end of tread life', answer: 'Normal', why: 'Expected wear.' }
+    ] } },
+    { h: '3. Downtime up, repairs flat' },
+    { exercise: { type: 'choose', prompt: 'Downtime rose 30% in three months; repairs stayed flat. First look?', options: [
+      { text: 'The stages: approvals, parts and pickup waits', correct: true, why: 'Process problem.' },
+      { text: 'The technicians\' repair speed at each shop', correct: false, why: 'Repair count flat; look at waits.' },
+      { text: 'The drivers who reported the most breakdowns', correct: false, why: 'Not a process view.' },
+      { text: 'The tire budget for the coming quarter', correct: false, why: 'Unrelated.' }
+    ] } },
+    { h: '4. Use the PM report' },
+    { exercise: { type: 'choose', prompt: 'Six units are due in two weeks. The report supports:', options: [
+      { text: 'Booking shop slots and planning with dispatch', correct: true, why: 'Planning decision.' },
+      { text: 'Choosing a new telematics platform for the fleet', correct: false, why: 'Not this report.' },
+      { text: 'Ranking drivers by their PM compliance record', correct: false, why: 'Not the point.' },
+      { text: 'Writing off the units as too costly to keep', correct: false, why: 'Not supported.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'One tractor logged 64 h of aftertreatment downtime this month. You:', o: ['Start the review with that unit', 'Average it across the fleet', 'Wait for next month\'s data', 'Change every unit\'s PM interval'], a: 0, e: 'A few units often drive a dominant bar.' },
+    { t: 'wwyd', q: 'A vendor\'s repairs keep coming back. You:', o: ['Track comebacks by vendor and raise it', 'Keep using them, since they are cheap', 'Ask drivers to avoid the area', 'Wait for a big failure to act'], a: 0, e: 'Comebacks are a quality signal.' },
+    { t: 'scenario', q: 'Why track open repairs?', o: ['To manage follow-ups and ETRs', 'To rank technicians by speed', 'To choose tire sizes each year', 'To decide drivers\' home time'], a: 0, e: 'Open repairs need follow-up.' }
+  ],
+  takeaways: ['Each data point supports a decision.', 'Repeats, comebacks, falling PM compliance: act early.', 'Downtime up with repairs flat means a process problem.'],
+  tips: ['Look for the few units behind a big bar.', 'Review warning signs monthly.'],
+  mistakes: ['Reports nobody acts on.', 'Blaming repair speed when waits grew.']
+});
+
+deepen('advanced.m8.l1', {
+  minutes: 18,
+  body: [
+    { h: 'Two tractors, same model' },
+    { table: { head: ['Unit', 'Cost', 'Miles', 'CPM'], rows: [
+      ['T-114', '$9,800', '120,000', '$0.082/mi'],
+      ['T-120', '$18,600', '110,000', '$0.169/mi']
+    ] } },
+    { msg: { kind: 'note', title: 'Where CPM points', text: 'T-120 costs about twice as much per mile. Its history shows repeated aftertreatment repairs. CPM shows where to look, not what is wrong.' } },
+    { h: 'The hidden multiplier' },
+    { compare: {
+      yes: { title: '$240 belt found at PM', items: ['Planned time and place', 'Negotiated or in-house rate', 'No tow, no roadside premium', 'No missed load'] },
+      no: { title: '$240 belt fails on the road', items: ['Tow', 'Roadside or after-hours premium', 'Downtime and recovery', 'Possible overheating damage', 'Customer impact'] }
+    } }
+  ],
+  practiceTitle: 'Cost per mile',
+  practice: [
+    { h: '1. Calculate CPM' },
+    { exercise: { type: 'extract', prompt: 'Calculate the CPM.', sourceLabel: 'T-133 · 12 months', source: 'Maintenance cost: $12,000\nMiles: 100,000', fields: [
+      { label: 'CPM ($/mi)', accept: ['0.12', '$0.12', '.12', '0.120', '12 cents'] }
+    ] } },
+    { accordion: [{ title: 'Show the working', text: '$12,000 ÷ 100,000 = $0.12 per mile.' }] },
+    { h: '2. Which side?' },
+    { exercise: { type: 'classify', prompt: 'Which cost belongs where?', categories: ['Preventive', 'Reactive'], items: [
+      { text: 'Planned timing and location', answer: 'Preventive', why: 'Scheduled.' },
+      { text: 'Roadside premium', answer: 'Reactive', why: 'Unplanned.' },
+      { text: 'Tow cost', answer: 'Reactive', why: 'Breakdown.' },
+      { text: 'Negotiated or in-house rate', answer: 'Preventive', why: 'Planned.' }
+    ] } },
+    { h: '3. Belt failure' },
+    { exercise: { type: 'multi', prompt: 'A $240 belt fails on the road. Which costs come with it? Select all that apply.', options: [
+      { text: 'Tow', correct: true, why: 'Reactive.' },
+      { text: 'Roadside premium', correct: true, why: 'Reactive.' },
+      { text: 'Downtime and recovery', correct: true, why: 'Reactive.' },
+      { text: 'Possible secondary damage', correct: true, why: 'E.g. overheating.' },
+      { text: 'A lower parts price', correct: false, why: 'No saving.' }
+    ] } },
+    { h: '4. Use CPM' },
+    { exercise: { type: 'choose', prompt: 'What does CPM do for you?', options: [
+      { text: 'Lets you compare units fairly by miles', correct: true, why: 'Normalises spend.' },
+      { text: 'Tells the technician which part failed', correct: false, why: 'It points where to look.' },
+      { text: 'Replaces the PM schedule for the fleet', correct: false, why: 'It doesn\'t.' },
+      { text: 'Sets the shop\'s labor rate for next year', correct: false, why: 'Not its job.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'CPM is calculated as:', o: ['Maintenance cost ÷ miles', 'Miles ÷ maintenance cost', 'Repairs ÷ units in fleet', 'Labor hours ÷ miles'], a: 0, e: 'Cost divided by miles.' },
+    { t: 'wwyd', q: 'T-120\'s CPM is twice T-114\'s. Next step?', o: ['Check its history for repeat repairs', 'Sell it at once to cut the fleet cost', 'Lower its PM interval by half', 'Ask the driver to drive less'], a: 0, e: 'CPM points you where to look.' },
+    { t: 'scenario', q: 'Why is PM compliance a strong cost-control tool?', o: ['Reactive repairs carry hidden costs', 'Shops give discounts on PM visits', 'PM removes the need for tires', 'It lowers the CPM formula itself'], a: 0, e: 'Tows, premiums, downtime, recovery.' }
+  ],
+  takeaways: ['CPM = maintenance cost ÷ miles.', 'Reactive repairs carry a hidden multiplier.', 'High CPM shows where to look.'],
+  tips: ['Compare same-model units by CPM.', 'Check history behind a high CPM.'],
+  mistakes: ['Comparing total cost across units with different miles.', 'Counting only the part price of a road failure.']
+});
+
+deepen('advanced.m8.l2', {
+  minutes: 18,
+  body: [
+    { h: 'The cheap shop that wasn\'t' },
+    { table: { head: ['', 'Shop A', 'Shop B'], rows: [
+      ['Invoice', '$1,200', '$1,550'],
+      ['Days down', '3', '0'],
+      ['Downtime at $800/day', '$2,400', '$0'],
+      ['Total', '$3,600', '$1,550']
+    ] } },
+    { compare: {
+      yes: { title: 'Total cost', items: ['Labor rate × realistic hours', 'Parts, fees, tow distance', 'Expected downtime', 'Comeback record'] },
+      no: { title: 'Invoice only', items: ['Lowest hourly rate wins', 'Days in the shop ignored', 'Comebacks ignored'] }
+    } },
+    { msg: { kind: 'bad', title: 'A comeback', text: 'Water pump fitted last month by Shop C fails again: second repair, second downtime, maybe another tow, and lost confidence.' } }
+  ],
+  practiceTitle: 'Total cost',
+  practice: [
+    { h: '1. Calculate' },
+    { exercise: { type: 'extract', prompt: 'Downtime costs $900/day.', sourceLabel: 'Quotes', source: 'Vendor A: $2,000, done in 1 day.\nVendor B: $1,500, done in 3 days.', fields: [
+      { label: 'Vendor A total ($)', accept: ['2900', '2,900', '$2,900', '$2900'] },
+      { label: 'Vendor B total ($)', accept: ['4200', '4,200', '$4,200', '$4200'] }
+    ] } },
+    { accordion: [{ title: 'Show the working', text: 'A: $2,000 + 1 × $900 = $2,900. B: $1,500 + 3 × $900 = $4,200. A is $1,300 cheaper.' }] },
+    { h: '2. Repeat costs' },
+    { exercise: { type: 'multi', prompt: 'A repair fails again. What does it cost? Select all that apply.', options: [
+      { text: 'The second repair', correct: true, why: 'Paid again.' },
+      { text: 'A second round of downtime', correct: true, why: 'Truck down again.' },
+      { text: 'Possibly another tow', correct: true, why: 'If it fails on the road.' },
+      { text: 'Lost confidence', correct: true, why: 'In the vendor and the unit.' }
+    ] } },
+    { h: '3. Protect against comebacks' },
+    { exercise: { type: 'multi', prompt: 'How do you reduce comeback cost? Select all that apply.', options: [
+      { text: 'Ask for parts and labor warranties', correct: true, why: 'Covers repeats.' },
+      { text: 'Track comebacks by vendor', correct: true, why: 'Shows quality.' },
+      { text: 'Pick the lowest rate every time', correct: false, why: 'May bring comebacks.' }
+    ] } },
+    { h: '4. Higher rate, faster' },
+    { exercise: { type: 'choose', prompt: 'Shop A $165/h, 3 days. Shop B $195/h, today, fewer comebacks. You:', options: [
+      { text: 'Compare total cost with downtime and comebacks', correct: true, why: 'Higher rate can win.' },
+      { text: 'Pick Shop A because its rate is $30 lower', correct: false, why: 'Rate isn\'t total cost.' },
+      { text: 'Split the job between the two shops', correct: false, why: 'Not practical.' },
+      { text: 'Ask Shop B to match Shop A\'s labor rate', correct: false, why: 'Compare totals first.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'The cheapest invoice is:', o: ['Not always the cheapest repair', 'The cheapest repair in total', 'The best sign of quality work', 'The one with the lowest rate'], a: 0, e: 'Add downtime and comeback risk.' },
+    { t: 'wwyd', q: 'Downtime $800/day. A: $1,200, 3 days. B: $1,550, today. You pick:', o: ['B: $1,550 vs $3,600 in total', 'A: the invoice is $350 lower', 'A: three days is still fast', 'Either: the totals are equal'], a: 0, e: 'Count downtime.' },
+    { t: 'scenario', q: 'What should vendor comparisons include?', o: ['Rate × hours, parts, fees, tow, downtime', 'The labor rate on its own', 'The number of bays and techs at each shop', 'The shop\'s distance from the office'], a: 0, e: 'Total cost.' }
+  ],
+  takeaways: ['Total cost = invoice + downtime + comeback risk.', 'A higher rate with faster turnaround often wins.', 'Ask for warranties; track comebacks by vendor.'],
+  tips: ['Put a daily downtime value on every comparison.', 'Keep a comeback count per vendor.'],
+  mistakes: ['Choosing by hourly rate alone.', 'Paying twice for the same repair without a warranty claim.']
+});
+
+deepen('advanced.m9.l1', {
+  minutes: 17,
+  body: [
+    { h: 'Four kinds of part' },
+    { table: { head: ['Type', 'Strength', 'Watch for'], rows: [
+      ['OEM', 'Best fit; often required for warranty', 'Highest price'],
+      ['Aftermarket', 'Price; availability', 'Quality varies; use trusted suppliers'],
+      ['Reman', 'Rebuilt to spec, often warranty', 'Core charge; return the old part'],
+      ['Used / salvage', 'Hard-to-find, older units', 'Little or no warranty; get approval']
+    ] } },
+    { dialog: [
+      ['Shop', 'OEM injector is two days out. I can fit aftermarket today.'],
+      ['Coordinator', 'T-150 is still under engine warranty. Would an aftermarket injector affect the claim?'],
+      ['Shop', 'It could. The dealer would want OEM.'],
+      ['Coordinator', 'Then let\'s check with the warranty provider before deciding, and look for OEM stock elsewhere.']
+    ] },
+    { msg: { kind: 'good', title: 'Parts request', text: 'T-120 · VIN …31207 · Turbo actuator, OEM # from dealer · engine serial · qty 1 · needed today 16:00 · deliver to Lone Star Truck Center, Amarillo · ask price, core charge, warranty.' } }
+  ],
+  practiceTitle: 'Source the part',
+  practice: [
+    { h: '1. Part type' },
+    { exercise: { type: 'classify', prompt: 'Which part type is described?', categories: ['OEM', 'Aftermarket', 'Reman', 'Used'], items: [
+      { text: 'Made by or for the manufacturer', answer: 'OEM', why: 'Best fit.' },
+      { text: 'Made by others to fit; quality varies', answer: 'Aftermarket', why: 'Trusted suppliers.' },
+      { text: 'Turbo with a core charge and 12-month warranty', answer: 'Reman', why: 'Rebuilt core.' },
+      { text: 'From a salvage yard, no warranty', answer: 'Used', why: 'Get approval.' }
+    ] } },
+    { h: '2. Parts request' },
+    { exercise: { type: 'multi', prompt: 'What goes in a parts request? Select all that apply.', options: [
+      { text: 'VIN or unit', correct: true, why: 'Fit.' },
+      { text: 'Part name or number', correct: true, why: 'What.' },
+      { text: 'Engine serial when needed', correct: true, why: 'Many engine parts.' },
+      { text: 'Quantity, needed by, deliver to', correct: true, why: 'Logistics.' },
+      { text: 'The driver\'s phone number', correct: false, why: 'Not needed.' }
+    ] } },
+    { h: '3. Common reman parts' },
+    { exercise: { type: 'multi', prompt: 'Which parts are commonly remanufactured? Select all that apply.', options: [
+      { text: 'Starters', correct: true, why: 'Listed.' },
+      { text: 'Alternators', correct: true, why: 'Listed.' },
+      { text: 'Turbos', correct: true, why: 'Listed.' },
+      { text: 'Injectors and ECMs', correct: true, why: 'Listed.' },
+      { text: 'Wiper blades', correct: false, why: 'Not listed.' }
+    ] } },
+    { h: '4. Warranty unit' },
+    { exercise: { type: 'choose', prompt: 'The unit is under engine warranty and OEM is 2 days away. First question:', options: [
+      { text: 'Would a non-OEM part affect the warranty?', correct: true, why: 'OEM often required.' },
+      { text: 'Which aftermarket brand is the cheapest?', correct: false, why: 'Warranty first.' },
+      { text: 'Can the driver wait two days in a hotel?', correct: false, why: 'Not first.' },
+      { text: 'Could a used injector be fitted instead?', correct: false, why: 'Warranty first.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'What does the lesson say about aftermarket parts?', o: ['Quality varies; use trusted suppliers', 'They are poor and should be avoided', 'They match OEM quality as standard', 'They can\'t be used on heavy trucks'], a: 0, e: 'Excellent to poor; stick with trusted suppliers.' },
+    { t: 'wwyd', q: 'A used part is the only one available today. You:', o: ['Confirm condition and get approval', 'Fit it now and tell nobody about it', 'Refuse used parts on principle', 'Order it without any checks'], a: 0, e: 'Limited warranty; approve first.' },
+    { t: 'scenario', q: 'A reman part usually comes with:', o: ['A core charge', 'No warranty', 'OEM pricing', 'A salvage tag'], a: 0, e: 'Return the old part for the deposit.' }
+  ],
+  takeaways: ['OEM, aftermarket, reman, used: weigh price, availability, quality, warranty.', 'Check warranty before fitting non-OEM parts.', 'A complete parts request gets the right part first time.'],
+  tips: ['Include the engine serial for engine parts.', 'Ask about price, core and warranty every time.'],
+  mistakes: ['Fitting non-OEM on a warranty unit without checking.', 'Ordering without the VIN.']
+});
+
+deepen('advanced.m9.l2', {
+  minutes: 18,
+  body: [
+    { h: 'Reorder point, worked' },
+    { table: { head: ['Part', 'Daily use', 'Lead time', 'Safety stock', 'Reorder point'], rows: [
+      ['Brake chambers (terminal)', '0.5', '4 days', '2', '4'],
+      ['Brake chambers (shop)', '1', '2 days', '2', '4'],
+      ['PM filter kits', '2', '3 days', '4', '10']
+    ] } },
+    { compare: {
+      yes: { title: 'Stock', items: ['PM kits: filters, belts, fluids', 'Brake chambers, slack adjusters, lamps, air fittings, glad-hand seals', 'Fast-moving tires in your sizes', 'Batteries before winter'] },
+      no: { title: 'Order as needed', items: ['Slow C items', 'Parts for units you no longer run', 'One-off large parts'] }
+    } },
+    { msg: { kind: 'bad', title: 'Cores on the shelf', text: 'Three old starters from reman jobs sit unreturned. Each is a core deposit the fleet has paid and not recovered.' } }
+  ],
+  practiceTitle: 'Stock the shelf',
+  practice: [
+    { h: '1. Reorder point' },
+    { exercise: { type: 'extract', prompt: 'Calculate.', sourceLabel: 'Slack adjusters', source: 'Daily usage: 1.5. Lead time: 2 days. Safety stock: 3.', fields: [
+      { label: 'Reorder point', accept: ['6'] }
+    ] } },
+    { accordion: [{ title: 'Show the working', text: '1.5 × 2 = 3, plus 3 safety stock = 6.' }] },
+    { h: '2. ABC' },
+    { exercise: { type: 'classify', prompt: 'How do you handle each class?', categories: ['A items', 'C items'], items: [
+      { text: '15% of part numbers, most of the usage value', answer: 'A items', why: 'Stock carefully, review often.' },
+      { text: '55% of part numbers, little usage value', answer: 'C items', why: 'Order as needed.' }
+    ] } },
+    { h: '3. Formulas' },
+    { exercise: { type: 'classify', prompt: 'Which measure is each formula?', categories: ['Inventory turns', 'Fill rate', 'Reorder point'], items: [
+      { text: 'Annual parts used ÷ average inventory value', answer: 'Inventory turns', why: 'Higher = leaner.' },
+      { text: 'Requests filled from stock ÷ total requests', answer: 'Fill rate', why: 'Higher = fewer delays.' },
+      { text: 'Daily usage × lead time + safety stock', answer: 'Reorder point', why: 'When to order.' }
+    ] } },
+    { h: '4. Stocking candidates' },
+    { exercise: { type: 'multi', prompt: 'Which are good stocking candidates? Select all that apply.', options: [
+      { text: 'PM kits', correct: true, why: 'Predictable use.' },
+      { text: 'Glad-hand seals and lamps', correct: true, why: 'High-failure items.' },
+      { text: 'Batteries before winter', correct: true, why: 'Seasonal.' },
+      { text: 'Parts for a model you sold off', correct: false, why: 'Obsolete.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Use 1 a day, lead time 2 days, safety stock 2. Reorder point?', o: ['4', '2', '3', '6'], a: 0, e: '1 × 2 + 2 = 4.' },
+    { t: 'wwyd', q: 'Unreturned cores are on the shelf. You:', o: ['Return them to recover the deposits', 'Keep them as spares for later use', 'Scrap them to clear the shelf space', 'Wait for the supplier to ask for them'], a: 0, e: 'Unreturned cores are lost money.' },
+    { t: 'scenario', q: 'What is safety stock for?', o: ['Busy weeks and late deliveries', 'Parts nobody has used for years', 'Returning cores to the supplier', 'Raising the inventory value'], a: 0, e: 'A buffer against stockouts.' }
+  ],
+  takeaways: ['Reorder point = daily use × lead time + safety stock.', 'Stock A items carefully; order C items as needed.', 'Return cores; clear obsolete stock.'],
+  tips: ['Stock batteries before winter.', 'Watch fill rate for delays.'],
+  mistakes: ['Shelves of parts for units you no longer run.', 'Leaving cores unreturned.']
+});
