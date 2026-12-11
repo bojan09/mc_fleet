@@ -7411,3 +7411,498 @@ deepen('expert.m3.l2', {
   tips: ['Send relevant history with every repair.', 'Check similar units for the same factor.'],
   mistakes: ['Clearing codes on a repeat failure.', 'Changing vendors without sharing history.']
 });
+
+/* ---------- Expert: Complex Breakdowns, Warranty, Leadership ---------- */
+deepen('expert.m4.l1', {
+  minutes: 18,
+  body: [
+    { h: '05:30, loaded reefer, brake failure' },
+    { table: { head: ['Workstream', 'First action', 'Owner'], rows: [
+      ['Safety', 'Driver and truck secure; brake defect means no driving', 'You, first'],
+      ['Repair', 'Vendor, diagnosis, parts, ETR', 'You + vendor'],
+      ['Load', 'Recovery or reschedule for 10:00 delivery', 'Dispatch, with your facts'],
+      ['People', 'Driver care, hours', 'Dispatch, you support'],
+      ['Cost', 'Approval, warranty check', 'You, within limits'],
+      ['Record', 'Time-stamped log', 'You, throughout']
+    ] } },
+    { msg: { kind: 'good', title: 'Cadence message', text: '06:00: T-150 brake failure, driver safe at truck stop. Mobile tech ETA 06:40. Reefer holding 34°F. Swap option ready if ETR passes 08:00. Next update 07:00 or at diagnosis.' } },
+    { compare: {
+      yes: { title: 'Run it in parallel', items: ['Repair and load tracks start together', '"What is the next decision, who makes it, what do they need?"', 'Updates on a fixed rhythm'] },
+      no: { title: 'One call at a time', items: ['Load plan starts after diagnosis', 'Answering each caller as they ring', 'No log until the end'] }
+    } }
+  ],
+  practiceTitle: 'Run the workstreams',
+  practice: [
+    { h: '1. Which workstream?' },
+    { exercise: { type: 'classify', prompt: 'Which workstream is each task?', categories: ['Safety', 'Repair', 'Load', 'People', 'Cost'], items: [
+      { text: 'Driver off the shoulder, triangles out', answer: 'Safety', why: 'First.' },
+      { text: 'Parts ETA from the vendor', answer: 'Repair', why: 'Fix the truck.' },
+      { text: 'Swap plan with dispatch', answer: 'Load', why: 'Protect freight.' },
+      { text: 'Hotel and hours for the driver', answer: 'People', why: 'Driver care.' },
+      { text: 'Approval above your limit', answer: 'Cost', why: 'Approvals.' }
+    ] } },
+    { h: '2. Order the first moves' },
+    { exercise: { type: 'order', prompt: 'Order the first moves.', items: ['Driver and vehicle safe', 'Start repair and load tracks', 'Set the update cadence', 'Log every step with times'] } },
+    { h: '3. The next decision' },
+    { exercise: { type: 'multi', prompt: 'At any moment you ask: Select all that apply.', options: [
+      { text: 'What is the next decision?', correct: true, why: 'Keeps order.' },
+      { text: 'Who makes it?', correct: true, why: 'Owner.' },
+      { text: 'What information do they need?', correct: true, why: 'Then get it.' },
+      { text: 'Who caused the breakdown?', correct: false, why: 'Not now.' }
+    ] } },
+    { h: '4. Too many calls' },
+    { exercise: { type: 'choose', prompt: 'Dispatch, the customer\'s contact and your manager each call every ten minutes. Best fix?', options: [
+      { text: 'A fixed update rhythm to all of them', correct: true, why: 'Stops status calls.' },
+      { text: 'Answer each call as it comes in, in order', correct: false, why: 'You can\'t work.' },
+      { text: 'Stop answering until the truck is fixed', correct: false, why: 'Leaves them blind.' },
+      { text: 'Ask your manager to take over the case', correct: false, why: 'Not the fix.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Loaded reefer, brake failure, dispatch calling, vendor needs approval. First?', o: ['Safety: driver and truck secure', 'Approval for the vendor\'s quote', 'Dispatch\'s recovery plan', 'The customer update for 10:00'], a: 0, e: 'Safety is non-negotiable first.' },
+    { t: 'scenario', q: 'Why a running time-stamped log?', o: ['It holds every decision for later review', 'It replaces the need for regular updates', 'The vendor asks to see it before paying', 'It lowers the repair cost later on'], a: 0, e: 'The record workstream.' },
+    { t: 'wwyd', q: 'When should the load track start?', o: ['Alongside the repair track', 'After diagnosis is complete', 'Once the ETR has slipped', 'When dispatch asks for it'], a: 0, e: 'Parallel workstreams.' }
+  ],
+  takeaways: ['Six workstreams, safety first.', 'Ask: next decision, who, what they need.', 'Set an update cadence.'],
+  tips: ['Start the load track early.', 'Keep a time-stamped log from the first call.'],
+  mistakes: ['Handling one call at a time.', 'No update rhythm.']
+});
+
+deepen('expert.m6.l1', {
+  minutes: 18,
+  body: [
+    { h: 'Four kinds of cover' },
+    { table: { head: ['Case', 'Coverage to check', 'Evidence'], rows: [
+      ['Turbo fails 11 months after a shop replaced it', 'Shop parts & labor warranty', 'Prior RO date, mileage, vendor'],
+      ['Engine fault on a 14-month-old truck', 'Base or component warranty', 'In-service date, mileage, serial'],
+      ['Failure under a purchased plan', 'Extended warranty', 'Contract terms, deductible'],
+      ['Brake valve with an open safety recall', 'Recall', 'VIN check']
+    ] } },
+    { msg: { kind: 'note', title: 'Overlapping windows', text: 'At month 30 the base warranty may have expired, but a shop\'s 12-month repair warranty from a recent repair may still apply. Illustrative; real terms vary.' } },
+    { dialog: [
+      ['Warrantor', 'Before we approve the engine claim, send T-118\'s PM history.'],
+      ['Coordinator', 'Pulling it now from the maintenance system: dates, mileage and oil services.']
+    ] }
+  ],
+  practiceTitle: 'Find and file the claim',
+  practice: [
+    { h: '1. Which coverage?' },
+    { exercise: { type: 'classify', prompt: 'Match each coverage.', categories: ['Base vehicle', 'Component', 'Extended', 'Parts & labor'], items: [
+      { text: 'New vehicle defects for a set time or mileage', answer: 'Base vehicle', why: 'In-service date.' },
+      { text: 'Engine or transmission terms differing from base', answer: 'Component', why: 'Serial numbers.' },
+      { text: 'Purchased coverage beyond base', answer: 'Extended', why: 'Contract.' },
+      { text: 'A shop\'s repair, months or miles', answer: 'Parts & labor', why: 'Prior RO.' }
+    ] } },
+    { h: '2. Claim information' },
+    { exercise: { type: 'multi', prompt: 'What does a claim need? Select all that apply.', options: [
+      { text: 'VIN and component serials', correct: true, why: 'Identify.' },
+      { text: 'In-service date and mileage or hours', correct: true, why: 'Within terms.' },
+      { text: 'Complaint, cause, correction', correct: true, why: 'Failure description.' },
+      { text: 'Prior ROs if a repeat', correct: true, why: 'Proof.' },
+      { text: 'Maintenance records if asked', correct: true, why: 'E.g. PM compliance.' }
+    ] } },
+    { h: '3. Recall first' },
+    { exercise: { type: 'choose', prompt: 'T-122 needs a brake valve. The VIN shows an open recall on it. Best move?', options: [
+      { text: 'Have the recall done, usually by an authorized dealer', correct: true, why: 'Recall covers it.' },
+      { text: 'Replace it at the usual shop to save time', correct: false, why: 'Fleet pays for recall work.' },
+      { text: 'Ignore the recall, since the valve is failing', correct: false, why: 'Recall applies.' },
+      { text: 'Wait until the next PM to deal with the recall', correct: false, why: 'Brake safety item.' }
+    ] } },
+    { h: '4. When to check' },
+    { exercise: { type: 'choose', prompt: 'When do you check warranty?', options: [
+      { text: 'Before approving the repair', correct: true, why: 'Easier claims.' },
+      { text: 'When the invoice is paid at month end', correct: false, why: 'Too late.' },
+      { text: 'Only for trucks under one year old', correct: false, why: 'Shop warranties apply too.' },
+      { text: 'When the shop suggests it', correct: false, why: 'Your job.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'A turbo fails 11 months after a shop replaced it. Check:', o: ['The shop\'s parts and labor warranty', 'Nothing, since the base warranty ended', 'The driver\'s record for misuse first', 'The engine maker\'s recall list only'], a: 0, e: 'Prior RO date, mileage, vendor.' },
+    { t: 'wwyd', q: 'A warrantor asks for PM history. You:', o: ['Send the PM records with dates and mileage', 'Refuse, since maintenance records are internal', 'Send only the latest invoice copy', 'Ask the shop to reply for you'], a: 0, e: 'Warrantors can ask for PM compliance.' },
+    { t: 'scenario', q: 'Why is missed warranty "lost money"?', o: ['The fleet pays for covered repairs', 'Warrantors charge a late fee on claims', 'Shops add premiums to warranty work', 'Recalls cost more each year'], a: 0, e: 'Nobody checked, so the fleet paid.' }
+  ],
+  takeaways: ['Base, component, extended, parts & labor, recall.', 'Check warranty before approving.', 'Keep VIN, serials, dates, ROs and PM records ready.'],
+  tips: ['Check recalls by VIN.', 'Track repair dates for shop warranties.'],
+  mistakes: ['Paying for a repeat within a shop warranty.', 'Missing PM records when a warrantor asks.']
+});
+
+deepen('expert.m7.l1', {
+  minutes: 18,
+  body: [
+    { h: 'SBAR, worked' },
+    { msg: { kind: 'good', title: 'Escalation to fleet manager', text: 'S: T-120 down again, third aftertreatment derate in 60 days.\nB: Repairs 04/02, 04/28, 05/30 at three vendors. Dealer found failed sensor 05/30.\nA: Likely unresolved root cause plus heavy idling. Warranty may cover 05/30 work.\nR: Approve dealer diagnosis today ($450) with full history. Need approval by 11:00.' } },
+    { msg: { kind: 'bad', title: 'Escalation with no ask', text: '"T-120 is down again. It\'s had lots of problems. Not sure what to do."' } },
+    { h: 'When to escalate' },
+    { table: { head: ['Trigger', 'Example'], rows: [
+      ['Safety not resolved', 'Brake defect, pressure to release'],
+      ['Above your authority', 'Estimate over your limit'],
+      ['Customer commitment at risk', 'Downtime threatens a delivery'],
+      ['Vendor dispute', 'Invoice far above estimate'],
+      ['Policy or budget needed', 'Repeat failures'],
+      ['Department conflict', 'Ops and shop disagree']
+    ] } },
+    { dialog: [
+      ['Dispatcher', 'Where is that truck?! The customer is screaming!'],
+      ['Coordinator', 'I hear you, this one hurts. Facts: ETR 15:00, parts on site. I can\'t make it sooner, but I can line up a swap by 12:00 if you want it.']
+    ] }
+  ],
+  practiceTitle: 'Escalate well',
+  practice: [
+    { h: '1. SBAR parts' },
+    { exercise: { type: 'classify', prompt: 'Which SBAR part is each line?', categories: ['Situation', 'Background', 'Assessment', 'Recommendation'], items: [
+      { text: 'T-120 down, third derate in 60 days', answer: 'Situation', why: 'Now.' },
+      { text: 'Repairs at three vendors since April', answer: 'Background', why: 'History.' },
+      { text: 'Likely root cause unresolved', answer: 'Assessment', why: 'Analysis.' },
+      { text: 'Approve $450 diagnosis by 11:00', answer: 'Recommendation', why: 'The ask.' }
+    ] } },
+    { h: '2. Escalate or not?' },
+    { exercise: { type: 'classify', prompt: 'Escalate, or handle within your role?', categories: ['Escalate', 'Handle'], items: [
+      { text: 'Estimate above your approval limit', answer: 'Escalate', why: 'Authority.' },
+      { text: 'Routine PM booking', answer: 'Handle', why: 'Your job.' },
+      { text: 'Manager asks to release a truck with a brake defect', answer: 'Escalate', why: 'Safety.' },
+      { text: 'Vendor ETR update to dispatch', answer: 'Handle', why: 'Your job.' }
+    ] } },
+    { h: '3. Difficult conversation order' },
+    { exercise: { type: 'order', prompt: 'Order your reply to an upset dispatcher.', items: ['Acknowledge the pressure', 'Give the facts', 'Say what you can and can\'t do', 'Offer options'] } },
+    { h: '4. Customers' },
+    { exercise: { type: 'choose', prompt: 'A customer wants a direct update from maintenance. Usually you:', options: [
+      { text: 'Coordinate through operations or customer service', correct: true, why: 'Unless your role says otherwise.' },
+      { text: 'Call the customer directly with the full repair history', correct: false, why: 'Not usually your role.' },
+      { text: 'Ignore the request until the truck is fixed', correct: false, why: 'Route it.' },
+      { text: 'Ask the driver to update the customer for you', correct: false, why: 'Not their role.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'An escalation lists situation, background and risks, then ends. Missing:', o: ['Recommendation', 'Situation update', 'Background facts', 'Assessment of risk'], a: 0, e: 'End with the ask.' },
+    { t: 'wwyd', q: 'A senior manager asks you to release a truck with an unrepaired brake defect. You:', o: ['Decline and escalate the safety concern', 'Release it, since a manager asked', 'Release it with a note in the file', 'Ask the driver to decide on the spot'], a: 0, e: 'Safety is not negotiable.' },
+    { t: 'scenario', q: 'Which makes an escalation easy to act on?', o: ['A clear ask with a deadline', 'A full thread of all emails', 'A summary with no numbers', 'An apology for the trouble'], a: 0, e: 'Recommendation and timing.' }
+  ],
+  takeaways: ['Escalate on safety, authority, customer risk, disputes, policy, conflict.', 'Use SBAR; end with the ask.', 'Acknowledge, facts, can/can\'t, options.'],
+  tips: ['Put the deadline in the ask.', 'Route customers through operations.'],
+  mistakes: ['Escalating with no recommendation.', 'Giving way on safety under pressure.']
+});
+
+deepen('expert.m7.l2', {
+  minutes: 17,
+  body: [
+    { h: 'Influence without authority' },
+    { compare: {
+      yes: { title: 'Builds trust', items: ['ETRs that hold', 'Clear, short messages', 'Following up on every commitment', 'Options, not just problems'] },
+      no: { title: 'Loses trust', items: ['Optimistic ETRs that slip', 'Long messages with no ask', 'Promises not kept', 'Problems dropped on others'] }
+    } },
+    { h: 'Right message, right audience' },
+    { table: { head: ['Audience', 'What matters', 'When'], rows: [
+      ['Dispatch', 'Unit down, ETR, recovery options', 'Now'],
+      ['Fleet manager', 'Cost trend, repeat failures, decisions needed', 'This month'],
+      ['Shop', 'History, approvals, questions', 'At each step']
+    ] } },
+    { msg: { kind: 'good', title: 'Leading with the ask', text: '"Need approval by 11:00 for $450 dealer diagnosis on T-120. Third derate in 60 days; history attached. Options: dealer today, or wait for Shop B Thursday."' } }
+  ],
+  practiceTitle: 'Practice the conversations',
+  practice: [
+    { h: '1. Trust or not?' },
+    { exercise: { type: 'classify', prompt: 'Does each habit build or lose trust?', categories: ['Builds trust', 'Loses trust'], items: [
+      { text: 'ETRs that hold', answer: 'Builds trust', why: 'Reliable.' },
+      { text: 'Promises not followed up', answer: 'Loses trust', why: 'Unreliable.' },
+      { text: 'Bringing options with a problem', answer: 'Builds trust', why: 'Useful.' },
+      { text: 'Hopeful ETRs that slip', answer: 'Loses trust', why: 'Unreliable.' }
+    ] } },
+    { h: '2. Audience' },
+    { exercise: { type: 'classify', prompt: 'Who needs this message most?', categories: ['Dispatch', 'Fleet manager', 'Shop'], items: [
+      { text: 'Unit down, ETR 15:00', answer: 'Dispatch', why: 'Plan now.' },
+      { text: 'Repair costs rising on one unit', answer: 'Fleet manager', why: 'Decision.' },
+      { text: 'Full repair history for a repeat', answer: 'Shop', why: 'Diagnosis.' }
+    ] } },
+    { h: '3. What to bring' },
+    { exercise: { type: 'multi', prompt: 'Taking a rising-cost unit to the fleet manager, you bring: Select all that apply.', options: [
+      { text: 'The numbers and trend', correct: true, why: 'Evidence.' },
+      { text: 'Options with costs', correct: true, why: 'Choices.' },
+      { text: 'Your recommendation', correct: true, why: 'Lead with it.' },
+      { text: 'A complaint about the shop', correct: false, why: 'Not useful alone.' }
+    ] } },
+    { h: '4. Self-check' },
+    { exercise: { type: 'multi', prompt: 'Which belong on your self-check? Select all that apply.', options: [
+      { text: 'Do I lead escalations with the ask?', correct: true, why: 'Listed.' },
+      { text: 'Do I present options, not just problems?', correct: true, why: 'Listed.' },
+      { text: 'Do I follow up on commitments?', correct: true, why: 'Listed.' },
+      { text: 'Do I avoid escalating to look capable?', correct: false, why: 'Escalate when needed.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Dispatch acts on your recommendations though they don\'t report to you. What earned that?', o: ['Reliable ETRs and follow-through', 'Your title in the company org chart', 'Sending the most messages each day', 'Agreeing with every request'], a: 0, e: 'Influence comes from reliability.' },
+    { t: 'wwyd', q: 'A cost trend matters this month; a unit-down update matters now. You:', o: ['Match message and timing to the audience', 'Send both to everyone at the same time', 'Hold both until the weekly meeting', 'Send only the cost trend to dispatch'], a: 0, e: 'Right message, right audience, right time.' },
+    { t: 'scenario', q: 'What makes an escalation lead with impact?', o: ['The ask comes first', 'The history comes first', 'An apology comes first', 'The vendor\'s view comes first'], a: 0, e: 'Lead with the ask.' }
+  ],
+  takeaways: ['Influence comes from reliability.', 'Match message to audience and timing.', 'Lead with the ask; bring options.'],
+  tips: ['Keep ETRs honest.', 'Close every loop you open.'],
+  mistakes: ['Optimistic ETRs.', 'Problems without options.']
+});
+
+/* ---------- Expert: Disruptions ---------- */
+deepen('expert.m8.l1', {
+  minutes: 18,
+  body: [
+    { h: 'Cold snap: who goes first?' },
+    { table: { head: ['Unit', 'Situation', 'Triage level'], rows: [
+      ['T-108', 'Driver stranded on a narrow shoulder at night', '1. Life safety'],
+      ['T-122', 'Brake defect at a truck stop', '2. Safety-critical defect'],
+      ['T-131', 'Loaded reefer losing temperature', '3. Time-critical cargo'],
+      ['T-140', 'Loaded dry van, no-start', '4. Revenue impact'],
+      ['TR-512', 'Empty trailer, lamp out', '5. Routine']
+    ] } },
+    { compare: {
+      yes: { title: 'One picture', items: ['Single status list', 'Leadership updates on a fixed cadence', 'One consolidated view for dispatch'] },
+      no: { title: 'Many pictures', items: ['Three people, three lists', 'Updates when someone asks', 'Dozens of separate calls'] }
+    } },
+    { msg: { kind: 'note', title: 'Capacity', text: 'Bays to the highest safety and operational impact. Mobile for jobs without a bay. Overflow vendor at a higher rate when downtime cost justifies it.' } }
+  ],
+  practiceTitle: 'Triage the surge',
+  practice: [
+    { h: '1. Triage order' },
+    { exercise: { type: 'order', prompt: 'Order the triage levels.', items: ['Life safety', 'Safety-critical defects', 'Time-critical cargo', 'Revenue impact', 'Routine'] } },
+    { h: '2. Classify' },
+    { exercise: { type: 'classify', prompt: 'Which level is each?', categories: ['Life safety', 'Safety-critical', 'Time-critical', 'Routine'], items: [
+      { text: 'Driver in dangerous weather', answer: 'Life safety', why: 'People first.' },
+      { text: 'Steering fault', answer: 'Safety-critical', why: 'Defect.' },
+      { text: 'Reefer load with hard deadline', answer: 'Time-critical', why: 'Cargo.' },
+      { text: 'Wiper blade on a parked empty unit', answer: 'Routine', why: 'Defer.' }
+    ] } },
+    { h: '3. Capacity' },
+    { exercise: { type: 'multi', prompt: 'How do you stretch limited capacity? Select all that apply.', options: [
+      { text: 'Bays to highest combined impact', correct: true, why: 'Allocation.' },
+      { text: 'Mobile service for jobs that need no bay', correct: true, why: 'Frees bays.' },
+      { text: 'Overflow vendor when downtime cost justifies it', correct: true, why: 'Higher rate can pay.' },
+      { text: 'First come, first served', correct: false, why: 'Ignores impact.' }
+    ] } },
+    { h: '4. Drivers' },
+    { exercise: { type: 'choose', prompt: 'In a disruption, drivers may run out of hours or need lodging. You:', options: [
+      { text: 'Coordinate with dispatch and safety; welfare stays a priority', correct: true, why: 'Driver safety and welfare.' },
+      { text: 'Leave drivers to sort out lodging on their own', correct: false, why: 'Welfare is a priority.' },
+      { text: 'Ask drivers to keep going until the surge ends', correct: false, why: 'Hours and safety.' },
+      { text: 'Handle hours questions yourself without dispatch', correct: false, why: 'Dispatch and safety own it.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Stranded driver on a narrow shoulder, warming reefer, trailer lamp out. First?', o: ['The stranded driver', 'The warming reefer', 'The trailer lamp', 'The one called first'], a: 0, e: 'Life safety first.' },
+    { t: 'wwyd', q: 'Nine units down, three people each keep their own list. Fix:', o: ['One shared status list', 'A longer daily meeting', 'More phone calls to dispatch', 'Each person keeps their own'], a: 0, e: 'One picture.' },
+    { t: 'scenario', q: 'When is an overflow vendor at a higher rate worth it?', o: ['When downtime cost justifies it', 'Whenever the usual shop is busy', 'For routine work during a surge', 'When it is closer to the office'], a: 0, e: 'Compare total cost.' }
+  ],
+  takeaways: ['Triage: life, safety defects, cargo, revenue, routine.', 'Allocate bays by impact; mobile for light work.', 'One status list, fixed update cadence.'],
+  tips: ['Keep overflow vendors on file.', 'Give dispatch one consolidated picture.'],
+  mistakes: ['First come, first served in a surge.', 'Multiple competing status lists.']
+});
+
+deepen('expert.m8.l2', {
+  minutes: 17,
+  body: [
+    { h: 'Bay or mobile?' },
+    { table: { head: ['Job', 'Where', 'Why'], rows: [
+      ['Brake repair', 'Bay', 'Heavy tools, lift'],
+      ['Derate diagnosis', 'Bay', 'Long labor, equipment'],
+      ['Lamp out', 'Mobile', 'Light job on site'],
+      ['Tire', 'Mobile', 'Roadside service'],
+      ['Air line', 'Mobile', 'Light job on site']
+    ] } },
+    { h: 'Leadership update' },
+    { msg: { kind: 'good', title: '07:00 update', text: '9 units down (7% of fleet). 2 drivers in unsafe locations: tows en route, ETA 30 min. 1 reefer at risk: mobile reefer tech ETA 45 min. 4 loaded units: 2 recovered by swaps, 2 late (ops notifying customers). Need: approval for overflow shop at +$25/h. Next update 08:00.' } },
+    { msg: { kind: 'bad', title: 'Update', text: '"It\'s bad out there, we\'re handling it."' } }
+  ],
+  practiceTitle: 'Work the live board',
+  practice: [
+    { h: '1. Bay or mobile' },
+    { exercise: { type: 'classify', prompt: 'Where does each job go?', categories: ['Bay', 'Mobile'], items: [
+      { text: 'Engine diagnosis with derate', answer: 'Bay', why: 'Heavy.' },
+      { text: 'Lamp out on a trailer', answer: 'Mobile', why: 'Light.' },
+      { text: 'Brake chamber and linings', answer: 'Bay', why: 'Heavy.' },
+      { text: 'Flat tire', answer: 'Mobile', why: 'Light.' }
+    ] } },
+    { h: '2. Update parts' },
+    { exercise: { type: 'multi', prompt: 'What does leadership need in an update? Select all that apply.', options: [
+      { text: 'How many units are down', correct: true, why: 'Scale.' },
+      { text: 'Loads at risk', correct: true, why: 'Impact.' },
+      { text: 'What you\'re doing', correct: true, why: 'Actions.' },
+      { text: 'What you need from them', correct: true, why: 'The ask.' },
+      { text: 'When the next update comes', correct: true, why: 'Cadence.' }
+    ] } },
+    { h: '3. Read the update' },
+    { exercise: { type: 'extract', prompt: 'Read the 07:00 update above.', sourceLabel: '07:00 update', source: '9 units down (7% of fleet). 2 drivers in unsafe locations. 4 loaded units: 2 recovered by swaps, 2 late. Need: approval for overflow shop at +$25/h. Next update 08:00.', fields: [
+      { label: 'Units down', accept: ['9', 'nine'] },
+      { label: 'The ask', accept: ['overflow shop', 'approval for overflow shop', 'overflow shop approval', 'approval for overflow shop at +$25/h'] },
+      { label: 'Next update', accept: ['08:00', '8:00', '8 am', '8am'] }
+    ] } },
+    { h: '4. Dispatch pressure' },
+    { exercise: { type: 'choose', prompt: 'Dispatch wants an empty trailer\'s lamp fixed first. A driver is stuck somewhere unsafe. You:', options: [
+      { text: 'Driver first, then plan the lamp with mobile', correct: true, why: 'Life safety first.' },
+      { text: 'Fix the lamp first, since dispatch needs the trailer', correct: false, why: 'Triage order.' },
+      { text: 'Send both jobs to the same bay in order of calls', correct: false, why: 'Ignores triage.' },
+      { text: 'Ask dispatch to decide who goes first', correct: false, why: 'Safety isn\'t negotiable.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'In a surge, the scarce resource is:', o: ['Shop bays', 'Phone lines', 'Fuel cards', 'Trailers'], a: 0, e: 'Keep bays for heavy work.' },
+    { t: 'wwyd', q: 'Your manager asks for an update during a storm. You send:', o: ['Numbers, risks, actions, ask, next update', 'A forwarded thread of every message sent', 'A note that things are under control', 'A list of each driver\'s phone number'], a: 0, e: 'Leadership needs decisions, not raw threads.' },
+    { t: 'scenario', q: 'Which job goes to mobile instead of a bay?', o: ['A tire on a loaded unit', 'A derate diagnosis job', 'A full brake repair', 'An engine fault check'], a: 0, e: 'Light jobs go mobile.' }
+  ],
+  takeaways: ['Bays for heavy work; mobile for light work.', 'Updates: numbers, risks, actions, ask, next time.', 'Triage holds under pressure.'],
+  tips: ['Put the ask in every leadership update.', 'State the next update time.'],
+  mistakes: ['Forwarding raw threads.', 'Using bays for lamp jobs in a surge.']
+});
+
+deepen('expert.m8.l3', {
+  minutes: 17,
+  body: [
+    { h: 'AAR: cold snap 01/14' },
+    { table: { head: ['Question', 'Answer'], rows: [
+      ['What was planned?', 'Winter PM with fuel additive and battery tests by 12/01'],
+      ['What happened?', '4 units missed winter PM; 6 gelled-fuel no-starts'],
+      ['Why the difference?', 'PM slots lost to a shop closure in November; no escalation'],
+      ['What changes?', 'Winter-prep tracker, weekly review. Owner: J. Taylor. Due 10/15']
+    ] } },
+    { compare: {
+      yes: { title: 'Specific action', items: ['"Winter-prep tracker with weekly review, owner J. Taylor, due 10/15."', '"Check each lane\'s tow list every quarter, owner and date."'] },
+      no: { title: 'Weak action', items: ['"We should prepare better for winter."', '"Be more careful."'] }
+    } },
+    { msg: { kind: 'note', title: 'Blame-free, not accountability-free', text: 'Look at process and decisions, not personalities. Every action still has a named owner and a due date.' } }
+  ],
+  practiceTitle: 'Run the AAR',
+  practice: [
+    { h: '1. Order the questions' },
+    { exercise: { type: 'order', prompt: 'Order the four AAR questions.', items: ['What was planned?', 'What happened?', 'Why the difference?', 'What changes?'] } },
+    { h: '2. What or why?' },
+    { exercise: { type: 'classify', prompt: 'Sort each statement.', categories: ['What happened', 'Why'], items: [
+      { text: 'The tow took four hours', answer: 'What happened', why: 'Timeline.' },
+      { text: 'Nobody had checked that lane\'s tow list in a year', answer: 'Why', why: 'Cause.' },
+      { text: 'Two loads missed appointments', answer: 'What happened', why: 'Fact.' },
+      { text: 'PM slots were lost to a shop closure', answer: 'Why', why: 'Cause.' }
+    ] } },
+    { h: '3. Strong action' },
+    { exercise: { type: 'choose', prompt: 'Which is a strong AAR action?', options: [
+      { text: 'Winter-prep tracker, weekly review, owner and due date', correct: true, why: 'Specific, owned, dated.' },
+      { text: 'Everyone should prepare better for next winter', correct: false, why: 'No owner, no date.' },
+      { text: 'Remind the team to be careful in cold weather', correct: false, why: 'Not a process change.' },
+      { text: 'Note that the cold snap was unusually severe', correct: false, why: 'Not an action.' }
+    ] } },
+    { h: '4. What worked' },
+    { exercise: { type: 'multi', prompt: 'What belongs under "worked well"? Select all that apply.', options: [
+      { text: 'Triage by life safety', correct: true, why: 'Keep it.' },
+      { text: 'Hourly leadership updates', correct: true, why: 'Keep it.' },
+      { text: 'Gelled-fuel no-starts', correct: false, why: 'What happened.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Main goal of an after-action review?', o: ['Improve the process', 'Find who to blame', 'Close the incident file', 'Report costs to finance'], a: 0, e: 'Blame-free, process-focused.' },
+    { t: 'wwyd', q: 'An AAR ends with "prepare better for winter." You add:', o: ['An owner, a due date and a specific change', 'More detail on how bad the weather really was', 'A list of the drivers who were late', 'Nothing, since the intent is clear'], a: 0, e: 'Actions need owners and dates.' },
+    { t: 'scenario', q: 'When should the AAR happen?', o: ['Soon after, before lessons are forgotten', 'Only if leadership asks for one', 'At the end of the year with the other reviews', 'Before the disruption fully ends'], a: 0, e: 'Capture lessons while attention lasts.' }
+  ],
+  takeaways: ['Planned, happened, why, what changes.', 'Separate the timeline from the cause.', 'Every action: owner and due date.'],
+  tips: ['Record what worked as well.', 'Hold the AAR soon after the event.'],
+  mistakes: ['Vague actions.', 'Mixing blame into the review.']
+});
+
+/* ---------- Expert: Telematics and Data ---------- */
+deepen('expert.m9.l1', {
+  minutes: 18,
+  body: [
+    { h: 'Tier the alerts' },
+    { table: { head: ['Tier', 'Examples', 'Response'], rows: [
+      ['Act now', 'Stop-engine, low oil pressure, high coolant temp, air/brake faults', 'Contact driver at once'],
+      ['Act today', 'Aftertreatment, DEF, repeated active codes', 'Plan a shop visit today'],
+      ['Plan it', 'Codes that can wait for the next PM', 'Add to the PM'],
+      ['Watch', 'Inactive or one-time codes', 'Trend them']
+    ] } },
+    { msg: { kind: 'bad', title: 'Alert fatigue', text: '400 alerts a day, all treated the same. A low oil pressure alert was missed.' } },
+    { dialog: [
+      ['Coordinator', 'Telematics shows an active NOx sensor code on T-140. Any warning lamps or loss of power?'],
+      ['Driver', 'Amber lamp, runs fine.'],
+      ['Coordinator', 'Thanks. I\'ll plan a shop visit with the code and snapshot, so they start with the right information.']
+    ] }
+  ],
+  practiceTitle: 'Triage the alerts',
+  practice: [
+    { h: '1. Tier' },
+    { exercise: { type: 'classify', prompt: 'Which tier?', categories: ['Act now', 'Act today', 'Plan it', 'Watch'], items: [
+      { text: 'Low oil pressure', answer: 'Act now', why: 'Engine damage risk.' },
+      { text: 'DEF fault, derate risk', answer: 'Act today', why: 'Aftertreatment.' },
+      { text: 'Minor code fixable at next PM', answer: 'Plan it', why: 'Combine.' },
+      { text: 'Inactive one-time code', answer: 'Watch', why: 'Trend.' }
+    ] } },
+    { h: '2. Order the flow' },
+    { exercise: { type: 'order', prompt: 'Order fault code to action.', items: ['Fault occurs', 'Telematics alert', 'Tier it', 'Contact driver', 'Route to shop'] } },
+    { h: '3. Routing' },
+    { exercise: { type: 'choose', prompt: 'An aftertreatment fault with derate shows in telematics. How does it help routing?', options: [
+      { text: 'Send the unit to a shop that can do aftertreatment work, with codes', correct: true, why: 'Right shop first time.' },
+      { text: 'Send it to the nearest shop whatever its capability', correct: false, why: 'May lack equipment.' },
+      { text: 'Wait for the driver to call it in before acting', correct: false, why: 'Act before they call.' },
+      { text: 'Clear the code remotely and keep running', correct: false, why: 'Not a repair.' }
+    ] } },
+    { h: '4. A rising row' },
+    { exercise: { type: 'choose', prompt: 'T-120\'s active alerts rise week after week. You:', options: [
+      { text: 'Plan a proactive dealer visit', correct: true, why: 'Heading for roadside failure.' },
+      { text: 'Mute T-120\'s alerts to cut the noise', correct: false, why: 'Hides the trend.' },
+      { text: 'Wait for a stop-engine alert to appear', correct: false, why: 'Too late.' },
+      { text: 'Ask the driver to ignore the amber lamp', correct: false, why: 'Unsafe.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: '400 alerts a day; a low oil pressure alert was missed. Problem?', o: ['No tiering: alert fatigue', 'Too few alerts each day', 'The driver didn\'t report it', 'The telematics unit is broken'], a: 0, e: 'Tier alerts so critical ones stand out.' },
+    { t: 'wwyd', q: 'An active NOx sensor code appears. Next step?', o: ['Confirm symptoms with the driver; plan visit', 'Order a new NOx sensor to fit right away', 'Clear the code remotely and wait a day', 'Stop the truck where it is parked at once'], a: 0, e: 'Confirm, then route with codes and history.' },
+    { t: 'scenario', q: 'What should you do with inactive one-time codes?', o: ['Trend them over time', 'Act on them at once', 'Delete them from the log', 'Send the unit to a shop'], a: 0, e: 'Watch tier.' }
+  ],
+  takeaways: ['Tier alerts: act now, today, plan, watch.', 'Confirm with the driver; route with codes and history.', 'Rising alert trends predict roadside failures.'],
+  tips: ['Send snapshot data to the shop.', 'Review alert trends weekly.'],
+  mistakes: ['Treating every alert the same.', 'Ordering parts from a code alone.']
+});
+
+deepen('expert.m9.l2', {
+  minutes: 18,
+  body: [
+    { h: 'Data quality, worked' },
+    { compare: {
+      yes: { title: 'Usable work order', items: ['System code: aftertreatment', 'Meter: 415,300 mi', 'Complaint: derate, DPF lamp', 'Cause: failed outlet temp sensor', 'Correction: sensor replaced, parked regen', 'Vendor and invoice linked; down and released times'] },
+      no: { title: 'Unusable work order', items: ['"Fixed truck."', 'No meter, no system code', 'No vendor or invoice link'] }
+    } },
+    { h: 'Leading vs lagging' },
+    { table: { head: ['Leading (predict)', 'Lagging (report)'], rows: [
+      ['PM compliance', 'Road calls'],
+      ['Open DVIR defects', 'Downtime'],
+      ['Active fault-code trends', 'Cost per mile'],
+      ['Overdue inspections', 'Repeat repairs']
+    ] } },
+    { msg: { kind: 'note', title: 'Before a CMMS', text: 'Cases in email, costs in a spreadsheet, PMs on a whiteboard. A CMMS brings cases, work orders, PM schedules, parts and costs into one place.' } }
+  ],
+  practiceTitle: 'Make the data work',
+  practice: [
+    { h: '1. Rule and reason' },
+    { exercise: { type: 'classify', prompt: 'Which decision does each rule enable?', categories: ['Trends by system', 'PM and MTBF', 'RCA and repeats', 'Downtime KPIs'], items: [
+      { text: 'Standard system codes on every work order', answer: 'Trends by system', why: 'Group repairs.' },
+      { text: 'Meter reading on every event', answer: 'PM and MTBF', why: 'Mileage-based.' },
+      { text: 'Complaint, cause, correction required', answer: 'RCA and repeats', why: 'Detail.' },
+      { text: 'Down and released timestamps', answer: 'Downtime KPIs', why: 'Availability.' }
+    ] } },
+    { h: '2. Leading or lagging?' },
+    { exercise: { type: 'classify', prompt: 'Sort each indicator.', categories: ['Leading', 'Lagging'], items: [
+      { text: 'Open DVIR defects', answer: 'Leading', why: 'Predicts.' },
+      { text: 'Road calls', answer: 'Lagging', why: 'Reports.' },
+      { text: 'Overdue inspections', answer: 'Leading', why: 'Predicts.' },
+      { text: 'Cost per mile', answer: 'Lagging', why: 'Reports.' }
+    ] } },
+    { h: '3. The cycle' },
+    { exercise: { type: 'order', prompt: 'Order the data-to-decision cycle.', items: ['Capture', 'Clean', 'Analyze', 'Act', 'Measure'] } },
+    { h: '4. What feeds the system' },
+    { exercise: { type: 'multi', prompt: 'What feeds a maintenance system? Select all that apply.', options: [
+      { text: 'Telematics', correct: true, why: 'Codes, meters, idle.' },
+      { text: 'DVIRs', correct: true, why: 'Driver defects.' },
+      { text: 'Work orders and invoices', correct: true, why: 'Repairs and cost.' },
+      { text: 'Inspections', correct: true, why: 'Annual and roadside.' },
+      { text: 'Drivers\' personal messages', correct: false, why: 'Private.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Years of work orders say "fixed truck." What would have shown road calls by system?', o: ['Standard system codes on each work order', 'More detailed invoices from vendors', 'A bigger budget for the maintenance team', 'Longer case notes written by drivers'], a: 0, e: 'Codes make trends possible.' },
+    { t: 'wwyd', q: 'You want a number that warns before road calls rise. You pick:', o: ['Open DVIR defects', 'Road calls last month', 'Cost per mile this year', 'Repeat repairs last quarter'], a: 0, e: 'Leading indicators predict.' },
+    { t: 'scenario', q: 'Why require a meter reading on every event?', o: ['PM, warranty and MTBF depend on it', 'The shop needs it to set its rates', 'It replaces the need for timestamps', 'Drivers are paid by those readings'], a: 0, e: 'Mileage drives many decisions.' }
+  ],
+  takeaways: ['A CMMS brings cases, work orders, PMs, parts and costs together.', 'Data rules: codes, meters, complaint-cause-correction, links, times.', 'Leading indicators predict; lagging report.'],
+  tips: ['Require complaint, cause, correction.', 'Watch open DVIR defects weekly.'],
+  mistakes: ['"Fixed truck" work orders.', 'Steering only by lagging numbers.']
+});
