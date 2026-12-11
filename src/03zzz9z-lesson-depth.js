@@ -3538,3 +3538,338 @@ deepen('safadvanced.m5.l3', {
   tips: ['Compare a reporter\'s loads and miles before and after.', 'Keep reports confidential to those who need to know.'],
   mistakes: ['Letting the reported person check their own conduct.', 'Ignoring a drop in miles after a report.']
 });
+
+/* ---------- Safety Expert: The Safety Management Cycle ---------- */
+deepen('safexpert.m1.l1', {
+  minutes: 18,
+  body: [
+    { h: 'Tracing a symptom through the cycle' },
+    { dialog: [
+      ['Safety lead', 'Three expired medical cards in the audit. Let\'s walk the cycle.'],
+      ['Coordinator', 'Policy: we have one, it says "keep medicals current".'],
+      ['Safety lead', 'Roles: who tracks expiry dates?'],
+      ['Coordinator', 'It was Dana, but she moved to billing in March.'],
+      ['Safety lead', 'So nobody since March. Monitoring: is there a report?'],
+      ['Coordinator', 'Only if someone runs it.'],
+      ['Safety lead', 'Then the fix is a named owner and backup, a weekly expiry report, and a check in the monthly review. Coaching the three drivers alone won\'t stop the next ones.']
+    ] },
+    { h: 'Event fix vs system fix' },
+    { compare: {
+      yes: { title: 'System fix', items: ['Named owner and backup for expiry tracking', 'Weekly report sent automatically', 'Monthly review checks the report was worked'] },
+      no: { title: 'Event fix only', items: ['Send the three drivers for exams', 'Email everyone to "keep medicals current"', 'Close the finding'] }
+    } }
+  ],
+  practiceTitle: 'Find the weak process',
+  practice: [
+    { h: '1. Match the process' },
+    { exercise: { type: 'classify', prompt: 'Which process is weakest in each case?', categories: ['Roles', 'Training', 'Monitoring', 'Meaningful action'], items: [
+      { text: 'Nobody owns expiry tracking after a staff change', answer: 'Roles', why: 'Owner missing.' },
+      { text: 'Drivers never shown how to log yard moves', answer: 'Training', why: 'Not taught.' },
+      { text: 'Speeding events never reviewed', answer: 'Monitoring', why: 'Nobody looks.' },
+      { text: 'Same driver speeds monthly; nothing follows', answer: 'Meaningful action', why: 'No consequence.' }
+    ] } },
+    { h: '2. Order the cycle' },
+    { exercise: { type: 'order', prompt: 'Put the six processes in the cycle\'s order.', items: ['Policies and procedures', 'Roles and responsibilities', 'Qualification and hiring', 'Training and communication', 'Monitoring and tracking', 'Meaningful action'] } },
+    { h: '3. Stronger fix' },
+    { exercise: { type: 'choose', prompt: 'Repeated form-and-manner log violations. Which fix is strongest?', options: [
+      { text: 'Train drivers on logs and audit logs monthly', correct: true, why: 'Fixes training and monitoring.' },
+      { text: 'Warn the drivers involved', correct: false, why: 'Event only.' },
+      { text: 'Post a reminder in the break room', correct: false, why: 'Weak.' },
+      { text: 'Wait for the next roadside inspection', correct: false, why: 'No action.' }
+    ] } },
+    { h: '4. Hiring gap' },
+    { exercise: { type: 'multi', prompt: 'New hires keep arriving with poor records. Which processes do you check? Select all that apply.', options: [
+      { text: 'Policies: what the hiring standard says', correct: true, why: 'Is there a standard?' },
+      { text: 'Qualification: how records are checked', correct: true, why: 'Is it applied?' },
+      { text: 'Roles: who approves exceptions', correct: true, why: 'Who lets them through?' },
+      { text: 'The drivers\' home terminals', correct: false, why: 'Not a cycle process.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'wwyd', q: 'An audit finds three expired medical cards. The strongest fix is:', o: ['An owner, a weekly report and a monthly check', 'Book exams for those three drivers this week', 'An email reminding everyone of the rule', 'A written warning letter to each of the drivers'], a: 0, e: 'Fix the roles and monitoring processes that let it happen, not only the three cases.' },
+    { t: 'scenario', q: 'A gap in one process of the cycle shows up later as:', o: ['Violations, crashes or audit findings', 'Higher fuel and repair costs next quarter', 'Fewer driver applications each month', 'A lower credit rating from the bank'], a: 0, e: 'Gaps in any process surface later as violations, crashes or audit findings.' },
+    { t: 'scenario', q: 'Speeding events keep recurring with the same drivers. Which process first?', o: ['Meaningful action', 'Qualification and hiring', 'Policies and procedures', 'Roles and responsibilities'], a: 0, e: 'If events are reviewed but nothing follows, the weak process is meaningful action.' }
+  ],
+  takeaways: ['Six processes: policies, roles, qualification, training, monitoring, action.', 'Trace a symptom to the weak process.', 'Fix the system, not only the event.'],
+  tips: ['Ask "who owns this?" first after a staff change.', 'Write the weak process into each corrective action.'],
+  mistakes: ['Closing a finding after fixing only the cases found.', 'Writing policies with no owner.']
+});
+
+/* ---------- Safety Expert: Policies and Decision Rights ---------- */
+deepen('safexpert.m1.l2', {
+  minutes: 18,
+  body: [
+    { h: 'A one-page policy' },
+    { msg: { kind: 'good', title: 'Qualification exceptions · v2 · owner: safety lead · review: Jan 2027', text: 'What: no driver runs without valid medical, license and Clearinghouse status. No exceptions.\nWho decides: safety lead (backup: safety specialist).\nWho is told: dispatch and driver manager, same day.\nIf it can\'t be followed: stop the load, call safety on-call, replan.\nAfter hours: safety on-call list in Desk Tools.' } },
+    { msg: { kind: 'bad', title: 'Driver policy', text: 'Drivers must be qualified at all times. Managers should use judgment.' } },
+    { h: 'Protecting a stop' },
+    { dialog: [
+      ['Customer', 'Why isn\'t my load moving? Your coordinator held it!'],
+      ['Safety lead', 'She stopped it for a brake concern. That was the right call. Maintenance is checking now; I\'ll give you a time within the hour.'],
+      ['Safety lead', '(to coordinator) Thank you for stopping it. Let\'s look at the facts together once the truck is checked.']
+    ] }
+  ],
+  practiceTitle: 'Write it so it works',
+  practice: [
+    { h: '1. Works or fails?' },
+    { exercise: { type: 'classify', prompt: 'Does each feature make a policy work or fail?', categories: ['Works', 'Fails'], items: [
+      { text: 'Names the owner and the backup', answer: 'Works', why: 'Someone is accountable.' },
+      { text: '"Drivers should drive safely"', answer: 'Fails', why: 'Not specific.' },
+      { text: 'Has a review date', answer: 'Works', why: 'Stays current.' },
+      { text: 'Conflicts with what dispatch is told', answer: 'Fails', why: 'People follow dispatch.' },
+      { text: 'Says what to do when it can\'t be followed', answer: 'Works', why: 'Covers the hard case.' }
+    ] } },
+    { h: '2. Who decides?' },
+    { exercise: { type: 'classify', prompt: 'Who typically decides each?', categories: ['Safety', 'Maintenance and safety', 'Named senior manager'], items: [
+      { text: 'Driver is not qualified', answer: 'Safety', why: 'Qualification.' },
+      { text: 'Truck is out of service', answer: 'Maintenance and safety', why: 'Vehicle condition.' },
+      { text: 'Exception to a safety policy', answer: 'Named senior manager', why: 'In writing.' }
+    ] } },
+    { h: '3. Exception request' },
+    { exercise: { type: 'choose', prompt: 'A driver manager wants an expired-medical driver to run "one more load". You:', options: [
+      { text: 'No: qualification has no exceptions', correct: true, why: 'Not qualified means no driving.' },
+      { text: 'Yes, if the exam is booked', correct: false, why: 'Still unqualified.' },
+      { text: 'Yes, with the manager\'s approval', correct: false, why: 'No one can approve this.' },
+      { text: 'Yes, for a short local load', correct: false, why: 'Still unqualified.' }
+    ] } },
+    { h: '4. After a stop' },
+    { exercise: { type: 'order', prompt: 'A coordinator stops a load for safety. Put the leader\'s steps in order.', items: ['Back the person who stopped it', 'Handle the customer with a time for an update', 'Check the facts', 'Review together and improve the process'] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'What makes a safety policy usable on the night shift?', o: ['It names who decides and who to call', 'It is long enough to cover every case', 'It is kept in the safety manager\'s office', 'It uses the exact regulation wording'], a: 0, e: 'Short, specific and owned, with names and contacts, so a night-shift coordinator knows what to do.' },
+    { t: 'wwyd', q: 'A customer is angry that a coordinator stopped a load over brakes. You:', o: ['Back the coordinator and update the customer', 'Overrule the stop to keep the customer', 'Discipline the coordinator to calm things', 'Tell the coordinator to call the customer'], a: 0, e: 'Protect the person who stopped it, then review the facts. Pressure to run anyway can be coercion.' },
+    { t: 'scenario', q: 'Who approves an exception to a safety policy?', o: ['A named senior manager, in writing', 'Any driver manager who is on shift', 'The driver involved, after a briefing', 'The customer\'s on-site representative'], a: 0, e: 'Exceptions need a named senior manager, in writing, and some rules (like qualification) have none.' }
+  ],
+  takeaways: ['Policies are short, specific and owned, with a review date.', 'Write who decides and who is told.', 'Protect stop-work authority, then review the facts.'],
+  tips: ['Test a policy by asking a night-shift coordinator to use it.', 'Put the on-call list in the policy.'],
+  mistakes: ['Policies with no owner after staff changes.', 'Letting managers approve qualification exceptions.']
+});
+
+/* ---------- Safety Expert: Camera and Telematics Coaching ---------- */
+deepen('safexpert.m4.l1', {
+  minutes: 18,
+  body: [
+    { h: 'A coaching session' },
+    { dialog: [
+      ['Coach', 'Thanks for making time. I\'d like to look at three clips with you. What\'s happening here?'],
+      ['Driver', 'I\'m close behind that van. I was trying to make the Dallas appointment.'],
+      ['Coach', 'All three are on the Dallas leg. Is that leg always tight?'],
+      ['Driver', 'Every week. Pickup runs late and the delivery won\'t move.'],
+      ['Coach', 'Let\'s agree: 7 seconds behind, even when late. I\'ll raise the Dallas schedule with operations. I\'ll check your events again in two weeks.']
+    ] },
+    `Private, specific, within days, with a target and a follow-up. The coach also found a system cause to pass on.`,
+    { h: 'Footage policy' },
+    { table: { head: ['Question', 'Policy answer'], rows: [
+      ['What is recorded?', 'Forward road video; events trigger a clip'],
+      ['Who may view?', 'Named, trained coaches and safety staff'],
+      ['Why?', 'Coaching, crash review, claims'],
+      ['How long kept?', 'Per retention policy; longer under legal hold'],
+      ['Inward camera or audio?', 'Only after checking state law and legal advice']
+    ] } }
+  ],
+  practiceTitle: 'Coach the event',
+  practice: [
+    { h: '1. Order it' },
+    { exercise: { type: 'order', prompt: 'Put the event-to-change steps in order.', items: ['Device flags the event', 'Trained reviewer checks context', 'Coach the driver: short, private, specific', 'Follow up: did it change?'] } },
+    { h: '2. Coach or not?' },
+    { exercise: { type: 'classify', prompt: 'After review, what fits each clip?', categories: ['Coach', 'No coaching needed', 'Recognize'], items: [
+      { text: 'Hard brake: a car cut in, driver had a good gap', answer: 'Recognize', why: 'Good catch.' },
+      { text: 'Following distance 2 seconds at 65 mph, repeated', answer: 'Coach', why: 'Risky pattern.' },
+      { text: 'Hard brake on a pothole, nothing risky', answer: 'No coaching needed', why: 'Not risky.' },
+      { text: 'Phone in hand while moving', answer: 'Coach', why: 'Risky.' }
+    ] } },
+    { h: '3. Mounting' },
+    { exercise: { type: 'choose', prompt: 'Where may a camera be mounted on the windshield (393.60(e))?', options: [
+      { text: 'Up to 8.5 in below the top of the wiper sweep, out of sight lines', correct: true, why: 'Or 7 in above the bottom.' },
+      { text: 'Anywhere the driver prefers', correct: false, why: 'Limits apply.' },
+      { text: 'In the center of the windshield', correct: false, why: 'Blocks sight lines.' },
+      { text: 'Only on the dashboard', correct: false, why: 'Windshield mounting is allowed within limits.' }
+    ] } },
+    { h: '4. Footage rules' },
+    { exercise: { type: 'multi', prompt: 'What belongs in a footage policy? Select all that apply.', options: [
+      { text: 'What is recorded', correct: true, why: 'Clarity.' },
+      { text: 'Who may view it and why', correct: true, why: 'Limits access.' },
+      { text: 'How long it is kept', correct: true, why: 'Retention.' },
+      { text: 'Permission for any manager to browse clips', correct: false, why: 'Named, trained roles only.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'wwyd', q: 'A hard-brake clip shows a car cutting in; the driver kept a safe gap. You:', o: ['Recognize the good catch', 'Coach the driver on braking', 'Log a warning on their record', 'Close it with no note, as no crash happened'], a: 0, e: 'Review context. A good defensive response deserves recognition.' },
+    { t: 'scenario', q: 'Why coach within days of an event?', o: ['The driver remembers it and can change', 'The video is deleted after about a week', 'FMCSA requires coaching within 3 days', 'Insurers check coaching dates'], a: 0, e: 'Quick, specific feedback is what changes behavior.' },
+    { t: 'scenario', q: 'A driver\'s events dropped from 8 to 1 after coaching. What next?', o: ['Keep checking and recognize the change', 'Stop monitoring that driver from now on', 'Coach them again on the same clips anyway', 'Remove the camera from their truck'], a: 0, e: 'Follow up continues; recognize improvement.' }
+  ],
+  takeaways: ['Event, review, coach, follow up.', 'Written footage rules; named, trained viewers.', 'Check law before inward cameras or audio; mount within 393.60(e).'],
+  tips: ['Look for system causes, like tight schedules, in clips.', 'Show good-catch clips in meetings.'],
+  mistakes: ['Coaching without reviewing context.', 'Letting anyone browse footage.']
+});
+
+/* ---------- Safety Expert: Fair and Consistent Responses ---------- */
+deepen('safexpert.m4.l2', {
+  minutes: 18,
+  body: [
+    { h: 'Three cases, one matrix' },
+    { table: { head: ['Case', 'Behavior', 'Response'], rows: [
+      ['Driver backs into the wrong door; dock numbers faded', 'Honest error', 'Console; repaint dock numbers'],
+      ['Driver skips walk-arounds for months: "nothing happens"', 'At-risk choice', 'Coach; check why walk-arounds feel pointless'],
+      ['Driver unplugs the camera to avoid events', 'Reckless choice', 'Discipline per policy'],
+      ['Driver tests positive (verified)', 'Rule-set outcome', 'Removal from safety-sensitive work']
+    ] } },
+    { h: 'Talking it through' },
+    { dialog: [
+      ['Operations manager', 'Driver A damaged the landing gear. Write him up. Driver B did the same check skip but nothing broke.'],
+      ['Safety lead', 'Same choice, same response. Both get coached. And both skipped at the same spot: the yard lights are out there.'],
+      ['Operations manager', 'Fair. I\'ll get the lights fixed this week.']
+    ] }
+  ],
+  practiceTitle: 'Respond fairly',
+  practice: [
+    { h: '1. Which behavior?' },
+    { exercise: { type: 'classify', prompt: 'Sort each behavior.', categories: ['Honest error', 'At-risk choice', 'Reckless choice'], items: [
+      { text: 'Misread a confusing sign at a new yard', answer: 'Honest error', why: 'Unintended.' },
+      { text: 'Stopped using a checklist because it never finds anything', answer: 'At-risk choice', why: 'Drifted shortcut.' },
+      { text: 'Driving after drinking', answer: 'Reckless choice', why: 'Conscious disregard.' },
+      { text: 'Disabling the camera', answer: 'Reckless choice', why: 'Deliberate.' }
+    ] } },
+    { h: '2. Consistent?' },
+    { exercise: { type: 'classify', prompt: 'Is each practice consistent?', categories: ['Consistent', 'Inconsistent'], items: [
+      { text: 'Same behavior, same response', answer: 'Consistent', why: 'Fair.' },
+      { text: 'Response depends on whether there was a crash', answer: 'Inconsistent', why: 'Outcome shouldn\'t decide alone.' },
+      { text: 'Written matrix used by HR and safety', answer: 'Consistent', why: 'Shared standard.' },
+      { text: 'Favorite drivers get warnings, others get fired', answer: 'Inconsistent', why: 'Unfair.' }
+    ] } },
+    { h: '3. Match the response' },
+    { exercise: { type: 'choose', prompt: 'A driver stopped doing walk-arounds because "nothing ever happens". Best response?', options: [
+      { text: 'Coach and remove the reasons for the shortcut', correct: true, why: 'At-risk choice.' },
+      { text: 'Fire the driver', correct: false, why: 'Disproportionate.' },
+      { text: 'Console and move on', correct: false, why: 'Not an honest error.' },
+      { text: 'Wait for a crash', correct: false, why: 'Act now.' }
+    ] } },
+    { h: '4. Keep reports coming' },
+    { exercise: { type: 'multi', prompt: 'What keeps people reporting problems? Select all that apply.', options: [
+      { text: 'Fair, predictable responses', correct: true, why: 'Trust.' },
+      { text: 'Recognition for good catches', correct: true, why: 'Positive.' },
+      { text: 'Fixing the system causes they report', correct: true, why: 'Shows it matters.' },
+      { text: 'Punishing every reported mistake', correct: false, why: 'Stops reporting.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'A verified positive drug test. Does a fair-culture model change removal?', o: ['No, regulation sets removal', 'Yes, for honest errors', 'Yes, for long-service drivers', 'Yes, if it was a first time'], a: 0, e: 'Some outcomes are set by regulation. A verified positive means removal from safety-sensitive work.' },
+    { t: 'wwyd', q: 'Two drivers took the same shortcut; one crashed. You:', o: ['Respond the same way to both', 'Discipline the driver who crashed', 'Coach the driver who crashed', 'Write up the crash, note the near miss'], a: 0, e: 'The choice, not the outcome, decides the response. Same choice, same response.' },
+    { t: 'scenario', q: 'What fits an honest error at a confusing yard?', o: ['Console and fix what confused them', 'A written warning in the driver\'s file', 'Suspension without pay for a day', 'Retraining on all safety policies'], a: 0, e: 'Honest errors call for consoling and fixing the system.' }
+  ],
+  takeaways: ['Honest error: console and fix. At-risk: coach. Reckless: discipline.', 'Same choice, same response, whatever the outcome.', 'Regulation still sets some outcomes.'],
+  tips: ['Write the response matrix and share it with HR.', 'Look for the system cause in every case.'],
+  mistakes: ['Letting the outcome decide the response.', 'Treating favorites differently.']
+});
+
+/* ---------- Safety Expert: Mock Audits and Upgrades ---------- */
+deepen('safexpert.m5.l2', {
+  minutes: 18,
+  body: [
+    { h: 'Grading the findings' },
+    { table: { head: ['Finding', 'Grade', 'Order'], rows: [
+      ['No random testing program in place', 'Acute', '1: fix today'],
+      ['False logs on 4 of 10 drivers sampled', 'Critical (pattern)', '2'],
+      ['6 trailers with no annual inspection', 'Critical (pattern)', '3'],
+      ['One log with a typo in the location', 'Minor', '4']
+    ] } },
+    { h: 'An upgrade package' },
+    { tabs: [
+      { label: 'Plan', body: [{ ul: ['HOS: monthly log audit by named auditor; dispatch planning rule.', 'Maintenance: annual inspection tracker with 30-day warnings; owner named.'] }] },
+      { label: 'Proof', body: [{ ul: ['Two months of log audit results and coaching records.', 'Annual reports for every trailer; tracker screenshot.', 'Discipline records where falsification was found.'] }] },
+      { label: 'Request', body: [{ ul: ['Letter under 385.17 listing each finding, action and proof.', 'FMCSA decides within 45 days for property carriers.'] }] }
+    ] }
+  ],
+  practiceTitle: 'Run the mock audit',
+  practice: [
+    { h: '1. Order the steps' },
+    { exercise: { type: 'order', prompt: 'Put the mock audit steps in order.', items: ['Sample drivers and units, plus known problem areas', 'Check DQ, D&A, HOS, maintenance, crash register, hazmat', 'Grade: acute and critical first', 'Corrective action plan: owner, date, proof', 'Recheck with a new sample'] } },
+    { h: '2. Grade it' },
+    { exercise: { type: 'classify', prompt: 'Grade each finding.', categories: ['Acute', 'Critical', 'Minor'], items: [
+      { text: 'Driver used without a valid CDL', answer: 'Acute', why: 'One instance counts.' },
+      { text: 'Missing pre-employment queries in many files', answer: 'Critical', why: 'Pattern.' },
+      { text: 'One DVIR signed in the wrong box', answer: 'Minor', why: 'Fix, not a pattern.' }
+    ] } },
+    { h: '3. Strong or weak?' },
+    { exercise: { type: 'classify', prompt: 'Is each response strong or weak in an upgrade request?', categories: ['Strong', 'Weak'], items: [
+      { text: '"Drivers were told"', answer: 'Weak', why: 'No proof.' },
+      { text: 'Monthly log audit results and discipline records', answer: 'Strong', why: 'Evidence.' },
+      { text: '"Inspections done"', answer: 'Weak', why: 'No reports.' },
+      { text: 'Reports for every unit plus a tracker and owner', answer: 'Strong', why: 'Evidence and system.' }
+    ] } },
+    { h: '4. Old gap' },
+    { exercise: { type: 'choose', prompt: 'A mock audit finds a missing 2023 road test record. You:', options: [
+      { text: 'Fix it now, date it today, explain the gap', correct: true, why: 'Honest correction.' },
+      { text: 'Create a record dated 2023', correct: false, why: 'False record.' },
+      { text: 'Remove the driver from the sample', correct: false, why: 'Hiding.' },
+      { text: 'Leave it; it\'s old', correct: false, why: 'Fix it.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'wwyd', q: 'Your mock audit finds a log typo and no random program. You fix first:', o: ['The missing random program', 'The log typo', 'Both at the same time', 'Neither until FMCSA asks'], a: 0, e: 'Acute violations first. No random program is acute.' },
+    { t: 'scenario', q: 'What makes an upgrade request strong?', o: ['A plan plus proof each action is in place', 'A promise to do better over the next year', 'A strong letter from the company owner', 'A list of the drivers who were fired'], a: 0, e: '385.17 upgrade requests need evidence: the corrective action plan and proof.' },
+    { t: 'scenario', q: 'When does FMCSA decide an upgrade request for a property carrier?', o: ['Within 45 days', 'Within 90 days', 'Within 30 days', 'Within 1 year'], a: 0, e: 'For property carriers, FMCSA decides within 45 days.' }
+  ],
+  takeaways: ['Mock audit: sample, check, grade, fix, recheck.', 'Acute and critical first.', 'Upgrade with a plan and proof; never back-date.'],
+  tips: ['Include known problem areas in every sample.', 'Keep proof in one folder per finding.'],
+  mistakes: ['Fixing minor items before acute ones.', 'Sending an upgrade request without proof.']
+});
+
+/* ---------- Safety Expert: Loss Runs and Reporting Up ---------- */
+deepen('safexpert.m5.l3', {
+  minutes: 18,
+  body: [
+    { h: 'Reading a loss run' },
+    { table: { head: ['Year', 'Claims', 'Miles (millions)', 'Claims per million miles', 'Largest open reserve'], rows: [
+      ['2024', '42', '12.0', '3.5', '$40,000'],
+      ['2025', '45', '15.0', '3.0', '$95,000'],
+      ['2026 (to Sept)', '38', '10.0', '3.8', '$180,000']
+    ] } },
+    `More miles hid a rising rate: 3.0 in 2025, 3.8 so far in 2026. One open claim\'s reserve keeps growing. Two things to raise: the frequency trend and the large open claim.`,
+    { h: 'The ask' },
+    { dialog: [
+      ['CFO', 'Will this cut our premium?'],
+      ['Safety lead', 'I can\'t promise that; it depends on the insurer and the market. What I can show: backing claims are up three quarters in a row, mostly night deliveries at tight docks.'],
+      ['CFO', 'And the ask?'],
+      ['Safety lead', 'Camera kits for the 20 night trucks: $28,000. Backing claims cost us $61,000 last year. Doing nothing keeps that trend.']
+    ] }
+  ],
+  practiceTitle: 'Report the risk',
+  practice: [
+    { h: '1. Normalize' },
+    { exercise: { type: 'extract', sourceLabel: 'Loss run', source: '2025: 45 claims in 15 million miles. 2026 so far: 38 claims in 10 million miles.', fields: [
+      { label: '2025 claims per million miles', accept: ['3', '3.0'] },
+      { label: '2026 claims per million miles', accept: ['3.8'] }
+    ] } },
+    { h: '2. What to look for' },
+    { exercise: { type: 'multi', prompt: 'What do you look for in a loss run? Select all that apply.', options: [
+      { text: 'Clusters by type, terminal or season', correct: true, why: 'Patterns.' },
+      { text: 'A few large claims vs many small ones', correct: true, why: 'Size.' },
+      { text: 'Old open claims with growing reserves', correct: true, why: 'Risk.' },
+      { text: 'The insurer\'s office address', correct: false, why: 'Not relevant.' }
+    ] } },
+    { h: '3. One-page report' },
+    { exercise: { type: 'classify', prompt: 'Does each belong in a one-page report to leadership?', categories: ['Belongs', 'Leave out'], items: [
+      { text: '3 to 5 measures with trends', answer: 'Belongs', why: 'Clear picture.' },
+      { text: 'The biggest risk now and why', answer: 'Belongs', why: 'Focus.' },
+      { text: 'Your ask, with the cost of doing nothing', answer: 'Belongs', why: 'A decision.' },
+      { text: 'Every claim detail for the year', answer: 'Leave out', why: 'Too much.' },
+      { text: 'A promised premium cut', answer: 'Leave out', why: 'Don\'t promise.' }
+    ] } },
+    { h: '4. Link the ask' },
+    { exercise: { type: 'choose', prompt: 'How do you frame an ask for camera kits?', options: [
+      { text: 'Cost of kits vs cost of the loss trend', correct: true, why: 'Cost and risk.' },
+      { text: 'Every other carrier has them', correct: false, why: 'Not their language.' },
+      { text: 'Drivers would like them', correct: false, why: 'Not a business case.' },
+      { text: 'It will certainly cut the premium', correct: false, why: 'Don\'t promise.' }
+    ] } }
+  ],
+  checks: [
+    { t: 'scenario', q: 'Claims rose from 42 to 45 while miles rose from 12M to 15M. The rate:', o: ['Fell from 3.5 to 3.0 per million', 'Rose with the number of claims', 'Stayed the same', 'Can\'t be worked out'], a: 0, e: '42 ÷ 12 = 3.5; 45 ÷ 15 = 3.0. Normalize by miles.' },
+    { t: 'wwyd', q: 'Leadership asks if better safety will cut the premium. You:', o: ['Show the trend and actions; don\'t promise', 'Promise a 10% cut at the next renewal', 'Say safety has no effect on premiums at all', 'Ask the insurer to promise in writing'], a: 0, e: 'Premiums depend on the insurer and market. Show the risk trend and what you\'re doing.' },
+    { t: 'scenario', q: 'An old claim\'s reserve keeps growing. Why flag it?', o: ['It can become a large loss', 'Reserves are always paid in full', 'It lowers the claim count', 'Insurers close them automatically'], a: 0, e: 'Growing reserves on old open claims signal a possible large loss.' }
+  ],
+  takeaways: ['Read loss runs for patterns, size, open claims and rate per mile.', 'Don\'t promise insurance outcomes.', 'One page: measures, top risk, actions, ask with cost of doing nothing.'],
+  tips: ['Normalize claims by miles before comparing years.', 'Link every ask to cost, risk or customers.'],
+  mistakes: ['Reading raw claim counts without miles.', 'Promising a premium cut.']
+});
