@@ -38,8 +38,12 @@
      consent kept 3 years from the last query).
    PSP (FMCSA Pre-Employment Screening Program, 49 U.S.C. 31150): up to 5
    years of crash data and 3 years of roadside inspection data from FMCSA's
-   records, released only with the driver's written consent; carriers are not
-   required to use it. Fees and portal details change: check the PSP site.
+   MCMIS database, released to a carrier only for pre-employment screening
+   and only with the driver's written authorization on the PSP disclosure
+   form; voluntary for carriers and drivers; drivers may request their own
+   record; no score; a crash may be marked not preventable after a data
+   review (checked on psp.fmcsa.dot.gov FAQ, December 2026). Fees and portal
+   details change: check the PSP site.
    Background reports from screening companies also fall under the federal
    Fair Credit Reporting Act; HR or legal owns the disclosure and
    adverse-action wording. Companies split recruiting, safety and orientation
@@ -206,7 +210,7 @@ SAFETY.modules.push({
         { h: 'MVR every year (391.25)' },
         `At least every **12 months**, get a new MVR from each licensing state and **review** it. The review must give great weight to speeding, reckless driving and impaired driving. Keep the MVR and a note with the **reviewer\'s name and the date**.`,
         { h: 'PSP' },
-        { ul: ['Up to **5 years of crash** data and **3 years of roadside inspection** data from FMCSA', 'Released only with the **driver\'s written consent**', 'Carriers are **not required** to use it, but many do as part of hiring', 'Crash records **don\'t show fault**: a listed crash may not have been the driver\'s doing'] },
+        { ul: ['Up to **5 years of crash** data and **3 years of roadside inspection** data from FMCSA', 'For **pre-employment screening only**, and only with the **driver\'s written authorization** on the PSP disclosure form', 'Carriers are **not required** to use it, but many do as part of hiring', 'A listed crash is **not proof of fault**. The record can show that a crash was found not preventable after a data review; otherwise, ask', 'Drivers can request their **own** PSP record at any time, and ask FMCSA to review data they think is wrong (DataQs)'] },
         { table: { head: ['Question', 'MVR', 'PSP', 'Previous employer'], rows: [
           ['Is the license valid or suspended?', 'Yes', 'No', 'No'],
           ['Speeding tickets and convictions', 'Yes', 'Only those cited in an inspection', 'Sometimes'],
@@ -243,7 +247,7 @@ SAFETY.modules.push({
         ] } },
         { h: '4. A crash on the PSP' },
         { exercise: { type: 'choose', prompt: 'A PSP report shows a crash the driver didn\'t list. What does it prove?', options: [
-          { text: 'The driver caused the crash', correct: false, why: 'PSP crash records do not show fault.' },
+          { text: 'The driver caused the crash', correct: false, why: 'A listed crash is not a finding of fault.' },
           { text: 'A DOT-reportable crash happened; ask the driver', correct: true, why: 'It is a fact to explain, not a verdict.' },
           { text: 'The driver is disqualified for a year', correct: false, why: 'A crash is not a disqualifying offense.' },
           { text: 'The previous employer lied about the history', correct: false, why: 'There is no evidence of that.' }
@@ -251,10 +255,10 @@ SAFETY.modules.push({
       ] },
       check: hiringChecks([
         { t: 'scenario', q: 'At hire, from which states do you request an MVR?', o: ['The state that issued the current license', 'Each state licensing them in the past 3 years', 'The state where the driver lives today', 'The states they drove through in 3 years'], a: 1, e: 'Each state where the driver held a license in the past 3 years (391.23(a)(1)).' },
-        { t: 'scenario', q: 'What does a PSP report show?', o: ['Up to 5 years of crashes and 3 of inspections', 'The driver\'s drug and alcohol test results', 'Their license status in every state', 'The fault in each crash the driver had'], a: 0, e: 'PSP shows FMCSA crash and inspection data. It doesn\'t show fault, license status or drug and alcohol results.' },
+        { t: 'scenario', q: 'What does a PSP report show?', o: ['Up to 5 years of crashes and 3 of inspections', 'The driver\'s drug and alcohol test results', 'Their license status in each state', 'A safety score for the driver'], a: 0, e: 'PSP shows FMCSA crash and inspection data. It has no score, no license status and no drug and alcohol results.' },
         { t: 'wwyd', q: 'You want a PSP report on an applicant. First you:', o: ['Order it, since PSP data is public', 'Ask the previous employer to order it', 'Get the driver\'s written consent', 'Wait until after the first load'], a: 2, e: 'PSP records are released only with the driver\'s written consent.' }
       ]),
-      takeaways: ['MVR from each licensing state, 3 years, filed within 30 days.', 'Annual MVR and review with the reviewer\'s name and date.', 'PSP: 5 years of crashes, 3 of inspections, driver consent, no fault shown.'],
+      takeaways: ['MVR from each licensing state, 3 years, filed within 30 days.', 'Annual MVR and review with the reviewer\'s name and date.', 'PSP: 5 years of crashes, 3 of inspections, written authorization, hiring only.'],
       tips: ['Compare MVR and PSP with the application.', 'Check the CDLIS MVR\'s medical and self-certification before the first drive.'],
       mistakes: ['Pulling only the current state\'s MVR.', 'Reading a PSP crash as proof of fault.']
     },
@@ -446,7 +450,8 @@ SAFETY.modules.push({
           { text: 'A new employment application', correct: false, why: 'The application is made once.' },
           { text: 'Medical certificate expiry', correct: true, why: 'Expired means not qualified.' },
           { text: 'A new pre-employment drug test', correct: false, why: 'Pre-employment testing is done once, at hire.' },
-          { text: 'A new road test', correct: false, why: 'Not repeated each year by the rules.' }
+          { text: 'A new road test', correct: false, why: 'Not repeated each year by the rules.' },
+          { text: 'A new PSP report', correct: false, why: 'Carriers may request PSP only for pre-employment screening.' }
         ] } }
       ] },
       check: hiringChecks([
@@ -524,7 +529,7 @@ SAFETY_ADV.modules.push({
       check: hiringChecks([
         { t: 'scenario', q: 'What must the yearly MVR review give great weight to?', o: ['Parking tickets and fines', 'Speeding, reckless and impaired driving', 'The number of states driven in', 'Gaps between jobs on the application'], a: 1, e: '391.25(b)(2) names speeding, reckless driving and driving under the influence as signs of disregard for public safety.' },
         { t: 'wwyd', q: 'Two applicants have the same record. One was hired last month. Today\'s should be:', o: ['Decided by how busy operations is', 'Decided by the newest recruiter', 'Decided the same way, by the standard', 'Turned down to be on the safe side'], a: 2, e: 'Written standards applied the same way make decisions consistent and defensible.' },
-        { t: 'scenario', q: 'A PSP crash has a credible non-preventable explanation. You:', o: ['Reject the driver: a crash is a crash', 'Decide and record the explanation', 'Give it no weight, as PSP is voluntary', 'Ask the driver to remove it from PSP'], a: 1, e: 'PSP does not show fault. Weigh the explanation, then document it.' }
+        { t: 'scenario', q: 'A PSP crash has a credible non-preventable explanation. You:', o: ['Reject the driver: a crash is a crash', 'Decide and record the explanation', 'Give it no weight, as PSP is voluntary', 'Ask the driver to delete it from PSP'], a: 1, e: 'A listed crash is not proof of fault. Weigh the explanation, then document it.' }
       ]),
       takeaways: ['Rules set the floor; written company standards go above it.', 'Separate rule, standard and judgment.', 'Record facts, standard, decider and date.'],
       tips: ['Keep the hiring standard on one page.', 'Record exception requests, even refused ones.'],
