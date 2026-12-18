@@ -1273,10 +1273,10 @@ deepen('secexpert.m1.l3', {
   body: [
     { h: 'A vetting call' },
     { dialog: [
-      ['Caller', 'Hi, Swift Line Logistics here, MC 774512. We\'d like to take your Atlanta load tonight.'],
+      ['Caller', 'Hi, Kestrel Freight Lines here, MC 0774512. We\'d like to take your Atlanta load tonight.'],
       ['You', 'Thanks. I\'ll run our checks. What email and phone will you use?'],
-      ['Caller', 'dispatch.swiftline@gmail.com, 404-555-0182.'],
-      ['You (checking FMCSA)', 'The record for MC 774512 shows a different phone number and a company domain. Contact details changed six days ago.'],
+      ['Caller', 'dispatch.kestrelfreight@freemail.example, 404-555-0182.'],
+      ['You (checking FMCSA)', 'The record for MC 0774512 shows a different phone number and a company domain. Contact details changed six days ago.'],
       ['You', 'I\'ll call you back on the number on your FMCSA registration before we go further.']
     ] },
     `Three red flags in one call: a free email address, a phone that doesn\'t match the record, and a very recent contact change. Calling the number on the record reaches the real company, who may not know anything about this call.`,
@@ -1296,7 +1296,7 @@ deepen('secexpert.m1.l3', {
       { text: 'Authority granted 5 weeks ago', answer: 'Look closer', why: 'New isn\'t bad, but check more.' },
       { text: 'Ten-year carrier, details match, insurance confirmed', answer: 'Normal', why: 'All checks pass.' },
       { text: 'Contact email changed on the record 3 days ago', answer: 'Stop and verify', why: 'Hijacks often start with contact changes.' },
-      { text: 'Lookalike domain: swiftline-logistic.co', answer: 'Look closer', why: 'Compare with the real domain.' }
+      { text: 'Lookalike domain: kestrel-frieght.example (the real one is kestrelfreight.example)', answer: 'Look closer', why: 'Compare with the real domain.' }
     ] } },
     { h: '2. Verify insurance' },
     { exercise: { type: 'choose', prompt: 'A new carrier sends a PDF insurance certificate. How do you verify it?', options: [
@@ -4003,7 +4003,7 @@ deepen('beginner.m2.l1', {
     { h: '2. Order the morning' },
     { exercise: { type: 'order', prompt: 'Put the 07:00 review in a sensible order.', items: ['Units that are down', 'Overnight fault alerts', 'New DVIR defects', 'PMs due this week'] } },
     { h: '3. Fill the case' },
-    { exercise: { type: 'extract', sourceLabel: 'Driver says', source: 'T-140 here. Coolant light came on at 05:40. I\'m at the Pilot, exit 87 off I-65. Truck has 388,200 miles.', fields: [
+    { exercise: { type: 'extract', sourceLabel: 'Driver says', source: 'T-140 here. Coolant light came on at 05:40. I\'m at the truck stop at exit 87 off I-65. Truck has 388,200 miles.', fields: [
       { label: 'Unit', accept: ['T-140', 't140', '140'] },
       { label: 'Complaint', accept: ['coolant light', 'coolant'] },
       { label: 'Mileage', accept: ['388200', '388,200'] }
@@ -4187,7 +4187,7 @@ deepen('beginner.m1.l3', {
       { text: 'Single axle at 19,500 lb', answer: 'Within limit', why: 'Under 20,000.' }
     ] } },
     { h: '3. Which first?' },
-    { exercise: { type: 'order', prompt: 'Three tractors lose an alternator the same morning. Rank who needs a mobile tech first.', items: ['Loaded reefer with produce, delivery in 4 hours', 'LTL linehaul due to depart at noon', 'Empty truck heading to a drop-and-hook pickup tomorrow'] } },
+    { exercise: { type: 'order', prompt: 'Three tractors lose an alternator the same morning. Rank who needs a mobile tech first.', items: ['Loaded reefer with produce, delivery in 4 hours', 'LTL linehaul due to depart tonight at 22:00', 'Empty truck heading to a drop-and-hook pickup tomorrow'] } },
     { h: '4. Drop and hook' },
     { exercise: { type: 'choose', prompt: 'A customer switches from live loading to drop and hook. What does maintenance plan for?', options: [
       { text: 'More trailers in the pool, with PMs and checks', correct: true, why: 'Trailers sit at customers.' },
@@ -4522,7 +4522,7 @@ deepen('beginner.m4.l2', {
     { h: 'Building the case log' },
     { table: { head: ['Field', 'Call 1 (vibration)', 'Call 2 (amber lamp)'], rows: [
       ['Unit', 'T-133', 'T-109'],
-      ['Location', 'I-20 W mile 88', 'TA, exit 112 off I-35'],
+      ['Location', 'I-20 W mile 88', 'Truck stop, exit 112 off I-35'],
       ['Symptom', 'Steering wheel vibration above 55 after pothole', 'Amber Check Engine, normal driving'],
       ['Safe?', 'Inspect before continuing at speed', 'Yes'],
       ['Urgency', 'Now', 'Schedule a diagnosis soon']
@@ -4539,9 +4539,9 @@ deepen('beginner.m4.l2', {
     ] } },
     { h: '2. Missing fact' },
     { exercise: { type: 'extract', sourceLabel: 'Call log', source: 'T-127, Plains Fuel Center I-40 exit 76, hissing near drive axles, 09:42.', fields: [
-      { label: 'Missing core fact', accept: ['warning lights', 'lights', 'is it safe', 'safety', 'warning lamps'] }
+      { label: 'Missing core fact', accept: ['warning lights', 'lights', 'is it safe', 'safety', 'warning lamps', 'mileage', 'odometer', 'miles'] }
     ] } },
-    { accordion: [{ title: 'Show the working', text: 'Unit, location, symptom and time are there. Missing: whether there are warning lamps or a low-air buzzer, and whether the vehicle is safe. Either answer can change the urgency.' }] },
+    { accordion: [{ title: 'Show the working', text: 'Unit, location, symptom and time are there. Missing: whether there are warning lamps or a low-air buzzer, and whether the vehicle is safe. Either answer can change the urgency. The mileage (odometer reading) is missing too; the shop and the warranty record need it.' }] },
     { h: '3. Plan the amber lamp' },
     { exercise: { type: 'choose', prompt: 'Amber check engine, driving normally, load due tonight. Your plan?', options: [
       { text: 'Let them deliver; book a diagnosis after; call back if anything changes', correct: true, why: 'Amber, normal operation.' },
@@ -4737,18 +4737,18 @@ deepen('beginner.m6.l1', {
   body: [
     { h: 'One case through the steps' },
     { table: { head: ['Step', 'T-126 (air leak)'], rows: [
-      ['Driver reports', '09:10 hissing near rear drive'],
-      ['Gather facts', 'Unit, location, no lamps, gauge steady'],
-      ['Set urgency', 'Brakes: today'],
-      ['Open the case', 'Case 44813'],
-      ['Find a vendor', 'Mobile mechanic, 40 min'],
-      ['Notify operations', 'Dispatch told 09:20'],
-      ['Send details to the vendor', 'Complaint and location sent'],
-      ['Confirm arrival', '10:05 on site'],
-      ['Obtain diagnosis', 'Cause: cracked air line; $280; ETR 11:00'],
-      ['Approve and track', 'Within limit; approved 10:20'],
-      ['Confirm repair', 'Driver: no hiss, gauge holds'],
-      ['Record and close', 'Invoice, parts, labor, downtime 2 h']
+      ['1. Driver reports issue', '09:10 hissing near rear drive; case 44813 opened at once'],
+      ['2. Gather information', 'Unit, location, no lamps, gauge steady'],
+      ['3. Determine urgency', 'Brakes: repair before it moves'],
+      ['4. Find appropriate vendor', 'Mobile mechanic, 40 min away'],
+      ['5. Coordinate arrival', 'Complaint and location sent; on site 10:05'],
+      ['6. Obtain diagnosis', 'Cause: cracked air line; $280; ETR 11:00'],
+      ['7. Coordinate repair per procedure', 'Within your limit; approved 10:20'],
+      ['8. Track progress', 'Checked with the mechanic at 10:50'],
+      ['9. Communicate ETA', 'Dispatch told 09:20, updated 10:20: rolling about 11:15'],
+      ['10. Confirm repair', 'Driver: no hiss, gauge holds'],
+      ['11. Document', 'Invoice, parts, labor, downtime 2 h'],
+      ['12. Close case', 'Closed 11:20']
     ] } },
     { h: 'Confirming the repair' },
     { dialog: [
@@ -4761,7 +4761,7 @@ deepen('beginner.m6.l1', {
   practiceTitle: 'Run the workflow',
   practice: [
     { h: '1. Order the steps' },
-    { exercise: { type: 'order', prompt: 'Put these workflow steps in order.', items: ['Gather facts', 'Set urgency', 'Open the case', 'Find a vendor', 'Obtain diagnosis', 'Confirm repair', 'Record and close'] } },
+    { exercise: { type: 'order', prompt: 'Put these workflow steps in order.', items: ['Gather facts', 'Set urgency', 'Find a vendor', 'Coordinate arrival', 'Obtain diagnosis', 'Confirm repair', 'Record and close'] } },
     { h: '2. The diagnosis call' },
     { exercise: { type: 'multi', prompt: 'What do you need from the diagnosis call? Select all that apply.', options: [
       { text: 'The cause', correct: true, why: 'For the record.' },
@@ -4966,7 +4966,7 @@ deepen('beginner.m8.l1', {
       ['Cause', 'Water pump seal failure'],
       ['Correction', 'Replaced water pump; pressure tested cooling system'],
       ['Odometer', '512,340'],
-      ['Engine hours', '18,420'],
+      ['Engine hours', '18,902'],
       ['Parts / labor', '$620 / 4.5 h']
     ] } },
     `All three Cs are there. If the cause were missing, nobody could tell later whether a repeat failure was the same problem.`,
@@ -5131,7 +5131,7 @@ deepen('beginner.m9.l2', {
       ['Driver', 'Level II at the scale. They wrote up a trailer stop lamp and a loose mudflap. Not out of service.'],
       ['You', 'Thanks. Please send me a photo of the report now.'],
       ['You', '(to maintenance) TR-540: stop lamp and mudflap from today\'s inspection. Fix at the next stop today.'],
-      ['You', '(to safety) Inspection report for TR-540 in the folder. Corrections to be certified and returned within 15 days.']
+      ['You', '(to safety) Inspection report for TR-540 in the folder. Corrections to be certified within 15 days; we return the signed copy only if the State asks.']
     ] },
     { h: 'Out of service means stop' },
     { compare: {
@@ -5169,12 +5169,12 @@ deepen('beginner.m9.l2', {
     ] } }
   ],
   checks: [
-    { t: 'wwyd', q: 'A roadside report lists two vehicle violations, neither OOS. You:', o: ['Fix, certify and return it within 15 days', 'File the report, since nothing was OOS', 'Fix them at the next annual inspection', 'Wait for FMCSA to ask about the report'], a: 0, e: 'Repair, certify and return the report within 15 days (396.9).' },
+    { t: 'wwyd', q: 'A roadside report lists two vehicle violations, neither OOS. You:', o: ['Fix them and certify the corrections within 15 days', 'File the report, since nothing was OOS', 'Fix them at the next annual inspection', 'Wait for FMCSA to ask about the report'], a: 0, e: 'Repair each violation and certify the corrections on the report within 15 days; send it back only if the issuing state asks, and keep a copy 12 months (396.9, as amended July 2026).' },
     { t: 'scenario', q: 'Why do inspection results matter to the company?', o: ['They follow the company in its safety record', 'They set the driver\'s pay rate for the year', 'They decide the fuel prices the fleet pays', 'They stay private to the driver involved'], a: 0, e: 'Inspection results feed the company\'s CSA data.' }
   ],
-  takeaways: ['Maintenance file, annual report (14 months), DVIRs (3 months).', 'Levels I, II, III; OOS means stop.', 'Return corrected reports within 15 days.'],
+  takeaways: ['Maintenance file, annual report (14 months), DVIRs (3 months).', 'Levels I, II, III; OOS means stop.', 'Certify corrected reports within 15 days; return them only if the State asks.'],
   tips: ['Ask drivers to photo every inspection report.', 'Share clean inspections too: they help the record.'],
-  mistakes: ['Letting an OOS truck creep to a shop.', 'Forgetting to return the corrected report.']
+  mistakes: ['Letting an OOS truck creep to a shop.', 'Missing the 15-day deadline to certify the corrections.']
 });
 
 /* ===================== Round 4b: After-Hours Beginner and Expert ===================== */
@@ -6625,7 +6625,7 @@ deepen('advanced.m6.l1', {
   checks: [
     { t: 'scenario', q: 'The HOS example limit is 11 hours driving within:', o: ['A 14-hour window after 10 hours off', 'A 24-hour day after 8 hours off', 'A 12-hour window after 6 hours off', 'Any period, once rested'], a: 0, e: 'As described in the lesson; safety owns the detail.' },
     { t: 'wwyd', q: 'Fast-but-far shop or slow-but-near shop? First you:', o: ['Ask dispatch what matters most for this load', 'Pick the faster one, as speed helps most', 'Pick the nearer one to avoid deadhead', 'Ask the driver which shop they prefer'], a: 0, e: 'Time, location or hours: dispatch knows.' },
-    { t: 'scenario', q: 'Time waiting at a shop can:', o: ['Count against the on-duty window', 'Reset the driver\'s 14-hour window', 'Be logged as driving time', 'Add hours to the driving limit'], a: 0, e: 'Depending on how it is logged.' }
+    { t: 'scenario', q: 'Time waiting at a shop can:', o: ['Count against the on-duty window', 'Reset the driver\'s 14-hour window', 'Be logged as driving time', 'Add hours to the driving limit'], a: 0, e: 'The 14-hour window runs on through a shop wait however the wait is logged, because off-duty time does not extend it. A wait never resets the window, and it is not driving time, so it adds no driving hours.' }
   ],
   takeaways: ['Every maintenance decision is an operations decision.', 'A long repair can leave a driver unable to finish legally.', 'Tell dispatch about ETR changes at once.'],
   tips: ['Ask what matters most: time, location or hours.', 'Count deadhead in recovery plans.'],

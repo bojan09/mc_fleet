@@ -35,7 +35,7 @@ const EXAMS = {
         exercise: { type: 'extract', sourceLabel: 'From the call', source: 'Unit: tractor one-thirty-three with trailer TR-518\nLocation: Panhandle Travel Plaza, I-40 exit 150, Amarillo TX\nOdometer: 356,912\nComplaint: Grinding front right when braking, started ~30 min ago, getting louder, amber ABS lamp, pulls slightly right',
           fields: [
             { label: 'Unit number', accept: ['t-133', 't133', '133'] },
-            { label: 'Location', accept: ['exit 150', 'flying j', 'amarillo'] },
+            { label: 'Location', accept: ['exit 150', 'amarillo'] },
             { label: 'Odometer', accept: ['356912', '356,912'] },
             { label: 'Complaint (factual)', accept: ['grind', 'brak', 'pull'], full: true, placeholder: 'e.g., Grinding front right when braking…' }
           ] },
@@ -88,7 +88,7 @@ const EXAMS = {
           ] } },
       { label: 'Driver', title: 'Communicate with the driver (Case A)',
         exercise: { type: 'choose', prompt: 'Message to the T-127 driver:', options: [
-          { text: '"Stay parked, don\'t move the truck. Mobile brake tech from Panhandle Fleet Service is on the way, ETA 08:35 — he\'ll call when close. I\'ve told dispatch. I\'ll check in at 08:35."', correct: true, why: 'Clear safety instruction, vendor, ETA, and follow-up.' },
+          { text: '"Stay parked, don\'t move the truck. Mobile brake tech from Panhandle Fleet Service is on the way, ETA 08:35 — the tech will call when close. I\'ve told dispatch. I\'ll check in at 08:35."', correct: true, why: 'Clear safety instruction, vendor, ETA, and follow-up.' },
           { text: '"Someone\'s coming at some point."', correct: false, why: 'No vendor, no time, no safety instruction.' },
           { text: '"If the air builds back up, you can head to the delivery."', correct: false, why: 'Encourages operating with a brake defect.' }
         ] } },

@@ -49,8 +49,8 @@ EXAMS.safety = {
     { label: 'Wednesday 16:00', title: 'The paperwork',
       blocks: [{ msg: { kind: 'note', title: 'Maintenance', text: 'T-422 brakes repaired by mobile service at 14:20. Invoice attached.' } }],
       exercise: { type: 'choose', prompt: 'What is left to do with the inspection report?', options: [
-        { text: 'Certify the repair and return it within 15 days', correct: true, why: '49 CFR 396.9.' },
-        { text: 'Nothing more: the repair invoice closes it', correct: false, why: 'The carrier must certify and return the report.' },
+        { text: 'Certify the repair on the report within 15 days and keep a copy', correct: true, why: '396.9 gives the carrier 15 days to certify corrections; the report goes back only if the state asks.' },
+        { text: 'Nothing more: the repair invoice closes it', correct: false, why: 'The carrier still has to certify the corrections on the report.' },
         { text: 'Challenge the violation through DataQs', correct: false, why: 'DataQs is for errors. This violation was real.' },
         { text: 'File it with the truck records until the annual audit', correct: false, why: 'There is a 15-day deadline.' }
       ] } },
@@ -93,7 +93,7 @@ FLASHCARDS.push(...[
   ['Safety', 'Recordable crash', 'Death, injury treated away from the scene, or a tow for disabling damage (390.5).'],
   ['Safety', 'Post-accident test limits', 'Alcohol: within 2 hours if possible, stop at 8. Drugs: stop at 32 hours (382.303).'],
   ['Safety', 'Record retention', 'RODS 6 months; DVIRs 3 months; annual inspection 14 months; accident register 3 years.'],
-  ['Safety', 'Roadside report', 'Certify corrections and return within 15 days (396.9). Dispute real errors through DataQs.']
+  ['Safety', 'Roadside report', 'Certify corrections within 15 days; return it only if the state asks; keep a copy 12 months (396.9). Dispute real errors through DataQs.']
 ].map(([deck, front, back]) => ({ deck, front, back, dept: 'safety' })));
 
 EXAMS.safadvanced = {

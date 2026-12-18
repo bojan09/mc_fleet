@@ -444,7 +444,7 @@ addLesson('advanced', 'm2', {
       { v: '12', u: '°F', l: 'about where DEF freezes (−11 °C) — tanks and lines are heated', tone: 'warning' },
       { v: '0', l: 'times DEF should go in the fuel tank — contamination is a costly repair', tone: 'critical' }
     ] },
-    { callout: { kind: 'warning', title: 'Clearing codes isn\'t a repair', text: 'A regen or a cleared code can get a truck moving, but if the DPF keeps loading, something upstream is still wrong — a sensor, an injector, an EGR problem, or the duty cycle.' } }
+    { callout: { kind: 'warning', title: 'Clearing codes isn\'t a repair', text: 'A regen or a cleared code can get a truck moving, but if the DPF keeps loading, something upstream is still wrong — a sensor, an injector, an [[EGR]] problem, or the duty cycle.' } }
   ],
   example: { title: 'Winter morning derate', text: `On a 5 °F morning a driver reports a DEF warning and reduced power right after startup. The coordinator asks whether the DEF gauge shows fluid (yes, half tank) and how long the truck has been running (ten minutes). Knowing DEF systems are heated and may need time to thaw, the coordinator checks the manufacturer guidance with the shop, which advises letting the system warm up while monitoring. The lamp clears after 25 minutes — no tow needed.` },
   practical: { title: 'Which component?', exercise: {

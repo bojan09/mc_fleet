@@ -85,10 +85,10 @@ EXAMS.afterhours.variants = [
       { label: 'Driver', title: 'Call the driver',
         blocks: [{ dialog: [['Driver', 'I\'m asleep at a rest area. The reefer stopped? I fueled the truck but forgot the reefer tank.']] }],
         exercise: { type: 'choose', prompt: 'What do you ask the driver to do?', options: [
-          { text: 'Drive to the nearest open truck stop with diesel (8 miles), fuel the reefer tank, restart the unit and confirm it is cooling, then go back to rest', correct: true, why: 'The fastest fix. The driver has slept and can safely drive 8 miles. Every minute the box warms risks the load.' },
+          { text: 'If your hours allow, drive to the nearest open truck stop with diesel (8 miles), fuel the reefer tank, restart the unit and confirm it is cooling, then go back to rest', correct: true, why: 'The fastest fix, and every minute the box warms risks the load. Driving counts against the driver\'s hours and breaks their rest period, so check the hours first and tell dispatch the restart time may move.' },
           { text: 'Go back to sleep and fuel it in the morning', correct: false, why: 'Ice cream warming for six hours will be rejected or ruined.' },
           { text: 'Open the doors to check the product', correct: false, why: 'Lets cold out and warm in. The temperature reading is enough for now.' },
-          { text: 'Call a mobile fuel service and wait for it at the rest area', correct: false, why: 'Usually slower and more expensive than an 8-mile drive, if the driver is rested and able.' }
+          { text: 'Call a mobile fuel service and wait for it at the rest area', correct: false, why: 'Usually slower and more expensive than an 8-mile drive. It is the fallback if the driver has no driving hours left.' }
         ] },
         reveal: [['Driver', 'Fueling, ETA 02:25']] },
       { label: 'Check', title: 'Check the recovery',

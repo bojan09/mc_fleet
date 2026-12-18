@@ -8,7 +8,8 @@
    - 49 CFR 396.7 (no vehicle may be operated in a condition likely to cause
      an accident or breakdown), 396.11 (DVIR; defects likely to affect safety
      repaired before the vehicle is operated again; repair certified),
-     396.9 (out-of-service; certify and return the report within 15 days).
+     396.9 (out-of-service; certify the repairs on the report within 15 days of
+     the inspection, return it if the state asks, keep a copy 12 months).
    - 49 CFR 392.3 (no driving while ability is impaired by fatigue or
      illness), 390.6 (coercion).
    - 49 CFR 390.5 (accident definition), 382.303 (post-accident testing time
@@ -46,7 +47,7 @@ const MSAH_ADV = {
               { icon: 'truck', title: 'Tires and wheels', text: 'Bulges, cuts to the cord, flats, loose or missing lug nuts, very hot hubs' },
               { icon: 'route', title: 'Steering', text: 'Shaking, pulling, play in the wheel, a steer tire problem' },
               { icon: 'bulb', title: 'Lights and reflectors', text: 'Headlights, brake, turn and marker lights, especially at night' },
-              { icon: 'layers', title: 'Coupling', text: 'Fifth wheel, kingpin, safety chains, air and electric lines to the trailer' },
+              { icon: 'layers', title: 'Coupling', text: '[[Fifth wheel]], [[Kingpin|kingpin]], safety chains, air lines (joined by couplers called [[Glad hands|glad hands]]) and electric lines to the trailer' },
               { icon: 'alert', title: 'Leaks and fire', text: 'Fuel, oil or coolant on the ground; smoke; burning smells' }
             ] },
             { h: 'Comfort, safety, or "it depends"' },
@@ -73,7 +74,7 @@ const MSAH_ADV = {
             } },
             { h: 'When someone pushes' },
             `A hot load, a driver who wants to get home, a dispatcher with a customer waiting: someone will often push you to say yes. You don't argue and you don't give in. You keep the truck parked and pass the decision to the person allowed to make it, with the facts.`,
-            { callout: { kind: 'info', title: 'A short move is still a move', text: '"It\'s only 6 miles to the shop" is the most common push. Six miles on a bulged steer tire can still end in a blowout on the interstate. Whether a short move is allowed is the on-call manager\'s decision under your procedure, not the driver\'s and not yours.' } },
+            { callout: { kind: 'info', title: 'A short move is still a move', text: '"It\'s only 6 miles to the shop" is the most common push. Six miles on a bulged steer tire can still end in a blowout on the interstate. Whether a short move is allowed is the on-call manager\'s decision under your procedure, not the driver\'s and not yours. **Why a move is ever allowed:** 49 CFR 396.7(b) lets a truck that becomes unsafe on the road go on **only to the nearest place where it can be safely repaired, and only if that is less dangerous to the public than leaving it where it is**. A truck put out of service by an inspector is different: it may not be driven at all until fixed.' } },
             { h: 'Practise with sound' },
             `In the Call Desk, take [a bulge on the steer tire with a hot load](#/calldesk/tire-steer): the driver wants to "just get to the shop". Then [a leak the driver has reported three days running](#/calldesk/maint-dvir). For text practice: [Can I go with this defect?](#/scenarios/msah-dvir-go) and [the tire tread scenario](#/scenarios/msah-tire-tread).`,
             `**Go deeper:** the maintenance view of stop decisions is in [Breakdowns, Safety-Critical Issues and Stop Decisions](#/lesson/beginner/m5/l1); the safety view of DVIRs in [DVIRs and the Annual Inspection](#/lesson/safety/m4/l1).`
@@ -146,20 +147,20 @@ const MSAH_ADV = {
             `Open each kind of repair to see who must hear about it.`,
             { accordion: [
               { title: 'A defect written on a DVIR', text: 'Recorded against that DVIR per procedure, so the repair (or "no repair needed") is certified before the truck is driven again (396.11). Safety audits DVIR records.' },
-              { title: 'A defect from a roadside inspection, out of service', text: '**Tell safety tonight or first thing.** The inspection report must be signed to show the repair was made and returned within 15 days (396.9). Safety needs the invoice and the photo to do it.' },
+              { title: 'A defect from a roadside inspection, out of service', text: '**Tell safety tonight or first thing.** Within 15 days of the inspection, the company must sign the report to certify the repair was made, send it back if the state asks for it, and keep a copy for 12 months (396.9). Safety needs the invoice and the photo to do it.' },
               { title: 'Damage from a crash or an animal strike', text: '**Tell safety**: the repair is part of the crash file, and insurance may need the invoice and photos.' },
               { title: 'A repair that may be under warranty', text: '**Tell maintenance.** A road repair on a part fixed recently by a dealer can spoil a warranty claim if nobody links them.' },
               { title: 'A comfort item (heater, radio)', text: 'Recorded for maintenance. Safety doesn\'t normally need it.' }
             ] },
-            { callout: { kind: 'warning', title: 'The 15-day clock', text: 'An out-of-service repair at 03:00 starts a paperwork deadline the day team will own. If the night note doesn\'t say "OOS repair" and hold the invoice number, the day team may not know the clock is running until it has run out.' } },
+            { callout: { kind: 'warning', title: 'The 15-day clock', text: 'The 15 days count from the date of the inspection, not from the repair, so an out-of-service repair at 03:00 lands on a clock that is already running, and the day team will own the paperwork. If the night note doesn\'t say "OOS repair" and hold the invoice number, the day team may not know the clock is running until it has run out.' } },
             { h: 'Spot the repeat' },
             `Before closing, look at the truck's history. The same part failing twice in a month is a signal: a bad repair, a wrong part, a deeper problem, or a warranty claim. Flag it; don't just pay for it again.`,
             { msg: { kind: 'note', title: 'Case note, with the repeat flagged', text: '03:40 TR-610 R rear outer trailer tire replaced, Valley Tire inv. 88214, $385 (within limit). Photo saved. Vendor notes inside tire same axle low tread: book this week.\nREPEAT: same wheel position replaced 2026-11-28 (inv. 81077). Two failures in 12 days: maintenance to check alignment/axle. Not an OOS or crash repair.' } },
             { h: 'Practise with sound' },
             `In the Call Desk, [a dealer says the repair isn't covered](#/calldesk/maint-warranty): the history decides it. And in [the out-of-service call](#/calldesk/safety-oos) the repair starts a paperwork clock. For text practice, try [the tire update scenario](#/scenarios/msah-tire-update) and [the repeat warning light](#/scenarios/msah-cel-repeat).`,
-            `**Go deeper:** maintenance records are in [Maintenance Records and Roadside Inspections](#/lesson/beginner/m9/l2); the 15-day return in [Roadside Inspections and Out-of-Service Orders](#/lesson/safety/m4/l2).`
+            `**Go deeper:** maintenance records are in [Maintenance Records and Roadside Inspections](#/lesson/beginner/m9/l2); the 15-day sign-off in [Roadside Inspections and Out-of-Service Orders](#/lesson/safety/m4/l2).`
           ],
-          example: { title: 'The repair nobody could prove', text: 'A mobile mechanic replaced a brake chamber at a weigh station after an out-of-service order. The night note said only "brakes fixed". Twelve days later safety needed the invoice to sign and return the inspection report. Nobody had the vendor\'s name. After that, the coordinator asked every vendor for the invoice number and a photo before they left, and wrote "OOS repair: tell safety" at the top of the case.' },
+          example: { title: 'The repair nobody could prove', text: 'A mobile mechanic replaced a brake chamber at a weigh station after an out-of-service order. The night note said only "brakes fixed". Twelve days after the inspection, safety needed the invoice to certify the repair on the inspection report, with three days left on the 15-day clock. Nobody had the vendor\'s name. After that, the coordinator asked every vendor for the invoice number and a photo before they left, and wrote "OOS repair: tell safety" at the top of the case.' },
           practical: { title: 'Close it properly', blocks: [
             { h: '1. Ready to close?' },
             { exercise: { type: 'choose', prompt: 'A tire service has replaced a blown trailer tire at 03:40. Which note is ready to close the case?', options: [
@@ -170,7 +171,7 @@ const MSAH_ADV = {
             ] } },
             { h: '2. Who must hear about it?' },
             { exercise: { type: 'classify', prompt: 'Which team must be told about each repair, beyond recording it?', categories: ['Safety', 'Maintenance', 'Record only'], items: [
-              { text: 'Brake adjustment after an out-of-service order at a scale', answer: 'Safety', why: 'The inspection report has a 15-day return.' },
+              { text: 'Brake adjustment after an out-of-service order at a scale', answer: 'Safety', why: 'Safety must sign the inspection report within 15 days of the inspection to certify the repair, so they need the proof now.' },
               { text: 'Headlight replaced after a deer strike', answer: 'Safety', why: 'Part of the strike\'s crash file.' },
               { text: 'Coolant hose replaced; the same hose was replaced by a dealer last week', answer: 'Maintenance', why: 'A possible warranty claim and a repeat failure.' },
               { text: 'Cab radio fuse replaced', answer: 'Record only', why: 'A comfort repair with no link to safety or warranty.' },
@@ -186,14 +187,14 @@ const MSAH_ADV = {
             { h: '4. Closed or not?' },
             { exercise: { type: 'multi', prompt: 'An OOS brake repair finished at 04:10. Which must be true before you close the case? Select all that apply.', options: [
               { text: 'The work order number and a photo are in the case', correct: true, why: 'Safety needs them to sign the inspection report.' },
-              { text: 'Safety knows it was an OOS repair', correct: true, why: 'The 15-day return is theirs to complete.' },
+              { text: 'Safety knows it was an OOS repair', correct: true, why: 'The 15-day sign-off on the inspection report is theirs to complete, and they can only do it if they know.' },
               { text: 'The vendor\'s full emailed invoice has arrived', correct: false, why: 'The invoice number is enough to close tonight; the paperwork can follow.' },
               { text: 'The vendor\'s follow-up note is in the handover for maintenance', correct: true, why: 'A near-limit part becomes tomorrow\'s defect if nobody books it.' },
               { text: 'The driver has called to say the truck feels fine', correct: false, why: 'Nice to know, but not proof of the repair.' }
             ] } }
           ] },
           check: [
-            { t: 'scenario', q: 'Which repair must safety hear about as soon as possible?', o: ['A repair of an out-of-service defect', 'A replaced cab heater fan, done on the road', 'A new radio fitted at the shop', 'A cleaned and resealed cab door'], a: 0, e: 'Repairs of out-of-service defects feed the roadside report, which must be signed and returned within 15 days (396.9). A heater fan, a radio or a resealed door are ordinary repairs with no deadline.' },
+            { t: 'scenario', q: 'Which repair must safety hear about as soon as possible?', o: ['A repair of an out-of-service defect', 'A replaced cab heater fan, done on the road', 'A new radio fitted at the shop', 'A cleaned and resealed cab door'], a: 0, e: 'Repairs of out-of-service defects feed the roadside report, which the company must sign within 15 days of the inspection to certify the repair (396.9). A heater fan, a radio or a resealed door are ordinary repairs with no deadline.' },
             { t: 'scenario', q: 'What proof should you collect before a road mechanic leaves?', o: ['Invoice or work order number and a photo', 'The mechanic\'s personal phone number', 'The driver\'s signature on the payment', 'A promise to email the full details next week'], a: 0, e: 'Before the mechanic leaves, get the invoice or work order number and a photo of the repair: records, payment and safety all need them. A personal phone number, the driver\'s signature or a promise of email next week aren\'t proof.' },
             { t: 'wwyd', q: 'A vendor says "I\'ll send the paperwork tomorrow". You:', o: ['Get the invoice number and a photo now', 'Accept it and close the case tonight', 'Refuse to let the vendor leave the site', 'Ask the driver to collect it later'], a: 0, e: 'Get the minimum proof now, the invoice number and a photo, then let the paperwork follow. Closing the case without it leaves no record, you can\'t hold a vendor on site, and the driver isn\'t the one to chase paperwork.' },
             { t: 'scenario', q: 'The same trailer tire position failed twice in 12 days. What do you do?', o: ['Flag the repeat for maintenance to check', 'Pay for the repair and close it as usual', 'Ask the vendor to use a cheaper tire', 'Tell the driver to avoid rough roads'], a: 0, e: 'Two failures in the same place point to a deeper cause: alignment, an axle, a wrong part, or a repair under warranty. Flag it for maintenance with both invoice numbers. Paying again without a flag hides the pattern.' },
@@ -375,7 +376,7 @@ const MSAH_ADV = {
           id: 'l1', title: '"Just a Scratch": When Damage Is a Safety Case', minutes: 20,
           objectives: ['Ask the facts that decide whether a crash is serious', 'Explain why the clock matters for safety, with the testing time limits', 'Get the facts from a driver who blames someone else or plays it down', 'Pass facts to safety without deciding for them'],
           body: [
-            `Drivers often call damage "minor". Whether it really is minor isn't your decision, but **your questions give safety the facts** they need, and some of safety's decisions have time limits that start at the crash. A "scratch" reported at 01:00 can be a crash that needs drug and alcohol testing by 09:00.`,
+            `Drivers often call damage "minor". Whether it really is minor isn't your decision, but **your questions give safety the facts** they need, and some of safety's decisions have time limits that start at the crash. A "scratch" reported at 01:00 can be a crash where an alcohol test, if safety decides one is needed, must be done by 09:00.`,
             { h: 'What makes a crash serious for safety' },
             `In the rules, an "accident" (49 CFR 390.5) is a crash on a public road involving a company truck where **someone dies**, **someone is injured and treated away from the scene**, or **any vehicle is towed away because it can't be driven**. After some of these, the driver must be tested for drugs and alcohol (382.303), for example when someone dies, or when our driver gets a ticket and someone was treated away from the scene or a vehicle was towed. Safety makes those decisions. You make sure they have the facts in time.`,
             { ig: 'process', icon: 'clock', title: 'The testing clock after a crash', items: [
@@ -387,7 +388,7 @@ const MSAH_ADV = {
             { h: 'The questions that matter' },
             `Ask these on every damage call, however small the driver says it is.`,
             { accordion: [
-              { title: 'Was anyone hurt, even slightly? Did anyone go to hospital or get checked?', text: '**Why:** an injury treated away from the scene can make it a recordable crash (390.5). "They said they were fine but went to get checked" counts as "treated away" until safety says otherwise.' },
+              { title: 'Was anyone hurt, even slightly? Did anyone go to hospital or get checked?', text: '**Why:** an injury treated away from the scene can make it a [[Recordable accident|recordable crash]] (390.5): one the company must list in its accident register. "They said they were fine but went to get checked" counts as "treated away" until safety says otherwise.' },
               { title: 'Was any vehicle towed away because it couldn\'t be driven?', text: '**Why:** a tow for disabling damage, ours or theirs, can make it recordable. Ask about the other vehicle too.' },
               { title: 'Were the police called? Report number? Was anyone given a ticket?', text: '**Why:** a ticket (citation) to our driver, together with an injury or a tow, can require post-accident testing.' },
               { title: 'What time did it happen, exactly?', text: '**Why:** alcohol tests can\'t be done after 8 hours and drug tests after 32 hours (382.303). The clock starts at the crash, not at the call.' },
@@ -412,7 +413,7 @@ const MSAH_ADV = {
             `In the Call Desk, take [the crash the driver says wasn't their fault](#/calldesk/safety-crash), and [a deer strike the driver says "came out of nowhere"](#/calldesk/deer). For text practice: [a deer strike with a leak](#/scenarios/msah-deer-leak) and [a deer strike that needs a tow](#/scenarios/msah-deer-tow).`,
             `**Go deeper:** the first hour of a crash call is in [The First Hour After a Crash](#/lesson/afhadvanced/m2/l1); testing decisions in [Post-Accident Testing Decisions](#/lesson/safadvanced/m1/l1).`
           ],
-          example: { title: 'The small dent', text: 'At 00:40 a driver said they had "tapped" a car at a light, small dent, all fine. The coordinator asked the questions: the other driver had gone to the emergency room to be checked, and police had given our driver a ticket for following too closely. The coordinator called safety on-call at 00:48 with the time of the crash. Safety arranged post-accident tests well inside the limits. Had the call waited for the 08:00 safety shift, the alcohol test window would have closed.' },
+          example: { title: 'The small dent', text: 'At 00:40 a driver said they had "tapped" a car at a light ten minutes earlier, small dent, all fine. The coordinator asked the questions: the other driver had gone to the emergency room to be checked, and police had given our driver a ticket for following too closely. The coordinator called safety on-call at 00:48 with the time of the crash. Safety arranged post-accident tests well inside the limits. Had the call waited for the 08:00 safety shift, the 2-hour mark would have long passed and only half an hour would have been left before the 8-hour alcohol limit at 08:30: too little to reach the driver and get them to a test site.' },
           practical: { title: 'Get the facts in time', blocks: [
             { h: '1. Which facts go to safety now?' },
             { exercise: { type: 'classify', prompt: 'A driver reports a low-speed crash. Which facts must reach safety tonight?', categories: ['Safety needs it tonight', 'Can wait for the report'], items: [
@@ -547,7 +548,7 @@ const MSAH_ADV = {
             `Inspections happen day and night, at weigh stations (scales) and on the roadside. State inspectors check the truck, the load, the driver's license, medical card and hours. A driver often calls you from one: sometimes calm, often stressed, sometimes angry with the inspector. There are three common outcomes.`,
             { h: 'Three outcomes' },
             { accordion: [
-              { title: 'Clean: no violations', text: '**What it means:** nothing found. **What you do:** record it and get a photo of the report for safety. Clean inspections count in the company\'s favour in its safety data, so safety wants every one.' },
+              { title: 'Clean: no violations', text: '**What it means:** nothing found. **What you do:** record it and get a photo of the report for safety. Clean inspections count in the company\'s favour in its safety data (FMCSA\'s [[CSA]] scores), so safety wants every one.' },
               { title: 'Violations, not out of service', text: '**What it means:** problems written up, but the truck and driver may go on. **What you do:** record it; photo of every page to safety; book repairs for any defects (a marker light can be a morning job, a worn tire may not be).' },
               { title: 'Out of service (OOS)', text: '**What it means:** the truck or driver may not move until the problem is fixed. **What you do:** safety on-call now; maintenance arranges the repair at the inspection site or a tow; dispatch replans. No motor carrier may let anyone drive an OOS truck until the repair is made (49 CFR 396.9).' }
             ] },
@@ -568,14 +569,14 @@ const MSAH_ADV = {
               '**Tell the driver what happens next and when** you will call back.'
             ] },
             { dialog: [['Driver', 'They put me out of service! For a brake! It was fine this morning, this inspector\'s just looking for something.'], ['You', 'OK. I\'m going to get it fixed as fast as we can. Are you parked safely at the scale?'], ['Driver', 'Yeah, they made me pull around back.'], ['You', 'Good. Can you send me a photo of every page of the report? What exactly did they write up?'], ['Driver', 'Left rear drive brake, out of adjustment, it says. And a marker light.'], ['You', 'Thanks. The truck stays where it is until the brake is fixed. I\'m calling safety and getting road service to you. I\'ll call back within 20 minutes with a time.'], ['Driver', 'And if they\'re wrong?'], ['You', 'Then tell me why you think so, and I\'ll pass it to safety. They can challenge a wrong report later. Tonight, stay polite with the inspector.']] },
-            { callout: { kind: 'info', title: 'Wrong report?', text: 'If the driver thinks the report is wrong, note why and pass it to safety. Safety can challenge real errors later through FMCSA\'s DataQs system. Arguing at the roadside doesn\'t help.' } },
+            { callout: { kind: 'info', title: 'Wrong report?', text: 'If the driver thinks the report is wrong, note why and pass it to safety. Safety can challenge real errors later through FMCSA\'s [[DataQs]] system. Arguing at the roadside doesn\'t help.' } },
             { h: 'After the repair' },
-            `An OOS repair isn't finished when the truck rolls. Safety must sign the report to show the repair was made and return it within 15 days (396.9), so the night note needs the vendor, the invoice number and a photo of the repair. Put "OOS repair: tell safety" at the top of the case.`,
+            `An OOS repair isn't finished when the truck rolls. Within 15 days of the inspection, safety must sign the report to certify the repair was made, send it back if the state asks, and keep a copy (396.9), so the night note needs the vendor, the invoice number and a photo of the repair. Put "OOS repair: tell safety" at the top of the case.`,
             { h: 'Practise with sound' },
             `In the Call Desk, take [the driver put out of service at an inspection](#/calldesk/safety-oos), then [a driver whose medical card expired yesterday](#/calldesk/safety-medcard): a driver problem, not a truck problem.`,
             `**Go deeper:** [Roadside Inspections and Out-of-Service Orders](#/lesson/safety/m4/l2) and [Maintenance Records and Roadside Inspections](#/lesson/beginner/m9/l2).`
           ],
-          example: { title: 'Three inspections in one night', text: 'At 21:10 T-118 passed a scale inspection clean: photo to safety. At 23:30 T-309 got a warning for a marker light: photo to safety, bulb booked for morning. At 02:15 T-214 was put out of service for a brake adjustment: safety on-call called, road service booked to the scale, dispatch told, and the driver told the truck stays put until the repair. Each case had a photo of the report attached, and the T-214 note started with "OOS repair: tell safety (15-day return)".' },
+          example: { title: 'Three inspections in one night', text: 'At 21:10 T-118 passed a scale inspection clean: photo to safety. At 23:30 T-309 got a warning for a marker light: photo to safety, bulb booked for morning. At 02:15 T-214 was put out of service for a brake adjustment: safety on-call called, road service booked to the scale, dispatch told, and the driver told the truck stays put until the repair. Each case had a photo of the report attached, and the T-214 note started with "OOS repair: tell safety (15-day sign-off)".' },
           practical: { title: 'At the scale', blocks: [
             { h: '1. Match the response' },
             { exercise: { type: 'classify', prompt: 'For each inspection result, what is the first thing you do?', categories: ['Record and send the report to safety', 'Call safety on-call now'], items: [
@@ -610,11 +611,11 @@ const MSAH_ADV = {
             { t: 'scenario', q: 'Why send safety a photo of a clean inspection?', o: ['Clean inspections help the company record', 'Safety must approve each clean result', 'It replaces the truck\'s annual inspection', 'Drivers are paid a bonus for each one'], a: 0, e: 'Inspections with no violations count in the company\'s favor in its safety data, so safety wants the record. Safety doesn\'t approve each result, it doesn\'t replace the annual inspection, and drivers aren\'t paid per clean inspection.' },
             { t: 'wwyd', q: 'The driver thinks the inspector made a mistake. You:', o: ['Note why and pass it to safety', 'Coach the driver to argue with the inspector', 'Tell the driver to leave once it\'s done', 'Tell the driver the report can\'t be changed'], a: 0, e: 'Note why the driver thinks it is wrong and pass it to safety, who can challenge real errors through DataQs later. Arguing at the roadside doesn\'t help, an out-of-service truck may not move, and reports can be corrected.' },
             { t: 'scenario', q: 'A driver is put out of service for an expired medical card. The truck is fine. What happens to the truck?', o: ['Another qualified driver may drive it', 'It is towed to the nearest shop', 'It stays put until the card is renewed', 'The same driver may take it to the yard'], a: 0, e: 'A driver out-of-service order applies to the driver, not the truck. Safety and dispatch can send a qualified relief driver. The truck needs no tow, and the same driver can\'t drive it until safety clears them.' },
-            { t: 'mc', q: 'Within how many days must the carrier sign and return the report after an OOS repair?', o: ['15 days', '30 days', '7 days', '60 days'], a: 0, e: 'Under 396.9 the carrier signs that the repair was made and returns the report within 15 days of the inspection. That is why the night note needs the invoice and the photo, and "OOS repair: tell safety" at the top.' }
+            { t: 'mc', q: 'Within how many days of the inspection must the carrier sign the report to certify an OOS repair?', o: ['15 days', '30 days', '7 days', '60 days'], a: 0, e: 'Under 396.9 the carrier signs the report to certify the repair within 15 days of the inspection (and returns it if the state asks). That is why the night note needs the invoice and the photo, and "OOS repair: tell safety" at the top.' }
           ],
-          takeaways: ['Clean, violations, or out of service: three different responses.', 'Truck OOS: fix it where it is or tow it. Driver OOS: safety and dispatch plan.', 'Get a photo of every page for safety.', 'An OOS truck doesn\'t move: not to the shop, not when the inspector leaves.', 'Disputes go to safety, not the roadside. OOS repairs start a 15-day return.'],
+          takeaways: ['Clean, violations, or out of service: three different responses.', 'Truck OOS: fix it where it is or tow it. Driver OOS: safety and dispatch plan.', 'Get a photo of every page for safety.', 'An OOS truck doesn\'t move: not to the shop, not when the inspector leaves.', 'Disputes go to safety, not the roadside. OOS repairs need safety\'s sign-off within 15 days of the inspection.'],
           tips: ['Ask the driver to read the report\'s "out of service" box aloud if the photo is unclear.', 'Keep a list of road service vendors that will come to the scales on your main routes.', 'Give the driver a call-back time; inspections feel endless from the cab.'],
-          mistakes: ['Telling a driver to move an OOS truck "just to the shop".', 'Coaching a driver to argue with the inspector.', 'Forgetting to flag an OOS repair for safety\'s 15-day return.']
+          mistakes: ['Telling a driver to move an OOS truck "just to the shop".', 'Coaching a driver to argue with the inspector.', 'Forgetting to flag an OOS repair for safety\'s 15-day sign-off.']
         }
       ]
     },

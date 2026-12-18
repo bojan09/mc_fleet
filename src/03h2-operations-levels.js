@@ -136,7 +136,7 @@ const OPS_ADV = {
           body: [
             `Things go wrong at delivery: the receiver refuses the load, counts short, or finds damage. What the driver and dispatcher do in the next hour decides how the claim goes.`,
             { h: 'At the dock' },
-            { ol: ['The driver doesn\'t argue or leave. They call dispatch.', 'The receiver notes the exception on the BOL: what, how many, why. The driver checks it\'s accurate before signing.', 'The driver photographs the damage, the load, the seal and the BOL.', 'Dispatch tells the broker or shipper right away and asks for disposition instructions.', 'For refused freight, the driver waits for instructions: return, deliver elsewhere, or salvage. Nobody dumps or sells it.'] },
+            { ol: ['The driver doesn\'t argue or leave. They call dispatch.', 'The receiver notes the exception on the BOL: what, how many, why. The driver checks it\'s accurate before signing.', 'The driver photographs the damage, the load, the seal and the BOL.', 'Dispatch tells the broker or shipper right away and asks for [[Disposition|disposition]] instructions (what to do with the freight).', 'For refused freight, the driver waits for instructions: return, deliver elsewhere, or salvage. Nobody dumps or sells it.'] },
             { table: { head: ['Exception', 'Write on the BOL'], rows: [
               ['Shortage', '"Short 2 cartons, 18 of 20 received"'],
               ['Damage', '"3 cartons crushed, contents visible damage"'],
@@ -144,10 +144,10 @@ const OPS_ADV = {
               ['Refusal', '"Refused: temperature 41°F, setpoint 34°F" or the receiver\'s stated reason']
             ] } },
             { h: 'Claims' },
-            `Under the Carmack Amendment (49 U.S.C. § 14706), carriers are generally liable for loss or damage to freight in interstate transport, with some defenses and limits set by contract and tariff. Carriers can't set a claim-filing deadline shorter than 9 months. Claims are won or lost on records: clean BOL at pickup, seal numbers, temperature records, photos and the exceptions noted at delivery.`,
+            `Under the Carmack Amendment (49 U.S.C. § 14706), carriers are generally liable for loss or damage to freight in interstate transport, with some defenses and limits set by contract and tariff (the carrier's published rules and rates). Carriers can't set a claim-filing deadline shorter than 9 months. Claims are won or lost on records: what the BOL said at pickup (a clean BOL says the freight left in good order, so any damage or a "shipper load and count" note goes on it before the driver signs), seal numbers, temperature records, photos and the exceptions noted at delivery.`,
             { callout: { kind: 'info', title: 'Who handles claims', text: 'Claims usually go to a claims or safety person, and the insurer for large ones. Dispatch\'s job is to get the facts and records the same day.' } }
           ],
-          example: { title: 'The signed-clean BOL', text: `A driver delivered a load with two crushed pallets, but signed the BOL with no exceptions because the receiver was busy. A week later the shipper filed a damage claim. With a clean signed BOL and no photos, the carrier couldn't show when the damage happened and paid the full claim.` },
+          example: { title: 'The vague exception', text: `A driver delivered a load with two crushed pallets. The receiver was busy and wrote only "damaged" on the BOL, with no count, and the driver signed without checking it or taking photos. A week later the shipper filed a claim for six damaged pallets. With no count on the delivery receipt and no photos, the carrier had nothing to show that only two were damaged, and paid for six.` },
           practical: { title: 'Order the steps', blocks: [
             { exercise: { type: 'order', prompt: 'The receiver refuses part of a load for damage. Put the steps in order.', items: [
               'Driver calls dispatch and stays at the dock',
@@ -200,7 +200,7 @@ const OPS_ADV = {
           body: [
             `The rate confirmation is the contract for the load. Reading it before accepting saves arguments later.`,
             { h: 'What to check' },
-            { ul: ['Load number, pickup and delivery locations, dates and appointment times.', 'Linehaul and fuel surcharge, or an all-in rate.', 'Detention, layover and TONU terms, including notice and proof rules.', 'Equipment and special requirements (tracking app, temperature, tarps, team).', 'Payment terms and the documents required.', 'Penalties: late fees, tracking non-compliance fines.'] },
+            { ul: ['Load number, pickup and delivery locations, dates and appointment times.', '[[Linehaul]] and [[Fuel surcharge|fuel surcharge]], or an [[All-in rate|all-in rate]].', 'Detention, layover and TONU terms, including notice and proof rules.', 'Equipment and special requirements (tracking app, temperature, tarps, team).', 'Payment terms and the documents required.', 'Penalties: late fees, tracking non-compliance fines.'] },
             { h: 'Compare offers properly' },
             `A higher rate isn't always the better load. Count the empty miles (deadhead) to the pickup, and where the delivery leaves the truck for its next load.`,
             { table: { head: ['', 'Load A', 'Load B'], rows: [
@@ -268,7 +268,7 @@ const OPS_ADV = {
           id: 'l2', title: 'Compliance from the Dispatch Seat', minutes: 13,
           objectives: ['Recognize driver coercion and avoid it', 'Handle unassigned driving, personal conveyance and yard moves by policy', 'Know which dispatch decisions affect the carrier\'s safety record'],
           body: [
-            `Dispatch decisions show up in the carrier's safety record. Hours of Service violations count in FMCSA's CSA system, and pressure on drivers can be illegal.`,
+            `Dispatch decisions show up in the carrier's safety record. Hours of Service violations count in FMCSA's [[CSA]] system (the safety scores roadside inspections feed), and pressure on drivers can be illegal.`,
             { h: 'Coercion' },
             `FMCSA's coercion rule (49 CFR 390.6) prohibits carriers, shippers, receivers and brokers from coercing drivers to operate in violation of safety rules, including Hours of Service. Threatening a driver's job or loads because they refuse to drive past their hours, or while too ill or fatigued, can be coercion. Drivers can report it to FMCSA.`,
             { compare: {
@@ -279,7 +279,7 @@ const OPS_ADV = {
             { table: { head: ['Situation', 'Dispatch should'], rows: [
               ['Unassigned driving events', 'Make sure they\'re assigned to the right driver or explained (for example, a shop road test), per company procedure'],
               ['Personal conveyance', 'Follow company policy and FMCSA guidance; it can\'t be used to move a load forward for the company'],
-              ['Yard moves', 'Only in places the company has approved as yards'],
+              ['Yard moves', 'Only on private property such as a terminal or customer yard that company policy approves; ask safety before treating any public-road move as a yard move. Yard moves are on-duty time'],
               ['Edits to logs', 'Only the driver edits and certifies their own logs; no pressure to edit']
             ] } },
             { callout: { kind: 'info', title: 'Ask safety', text: 'When you\'re unsure whether something is allowed (exceptions, personal conveyance, adverse conditions), ask the safety department before the driver acts.' } }
@@ -400,7 +400,7 @@ const OPS_EXP = {
             { table: { head: ['Model', 'Strength', 'Watch for'], rows: [
               ['Dedicated (one customer, set routes)', 'Predictable volume and home time', 'Depends on one customer'],
               ['Regional', 'Drivers home more often; good density', 'Shorter loads, more stops'],
-              ['Long-haul (OTR)', 'High miles per truck', 'Harder home time; more empty miles to reposition']
+              ['Long-haul (OTR, "over the road")', 'High miles per truck', 'Harder home time; more empty miles to reposition']
             ] } },
             { ul: ['Map where your trucks deliver and where they reload; the gaps are your empty miles.', 'Find customers or backhaul partners in the weak direction.', 'Plan home time into the network, not as an exception.', 'Review the network quarterly as customers change.'] }
           ],
@@ -438,7 +438,7 @@ const OPS_EXP = {
               ['Holidays', 'Driver time off; receivers closed']
             ] } },
             { h: 'Plan ahead' },
-            { ul: ['Use last year\'s volumes by customer and lane as the starting forecast, adjusted for what customers tell you.', 'Schedule PMs and planned repairs before the peak, not during it. Agree this with maintenance.', 'Plan driver time off with drivers early, so peak coverage is known.', 'Line up partner carriers before the peak for overflow.', 'Agree with customers which loads have priority if capacity runs short.'] },
+            { ul: ['Use last year\'s volumes by customer and lane as the starting forecast, adjusted for what customers tell you.', 'Schedule [[PM|PMs]] (preventive maintenance) and planned repairs before the peak, not during it. Agree this with maintenance.', 'Plan driver time off with drivers early, so peak coverage is known.', 'Line up partner carriers before the peak for overflow.', 'Agree with customers which loads have priority if capacity runs short.'] },
             { h: 'Disruption plans' },
             { ul: ['Weather: a stop-driving rule for severe conditions, safe parking options, and a way to tell customers fast.', 'A system outage (ELD, TMS, telematics): paper backup procedures and who has authority.', 'A key customer\'s facility closing: who reroutes and who calls.'] }
           ],
@@ -539,7 +539,7 @@ const OPS_EXP = {
           id: 'l1', title: 'KPIs and Operating Ratio', minutes: 13,
           objectives: ['Calculate operating ratio and explain what it shows', 'Choose a small set of KPIs for operations', 'Report performance with trends and actions'],
           body: [
-            `Managers need a small set of numbers that show whether the operation is healthy, and the discipline to act on them.`,
+            `Managers need a small set of numbers, called **KPIs** (key performance indicators), that show whether the operation is healthy, and the discipline to act on them.`,
             { h: 'Operating ratio' },
             `Operating ratio = operating expenses ÷ operating revenue. An operating ratio of 0.92 (92%) means 92 cents of every revenue dollar goes to costs, leaving 8 cents of operating profit. Lower is better; above 100% means the operation loses money.`,
             { table: { head: ['KPI', 'Why it matters'], rows: [
@@ -579,7 +579,7 @@ const OPS_EXP = {
             { table: { head: ['System', 'Holds', 'Feeds'], rows: [
               ['TMS', 'Customers, loads, rates, stops, documents, invoices', 'Billing, KPIs, customer updates'],
               ['ELD and telematics', 'Hours of Service, location, engine data, events', 'Planning, ETAs, safety, maintenance alerts'],
-              ['Maintenance system', 'Units, PMs, work orders, costs', 'Truck availability, cost per mile']
+              ['Maintenance system', 'Units, [[PM|PMs]], work orders, costs', 'Truck availability, cost per mile']
             ] } },
             { h: 'Make them work together' },
             { ul: ['Use the same unit numbers in every system.', 'Feed truck availability (PM due, in shop) from maintenance into planning.', 'Capture stop times automatically where possible (geofences) to support detention and on-time KPIs.', 'Close loads completely: documents scanned, accessorials entered, before billing.'] },

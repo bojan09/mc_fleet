@@ -409,7 +409,7 @@ OPS_ADV.modules.push({
         `Use the same templates for dispatch instructions, change notices and customer updates. Templates make messages faster to write and easier to read, and they stop you forgetting a field. The Desk Tools message builder can help.`,
         { h: 'One record' },
         `Keep load communication in the load record or the company's messaging system, not only in personal texts. When someone else takes over, or billing or claims need proof, it is all there.`,
-        { callout: { kind: 'warning', title: 'Never text while the driver is driving', text: 'Write messages so drivers can read them when stopped. Drivers must not text while driving; expect replies when they are safely parked, and call for anything urgent.' } }
+        { callout: { kind: 'warning', title: 'Drivers read messages only when stopped', text: 'Write messages so drivers can read them when stopped. Drivers must not text while driving; expect replies when they are safely parked, and call for anything urgent.' } }
       ],
       example: { title: 'The buried message', text: 'At 14:10 a driver messages "dock says no appointment, they won\'t unload". It sits under twelve routine check-ins. At 15:30 the dispatcher sees it; the dock has closed. After that, the dispatcher sets the messaging tool to flag words like "refused", "won\'t", "accident" and "broke down", and scans for flags first.' },
       practical: { title: 'Sort the inbox', blocks: [

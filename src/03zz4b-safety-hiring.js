@@ -145,7 +145,7 @@ SAFETY.modules.push({
           ['Signed certification that the information is true and complete', 'Dated']
         ] } },
         `The form is the carrier's own. The driver fills it in and signs it. The carrier may ask for more, never less.`,
-        { h: 'Two notices before the driver applies' },
+        { h: 'Two written notices to the applicant' },
         { ul: ['That previous employers will be **contacted** about safety performance history (391.21(d))', 'The driver\'s **rights** over what those employers send, in writing, before any hiring decision (391.23(i))'] },
         { h: 'The driver\'s three rights' },
         { tabs: [
@@ -206,7 +206,7 @@ SAFETY.modules.push({
         `Two records describe how a driver drives. The **MVR** (motor vehicle record) comes from the state that licensed the driver. The **PSP** (Pre-Employment Screening Program) report comes from FMCSA's records. They overlap, but each shows things the other doesn't.`,
         { h: 'MVR at hire (391.23)' },
         { ul: ['From **each state** where the driver held a license in the past 3 years', 'Covering **3 years** of driving history', 'In the DQ file **within 30 days** of the start of employment', 'If a state doesn\'t answer, document your good-faith effort'] },
-        `For CDL drivers, the current state\'s **CDLIS MVR** also shows the driver\'s self-certified type of operation and, for interstate drivers, the medical certification. Safety checks both **before the first drive**. If FMCSA\'s electronic medical data and a paper certificate disagree, the electronic data wins.`,
+        `For CDL drivers, the current state\'s **[[CDLIS MVR]]** also shows the driver\'s self-certified type of operation and, for interstate drivers, the medical certification. Safety checks both **before the first drive**. If FMCSA\'s electronic medical data and a paper certificate disagree, the electronic data wins.`,
         { h: 'MVR every year (391.25)' },
         `At least every **12 months**, get a new MVR from each licensing state and **review** it. The review must give great weight to speeding, reckless driving and impaired driving. Keep the MVR and a note with the **reviewer\'s name and the date**.`,
         { h: 'PSP' },
@@ -333,7 +333,7 @@ SAFETY.modules.push({
       objectives: ['Explain the pre-employment drug test rule', 'Describe the road test and its accepted equivalents', 'Use a release checklist before the first drive'],
       body: [
         { h: 'Pre-employment drug test (382.301)' },
-        `No safety-sensitive work until the carrier has a **verified negative** result from the MRO or its service agent. A collected sample or a "should be fine" from the clinic isn\'t enough.`,
+        `No safety-sensitive work until the carrier has a **verified negative** result from the MRO (the medical review officer: a doctor who reviews every lab result before the carrier hears it) or its service agent. A collected sample or a "should be fine" from the clinic isn\'t enough.`,
         { accordion: [
           { title: 'The exception, used rarely', text: 'You may skip the test only if the driver was in a DOT drug testing program in the past 30 days, AND was tested in the past 6 months or was in a random program for the past 12 months, AND no known employer has a violation on record in the past 6 months. You must contact the program, verify all of it and keep the records. Most carriers simply test.' },
           { title: 'Pre-employment alcohol testing', text: 'Optional. A carrier that does it must test everyone in safety-sensitive jobs, after a conditional job offer, and the result must be below 0.04.' }
@@ -371,7 +371,7 @@ SAFETY.modules.push({
           { text: 'A road test only if they ask for one', correct: false, why: 'It is required, not optional, here.' }
         ] } },
         { h: '3. Read the release' },
-        { exercise: { type: 'extract', prompt: 'Is driver 456 ready?', sourceLabel: 'Release sheet · driver 456', source: 'Application ✓ · Clearinghouse full query ✓ · Medical + Registry ✓\nRoad test certificate ✓\nDrug test: sample collected 08:10, result pending\nMVRs: ordered, 1 of 2 back', fields: [
+        { exercise: { type: 'extract', prompt: 'Is driver 456 ready?', sourceLabel: 'Release sheet · driver 456', source: 'Application ✓ · Clearinghouse full query ✓ · Medical status on CDLIS MVR ✓\nRoad test certificate ✓\nDrug test: sample collected 08:10, result pending\nMVRs: ordered, 1 of 2 back', fields: [
           { label: 'Can they drive today? (yes/no)', accept: ['no'] },
           { label: 'What blocks it?', accept: ['drug test', 'the drug test', 'drug test result', 'pending drug test', 'drug result'] }
         ] } },

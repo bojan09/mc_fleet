@@ -8,7 +8,7 @@
    396.11(a)(3) (DVIR defects repaired, and the repair certified, before the
    vehicle is driven again), 396.9(c)(2) (no driving or towing an out-of-service
    vehicle, except towing by crane or hoist, until repaired), 396.9(d)(3)
-   (inspection report certified and returned within 15 days), 393.75(b)
+   (corrections certified within 15 days; report returned only if the State asks), 393.75(b)
    (4/32 in minimum on front tires), 391.41 (no driving without a current
    medical certificate), 391.45 (re-examined at least every 24 months),
    390.5 (accident definition), 382.303 (post-accident tests: alcohol within
@@ -228,7 +228,7 @@ CALLDESK.push(
       { t: 'Approve the mobile repair at the scale, tell dispatch about the delay, keep an eye on the reefer, and send the inspection report to the safety team.', best: true, fb: 'Inside your limit, done where the truck stands. The report starts a 15-day clock to certify the repairs and return it (49 CFR 396.9(d)(3)).' },
       { t: 'Send an ordinary tow truck to pull it to a shop on its wheels.', fb: 'Towing counts as operating an out-of-service truck unless it is lifted by a crane or hoist (49 CFR 396.9(c)(2)). A mobile repair is simpler.' },
       { t: 'Leave it until tomorrow; the report can wait.', fb: 'A frozen load sits on a scale overnight, and the 15-day clock is already running.' }
-    ], note: 'Mobile brake service approved by me, $390, about 90 min. Dispatch told. Inspection report sent to safety (15-day return, 49 CFR 396.9(d)(3)).' },
+    ], note: 'Mobile brake service approved by me, $390, about 90 min. Dispatch told. Inspection report sent to safety (corrections certified within 15 days, 49 CFR 396.9(d)(3)).' },
     updates: [
       { kind: 'call', time: '21:00', clip: { id: 'safety-oos-3', voice: 'c', who: 'Mobile brake tech', lines: [
         'I adjusted axle three, both sides. They\'re in spec now.',
@@ -240,10 +240,10 @@ CALLDESK.push(
         { t: 'Approve it yourself. It\'s only $100 over.', fb: '"Only a little over" is still over your authority.' }
       ], note: '21:00 Brakes adjusted; right slack adjuster on axle 3 worn. Extra $210 (total $600, over limit): safety manager called, replacement recommended.' },
       { kind: 'wo', time: '22:10', who: 'Work order comment · Mobile brake tech', text: 'Slack adjuster replaced, axle 3 adjusted both sides. Officer re-checked and released the out-of-service order 21:55. Copy of the inspection report and invoice attached.', ask: 'What do you do?', choices: [
-        { t: 'Send the report and invoice to safety so the repairs can be certified and the report returned within 15 days, and ask maintenance to review brake adjustment at the PM done last week.', best: true, fb: 'The 15-day return closes the inspection properly (49 CFR 396.9(d)(3)). The PM question goes to the people who can check it, as a question, not an accusation.' },
-        { t: 'Bin the report now that the truck is released.', fb: 'The company must certify the repairs and return it within 15 days. Losing it creates a second violation.' },
+        { t: 'Send the report and invoice to safety so the repairs can be certified within 15 days, and ask maintenance to review brake adjustment at the PM done last week.', best: true, fb: 'Certifying the repairs within 15 days closes the inspection properly (49 CFR 396.9(d)(3)); the report goes back only if the state asks. The PM question goes to the people who can check it, as a question, not an accusation.' },
+        { t: 'Bin the report now that the truck is released.', fb: 'The company must certify the repairs within 15 days and keep a copy for 12 months. Losing it creates a second violation.' },
         { t: 'Tell the shop the PM was botched and refuse to pay for it.', fb: 'You don\'t know that yet. Ask maintenance to review it, with the report.' }
-      ], note: '22:10 Slack adjuster replaced; out-of-service order released 21:55. Report and invoice sent to safety for certification and return within 15 days. Maintenance asked to review brake adjustment at last week\'s PM.' }
+      ], note: '22:10 Slack adjuster replaced; out-of-service order released 21:55. Report and invoice sent to safety to certify the repairs within 15 days. Maintenance asked to review brake adjustment at last week\'s PM.' }
     ]
   },
   {

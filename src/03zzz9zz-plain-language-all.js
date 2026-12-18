@@ -6,4 +6,7 @@
      lesson too. Learners often open an Advanced lesson straight from search
      or a trainer's assignment, without the Beginner lesson that defined it.
    =========================================================================== */
+// Abbreviations that got glossary entries in the Dec 2026 audit (src/05zz9c2-audit-glossary.js).
+// SMS is left out on purpose: in lessons it usually means a text message.
+Object.assign(PLAIN_TERMS, { PTO: 'PTO', NOx: 'NOx', TPMS: 'TPMS', KPI: 'KPI', CDL: 'CDL', MRO: 'MRO', BASIC: 'BASIC', CPDP: 'CPDP', STAA: 'STAA', MFA: 'Multi-factor authentication', SLC: 'Shipper load and count' });
 plainLanguagePass(() => true);

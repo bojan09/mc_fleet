@@ -29,7 +29,7 @@ const SEC_LIB = {
               ['Never share', 'Passwords, one-time login codes, fuel card PINs, full license or Social Security numbers', 'No one, ever, by phone, text or email. Not even your manager.']
             ] } },
             { h: 'Verify the person, not the voice' },
-            `Caller ID can be faked ("spoofed"), and anyone can put a driver's name and photo on a WhatsApp profile. A familiar name, a confident voice or the right unit number does not prove who is calling. Unit numbers and driver names leak easily from load boards, social media and past calls.`,
+            `Caller ID can be faked ("[[Spoofing|spoofed]]"), and anyone can put a driver's name and photo on a WhatsApp profile. A familiar name, a confident voice or the right unit number does not prove who is calling. Unit numbers and driver names leak easily from load boards, social media and past calls.`,
             { ig: 'process', icon: 'shield', title: 'The callback rule', items: [
               { icon: 'clock', t: 'Pause', d: 'Urgency is a warning sign, not a reason to skip steps' },
               { icon: 'search', t: 'Look up', d: 'Find the number in the driver file or HR record' },
@@ -76,8 +76,8 @@ const SEC_LIB = {
             { tiles: [
               { icon: 'truck', title: 'Fake driver', text: 'Asks for a pickup address, seal number, trailer location or a fuel card unlock.' },
               { icon: 'users', title: 'Fake manager', text: '"I\'m in a meeting, just do this now." Asks you to skip procedure or send money or data.' },
-              { icon: 'route', title: 'Fake broker or shipper', text: 'Changes a pickup location, delivery address or consignee at the last minute.' },
-              { icon: 'dollar', title: 'Fake vendor', text: 'Sends an invoice with "new bank details". This is business email compromise.' },
+              { icon: 'route', title: 'Fake broker or shipper', text: 'Changes a pickup location, delivery address or [[Consignee|consignee]] (the receiver) at the last minute.' },
+              { icon: 'dollar', title: 'Fake vendor', text: 'Sends an invoice with "new bank details". This is [[Business email compromise|business email compromise]]: a fake or hacked email used to redirect payments.' },
               { icon: 'monitor', title: 'Fake IT support', text: 'Asks for your password or the code a login app just sent you.' },
               { icon: 'shield', title: 'Fake official', text: 'Claims to be police or an inspector and asks for a truck\'s location by phone.' }
             ] },
@@ -124,7 +124,7 @@ const SEC_LIB = {
             { h: 'Minimum necessary' },
             `Share only what the other person needs to do their job, and only through company channels. A shop needs the unit, the complaint and a contact. It doesn't need the driver's home address. A tow company needs the location and the unit. It doesn't need the load's value.`,
             { table: { head: ['Who asks', 'What they usually need', 'What they don\'t need'], rows: [
-              ['Repair shop', 'Unit, VIN, complaint, authorization limit, a contact number', 'Driver home address, pay, cargo value'],
+              ['Repair shop', 'Unit, VIN, complaint, authorization limit (how much they may spend before calling you), a contact number', 'Driver home address, pay, cargo value'],
               ['Tow or mobile service', 'Exact location, unit, what\'s wrong, who meets them', 'Load contents and value, next pickup'],
               ['Broker or customer', 'Status and ETA through dispatch', 'Driver personal phone (unless company policy allows), maintenance history'],
               ['Another driver', 'Usually nothing about a colleague', 'Location, route or personal details of another driver']
@@ -179,7 +179,7 @@ const SEC_LIB = {
             ] } },
             { h: 'The red-zone rule' },
             `Cargo security firm FreightWatch described the "red zone" as the first 200 miles from a load's origin, where many full-truckload thefts happen. Some fleets use 250 miles. The rule: leave the shipper with enough fuel and driving hours to get through the red zone before the first stop.`,
-            { ul: ['Plan the pickup so the driver has enough hours to drive at least 4 hours without stopping.', 'Fuel up before pickup, not after.', 'If a stop in the red zone can\'t be avoided, use a secure, well-lit lot, keep the tractor attached, and back the trailer doors against a wall or another trailer.', 'Don\'t talk about loads at truck stops, on the CB or on social media.'] },
+            { ul: ['Plan the pickup so the driver has enough hours to drive at least 4 hours without stopping.', 'Fuel up before pickup, not after.', 'If a stop in the red zone can\'t be avoided, use a secure, well-lit lot, keep the tractor attached, and back the trailer doors against a wall or another trailer.', 'Don\'t talk about loads at truck stops, on the CB radio or on social media.'] },
             { callout: { kind: 'warning', title: 'Maintenance angle: breakdowns with high-value loads', text: 'A breakdown in the red zone is a security event as well as a repair. Prefer a mobile repair to the truck over leaving the trailer at a lot, tell dispatch and security, and don\'t leave a loaded high-value trailer unattended without a plan.' } }
           ],
           example: { title: 'The first stop', text: `A loaded trailer of computer memory leaves a Dallas shipper at 18:00. The driver stops for food 45 minutes later at a busy truck stop and is inside for 25 minutes. The trailer is gone when they return. The driver had only 2 hours left on the clock and had to stop. Under a red-zone rule the load would have been planned for a driver with full hours, fueled beforehand, with the first stop 200+ miles away.` },
@@ -201,7 +201,7 @@ const SEC_LIB = {
           objectives: ['Explain why seal numbers are recorded on shipping papers', 'Check a seal with View, Verify, Tug, Twist', 'Report a seal discrepancy without destroying evidence'],
           body: [
             `A trailer seal is tamper evidence, not a lock. It shows whether the doors were opened since loading. The shipper applies it and writes the seal number on the bill of lading ([[BOL]]). The receiver checks the number and breaks the seal. If the number doesn't match or the seal is damaged, someone may have opened the trailer.`,
-            `U.S. Customs and Border Protection's CTPAT program expects high-security seals that meet the ISO 17712 standard. These are usually bolt seals marked with an "H". Many domestic shippers use them too.`,
+            `U.S. Customs and Border Protection's CTPAT program requires its member companies to seal CTPAT shipments headed to or from the U.S. with [[High-security seal|high-security seals]] that meet the ISO 17712 standard. These are usually bolt seals marked with an "H". Many domestic shippers use them too.`,
             { ig: 'process', icon: 'lock', title: 'View, Verify, Tug, Twist', items: [
               { icon: 'search', t: 'View', d: 'Look at the seal and door hardware for damage or tampering' },
               { icon: 'file', t: 'Verify', d: 'Seal number matches the BOL exactly' },
@@ -227,7 +227,7 @@ const SEC_LIB = {
           example: { title: 'The swapped seal', text: `At delivery, the receiver finds seal 0417321 on the doors; the BOL says 0417382. The driver had a 40-minute stop at an unsecured lot and didn't recheck the seal afterward. The receiver refuses to break it until the carrier's security team is on the phone. A check after the stop would have shown exactly where the swap happened, which matters for police and for the cargo claim.` },
           practical: { title: 'Read the BOL for the seal', blocks: [
             { msg: { kind: 'note', title: 'Bill of lading (extract)', text: 'Shipper: Harbor Foods Co. (fictional)\nTrailer: TR-540   Seal: HS 2219844\nPieces: 22 pallets   Weight: 38,400 lb\nDriver signature: ________' } },
-            `The driver compares "HS 2219844" character by character with the seal on the doors, does the tug and twist, and only then signs. If the shipper sealed the trailer before the driver could watch, the driver notes "shipper load and count" and the seal number as found, per company procedure.`
+            `The driver compares "HS 2219844" character by character with the seal on the doors, does the tug and twist, and only then signs. If the shipper sealed the trailer before the driver could watch, the driver notes "shipper load and count" (SLC: the shipper loaded and counted the freight, so the driver can't vouch for what is inside) and the seal number as found, per company procedure.`
           ] },
           check: [
             { t: 'mc', q: 'Why is the seal number written on the BOL?', o: ['So the shop can order the same seal type as a spare', 'So the receiver can confirm the trailer wasn\'t opened in transit', 'So the broker can calculate the freight rate', 'So the receiver can identify which driver hauled it'], a: 1, e: 'A matching, intact seal shows the doors weren\'t opened since loading.' },
@@ -244,7 +244,7 @@ const SEC_LIB = {
           body: [
             `Most stops and detours have ordinary reasons: a break, fuel, traffic, a closed ramp or a shop visit. The skill is reading the context fast and escalating the few that don't fit.`,
             { table: { head: ['Signal', 'Usually normal when…', 'Suspicious when…'], rows: [
-              ['Unplanned stop', 'It fits the driver\'s hours, a fuel stop or a known shop', 'It\'s in the red zone, at an odd location, or long with no explanation'],
+              ['Unplanned stop', 'It fits the driver\'s hours, a fuel stop or a known shop', 'It\'s in the [[Red zone|red zone]] (the first couple of hundred miles after pickup), at an odd location, or long with no explanation'],
               ['Route deviation', 'There\'s a detour, traffic or a planned stop', 'It heads away from the delivery, toward an unusual area, with no contact'],
               ['GPS stops updating', 'Known bad coverage, or the truck is in a shop building', 'It goes dark suddenly, especially just after a stop (unplugged or jammed)'],
               ['Trailer separated from tractor', 'At a drop yard or customer per plan', 'In an unplanned location, or the trailer moves without its assigned tractor'],
@@ -252,7 +252,7 @@ const SEC_LIB = {
               ['Driver not answering', 'In their 10-hour break, per the logs', 'Mid-shift, after a suspicious stop, or when they normally answer']
             ] } },
             { h: 'Contacting the driver' },
-            { ol: ['Check context first: logs, planned stops, the load\'s value, the time and place.', 'Contact the driver through the approved channel: phone, then ELD message.', 'Ask an open question: "How are things going, where are you stopped?" Don\'t lead them.', 'If your company uses a duress or check word, listen for it. A wrong or missing code means escalate.', 'If there\'s no answer within your procedure\'s time limit (often 10–15 minutes for a high-value load), escalate to security.'] },
+            { ol: ['Check context first: logs, planned stops, the load\'s value, the time and place.', 'Contact the driver through the approved channel: phone, then ELD message.', 'Ask an open question: "How are things going, where are you stopped?" Don\'t lead them.', 'If your company uses a [[Duress code|duress or check word]], listen for it. A wrong or missing code means escalate.', 'If there\'s no answer within your procedure\'s time limit (often 10–15 minutes for a high-value load), escalate to security.'] },
             { callout: { kind: 'safety', title: 'Never send people to confront', text: 'Don\'t ask a driver, mechanic or yard worker to go after thieves or check a suspicious truck. Security decides whether police go. The cargo can be replaced; people can\'t.' } },
             { compare: {
               yes: { title: 'You can do', items: ['Check logs, planned stops and history', 'Call and message the driver', 'Tell security and dispatch with the facts', 'Keep watching the location and note every update with times'] },
@@ -261,8 +261,8 @@ const SEC_LIB = {
           ],
           example: { title: 'Saturday, 02:10', text: `T-301 picked up a load of computer memory at 23:30 Friday. At 02:10 it stops in an industrial park 40 miles from the shipper, off its route. The last GPS update is 02:14; then nothing. The driver doesn't answer the phone or an ELD message. That's a red-zone stop, an off-route location, a GPS blackout, a high-value load and no contact. The overnight coordinator calls security at 02:22 with the unit, trailer, load, last location, times and attempts made. Security calls police and the tracking provider. Every action goes into the log with times.` },
           practical: { title: 'Read the board', blocks: [
-            { msg: { kind: 'note', title: 'Telematics alert · 14:05', text: 'T-118 · Stopped 38 min · Bluegrass Travel Center, I-65 exit 91, Elizabethtown KY\nLoad: frozen poultry · Driver on duty 7h 10m · Next planned stop: none' } },
-            `Context: a 38-minute stop at a major truck stop, mid-shift, on route, with a 30-minute break due around this point. That's likely a break or fuel. Message the driver for a quick status and note it. No escalation unless the stop drags on with no contact, the reefer temperature alarms, or the truck moves somewhere unexpected.`
+            { msg: { kind: 'note', title: 'Telematics alert · 14:05', text: 'T-118 · Stopped 38 min · Bluegrass Travel Center (fictional), I-65 near Elizabethtown KY\nLoad: frozen poultry · Driver on duty 7h 10m · Next planned stop: none' } },
+            `Context: a 38-minute stop at a major truck stop, mid-shift and on route. A driver 7 hours into the day is near the point where the rules require a 30-minute break (before 8 hours of driving). That's likely a break or fuel. Message the driver for a quick status and note it. No escalation unless the stop drags on with no contact, the reefer temperature alarms, or the truck moves somewhere unexpected.`
           ] },
           check: [
             { t: 'mc', q: 'Which combination is most suspicious?', o: ['A 30-minute stop at a truck stop on route, mid-shift', 'A stop at the receiver\'s gate before the appointment', 'An off-route stop near the shipper, GPS dark, no answer', 'A detour around a reported crash, driver messaged first'], a: 2, e: 'An off-route stop in the red zone, a GPS blackout and no contact together point to a possible theft.' },
@@ -287,7 +287,7 @@ const SEC_LIB = {
             { table: { head: ['Sign', 'Check first'], rows: [
               ['Moving outside the assigned shift or after hours', 'Dispatch board, shop road test, yard move'],
               ['No driver, or a different driver, logged in to the ELD', 'Reassignment, team driver, shop technician driving'],
-              ['At a location no load or shop explains', 'Personal conveyance per policy, fuel, a vendor'],
+              ['At a location no load or shop explains', '[[Personal conveyance]] (off-duty personal use) if your policy allows it, fuel, a vendor'],
               ['An unassigned unit leaves the yard', 'Yard jockey, mobile tech, transfer to another terminal'],
               ['Engine started with nobody scheduled', 'Pre-trip by the next driver, a reefer or APU run, shop work']
             ] } },

@@ -146,13 +146,13 @@ EXAMS.advanced.variants = [
             table: { head: ['Violation', 'Unit', 'OOS'], rows: [
               { cells: ['Brake out of adjustment, axle 3 right', 'Tractor', 'No'] },
               { cells: ['Brake out of adjustment, axles 4 and 5, both sides', 'Trailer', 'Yes'] },
-              { cells: ['Tire tread depth below 4/32 inch, steer, left', 'Tractor', 'Yes'] },
+              { cells: ['Tire tread depth below 2/32 inch, steer, left', 'Tractor', 'Yes'] },
               { cells: ['Inoperative clearance lamp, trailer rear', 'Trailer', 'No'] }
             ] },
             blocks: [{ t: 'Inspector note', text: 'Vehicle may not move until out-of-service defects are repaired on site or the vehicle is towed.' }] } }],
         exercise: { type: 'classify', prompt: 'Sort each defect.', categories: ['Must be fixed before the truck moves', 'Fix soon, does not stop the truck'], items: [
           { text: 'Trailer brakes out of adjustment, axles 4 and 5', answer: 'Must be fixed before the truck moves', why: 'Marked out of service. The truck cannot move until it is repaired.' },
-          { text: 'Steer tire, tread under 4/32 inch', answer: 'Must be fixed before the truck moves', why: 'Under 4/32 on a steer tire is out of service. Steer tire failures cause loss of control.' },
+          { text: 'Steer tire, tread under 2/32 inch', answer: 'Must be fixed before the truck moves', why: 'Under 2/32 on a steer tire is out of service at roadside (under 4/32 is already a violation). Steer tire failures cause loss of control.' },
           { text: 'Tractor brake, axle 3 right', answer: 'Fix soon, does not stop the truck', why: 'Recorded but not out of service. Fix it with the others while the tech is there.' },
           { text: 'Trailer clearance lamp', answer: 'Fix soon, does not stop the truck', why: 'A violation that still counts on the record, but not out of service. Cheap to fix on site.' }
         ] },
@@ -244,7 +244,7 @@ EXAMS.advanced.variants = [
         ] } },
       { label: 'Month-end', title: 'Report the month',
         exercise: { type: 'choose', prompt: 'Which summary do you send to the fleet manager?', options: [
-          { text: '"Spent $7,215 of $9,400. Two safety repairs (T-412 brakes, TR-3301 reefer). Saved $610 by warranty and $1,800 by checking chambers. Risk: reefer compressor backordered, one spare short until Wednesday."', correct: true, why: 'Spend, what it bought, savings with reasons, and the open risk. Short and useful for a decision.' },
+          { text: '"Spent $7,215 of $9,400. Two safety repairs (T-412 brakes, TR-3301 reefer). Saved $610 by warranty and about $600 by testing the chambers. Risk: reefer compressor backordered, one spare short until Wednesday."', correct: true, why: 'Spend, what it bought, savings with reasons, and the open risk. Short and useful for a decision.' },
           { text: '"Busy month. Lots of repairs. Under budget."', correct: false, why: 'No numbers, no risks, nothing to act on.' },
           { text: 'A forward of every invoice from the month', correct: false, why: 'Raw data is not a summary. The manager has to do your job to understand it.' },
           { text: '"The dealer tried to overcharge us again."', correct: false, why: 'An opinion, not a report. Give the facts and the savings.' }

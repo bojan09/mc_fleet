@@ -79,15 +79,15 @@ SECURITY_ADV.modules.push(
         body: [
           `**Double brokering** happens when a carrier accepts a load and then, without permission, re-brokers it to another carrier. It's often combined with **identity theft**: criminals use the name and authority number of a real, good carrier. The original carrier gets paid and disappears; the real hauler isn't paid; and nobody knows who actually has the freight.`,
           { h: 'Warning signs' },
-          { ul: ['Contact details (email domain, phone) don\'t match the carrier\'s official records', 'The truck that arrives has a different company name than the one booked', 'Tracking is refused or shows a different truck', 'The carrier\'s authority is brand new, recently reactivated, or recently changed owner', 'Requests to pay a different company or factoring firm than expected'] },
+          { ul: ['Contact details (email domain, phone) don\'t match the carrier\'s official records (its FMCSA Company Snapshot on SAFER)', 'The truck that arrives has a different company name than the one booked', 'Tracking is refused or shows a different truck', 'The carrier\'s authority is brand new, recently reactivated, or recently changed owner', 'Requests to pay a different company or factoring firm than expected'] },
           { h: 'If it happens' },
-          { ol: ['Find out who physically has the freight now.', 'Tell security and the customer per procedure.', 'Preserve emails, rate cons and tracking data.', 'Do not pay anyone until it\'s sorted out.', 'Report to FMCSA per company procedure.'] },
+          { ol: ['Find out who physically has the freight now.', 'Tell security and the customer per procedure.', 'Preserve emails, rate cons and tracking data.', 'Do not pay anyone until it\'s sorted out.', 'Report to FMCSA (its National Consumer Complaint Database) per company procedure.'] },
           { compare: {
             yes: { title: 'You can do', items: ['Check carrier contacts against official records', 'Demand tracking and matching trucks', 'Flag mismatches immediately'] },
             no: { title: 'Escalate, don\'t decide', items: ['Payments on disputed loads (billing, manager)', 'Reports to FMCSA or police (security, compliance)', 'Telling the customer (manager)'] }
           } }
         ],
-        example: { title: 'The wrong name on the door', text: 'A broker books "Ridgeline Freight" for a load. The truck that arrives says "TNM Haulers". The driver says Ridgeline gave him the load. The shipper calls the broker before releasing; the broker calls Ridgeline on the number from its official record, and Ridgeline has never heard of the load. Its identity was stolen. The load is held, and both brokers file reports.' },
+        example: { title: 'The wrong name on the door', text: 'A broker books "Ridgeline Freight" for a load. The truck that arrives says "TNM Haulers". The driver says Ridgeline gave him the load. The shipper calls the broker before releasing; the broker calls Ridgeline on the number from its official record, and Ridgeline has never heard of the load. Its identity was stolen. The load is held, and the broker and the real Ridgeline both report the fraud.' },
         practical: { title: 'Red flags', exercise: { type: 'multi', prompt: 'Which are warning signs of double brokering or identity theft? Select all that apply.', options: [
           { text: 'Carrier email uses a free email domain unlike its official records', correct: true, why: 'Contact mismatch.' },
           { text: 'Truck at pickup shows a different company name', correct: true, why: 'Someone else is hauling.' },
@@ -107,7 +107,7 @@ SECURITY_ADV.modules.push(
         id: 'l4', title: 'Tracker Tampering and GPS Jamming', minutes: 13,
         objectives: ['Recognize signs of tracker tampering or jamming', 'Respond to a tracker that goes dark on a loaded unit', 'Know which actions are illegal or not yours to take'],
         body: [
-          `Professional thieves know trucks are tracked. They may unplug the device, cut its power, wrap it, or use a **jammer** that blocks GPS and cellular signals. Operating a jammer is illegal in the United States, but criminals use them anyway.`,
+          `Professional thieves know trucks are tracked. They may unplug the device, cut its power, wrap it, or use a **jammer** that blocks GPS and cellular signals. Using, selling or advertising a jammer is a federal crime in the United States (FCC rules; there is no exception for use inside a vehicle), but criminals use them anyway.`,
           { table: { head: ['Sign', 'Could mean'], rows: [
             ['Tracker stops reporting suddenly while the truck was moving', 'Power cut, removal or jamming'],
             ['Several devices on the same truck go dark at once (tractor, trailer, ELD)', 'Likely jamming'],
@@ -219,7 +219,7 @@ SECURITY_ADV.modules.push(
         objectives: ['Run the first-hour steps of an active cargo theft', 'Give police and security the information they need', 'Avoid actions that put people at risk or damage evidence'],
         body: [
           `When a load is being stolen or has just been stolen, the first hour decides most outcomes. Clear roles and a short checklist beat improvising.`,
-          { ol: ['**Life safety**: is the driver safe? If anyone is in danger, call 911 first.', '**Escalate**: call security (or the on-call manager) immediately.', '**Locate**: last known positions for tractor, trailer and any covert tracker; speed and direction.', '**Describe**: unit numbers, plates, trailer description, seal, cargo type and value.', '**Report**: security or the company contacts police in the area; give them the description and location.', '**Record**: keep a timeline of every call and data point.', '**Notify**: customer, insurer and reporting networks, as the company procedure says, usually through security.'] },
+          { ol: ['**Life safety**: is the driver safe? If anyone is in danger, call 911 first.', '**Escalate**: call security (or the on-call manager) immediately.', '**Locate**: last known positions for tractor, trailer and any [[Covert tracker|covert tracker]] (a hidden backup device in the trailer or load); speed and direction.', '**Describe**: unit numbers, plates, trailer description, seal, cargo type and value.', '**Report**: security or the company contacts police in the area; give them the description and location.', '**Record**: keep a timeline of every call and data point.', '**Notify**: customer, insurer and reporting networks, as the company procedure says, usually through security.'] },
           { callout: { kind: 'warning', title: 'Never chase', text: 'Nobody from the company follows, blocks or confronts thieves. Police handle recovery. Drivers and staff stay safe.' } },
           { table: { head: ['Have ready for police', 'Example'], rows: [
             ['Units and plates', 'Tractor T-318, trailer TR-722, plates (from the file)'],

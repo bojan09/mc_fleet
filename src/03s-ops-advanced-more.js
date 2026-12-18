@@ -76,7 +76,7 @@ OPS_ADV.modules.push(
           { t: 'mc', q: 'Which split of the 10-hour break is allowed under 395.1(g)?', o: ['5 hours plus 5 hours, taken anywhere at all', '7+ hours in the sleeper plus 2+ hours, totaling 10+', 'Ten separate one-hour breaks during the day', '4 hours in the sleeper plus 4 hours off duty'], a: 1, e: 'One period of 7+ hours in the sleeper and another of 2+ hours (or 8/2).' },
           { t: 'tf', q: 'At each relay swap, the seal number should be checked and recorded.', a: true, e: 'It proves the load wasn\'t opened between drivers.' }
         ],
-        takeaways: ['Teams: two drivers, each with their own limits.', 'Sleeper berth splits must total 10+ hours (7/3 or 8/2).', 'Relays: better driver life, seal check at every swap.'],
+        takeaways: ['Teams: two drivers, each with their own limits.', 'Sleeper berth splits: one period of 7+ hours in the sleeper berth plus one of 2+ hours, totalling 10+ (for example 7/3 or 8/2).', 'Relays: better driver life, seal check at every swap.'],
         tips: ['Plan relay swaps at secure, staffed locations.', 'Confirm both drivers\' hours before setting a swap time.'],
         mistakes: ['Treating a team as one driver with 22 hours.', 'Swapping trailers without recording the seal.']
       },
@@ -140,7 +140,7 @@ OPS_ADV.modules.push(
         practical: { title: 'Permit needed?', exercise: { type: 'classify', prompt: 'Does the load need an oversize or overweight permit?', categories: ['Permit needed', 'Legal'], items: [
           { text: 'A 10-foot-wide machine on a flatbed', answer: 'Permit needed', why: 'Over 8 ft 6 in wide.' },
           { text: 'Palletized freight, 44,000 lb, in a 53-foot van', answer: 'Legal', why: 'Within normal limits.' },
-          { text: 'A load making the truck 86,000 lb gross', answer: 'Permit needed', why: 'Over 80,000 lb.' }
+          { text: 'A one-piece 52,000 lb transformer that puts the truck at 86,000 lb gross', answer: 'Permit needed', why: 'Over 80,000 lb.' }
         ] } },
         check: [
           { t: 'mc', q: 'What is the federal width limit for trucks on federal highways?', o: ['8 ft 0 in', '8 ft 6 in', '9 ft 6 in', '10 ft 0 in'], a: 1, e: '102 inches (23 CFR 658.15).' },
@@ -274,7 +274,7 @@ OPS_ADV.modules.push(
             no: { title: 'Escalate, don\'t decide', items: ['Credits, discounts or penalties (manager)', 'Changes to customer agreements (manager, sales)', 'Discipline of drivers or staff (manager, HR)'] }
           } }
         ],
-        example: { title: 'Three late Mondays', text: 'A grocery customer\'s Monday loads arrived late three weeks running. The cause looked like "slow drivers". Asking why five times led to the real cause: the loads were planned on Friday with drivers whose 70-hour limit would run out over the weekend. Planning Monday loads with drivers fresh from a reset fixed it.' },
+        example: { title: 'Three late Mondays', text: 'A grocery customer\'s Monday loads arrived late three weeks running. The cause looked like "slow drivers". Asking why five times led to the real cause: the loads were assigned on Friday to drivers who also ran weekend loads, so by Monday morning they had only a few hours left on their 70-hour limit and had to stop short. Planning Monday loads with drivers fresh from a 34-hour restart fixed it.' },
         practical: { title: 'Root cause', exercise: { type: 'choose', prompt: 'A load missed its appointment. Which is the root cause you can fix?', options: [
           { text: '"The driver was late."', correct: false, why: 'A symptom. Why was the driver late?' },
           { text: '"The ETA was set without checking the driver\'s remaining hours."', correct: true, why: 'A process cause you can fix.' },

@@ -25,7 +25,7 @@ const ADVANCED = {
             { table: { head: ['Trigger', 'How it works', 'Best for'], rows: [
               ['Mileage-based', 'Service every X miles', 'Over-the-road tractors running steady miles'],
               ['Time-based', 'Service every X days/months', 'Low-mileage units, trailers, annual inspections'],
-              ['Engine hours', 'Service every X engine hours', 'Units that idle heavily or run PTO equipment; reefer units']
+              ['Engine hours', 'Service every X engine hours', 'Units that idle heavily or run PTO (power take-off) equipment, such as a pump driven by the engine; reefer units']
             ] } },
             `Most fleets use <strong>whichever comes first</strong> — for example, a PM at a mileage limit or a set number of months, whichever occurs first. Intervals are set by the fleet based on manufacturer recommendations, duty cycle and oil analysis; they vary widely between fleets.`,
             { h: 'PM levels' },
@@ -326,7 +326,7 @@ const ADVANCED = {
               { text: '11 h waiting for approval', correct: true, why: 'Routing approvals and after-hours coverage are process issues.' },
               { text: '4 h repair time', correct: false, why: 'Actual repair time depends on the job.' },
               { text: '2 h waiting for a driver after release', correct: true, why: 'Coordinating pickup with dispatch before release eliminates this.' },
-              { text: '9 h waiting for shop to start', correct: true, why: 'Choosing a shop with capacity is a coordinator decision.' }
+              { text: '9 h waiting for shop to start', correct: false, why: 'Only partly yours: you choose the shop, but once the truck is there the queue is the shop\'s to manage.' }
             ]
           } },
           check: [
@@ -383,7 +383,7 @@ const ADVANCED = {
               { icon: 'route', title: 'Deadhead', text: 'Miles driven empty (no revenue) — e.g., sending a truck to recover a load or to a shop.' }
             ] },
             { h: 'Hours of service' },
-            `U.S. property-carrying drivers must follow [[HOS]] rules — for example, a limit of 11 hours driving within a 14-hour on-duty window after 10 consecutive hours off, among other limits. Time spent waiting at a shop can count against the driver\'s on-duty window depending on how it is logged. A 6-hour repair might leave the driver unable to finish the trip legally. Dispatch and safety manage HOS; your ETRs are what they plan with.`,
+            `U.S. property-carrying drivers must follow [[HOS]] rules — for example, a limit of 11 hours driving within a 14-hour on-duty window after 10 consecutive hours off, among other limits. The 14-hour window keeps running while the driver waits at a shop, even if the wait is logged off duty: off-duty time does not extend it. (How the wait is logged changes how much of the driver\'s weekly 60/70-hour limit is used.) A 6-hour repair might leave the driver unable to finish the trip legally. Dispatch and safety manage HOS; your ETRs are what they plan with.`,
             { callout: { kind: 'info', title: 'Always ask dispatch', text: 'Before choosing between a fast-but-far shop and a slow-but-near shop, ask dispatch what matters most for this load: time, location, or the driver\'s hours.' } }
           ],
           example: { title: 'The 14-hour trap', text: `A driver started at 06:00. At 11:00 the truck broke down. The repair finished at 16:30. With the 14-hour window ending at 20:00, the driver had 3.5 hours left — not enough to reach a delivery 5 hours away. Knowing this, dispatch arranged a relay with a fresh driver.` },

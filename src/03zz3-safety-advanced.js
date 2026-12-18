@@ -14,11 +14,12 @@
      types for crashes on or after December 1, 2024 (FMCSA CPDP fact sheet).
    - CSA/SMS: seven BASICs, SMS methodology v3.21 (updated May 2026);
      redesign approved November 2024, not launched as of late 2026.
-   - DataQs: three-stage state review in all 50 states (FMCSA, 2026).
+   - DataQs: three-stage state review required by FMCSA's April 2026 notice,
+     phased in from late 2026 (FMCSA newsroom, 15 April 2026).
    - 49 CFR 385.13, 385.15, 385.17 (ratings; unsatisfactory: hazmat and
      passenger carriers prohibited from day 46, others from day 61; upgrade
-     review 45 days for property carriers; administrative review within 90
-     days), 385.307 (new entrant audit within 12 months, 18-month program),
+     review 30 days hazmat/passenger, 45 days others; administrative review
+     within 90 days, within 15 days after a proposed Unsatisfactory), 385.307 (new entrant audit within 12 months, 18-month program),
      Part 385 Appendix B (acute and critical violations), 390.19 (MCS-150
      update every 24 months).
    - 49 CFR 392.9, 393.104-393.110 (securement: aggregate working load
@@ -53,7 +54,7 @@ const SAFETY_ADV = {
           id: 'l1', title: 'Post-Accident Testing Decisions', minutes: 13,
           objectives: ['Decide when post-accident testing is required', 'Work within the alcohol and drug time limits', 'Record why a test was late or not done'],
           body: [
-            `Post-accident tests under 49 CFR 382.303 depend on **what happened** and whether **our driver got a citation** for a moving violation arising from the crash.`,
+            `Post-accident tests under 49 CFR 382.303 depend on **what happened** and whether **our driver got a citation** for a moving violation arising from the crash. A crash with none of the results in the table below (nobody killed, nobody taken for treatment away from the scene, no vehicle towed because it couldn\'t be driven) isn\'t a DOT accident, so there is no post-accident test even if our driver is cited.`,
             { table: { head: ['Crash result', 'Citation to our driver?', 'Test required?'], rows: [
               ['Someone died', 'Yes or no', '**Yes**, always'],
               ['Injury treated away from the scene', 'Yes', '**Yes**'],
@@ -93,12 +94,12 @@ const SAFETY_ADV = {
           id: 'l2', title: 'The Accident Register and Crash Files', minutes: 12,
           objectives: ['Keep an accident register that meets the rule', 'Build a crash file that holds up later', 'Preserve evidence when a claim or lawsuit is possible'],
           body: [
-            `Every recordable accident goes in the **accident register** (390.15): date, city or town and state, driver, number of injuries and deaths, and whether hazardous materials (other than fuel) were released, with copies of any accident reports required by a state, government or insurer. It is kept for **3 years** after each accident.`,
+            `Every [[Recordable accident|recordable accident]] (a crash with a death, an injury treated away from the scene, or a vehicle towed because it couldn\'t be driven) goes in the **accident register** (390.15): date, city or town and state, driver, number of injuries and deaths, and whether hazardous materials (other than fuel) were released, with copies of any accident reports required by a state, government or insurer. It is kept for **3 years** after each accident.`,
             { h: 'The crash file' },
             `The register is the minimum. A good **crash file** has everything needed to answer questions months later.`,
             { ul: ['Police report number and, later, the report', 'Photos of the scene, vehicles, road and signs', 'Driver statement in their own words, written the same day', 'ELD and telematics data, dash camera video', 'Post-accident test decision and results (kept separately, confidentially)', 'Inspection and maintenance records for the unit', 'Insurer and broker notifications with times'] },
             { h: 'Preserve it' },
-            `When a claim or lawsuit is possible, **nothing gets deleted**: video, ELD data, messages and the vehicle parts. Your company's legal team or insurer may issue a **legal hold**. Camera systems often overwrite after days; save the clip the same day.`,
+            `When a claim or lawsuit is possible, **nothing gets deleted**: video, ELD data, messages and the vehicle parts. Your company's legal team or insurer may issue a **legal hold**: a written instruction to keep everything related to the case until it is lifted. Camera systems often overwrite after days; save the clip the same day.`,
             { callout: { kind: 'info', title: 'Report everything internally', text: 'Non-recordable crashes go in the company\'s own log too. Small crashes show patterns before big ones happen.' } }
           ],
           example: { title: 'The video that was gone', text: 'A carrier was sued over a lane-change crash. Its dash camera had recorded the other driver drifting into the truck, but the system overwrote it after 14 days and nobody saved the clip. A same-day save step is now on the crash checklist.' },
@@ -127,7 +128,7 @@ const SAFETY_ADV = {
             { h: 'Internal review' },
             `A small panel looks at the facts, video and data and asks what a reasonable professional driver could have done: following distance, speed for conditions, mirror checks, space cushion. The result is **preventable** or **not preventable**, with lessons either way.`,
             { h: 'FMCSA CPDP' },
-            `Through **DataQs**, a carrier can ask FMCSA to review whether an eligible crash was **not preventable**. For crashes on or after **December 1, 2024**, FMCSA lists **21 eligible crash types**, such as being struck in the rear or hit while legally stopped. A not-preventable finding is shown on the record and the crash is removed from the Crash Indicator calculation.`,
+            `Through **DataQs**, a carrier can ask FMCSA to review whether an eligible crash was **not preventable**. For crashes on or after **December 1, 2024**, FMCSA lists **21 eligible crash types**, such as being struck in the rear or hit while legally stopped. A not-preventable finding is shown on the record and the crash is removed from the Crash Indicator calculation (the Crash Indicator is the part of FMCSA\'s safety scores built from crash history; module 3 explains the scores). The police report is required, and FMCSA can\'t review crashes more than 5 years old.`,
             { callout: { kind: 'warning', title: 'Evidence wins', text: 'Requests need documents: police report, photos, video. Requests without evidence, or for crash types that aren\'t eligible, are closed. Check FMCSA\'s eligibility guide first.' } }
           ],
           example: { title: 'The parked truck', text: 'A truck parked legally at a customer\'s curb was hit by a car that ran off the road. Safety filed a CPDP request with the police report and photos. FMCSA found it not preventable; the crash stayed on the record, marked not preventable, and out of the Crash Indicator.' },
@@ -158,13 +159,13 @@ const SAFETY_ADV = {
           id: 'l1', title: 'Running Random Selection', minutes: 12,
           objectives: ['Set up a random pool that meets the rate', 'Keep selection random and unannounced', 'Keep the records that prove it'],
           body: [
-            `Random testing only works if drivers can't predict it. The carrier, or a consortium/third-party administrator (C/TPA), runs a **scientifically valid** selection from the pool of covered drivers.`,
+            `Random testing only works if drivers can't predict it. The carrier\'s **designated employer representative (DER)**, who runs its testing program, or a consortium/third-party administrator (C/TPA) that runs it for several carriers, makes a **scientifically valid** selection from the pool of covered drivers: a computer random-number generator or a random-number table matched to driver ID numbers, never someone choosing names (382.305).`,
             { ul: ['**Rate**: in 2026, enough drug tests for at least **50%** of the average number of drivers in the pool, and alcohol tests for **10%**.', '**Spread**: selections and tests through the year, not all in one month.', '**Equal chance**: every driver has the same chance each time, even if tested last time.', '**Unannounced**: once notified, the driver goes straight to the site.', '**Alcohol timing**: just before, during or just after safety-sensitive work.'] },
             { h: 'Records' },
             `Keep the pool list, the selection lists, who was tested and why any selected driver was not (on leave, no longer employed), and the calculation showing the rate was met.`,
-            { callout: { kind: 'warning', title: 'No swaps', text: 'A selected driver can only be skipped for a legitimate, documented reason, such as long-term leave. "He\'s on a load" isn\'t one: plan the load around the test.' } }
+            { callout: { kind: 'warning', title: 'No swaps', text: 'A selected driver can only be skipped for a legitimate, documented reason, such as long-term leave. "He\'s on a load" isn\'t one: plan the load around the test. A driver away for only part of the selection period, such as a few days\' vacation, is tested when back; only one away for the whole period may be replaced by an alternate.' } }
           ],
-          example: { title: 'The December rush', text: 'A carrier\'s C/TPA found in November that it had done only 30% of the drug tests it needed. Testing 20% of drivers in December met the number but looked like what it was: a catch-up. Safety now checks the count every quarter.' },
+          example: { title: 'The December rush', text: 'A carrier\'s C/TPA found in November that random drug tests so far covered only 30% of the average pool, against the 50% minimum. Testing another 20% of drivers in December met the number but looked like what it was: a catch-up, with drivers able to guess they were next. Safety now checks the count every quarter.' },
           practical: { title: 'Is this right?', blocks: [
             { exercise: { type: 'classify', prompt: 'Correct practice or a problem?', categories: ['Correct', 'Problem'], items: [
               { text: 'A driver tested in March is selected again in June', answer: 'Correct', why: 'Every driver has an equal chance every time.' },
@@ -190,10 +191,10 @@ const SAFETY_ADV = {
             { h: 'Document it' },
             `Write down what was seen and when, and sign it: within **24 hours** of the observation for drugs, or before the results are released, whichever is earlier (382.307). Don't let the driver drive to the site.`,
             { h: 'Refusals' },
-            `A **refusal** is treated as a violation, like a positive. Refusals include not showing up in a reasonable time, leaving before the test is done, not giving a sample without a medical reason, failing to cooperate, adulterating or substituting a sample, and admitting adulteration. The medical review officer or collector, not the carrier, determines most refusals.`,
+            `A **refusal** is treated as a violation, like a positive. Refusals include not showing up in a reasonable time, leaving before the test is done, not giving a sample without a medical reason, failing to cooperate, adulterating or substituting a sample, and admitting adulteration. Deciding that a refusal happened is the **employer\'s** job (the DER\'s), and it can\'t be handed to a collector or a third-party administrator (49 CFR 40.355(i)). Two kinds are decided by the **medical review officer (MRO)**, the doctor who reviews lab results: a sample the lab finds adulterated (tampered with) or substituted (swapped), and a driver who can\'t give enough sample, where the MRO decides whether there is a real medical reason.`,
             { callout: { kind: 'safety', title: 'Never let them drive', text: 'A driver who seems impaired is taken out of service on the spot and driven to the site by someone else.' } }
           ],
-          example: { title: 'The supervisor\'s notes', text: 'At 06:40 a trained terminal supervisor saw driver 233 stumbling, smelling of alcohol and slurring. She wrote it down with the times, called safety, and drove him to the clinic. The breath test confirmed it. Her notes, signed at 07:15, held up when the driver disputed the test.' },
+          example: { title: 'The supervisor\'s notes', text: 'At 06:40 a trained terminal supervisor saw driver 233 stumbling, smelling of alcohol and slurring. She wrote it down with the times, called safety, and drove him to the clinic. The breath test confirmed it. Her notes, signed at 07:30, held up when the driver disputed the test.' },
           practical: { title: 'Enough for a test?', blocks: [
             { exercise: { type: 'classify', prompt: 'Reasonable suspicion or not?', categories: ['Reasonable suspicion', 'Not enough'], items: [
               { text: 'A trained supervisor sees slurred speech and smells alcohol', answer: 'Reasonable suspicion', why: 'Specific, observed signs.' },
@@ -215,14 +216,14 @@ const SAFETY_ADV = {
           id: 'l3', title: 'Violations and Return-to-Duty', minutes: 12,
           objectives: ['Act at once on a violation', 'Explain the return-to-duty process', 'Keep the Clearinghouse up to date'],
           body: [
-            `After a violation (a verified positive, an alcohol result of 0.04 or more, or a refusal), the driver is removed from safety-sensitive work **immediately** and given a list of **substance abuse professionals (SAPs)**. The carrier reports the violation to the **Clearinghouse**.`,
+            `After a violation (a verified positive, an alcohol result of 0.04 or more, or a refusal; a result of 0.02 to 0.039 isn\'t a violation, but keeps the driver off safety-sensitive work for at least 24 hours under 382.505), the driver is removed from safety-sensitive work **immediately** and given a list of **substance abuse professionals (SAPs)**. The violation goes to the **[[Clearinghouse]]**: the MRO reports verified positive, adulterated and substituted drug results; the carrier reports alcohol results of 0.04 or more, refusals the MRO didn\'t decide, and violations it knows of first-hand (382.705).`,
             { ig: 'process', icon: 'rotate', title: 'Return-to-duty', items: [
               { icon: 'alert', t: 'Remove', d: 'Off safety work at once' },
               { icon: 'user', t: 'SAP', d: 'Evaluation and treatment or education' },
-              { icon: 'clipboard', t: 'RTD test', d: 'Directly observed; negative' },
+              { icon: 'clipboard', t: 'Return-to-duty test', d: 'Directly observed; negative' },
               { icon: 'rotate', t: 'Follow-up', d: 'At least 6 tests in 12 months' }
             ], note: 'The SAP sets the follow-up plan, which can last up to 5 years.' },
-            `The carrier is **not required** to rehire or keep a driver who has a violation; that is company policy. But no carrier may let the driver perform safety-sensitive work until the process is complete. Since November 2024, a driver in **prohibited** status also loses CDL privileges at the state.`,
+            `The carrier is **not required** to rehire or keep a driver who has a violation; that is company policy. But no carrier may let the driver perform safety-sensitive work until the process is complete. Since November 2024, a driver in **prohibited** status (a violation with return-to-duty not yet finished) also loses CDL privileges at the state.`,
             { callout: { kind: 'info', title: 'Follow-up tests go with the driver', text: 'If the driver moves to a new carrier, the follow-up plan continues there. A full Clearinghouse query shows it.' } }
           ],
           example: { title: 'Back on the board', text: 'Driver 158 refused a test in March. He completed the SAP\'s program, passed an observed return-to-duty test in May, and returned with a plan of 6 follow-up tests in 12 months. Safety scheduled them unannounced, spread across the year.' },
@@ -248,7 +249,7 @@ const SAFETY_ADV = {
           id: 'l1', title: 'The Seven BASICs', minutes: 12,
           objectives: ['Name the seven BASICs and what feeds them', 'Explain how time and severity weight the data', 'Know what is changing in the SMS'],
           body: [
-            `FMCSA's **Safety Measurement System (SMS)** ranks carriers in seven **BASICs** using 24 months of roadside inspection, crash and investigation data. Recent and severe events weigh more.`,
+            `FMCSA's **Safety Measurement System (SMS)** ranks carriers in seven **BASICs** (Behavior Analysis and Safety Improvement Categories) using 24 months of roadside inspection, crash and investigation data. Recent and severe events weigh more.`,
             { table: { head: ['BASIC', 'Fed by'], rows: [
               ['Unsafe Driving', 'Speeding, lane changes, phone use, seat belts'],
               ['Crash Indicator', 'Recordable crashes'],
@@ -258,10 +259,10 @@ const SAFETY_ADV = {
               ['Hazardous Materials Compliance', 'Hazmat papers, placards, securement'],
               ['Driver Fitness', 'Licence and medical problems']
             ] } },
-            `FMCSA sets **intervention thresholds** for each BASIC; they are lower for those most linked to crashes. Above a threshold, the carrier is prioritized for an intervention.`,
+            `FMCSA sets **intervention thresholds** for each BASIC; they are lower for those most linked to crashes. Above a threshold, the carrier is prioritized for an intervention. Each BASIC is shown as a **percentile** from 0 to 100 that compares the carrier with carriers that have a similar number of inspections or crashes; higher is worse. A percentile of 68 means the measure is worse than about 68% of those peers. For most property carriers the threshold is 65 for Unsafe Driving, Crash Indicator and HOS Compliance and 80 for the others (lower for passenger and hazmat carriers).`,
             { h: 'What is changing' },
             `FMCSA approved a redesigned SMS in November 2024 (renamed categories, grouped violations, simpler severity weights). As of late 2026 it has **not launched**; carriers are still measured with the current method (version 3.21, updated May 2026). Check **csa.fmcsa.dot.gov** for the status.`,
-            { callout: { kind: 'tip', title: 'Clean inspections help', text: 'Inspections with no violations still count in the calculation and lower measures. Encourage drivers to accept inspections and send every report.' } }
+            { callout: { kind: 'tip', title: 'Clean inspections help', text: 'Inspections with no violations still count in the calculation and lower the measure in the five inspection-based BASICs (all except Unsafe Driving and the Crash Indicator, which are measured against fleet size and miles). Encourage drivers to accept inspections and send every report.' } }
           ],
           example: { title: 'Lights, not brakes', text: 'A carrier\'s Vehicle Maintenance measure kept rising. Sorting the violations showed 60% were lighting, mostly trailer lamps. A pre-trip lighting check and spare bulbs in every cab cut lighting violations by more than half in a year.' },
           practical: { title: 'Which BASIC?', blocks: [
@@ -291,8 +292,8 @@ const SAFETY_ADV = {
               yes: { title: 'File a request', items: ['A violation for equipment the truck doesn\'t have', 'An inspection or crash assigned to the wrong carrier', 'A citation dismissed or reduced in court', 'An eligible crash for a preventability review'] },
               no: { title: 'Don\'t file', items: ['A real violation you\'d rather not see', 'An inspector you found rude', 'A request with no documents', 'The same request again after a decision, with nothing new'] }
             } },
-            `Since 2026, every state uses a **three-stage review** for DataQs, and decisions that leave data unchanged must explain the evidence reviewed and the next steps.`,
-            { callout: { kind: 'tip', title: 'Short and documented', text: 'State the error, what the record should say, and attach proof: court disposition, photos, registration, the inspection report itself.' } }
+            `In April 2026 FMCSA made a **three-stage review** a condition of the states\' federal safety grants, phased in from late 2026: an initial review (a denial can\'t rest on the issuing officer alone), a reconsideration by an independent expert, and a final review by a senior official or panel, each with a deadline. Decisions that leave data unchanged must explain the evidence reviewed and the next steps.`,
+            { callout: { kind: 'tip', title: 'Short and documented', text: 'State the error, what the record should say, and attach proof: court disposition (the court\'s record of the outcome), photos, registration, the inspection report itself.' } }
           ],
           example: { title: 'The other carrier\'s crash', text: 'A crash appeared on the profile for a truck the carrier didn\'t own. Safety filed a DataQs request with its fleet list and the other carrier\'s DOT number from the police report. The crash was moved to the right carrier within a month.' },
           practical: { title: 'File or fix?', blocks: [
@@ -308,7 +309,7 @@ const SAFETY_ADV = {
             { t: 'scenario', q: 'How often should safety review the carrier\'s SMS profile?', o: ['Monthly', 'Yearly', 'After audits', 'When asked'], a: 0, e: 'Monthly reviews catch errors and trends early.' },
             { t: 'scenario', q: 'What makes a DataQs request most likely to succeed?', o: ['A clear error and supporting documents', 'A long letter explaining the driver\'s side', 'Filing it several times in one month', 'Asking a state politician to support it'], a: 0, e: 'State the error and attach proof.' }
           ],
-          takeaways: ['Review the profile monthly; match it to your records.', 'DataQs fixes errors, not real violations.', 'Attach documents; be short and specific.', 'States now use a three-stage review.'],
+          takeaways: ['Review the profile monthly; match it to your records.', 'DataQs fixes errors, not real violations.', 'Attach documents; be short and specific.', 'States are moving to a three-stage review (FMCSA, 2026).'],
           tips: ['Keep a DataQs log with dates and outcomes.'],
           mistakes: ['Filing requests to make real violations go away.']
         },
@@ -325,7 +326,7 @@ const SAFETY_ADV = {
               ['Conditional', 'Controls don\'t fully meet the standard; the carrier may operate'],
               ['Unsatisfactory', 'Inadequate controls; the carrier will be **prohibited from operating** unless it improves: from day 46 for hazmat and passenger carriers, from day 61 for others']
             ] } },
-            `A carrier that has fixed the problems can ask for an **upgrade** at any time (385.17; FMCSA decides within 45 days for property carriers). If it thinks FMCSA made an error, it can ask for an **administrative review** within 90 days (385.15). FMCSA has proposed changing how safety fitness is decided; check the current rule.`,
+            `A carrier that has fixed the problems can ask for an **upgrade** at any time (385.17; for a carrier rated Unsatisfactory, FMCSA decides within 30 days for hazmat and passenger carriers and 45 days for others). If it thinks FMCSA made an error, it can ask for an **administrative review** within 90 days (385.15); after a proposed Unsatisfactory, ask within **15 days** so FMCSA can decide before the operating ban starts. FMCSA has proposed changing how safety fitness is decided; check the current rule.`,
             { callout: { kind: 'warning', title: 'Answer fast and in writing', text: 'Every deadline counts from the date of the notice. The safety manager and company leadership own the response; bring in legal counsel early.' } }
           ],
           example: { title: 'From Conditional to Satisfactory', text: 'An investigation found false logs and missing annual inspections: Conditional. The carrier added a monthly log audit, put annual due dates in its maintenance system, documented both for three months and asked for an upgrade with the evidence. FMCSA upgraded it to Satisfactory.' },
@@ -359,9 +360,9 @@ const SAFETY_ADV = {
             `Whether it is a new entrant safety audit or an investigation, the requests are similar. Have them ready, organized by driver and unit.`,
             { ul: ['Driver qualification files for a sample of drivers', 'Drug and alcohol program: policy, random selection records, results, Clearinghouse queries', 'Hours of service records and supporting documents for a sample', 'DVIRs, annual inspections and maintenance files', 'The accident register', 'Proof of insurance'] },
             { h: 'New entrants' },
-            `A new carrier is monitored for **18 months**. A safety audit is done within **12 months** for property carriers. Some violations cause **automatic failure**, such as having no drug and alcohol testing program or using a driver without a valid CDL.`,
+            `A new carrier is monitored for **18 months**. A safety audit is done within **12 months** for property carriers. Some violations cause **automatic failure**, such as having no drug and alcohol testing program or using a driver without a valid CDL. Two fail the audit only when found in 51% or more of the records checked: not requiring drivers to keep hours records, and running trucks that missed their annual inspection (385.321).`,
             { h: 'Keep registration current' },
-            `Every carrier updates its USDOT registration (MCS-150), including mileage and power units, **every 24 months**, and whenever key information changes.`,
+            `Every carrier updates its USDOT registration (Form MCS-150), including mileage and power units, **every 24 months** on a schedule set by its USDOT number: the last digit sets the month (1 = January through 9 = September, 0 = October) and the next-to-last digit sets the year (odd digit: odd years; even digit: even years) (390.19). Update it when key information such as the number of power units changes too, because FMCSA\'s safety scores use it. In 2026 FMCSA moved registration to a new system and paused deactivating USDOT numbers for missed updates for a time; check its registration page, and file on schedule anyway.`,
             { callout: { kind: 'tip', title: 'Run a mock audit', text: 'Pull five DQ files, a month of logs and five maintenance files at random each quarter, and check them as an auditor would.' } }
           ],
           example: { title: 'Day 300', text: 'A new carrier\'s audit came 10 months after it got its DOT number. Because the owner had run quarterly mock audits, every requested file was ready in a binder by driver. It passed with two minor findings.' },
@@ -394,7 +395,7 @@ const SAFETY_ADV = {
               ['Annual inspection report', '14 months', '396.21'],
               ['Maintenance records', '1 year where the vehicle is housed, and 6 months after it leaves the carrier\'s control', '396.3'],
               ['Accident register', '3 years', '390.15'],
-              ['Positive drug, alcohol 0.04+, refusals, SAP records', '5 years', '382.401'],
+              ['Verified positive drug results, alcohol 0.02 or higher, refusals, SAP records', '5 years', '382.401'],
               ['Negative and canceled results, alcohol under 0.02', '1 year', '382.401'],
               ['Hazmat training records', 'Current training (3 years) + 90 days after employment ends', '172.704']
             ] } },
@@ -430,7 +431,7 @@ const SAFETY_ADV = {
           objectives: ['Apply the working load limit and tie-down count rules', 'Know when drivers must check cargo', 'Route securement questions correctly'],
           body: [
             `Cargo securement (49 CFR 393.100–136) keeps loads from shifting or falling. Two rules cover most general freight.`,
-            { ul: ['**Working load limit**: the total working load limit of all tie-downs must be at least **half the weight** of the cargo (393.106).', '**Number of tie-downs** (393.110), for articles not blocked at the front: one for an article 5 feet or shorter and 1,100 lb or lighter; two for an article 5 feet or shorter over 1,100 lb, or longer than 5 feet up to 10 feet; then one more for each extra 10 feet or part of it.'] },
+            { ul: ['**[[Working load limit]]** (WLL: the most a strap or chain is rated to hold in use, marked by its maker): the total working load limit of all tie-downs must be at least **half the weight** of the cargo (393.106).', '**Number of tie-downs** (393.110), for articles not blocked at the front (nothing such as a headerboard, bulkhead or other cargo stops them sliding forward): one for an article 5 feet or shorter and 1,100 lb or lighter; two for an article 5 feet or shorter over 1,100 lb, or longer than 5 feet up to 10 feet; then one more for each extra 10 feet or part of it.'] },
             `Some cargo, such as logs, metal coils, heavy machinery and cars, has its own specific rules.`,
             { h: 'When drivers check' },
             `The driver checks the cargo and securement **within the first 50 miles**, then whenever their duty status changes, or every **3 hours or 150 miles**, whichever comes first (392.9). Sealed loads the driver can't access are an exception.`,
@@ -458,7 +459,7 @@ const SAFETY_ADV = {
           id: 'l2', title: 'Hazmat Compliance Records', minutes: 11,
           objectives: ['Explain hazmat employee training requirements', 'Check hazmat paperwork and driver qualifications', 'Know what safety audits on hazmat loads'],
           body: [
-            `Anyone who loads, prepares, transports or handles hazmat paperwork is a **hazmat employee** and needs training (172.704): general awareness, function-specific, safety and security awareness, within 90 days of starting the job and **at least every 3 years**. Training records cover the current training and are kept for **90 days** after the employee leaves.`,
+            `Anyone who loads, prepares, transports or handles hazmat paperwork is a **hazmat employee** and needs training (172.704): general awareness, function-specific, safety and security awareness, within 90 days of starting the job or changing to a hazmat job, and **at least every 3 years**. Until trained, a new hazmat employee works only under the direct supervision of a trained one. Training records cover the current training and are kept for **90 days** after the employee leaves.`,
             { h: 'On every placarded load' },
             { ul: ['Driver has a CDL with a **hazmat endorsement**', 'Shipping papers within the driver\'s reach, with an **emergency response telephone number** (172.604)', 'Correct placards for the material and quantity', 'Emergency response information with the papers', 'Route and parking rules for the material (Part 397)'] },
             { callout: { kind: 'warning', title: 'The shipper classifies; the carrier checks', text: 'Safety doesn\'t reclassify a product. If papers and placards don\'t match, the load waits until the shipper fixes it.' } }
@@ -488,7 +489,7 @@ const SAFETY_ADV = {
             `Drivers have two federal routes when pressured to break safety rules.`,
             { table: { head: ['Route', 'What', 'Deadline'], rows: [
               ['Coercion complaint to **FMCSA**', 'A carrier, shipper, receiver or broker pushed the driver to break safety rules by threatening work or pay (390.6)', 'Within 90 days'],
-              ['Whistleblower complaint to **OSHA** (STAA, 49 U.S.C. 31105)', 'Retaliation for reporting a safety violation or refusing to drive in violation of the rules or with a reasonable fear of injury', 'Within 180 days']
+              ['Whistleblower complaint to **OSHA** under the Surface Transportation Assistance Act (STAA, 49 U.S.C. 31105)', 'Retaliation for reporting a safety violation or refusing to drive in violation of the rules or with a reasonable fear of injury', 'Within 180 days']
             ] } },
             { h: 'Inside the company' },
             { ol: ['Take the concern seriously and thank the person.', 'Record the facts, dates and people.', 'Investigate: logs, messages, call records.', 'Fix the problem and coach or discipline as needed.', 'Protect the reporter from any retaliation, including schedule or load changes.'] },

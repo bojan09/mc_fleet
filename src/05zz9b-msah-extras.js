@@ -98,7 +98,7 @@ EXAMS.msahadvanced = {
     { label: '23:05', title: 'Closing a repair',
       blocks: [{ msg: { kind: 'note', title: 'Vendor', text: 'Road service replaced the brake chamber on T-118 at the scale where it was put out of service at 21:40. The mechanic is packing up.' } }],
       exercise: { type: 'choose', prompt: 'Before the mechanic leaves, you:', options: [
-        { text: 'Get the invoice number and a photo; flag it for safety', correct: true, why: 'OOS repairs feed a report safety must return within 15 days.' },
+        { text: 'Get the invoice number and a photo; flag it for safety', correct: true, why: 'Safety must certify OOS repairs on the report within 15 days of the inspection.' },
         { text: 'Thank him and let him email the paperwork next week', correct: false, why: 'Safety will need proof well before then.' },
         { text: 'Close the case as fixed and move on to the next call', correct: false, why: 'No proof, and safety isn\'t told.' },
         { text: 'Ask the driver to keep the invoice in his cab for now', correct: false, why: 'The case should hold the proof.' }
