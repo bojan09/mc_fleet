@@ -38,7 +38,7 @@ const text = `document.querySelector('#view').textContent`;
   check(await wait(`!!document.querySelector('[data-dept-pick="operations"]')`), 'exercises show department chips');
   await b.evaluate(`document.querySelector('[data-dept-pick="operations"]').click()`);
   await wait(`document.querySelector('[data-dept-pick="operations"]')?.getAttribute('aria-pressed') === 'true'`);
-  const ex = await b.evaluate(`({ items: document.querySelectorAll('[data-exkey]').length, ops: [...document.querySelectorAll('[data-exkey]')].every((x) => /^(operations|opsadvanced|opsexpert|dispatch|dspexpert)\\./.test(x.dataset.exkey)), chips: [...document.querySelectorAll('[data-f]')].map((x) => x.textContent) })`);
+  const ex = await b.evaluate(`({ items: document.querySelectorAll('[data-exkey]').length, ops: [...document.querySelectorAll('[data-exkey]')].every((x) => /^(operations|opsadvanced|opsexpert|dispatch|dspexpert|tracking|ttadvanced)\\./.test(x.dataset.exkey)), chips: [...document.querySelectorAll('[data-f]')].map((x) => x.textContent) })`);
   check(ex.items > 20 && ex.ops, 'operations filter lists only operations exercises');
   check(ex.chips.some((c) => /^Beginner/.test(c)) && !ex.chips.some((c) => /Maintenance/.test(c)), 'level chips scoped to the department');
 
@@ -190,12 +190,12 @@ const trainer = {
   await b.cdp('Page.addScriptToEvaluateOnNewDocument', { source: `if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('mca.v1', ${JSON.stringify(JSON.stringify(old))}); }` });
   const wait = async (expr, ms = 8000) => { for (let i = 0; i < ms / 100; i++) { if (await b.evaluate(expr).catch(() => false)) return true; await new Promise((r) => setTimeout(r, 100)); } return false; };
   await b.cdp('Page.navigate', { url: server.base + '#/dept/operations' });
-  check(await wait(`/Choose your path/.test(${text}) && /Dispatch path/.test(${text}) && /Operations path/.test(${text})`), 'operations department offers two paths');
+  check(await wait(`/Choose your path/.test(${text}) && /Dispatch path/.test(${text}) && /Operations path/.test(${text}) && /Track & Trace path/.test(${text})`), 'operations department offers three paths');
   const st = await b.evaluate(`JSON.parse(localStorage.getItem('mca.v1'))`);
   check(st.completed['dispatch.m1.l1'] === 2 && st.completed['dispatch.m2.l2'] === 3 && st.completed['operations.m1.l1'] === 1, 'dispatch lessons keep their completion');
   check(!Object.keys(st.completed).some((k) => /^operations\.m[34]\./.test(k)), 'no old operations m3/m4 keys left');
   check(st.quizzes['dispatch.m1'] && st.bookmarks[0] === 'dispatch.m2.l3' && st.last === 'dispatch.m1.l2', 'quiz, bookmark and last lesson moved');
-  check(await b.evaluate(`[...document.querySelectorAll('#navTracks .nav-track span:nth-child(2)')].map((x) => x.textContent).join('|').includes('Dispatch Beginner|Operations Beginner|Advanced')`), 'nav lists Dispatch Beginner, Operations Beginner, then Advanced');
+  check(await b.evaluate(`[...document.querySelectorAll('#navTracks .nav-track span:nth-child(2)')].map((x) => x.textContent).join('|').includes('Dispatch Beginner|Operations Beginner|Track & Trace Beginner|Advanced')`), 'nav lists Dispatch, Operations and Track & Trace Beginner, then Advanced');
   await b.evaluate(`location.hash = '#/track/operations'`);
   check(await wait(`/Orders and Customers/.test(${text})`), 'operations track shows its new modules');
   check(await b.evaluate(`[...document.querySelectorAll('.module')].map((m) => m.querySelector('.module__num, [class*=num]')?.textContent.trim()).filter(Boolean).join(',') !== ''`), 'module numbers render');
