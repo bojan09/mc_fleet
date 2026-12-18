@@ -1,7 +1,7 @@
 // Content integrity checks: question answers, exercises, illustrations,
 // library/lesson/path references, glossary links and platform pages.
 // Usage: node tools/check.mjs   (exit code 1 when an error is found)
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { clips as cdClips, clipHash } from './calldesk-lib.mjs';
 import { join } from 'node:path';
 import { loadAcademy, root } from './load.mjs';
@@ -222,6 +222,64 @@ A.SOFTWARE.forEach((s) => {
   const now = new Date(); const age = (now.getFullYear() - +m[2]) * 12 + now.getMonth() - mi;
   if (age >= 3) warn(`software/${s.id}`, `facts last checked ${s.checked} (${age} months ago): re-check the official sources and update "checked"`);
 });
+
+/* Quality gate for lesson practice and checks. Known weak spots are listed in
+   tools/quality-baseline.json; anything NOT on that list is an error, so new
+   content has to meet the bar while old content is repaired. The baseline
+   only shrinks: after fixing items, run `node tools/check.mjs --baseline`
+   (it drops fixed entries and never adds new ones).
+   Rules:
+   - terse-why: an option or item explains itself in fewer than 4 words
+   - multi-wrong: a multi-select exercise has fewer than 2 wrong options
+   - classify-cats: a classify exercise has fewer than 3 categories
+   - dup-check: two knowledge-check questions in one lesson ask nearly the same thing
+   - extract-brittle: every accepted answer for a field is a phrase of 3+ words */
+const QUALITY_FILE = join(root, 'tools/quality-baseline.json');
+const qHash = (x) => { let h = 5381; for (const c of String(x)) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return h.toString(36); };
+const quality = new Map(); // id -> label
+const flag = (rule, key, text, label) => quality.set(`${rule}|${key}|${qHash(text)}`, `${key}: ${rule}: ${label}`);
+const words = (x) => String(x || '').replace(/\*\*|\[\[|\]\]/g, '').trim().split(/\s+/).filter(Boolean).length;
+const stemWords = (q) => new Set(String(q).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(' ').filter((w) => w.length > 2));
+function qualityWalk(v, key) {
+  if (!v || typeof v !== 'object') return;
+  if (Array.isArray(v)) { v.forEach((x) => qualityWalk(x, key)); return; }
+  if (typeof v.type === 'string' && (v.options || v.items || v.fields)) {
+    const p = String(v.prompt || '').slice(0, 50);
+    const parts = v.type === 'choose' || v.type === 'multi' ? v.options : v.type === 'classify' ? v.items : [];
+    const terse = parts.filter((o) => words(o.why) < 4).length;
+    if (terse) flag('terse-why', key, v.prompt + v.type, `${terse} of ${parts.length} explanations under 4 words: "${p}"`);
+    if (v.type === 'multi' && v.options.filter((o) => !o.correct).length < 2) flag('multi-wrong', key, v.prompt, `only ${v.options.filter((o) => !o.correct).length} wrong option(s): "${p}"`);
+    if (v.type === 'classify' && v.categories.length < 3) flag('classify-cats', key, v.prompt, `${v.categories.length} categories: "${p}"`);
+    if (v.type === 'extract') v.fields.forEach((fd) => { if (fd.accept && fd.accept.every((t) => !/^[\d.:\s$%,]+h?$/.test(t) && words(t) >= 3)) flag('extract-brittle', key, fd.label, `every accepted answer for "${fd.label}" is 3+ words`); });
+  }
+  Object.values(v).forEach((x) => qualityWalk(x, key));
+}
+A.TRACKS.forEach((t) => t.modules.forEach((m) => m.lessons.forEach((l) => {
+  const key = `${t.id}.${m.id}.${l.id}`;
+  qualityWalk([l.body, l.practical], key);
+  const qs = (l.check || []).map((q) => [q.q, stemWords(q.q)]);
+  qs.forEach(([qa, a], i) => qs.slice(i + 1).forEach(([qb, b]) => {
+    const inter = [...a].filter((w) => b.has(w)).length; const uni = new Set([...a, ...b]).size;
+    if (uni && inter / uni >= 0.5) flag('dup-check', key, qa + '|' + qb, `"${qa.slice(0, 40)}" ≈ "${qb.slice(0, 40)}"`);
+  }));
+})));
+{
+  const base = existsSync(QUALITY_FILE) ? JSON.parse(readFileSync(QUALITY_FILE, 'utf8')) : [];
+  const baseSet = new Set(base);
+  const fresh = [...quality.keys()].filter((id) => !baseSet.has(id));
+  const fixed = base.filter((id) => !quality.has(id));
+  const arg = process.argv.find((x) => x.startsWith('--baseline'));
+  if (arg) {
+    const next = arg === '--baseline=init' ? [...quality.keys()].sort() : base.filter((id) => quality.has(id));
+    writeFileSync(QUALITY_FILE, JSON.stringify(next, null, 0).replace(/","/g, '",\n"') + '\n');
+    console.log(`Quality baseline: ${base.length} -> ${next.length} item(s).`);
+  } else {
+    fresh.forEach((id) => err('quality', quality.get(id) + ' (new content must meet the bar; see tools/check.mjs)'));
+    if (fixed.length) warn('quality', `${fixed.length} baseline item(s) are fixed: run node tools/check.mjs --baseline to shrink the baseline`);
+  }
+  const byRule = {}; base.forEach((id) => { if (quality.has(id)) { const r = id.split('|')[0]; byRule[r] = (byRule[r] || 0) + 1; } });
+  console.log(`Quality baseline (known weak spots left to repair): ${Object.entries(byRule).map(([r, n]) => `${r} ${n}`).join(', ') || 'none'}.`);
+}
 
 const lessons = A.TRACKS.reduce((n, t) => n + t.modules.reduce((a, m) => a + m.lessons.length, 0), 0);
 console.log(`Checked ${A.TRACKS.length} tracks, ${lessons} lessons, ${A.GLOSSARY.length} glossary terms, ${A.LIBRARY.length} library items, ${A.SOFTWARE.length} platforms.`);

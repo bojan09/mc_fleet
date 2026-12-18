@@ -1564,7 +1564,6 @@ deepen('safety.m3.l1', {
   ],
   checks: [
     { t: 'scenario', q: 'A driver came on duty at 05:00 and waited 3 hours at a shipper. When must they stop driving?', o: ['19:00, when the 14-hour window ends', '22:00, since waiting doesn\'t count', 'After 11 hours of driving, whenever', 'At midnight, the end of the day'], a: 0, e: 'The 14-hour window runs from coming on duty and isn\'t paused by waiting. 05:00 + 14 = 19:00.' },
-    { t: 'wwyd', q: 'A dispatcher asks you to "make the hours work" for a load. You:', o: ['Offer legal options: relay or a new time', 'Adjust the log by 40 minutes', 'Tell the driver to log it as off duty', 'Approve it once, as an exception'], a: 0, e: 'Logs record what happened. Offer real options: a relay or a later delivery after required rest.' },
     { t: 'scenario', q: 'After how much driving is a 30-minute break required?', o: ['8 cumulative hours of driving', '11 hours of driving in the day', '14 hours on duty since starting', '4 hours of continuous driving'], a: 0, e: '49 CFR 395.3 requires a 30-minute break after 8 cumulative hours of driving.' }
   ],
   takeaways: ['The 14-hour window runs from on duty and doesn\'t pause for waiting.', '11 hours driving, 30-min break after 8 hours driving, 60/70 weekly.', 'Offer relays or new times; never adjust logs.'],
@@ -1625,7 +1624,6 @@ deepen('safexpert.m3.l2', {
   checks: [
     { t: 'scenario', q: 'A crash review says "driver followed too closely". What next?', o: ['Ask why, until reaching a cause you control', 'Close the review with coaching only', 'Close the review with coaching for the driver', 'Send a fleet-wide reminder email'], a: 0, e: 'Following too closely is a symptom. Ask why: pressure, planning, equipment. Then fix what the company controls, alongside coaching.' },
     { t: 'wwyd', q: 'Two rear-ends link to late pickups and rushed drivers. The strongest fix is:', o: ['A replan rule for late pickups, audited', 'A newsletter item on safe following distance', 'A poster in the driver lounge', 'A one-off talk at the next meeting'], a: 0, e: 'Changing the process removes the pressure; an audit checks it. Reminders and one-off talks are weaker.' },
-    { t: 'scenario', q: 'When is a corrective action closed?', o: ['When done and checked to work', 'When the owner says it is planned', 'When the review meeting ends', 'When the driver signs the coaching form'], a: 0, e: 'Closed means the change is in place and checked. Planned or discussed isn\'t closed.' }
   ],
   takeaways: ['"Driver error" starts a review; ask why until you reach a cause you control.', 'Prefer removing the risk and equipment over reminders.', 'Close actions only when done and checked.'],
   tips: ['Write every action with an owner, a date and a check.', 'Look for the same site or lane across incidents.'],
@@ -1926,7 +1924,6 @@ deepen('dispatch.m3.l2', {
   checks: [
     { t: 'scenario', q: 'Why use the same order in every dispatch message?', o: ['Drivers know where to look for each detail', 'It makes the message shorter to send', 'The TMS rejects messages in other orders', 'Receivers ask for it at the gate'], a: 0, e: 'A consistent order means the driver finds times, addresses and references quickly without calling back.' },
     { t: 'wwyd', q: 'A driver replies "can\'t make 07:00, I\'m out of hours until 09:00". You:', o: ['Replan: new appointment or another driver', 'Ask them to run anyway and log it later', 'Leave it and hope the shipper is late', 'Remove the appointment from the message'], a: 0, e: 'Don\'t push a plan that doesn\'t fit the driver\'s hours. Reschedule or reassign.' },
-    { t: 'scenario', q: 'The receiver changes the time by phone. What else must happen?', o: ['Written update to driver and the TMS', 'Nothing; the phone call is enough', 'The driver calls the receiver to recheck', 'Wait until the driver arrives to tell them'], a: 0, e: 'Update the written instructions, get the driver\'s confirmation and record it so the next person can follow it.' }
   ],
   takeaways: ['One complete written message, same order every time.', 'Confirm the driver read it and can make the times.', 'Changes go in writing and in the TMS.'],
   tips: ['Use a template so no field is missed.', 'Mark updates clearly with "UPDATE" and the load number.'],
@@ -2053,7 +2050,6 @@ deepen('afhadvanced.m3.l1', {
   checks: [
     { t: 'wwyd', q: 'A driver says fog is so thick they can\'t see 50 feet. Dispatch wants the load on time. You:', o: ['Back the driver\'s decision to stop safely', 'Ask them to try for another 30 minutes', 'Tell them to follow a truck ahead closely', 'Pass dispatch\'s number so they can decide'], a: 0, e: 'In dangerous conditions the driver decides and must stop until it is safe (392.14). Never pressure them (390.6).' },
     { t: 'scenario', q: 'A driver stops for weather at night. Why tell dispatch right away, rather than at the morning handoff?', o: ['The customer and appointments can move in time', 'Dispatch must approve each weather stop first', 'The driver can\'t restart without dispatch', 'Night stops are billed at a higher rate'], a: 0, e: 'Early notice lets dispatch tell the customer and move appointments while there is still time.' },
-    { t: 'scenario', q: 'Where do you check for a road closure on the driver\'s route?', o: ['State 511 or DOT road-condition maps', 'A post on a trucking social media group', 'A map app\'s traffic colors alone', 'The last driver who used the route'], a: 0, e: 'Official state 511 and DOT maps show closures, chain controls and crashes.' }
   ],
   takeaways: ['The driver decides to stop; never pressure them.', 'Use 511, DOT maps, Weather Service alerts and telematics.', 'Tell dispatch early with location and restart time.'],
   tips: ['Keep the 511 links for your main lanes bookmarked.', 'Suggest a specific safe place to stop, from the map.'],
@@ -2281,7 +2277,6 @@ deepen('afhadvanced.m2.l1', {
     ] } }
   ],
   checks: [
-    { t: 'wwyd', q: 'A driver calls after a crash with an injury at 22:00. When does safety hear?', o: ['Right now, by phone', 'At the morning handoff', 'After you\'ve collected every fact', 'When the police report is ready'], a: 0, e: 'Some crashes need reports and testing with strict time limits. Safety must know immediately.' },
     { t: 'scenario', q: 'What is your first question on a crash call?', o: ['Is anyone hurt, and has 911 been called?', 'Who caused the crash, and was anyone cited?', 'Is the truck still drivable after the crash?', 'What is the load\'s delivery appointment?'], a: 0, e: 'People first. Then the scene, notify, facts and evidence.' },
     { t: 'scenario', q: 'The other driver demands our driver sign a statement. What do you advise?', o: ['Don\'t sign; cooperate with police', 'Sign it to calm the situation', 'Sign it if police are watching', 'Rewrite it first, then sign'], a: 0, e: 'The driver cooperates with police but doesn\'t sign statements or admit fault at the scene.' }
   ],
@@ -2454,7 +2449,6 @@ deepen('safety.m2.l1', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'An auditor asks for proof a driver was qualified. Where do you look?', o: ['The driver qualification file', 'The driver\'s payroll record', 'The dispatch notes for their loads', 'The drug testing file'], a: 0, e: 'The DQ file (391.51) holds the proof of qualification.' },
     { t: 'wwyd', q: 'You find a DQ file missing a driving record from a prior state. You:', o: ['Order it now and note the gap was fixed', 'Leave it, since the driver is already hired', 'Back-date a note saying it was done', 'Remove the driver\'s file from the audit'], a: 0, e: 'Fix the gap and record it honestly. Never back-date records.' },
     { t: 'scenario', q: 'How often is a driver\'s record reviewed after hire?', o: ['Every 12 months', 'Every 24 months', 'Only after a crash', 'Every 6 months'], a: 0, e: '391.25 requires a new driving record and review every 12 months.' }
   ],
@@ -2516,7 +2510,6 @@ deepen('safety.m2.l2', {
   ],
   checks: [
     { t: 'scenario', q: 'How long can a medical certificate be valid at most?', o: ['24 months', '12 months', '36 months', '6 months'], a: 0, e: 'Up to 24 months. The examiner may set a shorter period to monitor a condition.' },
-    { t: 'wwyd', q: 'A driver\'s certificate expired yesterday. Dispatch has a load for them. You:', o: ['Keep them off and replan the load', 'Let them run if the exam is booked', 'Let them finish this week, then exam', 'Let them drive empty miles only'], a: 0, e: 'Expired means not medically qualified. They can\'t drive a CMV until a new exam.' },
     { t: 'scenario', q: 'A driver mentions a new heart condition. What do you do?', o: ['Tell safety at once', 'Note it for their next medical exam', 'Ask them to see a doctor next year', 'Take them off the board yourself'], a: 0, e: 'Tell safety at once; safety decides what it means for qualification.' }
   ],
   takeaways: ['A registry examiner certifies for up to 24 months.', 'Medical status is on the state driving record for CDL drivers.', 'Expired means off the board; plan exams into home time.'],
@@ -2573,8 +2566,6 @@ deepen('safety.m2.l3', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'What are the 2026 FMCSA minimum random testing rates?', o: ['50% drugs, 10% alcohol', '25% drugs, 10% alcohol', '50% drugs, 50% alcohol', '10% drugs, 25% alcohol'], a: 0, e: 'For 2026: 50% of drivers for drugs and 10% for alcohol.' },
-    { t: 'wwyd', q: 'A coworker asks why a driver left mid-route for a clinic. You:', o: ['Say you can\'t discuss it', 'Explain it was a random test', 'Say it was probably a failed test', 'Tell them to ask the driver'], a: 0, e: 'Testing is confidential. Coworkers don\'t learn why a driver is unavailable.' },
     { t: 'scenario', q: 'Since November 18, 2024, what happens to a driver in prohibited status?', o: ['The state removes CDL privileges', 'The carrier pays a fine for them', 'They may drive only intrastate', 'Nothing until their next medical'], a: 0, e: 'States remove CDL privileges until the driver completes return-to-duty.' }
   ],
   takeaways: ['Test types: pre-employment, random, post-accident, reasonable suspicion, return-to-duty, follow-up.', 'Full query before hire; at least a limited query yearly.', 'Results go to the DER; dispatch learns availability only.'],
@@ -2855,7 +2846,6 @@ deepen('safety.m5.l2', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'What law protects a driver who refuses a load that breaks the hours rules?', o: ['49 U.S.C. 31105 (STAA)', '49 CFR 395.8', '49 CFR 391.51', 'The CVSA OOS criteria'], a: 0, e: 'The STAA, 49 U.S.C. 31105, protects drivers from retaliation for refusing to drive in violation of safety rules.' },
     { t: 'wwyd', q: 'You see a truck about to leave with a flat steer tire. You:', o: ['Say stop and bring in safety', 'Mention it at the next team meeting', 'Leave it to the driver to notice', 'Email maintenance for tomorrow'], a: 0, e: 'Anyone can say stop. Nobody is punished for a good-faith safety stop.' },
     { t: 'scenario', q: 'Who decides resources and priorities on safety?', o: ['Managers', 'Dispatchers', 'After-hours agents', 'Drivers'], a: 0, e: 'Managers decide resources and priorities, and bring anything that would bend a rule to safety.' }
   ],
@@ -2970,7 +2960,6 @@ deepen('safadvanced.m1.l2', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'Where are post-accident test results kept?', o: ['Separately and confidentially', 'In the accident register line', 'In the driver\'s DQ file', 'In the shared crash folder'], a: 0, e: 'Drug and alcohol results are kept separately and confidentially, not in the register or the general crash file.' },
     { t: 'wwyd', q: 'A non-recordable scrape happens at a dock. You:', o: ['Log it in the company\'s own crash log', 'Skip it, since it isn\'t recordable', 'Enter it in the DOT accident register', 'Wait to see if a claim arrives'], a: 0, e: 'Small crashes show patterns. Log them internally, outside the DOT register.' },
     { t: 'scenario', q: 'Why save camera video the same day?', o: ['Systems often overwrite it after days', 'Insurers need it within an hour', 'FMCSA deletes it after a day', 'Drivers can delete it from the cab'], a: 0, e: 'Many camera systems overwrite after a few days. Save the clip the same day.' }
   ],
@@ -3083,7 +3072,6 @@ deepen('safadvanced.m2.l1', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'A pool averaged 120 drivers in 2026. Minimum random drug tests?', o: ['60', '12', '120', '30'], a: 0, e: '50% of 120 = 60.' },
     { t: 'wwyd', q: 'In November, only 30% of the drug rate is done. You:', o: ['Add valid selections and fix the process', 'Test every driver in the pool in December', 'Accept the gap and note it', 'Count pre-employment tests toward it'], a: 0, e: 'Catch up with valid selections and fix why it fell behind. Pre-employment tests don\'t count toward the random rate.' },
     { t: 'scenario', q: 'When can a random alcohol test be done?', o: ['Just before, during or after safety-sensitive work', 'At any time, including on the driver\'s days off', 'At the start of each work week, before driving', 'After a crash, as part of post-accident testing'], a: 0, e: 'Alcohol random tests are done just before, during or just after safety-sensitive work.' }
   ],
@@ -3416,7 +3404,6 @@ deepen('safadvanced.m5.l1', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'Cargo weighs 10,000 lb. Minimum total WLL of the tie-downs?', o: ['5,000 lb', '10,000 lb', '2,500 lb', '20,000 lb'], a: 0, e: '393.106: at least half the cargo weight.' },
     { t: 'wwyd', q: 'A flatbed driver says they\'ll check straps at their 10-hour break, 400 miles away. You:', o: ['Remind them: within 50 miles, then 3 h or 150 mi', 'Agree, since one check per shift is plenty here', 'Agree if the load looked tight when they left', 'Tell them a check at delivery covers the trip'], a: 0, e: '392.9: first check within 50 miles, then at duty changes or every 3 hours or 150 miles.' },
     { t: 'scenario', q: 'Which load is an exception to the driver\'s in-transit checks?', o: ['A sealed load the driver can\'t access', 'Any dry van load with the doors closed', 'Any load weighing under 5,000 lb total', 'A load secured with brand-new straps'], a: 0, e: 'Sealed loads the driver can\'t access are an exception.' }
   ],
@@ -3530,7 +3517,6 @@ deepen('safadvanced.m5.l3', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'Who can be guilty of coercion under 390.6?', o: ['Carriers, shippers, receivers and brokers', 'The driver\'s own carrier and its managers', 'Brokers and freight agents booking loads', 'The receiver\'s dock staff at delivery'], a: 0, e: 'Carriers, shippers, receivers and brokers can all coerce a driver.' },
     { t: 'wwyd', q: 'A month after reporting a supervisor, a driver\'s miles drop sharply. You:', o: ['Look into why and fix it if unfair', 'Leave it, since miles vary', 'Tell the driver to raise it with OSHA', 'Ask the supervisor if it\'s fair'], a: 0, e: 'Managers must check nothing changes for the worse after a report. Investigate and fix.' },
     { t: 'scenario', q: 'How long does a driver have to file a coercion complaint with FMCSA?', o: ['Within 90 days', 'Within 180 days', 'Within 30 days', 'Within 1 year'], a: 0, e: 'Coercion complaints to FMCSA: within 90 days. STAA complaints to OSHA: within 180 days.' }
   ],
@@ -3586,9 +3572,7 @@ deepen('safexpert.m1.l1', {
     ] } }
   ],
   checks: [
-    { t: 'wwyd', q: 'An audit finds three expired medical cards. The strongest fix is:', o: ['An owner, a weekly report and a monthly check', 'Book exams for those three drivers this week', 'An email reminding everyone of the rule', 'A written warning letter to each of the drivers'], a: 0, e: 'Fix the roles and monitoring processes that let it happen, not only the three cases.' },
     { t: 'scenario', q: 'A gap in one process of the cycle shows up later as:', o: ['Violations, crashes or audit findings', 'Higher fuel and repair costs next quarter', 'Fewer driver applications each month', 'A lower credit rating from the bank'], a: 0, e: 'Gaps in any process surface later as violations, crashes or audit findings.' },
-    { t: 'scenario', q: 'Speeding events keep recurring with the same drivers. Which process first?', o: ['Meaningful action', 'Qualification and hiring', 'Policies and procedures', 'Roles and responsibilities'], a: 0, e: 'If events are reviewed but nothing follows, the weak process is meaningful action.' }
   ],
   takeaways: ['Six processes: policies, roles, qualification, training, monitoring, action.', 'Trace a symptom to the weak process.', 'Fix the system, not only the event.'],
   tips: ['Ask "who owns this?" first after a staff change.', 'Write the weak process into each corrective action.'],
@@ -3636,8 +3620,6 @@ deepen('safexpert.m1.l2', {
     { exercise: { type: 'order', prompt: 'A coordinator stops a load for safety. Put the leader\'s steps in order.', items: ['Back the person who stopped it', 'Handle the customer with a time for an update', 'Check the facts', 'Review together and improve the process'] } }
   ],
   checks: [
-    { t: 'scenario', q: 'What makes a safety policy usable on the night shift?', o: ['It names who decides and who to call', 'It is long enough to cover every case', 'It is kept in the safety manager\'s office', 'It uses the exact regulation wording'], a: 0, e: 'Short, specific and owned, with names and contacts, so a night-shift coordinator knows what to do.' },
-    { t: 'wwyd', q: 'A customer is angry that a coordinator stopped a load over brakes. You:', o: ['Back the coordinator and update the customer', 'Overrule the stop to keep the customer', 'Discipline the coordinator to calm things', 'Tell the coordinator to call the customer'], a: 0, e: 'Protect the person who stopped it, then review the facts. Pressure to run anyway can be coercion.' },
     { t: 'scenario', q: 'Who approves an exception to a safety policy?', o: ['A named senior manager, in writing', 'Any driver manager who is on shift', 'The driver involved, after a briefing', 'The customer\'s on-site representative'], a: 0, e: 'Exceptions need a named senior manager, in writing, and some rules (like qualification) have none.' }
   ],
   takeaways: ['Policies are short, specific and owned, with a review date.', 'Write who decides and who is told.', 'Protect stop-work authority, then review the facts.'],
@@ -3694,7 +3676,6 @@ deepen('safexpert.m4.l1', {
     ] } }
   ],
   checks: [
-    { t: 'wwyd', q: 'A hard-brake clip shows a car cutting in; the driver kept a safe gap. You:', o: ['Recognize the good catch', 'Coach the driver on braking', 'Log a warning on their record', 'Close it with no note, as no crash happened'], a: 0, e: 'Review context. A good defensive response deserves recognition.' },
     { t: 'scenario', q: 'Why coach within days of an event?', o: ['The driver remembers it and can change', 'The video is deleted after about a week', 'FMCSA requires coaching within 3 days', 'Insurers check coaching dates'], a: 0, e: 'Quick, specific feedback is what changes behavior.' },
     { t: 'scenario', q: 'A driver\'s events dropped from 8 to 1 after coaching. What next?', o: ['Keep checking and recognize the change', 'Stop monitoring that driver from now on', 'Coach them again on the same clips anyway', 'Remove the camera from their truck'], a: 0, e: 'Follow up continues; recognize improvement.' }
   ],
@@ -3753,8 +3734,6 @@ deepen('safexpert.m4.l2', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'A verified positive drug test. Does a fair-culture model change removal?', o: ['No, regulation sets removal', 'Yes, for honest errors', 'Yes, for long-service drivers', 'Yes, if it was a first time'], a: 0, e: 'Some outcomes are set by regulation. A verified positive means removal from safety-sensitive work.' },
-    { t: 'wwyd', q: 'Two drivers took the same shortcut; one crashed. You:', o: ['Respond the same way to both', 'Discipline the driver who crashed', 'Coach the driver who crashed', 'Write up the crash, note the near miss'], a: 0, e: 'The choice, not the outcome, decides the response. Same choice, same response.' },
     { t: 'scenario', q: 'What fits an honest error at a confusing yard?', o: ['Console and fix what confused them', 'A written warning in the driver\'s file', 'Suspension without pay for a day', 'Retraining on all safety policies'], a: 0, e: 'Honest errors call for consoling and fixing the system.' }
   ],
   takeaways: ['Honest error: console and fix. At-risk: coach. Reckless: discipline.', 'Same choice, same response, whatever the outcome.', 'Regulation still sets some outcomes.'],
@@ -3806,8 +3785,6 @@ deepen('safexpert.m5.l2', {
     ] } }
   ],
   checks: [
-    { t: 'wwyd', q: 'Your mock audit finds a log typo and no random program. You fix first:', o: ['The missing random program', 'The log typo', 'Both at the same time', 'Neither until FMCSA asks'], a: 0, e: 'Acute violations first. No random program is acute.' },
-    { t: 'scenario', q: 'What makes an upgrade request strong?', o: ['A plan plus proof each action is in place', 'A promise to do better over the next year', 'A strong letter from the company owner', 'A list of the drivers who were fired'], a: 0, e: '385.17 upgrade requests need evidence: the corrective action plan and proof.' },
     { t: 'scenario', q: 'When does FMCSA decide an upgrade request for a property carrier?', o: ['Within 45 days', 'Within 90 days', 'Within 30 days', 'Within 1 year'], a: 0, e: 'For property carriers, FMCSA decides within 45 days.' }
   ],
   takeaways: ['Mock audit: sample, check, grade, fix, recheck.', 'Acute and critical first.', 'Upgrade with a plan and proof; never back-date.'],
@@ -3866,7 +3843,6 @@ deepen('safexpert.m5.l3', {
   ],
   checks: [
     { t: 'scenario', q: 'Claims rose from 42 to 45 while miles rose from 12M to 15M. The rate:', o: ['Fell from 3.5 to 3.0 per million', 'Rose with the number of claims', 'Stayed the same', 'Can\'t be worked out'], a: 0, e: '42 ÷ 12 = 3.5; 45 ÷ 15 = 3.0. Normalize by miles.' },
-    { t: 'wwyd', q: 'Leadership asks if better safety will cut the premium. You:', o: ['Show the trend and actions; don\'t promise', 'Promise a 10% cut at the next renewal', 'Say safety has no effect on premiums at all', 'Ask the insurer to promise in writing'], a: 0, e: 'Premiums depend on the insurer and market. Show the risk trend and what you\'re doing.' },
     { t: 'scenario', q: 'An old claim\'s reserve keeps growing. Why flag it?', o: ['It can become a large loss', 'Reserves are always paid in full', 'It lowers the claim count', 'Insurers close them automatically'], a: 0, e: 'Growing reserves on old open claims signal a possible large loss.' }
   ],
   takeaways: ['Read loss runs for patterns, size, open claims and rate per mile.', 'Don\'t promise insurance outcomes.', 'One page: measures, top risk, actions, ask with cost of doing nothing.'],
@@ -3990,8 +3966,6 @@ deepen('beginner.m1.l2', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'T-120 will be in the shop 6 hours and its load delivers today. Who do you tell first?', o: ['Dispatch, with the ready time', 'The fleet manager, with the cost', 'The customer, with an apology', 'The parts department, with the VIN'], a: 0, e: 'Dispatch needs the ready time to protect the load.' },
-    { t: 'wwyd', q: 'The driver says alternator, dispatch says swap it, you suspect batteries. You:', o: ['Have the technician test and decide', 'Order an alternator to save time', 'Go with the dispatcher\'s plan', 'Ask the driver to swap it themselves'], a: 0, e: 'The technician diagnoses. You get facts to them and share the result.' },
     { t: 'scenario', q: 'Who knows part lead times and alternatives?', o: ['The parts department', 'The dispatcher on shift', 'The safety and compliance team', 'The driver who reported it'], a: 0, e: 'Parts sources, stocks and tracks parts.' }
   ],
   takeaways: ['You sit in the middle: driver, dispatch, shop, parts, managers.', 'Technicians decide what\'s wrong; managers approve large spend.', 'Give each person what they need: dispatch gets times, shops get details.'],
@@ -4223,7 +4197,6 @@ deepen('beginner.m1.l3', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'A driver says "78,900 gross, so I\'m legal". What do you ask?', o: ['What each axle group weighs', 'What the fuel level is', 'How long they waited to load', 'What the reefer is set to'], a: 0, e: 'A truck can be under 80,000 gross and still over on an axle group.' },
     { t: 'scenario', q: 'An LTL linehaul trailer breaks down. Why is it urgent?', o: ['Many shipments miss their schedule', 'LTL freight is usually hazmat freight', 'LTL trailers can\'t legally be towed', 'The driver is paid by the hour'], a: 0, e: 'A late linehaul can miss its departure and delay every shipment on it.' },
     { t: 'scenario', q: 'What is the federal Interstate limit for a tandem axle group?', o: ['34,000 lb', '20,000 lb', '40,000 lb', '80,000 lb'], a: 0, e: '34,000 lb tandem, 20,000 lb single, 80,000 lb gross, on the Interstate.' }
   ],
@@ -4285,7 +4258,6 @@ deepen('beginner.m3.l2', {
   ],
   checks: [
     { t: 'scenario', q: 'Why are low-air warnings a stop-now call?', o: ['Spring brakes can apply on their own', 'The air conditioning will stop working', 'The engine will shut off at once', 'The ELD will stop recording'], a: 0, e: 'If pressure drops too low, spring brakes apply, possibly in traffic.' },
-    { t: 'wwyd', q: 'A driver says the truck wanders with extra wheel play but "drives okay at 50". You:', o: ['Stop safely and get it inspected', 'Let them run at 50 to the next terminal', 'Book it for the next PM', 'Ask them to tighten the wheel'], a: 0, e: 'Steering problems are safety-critical, whatever the speed.' },
     { t: 'scenario', q: 'What does ABS prevent?', o: ['Wheel lock-up in hard braking', 'Air leaks at the chambers', 'Brakes drifting out of adjustment', 'Tire blowouts at speed'], a: 0, e: 'ABS prevents wheels locking under hard braking.' }
   ],
   takeaways: ['Air brakes: low air means stop now.', 'Brakes, steering and coupling defects are safety-critical.', 'Confirm drum or disc before approving brake parts.'],
@@ -4344,7 +4316,6 @@ deepen('beginner.m3.l3', {
     ] } }
   ],
   checks: [
-    { t: 'wwyd', q: 'Red STOP ENGINE, oil pressure falling, shop 8 miles ahead. You:', o: ['Stop safely now, shut down, arrange a tow', 'Drive slowly to the shop 8 miles ahead', 'Add oil and drive on to the shop', 'Wait 10 minutes and restart it'], a: 0, e: 'Low oil pressure can destroy an engine in minutes. Stop and tow.' },
     { t: 'scenario', q: 'What is the most reliable first clue from a warning lamp?', o: ['Its color', 'Its shape', 'Its brightness', 'Its position'], a: 0, e: 'Symbols vary by maker; color is the most reliable first clue. Then ask the exact message.' },
     { t: 'scenario', q: 'An amber lamp plus power loss usually means:', o: ['A derate: get safe, diagnose promptly', 'A regen in progress, so keep driving on', 'A low-fuel warning from the fuel sensor', 'The ELD needs a restart to clear the lamp'], a: 0, e: 'Amber with power loss is likely a derate.' }
   ],
@@ -4452,7 +4423,9 @@ deepen('beginner.m3.l5', {
     { h: '3. Record it' },
     { exercise: { type: 'extract', sourceLabel: 'Driver says', source: 'Trailer TR-532, rear axle, driver side, inside dual is flat. Size says 295/75R22.5.', fields: [
       { label: 'Unit', accept: ['TR-532', 'tr532', '532'] },
-      { label: 'Position', accept: ['rear axle driver side inside', 'rear axle, driver side, inside dual', 'rear driver side inside'] },
+      { label: 'Axle (front or rear)', accept: ['rear'] },
+      { label: 'Side (driver or passenger)', accept: ['driver', 'left'] },
+      { label: 'Inside or outside dual', accept: ['inside', 'inner'] },
       { label: 'Size', accept: ['295/75R22.5', '295/75r22.5'] }
     ] } },
     { h: '4. Wrong tire' },
@@ -4525,8 +4498,6 @@ deepen('beginner.m4.l1', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'A driver says: "Grinding noise." What is your first question?', o: ['Are you safe, and can you steer and stop?', 'What part do you think has failed?', 'How many miles until your next PM is due?', 'Which shop would you like to use?'], a: 0, e: 'Safety first. Then where, when and whether it is getting worse.' },
-    { t: 'wwyd', q: 'A driver says "I think it\'s the alternator". You record:', o: ['The symptoms, plus the guess as their opinion', 'Alternator failure as the confirmed complaint', 'Nothing, since drivers often guess wrong', 'An order for a new alternator'], a: 0, e: 'Record facts as the complaint; label the guess as the driver\'s opinion.' },
     { t: 'scenario', q: 'Why ask whether a problem is getting worse?', o: ['It changes the urgency', 'It sets the repair price', 'It decides the vendor\'s pay', 'It is needed for the ELD'], a: 0, e: 'A worsening problem may need help now rather than later.' }
   ],
   takeaways: ['What, when, where, worse, safe, lights, performance.', 'Facts as the complaint; guesses labelled as opinion.', 'Safety answers can change urgency at once.'],
@@ -4587,7 +4558,6 @@ deepen('beginner.m4.l2', {
     ] } }
   ],
   checks: [
-    { t: 'wwyd', q: 'Mid-call the driver says: "There\'s smoke coming from the wheel." First action?', o: ['Driver moves away from the truck; 911 if flame', 'Ask which axle the smoke is coming from first', 'Book a mobile tire service for later today', 'Ask them to drive to the next exit'], a: 0, e: 'Smoke from a wheel is a fire risk. People first.' },
     { t: 'scenario', q: 'Steering wheel vibration after hitting a pothole points to:', o: ['Steer tires, wheels or front end', 'The reefer unit on the trailer', 'The fuel system', 'The trailer landing gear'], a: 0, e: 'Inspect the steer tires and front end before continuing at speed.' },
     { t: 'scenario', q: 'What turns an amber lamp call into an urgent one?', o: ['Power loss, smoke or temperature rising', 'The lamp has been on for more than an hour', 'The truck is still under its warranty', 'The driver is new to the company'], a: 0, e: 'A change in power, smoke or temperature raises urgency.' }
   ],
@@ -4646,8 +4616,6 @@ deepen('beginner.m5.l1', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'Which is a breakdown rather than a maintenance issue?', o: ['Engine shut down and won\'t restart', 'Amber lamp, truck driving normally', 'Seat adjuster is stiff and sticking', 'PM due in another 2,000 miles'], a: 0, e: 'A breakdown means the truck can\'t or shouldn\'t continue.' },
-    { t: 'wwyd', q: 'A driver has soft brakes, 3 hours from delivery. Dispatch wants them to finish. You:', o: ['Stop safely and get the brakes inspected', 'Let them finish, then book a repair', 'Let them finish at a reduced speed', 'Swap in a new driver to finish the run'], a: 0, e: 'Brakes are safety-critical, whatever the schedule.' },
     { t: 'scenario', q: 'Safety-critical defects affect the ability to:', o: ['Steer, stop or be seen, or risk fire', 'Keep the cab warm and comfortable', 'Play the radio or use the CB', 'Track fuel use accurately per trip'], a: 0, e: 'Steer, stop, be seen, fire risk and coupling or cargo securement.' }
   ],
   takeaways: ['Breakdown: can\'t or shouldn\'t continue. Maintenance: can schedule.', 'Brakes, steering, tires, lights, fire risk and coupling are safety-critical.', 'Schedule pressure never overrides safety.'],
@@ -4702,8 +4670,6 @@ deepen('beginner.m5.l2', {
     ] } }
   ],
   checks: [
-    { t: 'wwyd', q: 'Steam from the hood, temperature rising, shop 10 miles away. First instruction?', o: ['Stop safely now and shut down', 'Drive gently to the shop 10 miles on', 'Open the radiator cap to check it', 'Turn the heater on full and continue'], a: 0, e: 'Continuing can destroy the engine. Never open a hot radiator cap.' },
-    { t: 'scenario', q: 'An engine knocked, shut down and won\'t restart. Which help?', o: ['A tow to a capable shop', 'A mobile tire service', 'A jump start from the driver', 'A reefer service vendor'], a: 0, e: 'A knocking engine that shut down needs a shop diagnosis.' },
     { t: 'scenario', q: 'What may a coordinator give a driver at the roadside?', o: ['Safety guidance, not repair decisions', 'Step-by-step repair instructions', 'Permission to bypass faulty sensors', 'A diagnosis from the symptoms'], a: 0, e: 'You guide on safety; technicians make mechanical decisions.' }
   ],
   takeaways: ['Safe, facts, help, communicate.', 'Match the vendor to the problem.', 'Give safety guidance; leave mechanical decisions to technicians.'],
@@ -4758,7 +4724,6 @@ deepen('beginner.m5.l3', {
   ],
   checks: [
     { t: 'scenario', q: 'When must warning devices be out after a stop on a highway shoulder?', o: ['Within 10 minutes', 'Within 30 minutes', 'Within 1 hour', 'Only at night'], a: 0, e: '392.22: hazard flashers immediately, warning devices within 10 minutes.' },
-    { t: 'wwyd', q: 'A driver is on a narrow shoulder with traffic close, and someone is hurt. First?', o: ['911', 'Triangles out', 'Call the tire vendor', 'Photos of the scene'], a: 0, e: 'Injuries mean 911 first.' },
     { t: 'scenario', q: 'Why do the first ten minutes matter?', o: ['They decide if it becomes a safety incident', 'Vendors charge more after ten minutes', 'The ELD records the stop at that point', 'Dispatch closes the load after ten minutes'], a: 0, e: 'Good first steps keep a breakdown from becoming a crash.' }
   ],
   takeaways: ['Pull off, flashers, triangles within 10 minutes, then call.', '911 first if anyone is hurt.', 'Support the driver calmly, in order.'],
@@ -4873,8 +4838,6 @@ deepen('beginner.m6.l2', {
     { exercise: { type: 'order', prompt: 'Put the TR-518 case in order.', items: ['Driver reports ABS lamp', 'Case opened on TR-518; urgency set', 'Mobile tech on site', 'Diagnosis and approval', 'Driver confirms lamp off; case closed'] } }
   ],
   checks: [
-    { t: 'scenario', q: 'The driver in T-133 reports the trailer ABS lamp on TR-518. Which unit?', o: ['TR-518', 'T-133', 'Both units', 'Neither'], a: 0, e: 'The trailer ABS lamp is for the trailer. Open the case on TR-518.' },
-    { t: 'scenario', q: 'Dispatch asks how long TR-518 was down. Where does the answer come from?', o: ['Your time-stamped case log', 'The shop\'s guess on the phone', 'The driver\'s memory of the day', 'The vendor\'s invoice total'], a: 0, e: 'Your log has the reported and released times.' },
     { t: 'wwyd', q: 'A shop recommends extra work above your limit. You:', o: ['Send it to the manager with the quote', 'Approve it since it\'s preventive', 'Ask the driver whether it\'s needed', 'Split it into smaller approvals'], a: 0, e: 'Stay within your authority. Never split work to get under a limit.' }
   ],
   takeaways: ['Each step has a decision; log it with a time.', 'Open the case on the unit with the problem.', 'Extra work above your limit goes to the manager.'],
@@ -4929,9 +4892,7 @@ deepen('beginner.m7.l1', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'Which dispatch update is complete?', o: ['Unit, status, cause, ETR, impact, next update', 'Truck is at the shop and should be ready soon', 'Waiting on the shop for news, will let you know', 'Shop says it\'s a coolant thing, nothing major'], a: 0, e: 'Dispatch plans loads from complete updates.' },
     { t: 'wwyd', q: 'You don\'t know when the truck will be ready. You tell dispatch:', o: ['That you don\'t know yet and when you will', 'A rough guess so they can keep planning', 'Nothing at all until you know for sure', 'To call the shop themselves for the time'], a: 0, e: 'Honest: say you don\'t know and when you will.' },
-    { t: 'scenario', q: 'Best way to end a call with a stranded driver?', o: ['Next step, who is coming, when you\'ll call', 'Tell them to sit tight and wait for help', 'Ask them to call you back in about an hour', 'Promise them it\'ll all be quick today'], a: 0, e: 'Give clear next steps and a time they will hear from you.' }
   ],
   takeaways: ['Specific, timely, honest, respectful.', 'Dispatch: unit, status, cause, ETR, impact, next update.', 'Drivers: who\'s coming, when, and when you\'ll call.'],
   tips: ['Use a dispatch update template.', 'Set the next update time in every message.'],
@@ -5098,7 +5059,6 @@ deepen('beginner.m8.l2', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'An invoice is $2,210 against $1,475 approved. What lets accounting challenge it?', o: ['Your note with the approved amount and PO', 'The driver\'s memory of the repair', 'The shop\'s published website price list', 'Photos of the truck after the repair'], a: 0, e: 'Recorded approvals and PO numbers support a challenge.' },
     { t: 'wwyd', q: 'Your note says "truck fixed, sent back out". A manager asks what was done. You:', o: ['Rebuild it from the RO and write full notes', 'Say it was fixed and the case is closed', 'Ask the driver what the shop did to it', 'Fill in the details from memory as best you can'], a: 0, e: 'Good notes include cause, correction, costs, approval and downtime.' },
     { t: 'scenario', q: 'Why does accurate documentation matter?', o: ['Warranty, costs, repeats and audits', 'It makes every case take a bit longer', 'Shops require it before they get paid', 'It is mainly a training aid for new staff'], a: 0, e: 'Accurate records support warranty claims, cost control and audits.' }
   ],
@@ -5154,7 +5114,6 @@ deepen('beginner.m9.l1', {
     ] } }
   ],
   checks: [
-    { t: 'wwyd', q: 'A bulb was replaced overnight but the repair isn\'t certified. Before the driver leaves:', o: ['Certify the repair, then the driver signs', 'Let the driver go, since the bulb works', 'Certify it yourself with the tech\'s name', 'Start a fresh DVIR without the old defect'], a: 0, e: 'The loop closes with certification and the next driver\'s review.' },
     { t: 'scenario', q: 'Where do many of your cases start?', o: ['On a DVIR', 'In the fuel report', 'On the payroll system', 'In the customer contract'], a: 0, e: 'DVIRs report defects found on inspections.' },
     { t: 'scenario', q: 'A cracked windshield in the driver\'s view is on a DVIR. Before dispatch:', o: ['Repair or hold the unit', 'Dispatch; it\'s just glass', 'Schedule it for next month', 'Ask the driver to tape it'], a: 0, e: 'Vision is safety-related. Repair or hold.' }
   ],
@@ -5210,7 +5169,6 @@ deepen('beginner.m9.l2', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'An auditor asks for TR-540\'s last annual inspection report. How long must it be kept?', o: ['14 months', '3 months', '6 months', '12 months'], a: 0, e: '396.21: 14 months.' },
     { t: 'wwyd', q: 'A roadside report lists two vehicle violations, neither OOS. You:', o: ['Fix, certify and return it within 15 days', 'File the report, since nothing was OOS', 'Fix them at the next annual inspection', 'Wait for FMCSA to ask about the report'], a: 0, e: 'Repair, certify and return the report within 15 days (396.9).' },
     { t: 'scenario', q: 'Why do inspection results matter to the company?', o: ['They follow the company in its safety record', 'They set the driver\'s pay rate for the year', 'They decide the fuel prices the fleet pays', 'They stay private to the driver involved'], a: 0, e: 'Inspection results feed the company\'s CSA data.' }
   ],
@@ -5266,7 +5224,6 @@ deepen('afterhours.m1.l1', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'A non-urgent repair is reported at 23:00 Saturday. What usually happens?', o: ['It waits for the next working day', 'The agent approves it straight away', 'The driver pays and claims it back', 'A tow is booked to the nearest shop'], a: 0, e: 'Most non-urgent service waits for the next working day. That is normal.' },
     { t: 'wwyd', q: 'A shop wants verbal approval for $2,400 at 03:00. You:', o: ['Get it in writing and escalate', 'Approve it, since it\'s urgent', 'Tell them to start and bill later', 'Refuse and hang up'], a: 0, e: 'You gather and send; people with authority approve.' },
     { t: 'scenario', q: 'What makes a good night case note?', o: ['It stands on its own for the morning', 'It is short enough to fit on one line', 'It records the final decision and nothing else', 'It lists the driver\'s name and the unit'], a: 0, e: 'Nobody should start from zero in the morning.' }
   ],
@@ -5318,8 +5275,6 @@ deepen('afterhours.m1.l2', {
     ] } }
   ],
   checks: [
-    { t: 'wwyd', q: 'The team leader doesn\'t answer about a repair that can\'t wait. You:', o: ['Voicemail, message, wait, then the next person', 'Approve it yourself to save the driver time', 'Wait for the morning shift to decide on it', 'Keep calling the same person all night'], a: 0, e: 'Follow the chain and record each attempt.' },
-    { t: 'scenario', q: 'A driver reports flames under the trailer. Who is contacted first?', o: ['911', 'The team leader', 'Safety on-call', 'Maintenance'], a: 0, e: 'Life at risk: 911 first, then team leader and safety.' },
     { t: 'scenario', q: 'Where do you send a problem you can\'t place?', o: ['Your after-hours team leader', 'The morning handoff only', 'The driver to sort out', 'Nowhere until you are sure'], a: 0, e: 'Don\'t sit on it. Your team leader takes anything you can\'t place.' }
   ],
   takeaways: ['Know your contact list before your first shift.', 'Voicemail: unit, problem, decision needed, callback number.', 'Follow the chain and record every attempt.'],
@@ -5375,9 +5330,7 @@ deepen('afterhours.m2.l1', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'What do you ask first on a breakdown call?', o: ['Is anyone hurt?', 'What is the unit number?', 'What is the load?', 'When is the delivery?'], a: 0, e: 'Safety questions come before details.' },
     { t: 'wwyd', q: 'A driver is stopped in a travel lane and can\'t move. You:', o: ['Hazards on, wait behind a barrier, call 911', 'Ask them to try to roll it onto the shoulder', 'Book a tow and wait in the cab for it to arrive', 'Ask for the unit number first'], a: 0, e: 'A truck blocking a lane is a danger. 911 and get the driver clear.' },
-    { t: 'scenario', q: 'Within how long must warning devices be out on the shoulder?', o: ['10 minutes', '30 minutes', '1 hour', '5 minutes'], a: 0, e: '392.22: flashers at once, devices within 10 minutes.' }
   ],
   takeaways: ['Anyone hurt? Where, and safe? Then details.', 'Lane stop: hazards, get clear behind a barrier, 911.', 'Shoulder: hazards at once, devices within 10 minutes.'],
   tips: ['Keep your voice slow and calm.', 'Write the time flashers and devices were confirmed.'],
@@ -5430,7 +5383,6 @@ deepen('afterhours.m3.l1', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'What is the key "can it wait" question?', o: ['What happens if nobody acts until morning?', 'Is something wrong with the truck at all?', 'How much will the repair cost?', 'Is the driver unhappy about waiting?'], a: 0, e: 'Ask what is lost by waiting until working hours.' },
     { t: 'wwyd', q: 'An amber lamp, but the driver now reports a new vibration. You:', o: ['Escalate: something changed', 'Wait, since amber means attention', 'Tell them to drive to the next city', 'Note it for the morning handoff'], a: 0, e: 'A change in power, sound or feel raises urgency.' },
     { t: 'scenario', q: 'An empty trailer has a reefer fault at night. Usually:', o: ['It can wait for working hours', 'Escalate now, like a loaded reefer', 'Call 911 for the reefer', 'Tow the trailer tonight'], a: 0, e: 'No cargo at risk: it can usually wait.' }
   ],
@@ -5545,7 +5497,6 @@ deepen('afterhours.m4.l2', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'A repair finishes at 04:30 and the 14-hour window ends at 05:00. The plan?', o: ['Rest or another driver; tell dispatch', 'Drive the 3 hours to delivery anyway', 'Edit the log to add more hours', 'Start driving and stop at 05:00 on the road'], a: 0, e: 'The plan must fit the hours. Raise it with dispatch.' },
     { t: 'wwyd', q: 'A driver says they are too tired after a late repair. You:', o: ['Tell them to rest safely; replan the load', 'Ask them to try driving for another hour', 'Suggest coffee and a short stop, then go', 'Tell dispatch they refused the load'], a: 0, e: 'Never pressure a tired driver.' },
     { t: 'scenario', q: 'Who handles log edits and hours questions?', o: ['Safety or compliance', 'The night desk agent', 'The repair vendor', 'The customer'], a: 0, e: 'Log questions and edits belong to safety or compliance.' }
   ],
@@ -5599,9 +5550,7 @@ deepen('afterhours.m5.l1', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'What must a case note let the next person do?', o: ['Act without calling you', 'Know your opinion of the driver', 'See the EFS code used', 'Read every word the driver said'], a: 0, e: 'At 07:00 you are gone. The note must stand on its own.' },
     { t: 'wwyd', q: 'You think the fault is the same as last week\'s case. You write:', o: ['"Agent\'s note: likely same fault as last week"', '"Same fault as last week", written as a fact', 'Nothing at all, since it is only a guess', '"Shop messed up the repair last week"'], a: 0, e: 'Judgments are fine if labelled.' },
-    { t: 'scenario', q: 'Which line is written as a fact?', o: ['"Driver says smoke; photo shows no flames"', '"Engine on fire, needs a tow straight away"', '"Probably the turbo, like the last truck"', '"Driver panicked and gave poor information"'], a: 0, e: 'Facts: what you were told and what you saw.' }
   ],
   takeaways: ['Header, facts, actions, decisions, open items, next update.', 'Facts in quotes and readings; label judgments.', 'Write as you go; never payment codes or private details.'],
   tips: ['Use the same section order every time.', 'Put the next update time at the end.'],
@@ -6418,11 +6367,13 @@ deepen('advanced.m4.l2', {
     ] } },
     { h: '2. Tow request' },
     { exercise: { type: 'multi', prompt: 'What does the tow company need? Select all that apply.', options: [
-      { text: 'Exact location and direction of travel', correct: true, why: 'Find the unit.' },
-      { text: 'Tractor only or with loaded trailer', correct: true, why: 'Right wrecker.' },
-      { text: 'Approximate weight', correct: true, why: 'Equipment.' },
-      { text: 'What\'s wrong', correct: true, why: 'E.g. brakes won\'t release.' },
-      { text: 'Destination and billing', correct: true, why: 'Where and who pays.' }
+      { text: 'Exact location and direction of travel', correct: true, why: 'The wrecker must find the unit safely.' },
+      { text: 'Tractor only or with loaded trailer', correct: true, why: 'Decides the wrecker size and equipment.' },
+      { text: 'Approximate weight', correct: true, why: 'Heavier loads need a bigger wrecker.' },
+      { text: 'What\'s wrong', correct: true, why: 'E.g. brakes that won\'t release change how it is towed.' },
+      { text: 'The driver\'s home address', correct: false, why: 'Not relevant, and personal details shouldn\'t be shared.' },
+      { text: 'Destination and billing', correct: true, why: 'Where it goes and who pays, so the tow isn\'t held up.' },
+      { text: 'The load\'s delivery appointment time', correct: false, why: 'Dispatch needs that; the tow company doesn\'t.' }
     ] } },
     { h: '3. Total cost' },
     { exercise: { type: 'choose', prompt: 'The preferred shop is 140 miles away and $300 cheaper. You:', options: [
@@ -6442,7 +6393,6 @@ deepen('advanced.m4.l2', {
   ],
   checks: [
     { t: 'scenario', q: 'How is towing often billed?', o: ['Hookup, mileage and hourly time', 'A flat fee per tow, any distance', 'By the weight of the cargo only', 'By the value of the repair job'], a: 0, e: 'Long tows add up.' },
-    { t: 'wwyd', q: 'A new lane starts next month. You build its vendor list:', o: ['Before the first load runs', 'After the first breakdown on it', 'When a driver asks for one', 'At the end of the first quarter'], a: 0, e: 'A prepared list saves time at 02:00.' },
     { t: 'scenario', q: 'Loaded tractor-trailer combinations need:', o: ['Heavy-duty wreckers, maybe special gear', 'A light-duty tow truck and a wheel dolly', 'A mobile mechanic instead of a tow', 'A trailer swap before any tow'], a: 0, e: 'Heavy-duty wreckers are needed for tractors.' }
   ],
   takeaways: ['Mobile for minor work at the unit; shop for the rest.', 'A complete tow request gets the right wrecker.', 'Build vendor lists along lanes before you need them.'],
@@ -6613,7 +6563,6 @@ deepen('advanced.m5.l2', {
     ] } }
   ],
   checks: [
-    { t: 'wwyd', q: 'Diagnosis isn\'t finished; expected by 13:00. Dispatch asks for an ETR. You say:', o: ['No ETR until diagnosis; plan for tomorrow', 'ETR 15:00 today, if all goes to plan', 'ETR end of the day, give or take a bit', 'Ask the shop to guess an ETR right now'], a: 0, e: 'Low confidence: give a range, not a time.' },
     { t: 'scenario', q: 'A part is very likely needed and diagnosis takes 3 hours. Best step?', o: ['Ask the shop to order it during diagnosis', 'Wait for the full diagnosis to be written', 'Approve the repair before any diagnosis', 'Ask dispatch to find a different truck'], a: 0, e: 'Parallel steps shorten downtime.' },
     { t: 'scenario', q: 'Approval runs alongside shipping. What sets the ETR?', o: ['The part, on the critical path', 'The approval, since it comes first', 'The road test at the very end', 'The diagnosis start time'], a: 0, e: 'The longest chain sets the ETR.' }
   ],
@@ -6653,11 +6602,11 @@ deepen('advanced.m6.l1', {
       { text: 'Truck driven empty to a shop', answer: 'Deadhead', why: 'No revenue.' }
     ] } },
     { h: '2. Hours left' },
-    { exercise: { type: 'extract', prompt: 'Work out the hours.', sourceLabel: 'Driver day', source: 'On duty from 07:00 after 10 hours off. 14-hour window. Repair ends 17:00. Delivery is 4 h away.', fields: [
+    { exercise: { type: 'extract', prompt: 'Work out the hours.', sourceLabel: 'Driver day', source: 'On duty from 07:00 after 10 hours off. 14-hour window. Repair ends 17:30. Delivery is 4 h away.', fields: [
       { label: 'Window ends at', accept: ['21:00', '9 pm', '9pm'] },
-      { label: 'Can the driver finish legally? (yes/no)', accept: ['yes', 'y'] }
+      { label: 'Can the driver finish legally? (yes/no)', accept: ['no'] }
     ] } },
-    { accordion: [{ title: 'Show the working', text: '07:00 + 14 h = 21:00. 17:00 + 4 h = 21:00, so it just fits, if driving hours also allow and nothing slips. Dispatch and safety confirm.' }] },
+    { accordion: [{ title: 'Show the working', text: '07:00 + 14 h = 21:00. 17:30 + 4 h = 21:30, which is past the window: the driver may not drive after 21:00. Plan a rest stop, a relay driver or a new delivery time with dispatch, and let safety confirm. A plan that only fits to the minute is a warning sign too, since any delay breaks it.' }] },
     { h: '3. Tell dispatch when?' },
     { exercise: { type: 'choose', prompt: 'At 05:30, a tractor due at 07:00 gets an ETR of 10:00. You tell dispatch:', options: [
       { text: 'Now, so they can move the load', correct: true, why: 'Early warning keeps options open.' },
@@ -6880,10 +6829,12 @@ deepen('advanced.m8.l2', {
     { accordion: [{ title: 'Show the working', text: 'A: $2,000 + 1 × $900 = $2,900. B: $1,500 + 3 × $900 = $4,200. A is $1,300 cheaper.' }] },
     { h: '2. Repeat costs' },
     { exercise: { type: 'multi', prompt: 'A repair fails again. What does it cost? Select all that apply.', options: [
-      { text: 'The second repair', correct: true, why: 'Paid again.' },
-      { text: 'A second round of downtime', correct: true, why: 'Truck down again.' },
-      { text: 'Possibly another tow', correct: true, why: 'If it fails on the road.' },
-      { text: 'Lost confidence', correct: true, why: 'In the vendor and the unit.' }
+      { text: 'The second repair', correct: true, why: 'You pay for the same job twice unless it is under warranty.' },
+      { text: 'A second round of downtime', correct: true, why: 'The truck earns nothing while it is down again.' },
+      { text: 'A lower fuel price next month', correct: false, why: 'Fuel prices have nothing to do with a comeback.' },
+      { text: 'Possibly another tow', correct: true, why: 'If it fails on the road, the tow is paid again.' },
+      { text: 'A shorter PM interval for the whole fleet', correct: false, why: 'One comeback doesn\'t change fleet PM intervals.' },
+      { text: 'Lost confidence', correct: true, why: 'In the vendor and in the unit, which shapes later choices.' }
     ] } },
     { h: '3. Protect against comebacks' },
     { exercise: { type: 'multi', prompt: 'How do you reduce comeback cost? Select all that apply.', options: [
@@ -6961,7 +6912,6 @@ deepen('advanced.m9.l1', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'What does the lesson say about aftermarket parts?', o: ['Quality varies; use trusted suppliers', 'They are poor and should be avoided', 'They match OEM quality as standard', 'They can\'t be used on heavy trucks'], a: 0, e: 'Excellent to poor; stick with trusted suppliers.' },
     { t: 'wwyd', q: 'A used part is the only one available today. You:', o: ['Confirm condition and get approval', 'Fit it now and tell nobody about it', 'Refuse used parts on principle', 'Order it without any checks'], a: 0, e: 'Limited warranty; approve first.' },
     { t: 'scenario', q: 'A reman part usually comes with:', o: ['A core charge', 'No warranty', 'OEM pricing', 'A salvage tag'], a: 0, e: 'Return the old part for the deposit.' }
   ],
@@ -7072,7 +7022,6 @@ deepen('expert.m1.l1', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'No breakdowns last month, but availability fell. Likely reason?', o: ['Planned downtime rose', 'MTBF went down a lot', 'CPM rose sharply', 'Fewer road calls'], a: 0, e: 'Every hour of downtime, planned or not, reduces availability.' },
     { t: 'wwyd', q: 'Brake linings are changed on a fixed schedule regardless of wear. You propose:', o: ['Replacing them based on measured wear', 'Running them until they fail instead', 'A longer fixed interval for all units', 'Leaving the schedule as it stands'], a: 0, e: 'Condition-based: measurements for brakes.' },
     { t: 'scenario', q: 'Strong fleets use:', o: ['A mix of strategies by item', 'One strategy across the fleet', 'Predictive for each system', 'Run-to-failure to save cost'], a: 0, e: 'A plan is a set of choices.' }
   ],
@@ -7126,7 +7075,6 @@ deepen('expert.m1.l2', {
   ],
   checks: [
     { t: 'scenario', q: 'As a unit ages, generally:', o: ['CPM rises while value falls', 'CPM falls while value rises', 'Both CPM and value rise', 'Both stay roughly flat'], a: 0, e: 'At some point, replacing costs less than keeping.' },
-    { t: 'wwyd', q: 'Who decides T-101 moves up the replacement schedule?', o: ['Fleet leadership and finance', 'The maintenance coordinator', 'The shop that services it', 'The driver assigned to it'], a: 0, e: 'Your data makes their decision sound.' },
     { t: 'scenario', q: 'Why does clean data win replacement debates?', o: ['It makes the business case sound', 'It removes the need for finance', 'It decides the purchase price', 'It replaces the yearly budget'], a: 0, e: 'Data wins.' }
   ],
   takeaways: ['CPM rises with age while value falls.', 'Bring clean cost, downtime and repair history.', 'Leadership and finance decide.'],
@@ -7181,7 +7129,6 @@ deepen('expert.m1.l3', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'Finance asks for "the forecast." They want:', o: ['The plan updated with actuals', 'The original budget, unchanged', 'Last year\'s total spend again', 'Next year\'s budget request'], a: 0, e: 'A forecast updates the plan.' },
     { t: 'scenario', q: 'A positive variance means:', o: ['Over budget', 'Under budget', 'On budget', 'Budget not set'], a: 0, e: 'Variance = actual − budget.' },
     { t: 'wwyd', q: 'You\'re 14% over budget from two engine repairs. You report:', o: ['The cause, recoveries and trend without them', 'The 14% figure, with no more detail', 'A request to raise next year\'s budget', 'That the shop overcharged on the repairs'], a: 0, e: 'Explain, not just report.' }
   ],
@@ -7292,7 +7239,6 @@ deepen('expert.m2.l2', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: '60,000 operating hours, 20 failures. MTBF?', o: ['3,000 h', '1,200 h', '300 h', '20,000 h'], a: 0, e: '60,000 ÷ 20.' },
     { t: 'scenario', q: '1,000 available hours, 60 downtime hours. Availability?', o: ['94%', '96%', '60%', '6%'], a: 0, e: '(1,000 − 60) ÷ 1,000.' },
     { t: 'wwyd', q: 'MTTR is high but MTBF is fine. You look first at:', o: ['Approvals, parts and shop waits', 'The recurring failures on units', 'The PM intervals for the fleet', 'Replacing the oldest units'], a: 0, e: 'MTTR is about repair speed.' }
   ],
@@ -7377,10 +7323,12 @@ deepen('expert.m3.l2', {
   practice: [
     { h: '1. Contributing factors' },
     { exercise: { type: 'multi', prompt: 'Which were contributing factors for T-120? Select all that apply.', options: [
-      { text: 'High idle time limiting passive regen', correct: true, why: 'Low exhaust temperatures.' },
-      { text: 'Clearing codes without finding the cause', correct: true, why: 'Masked it.' },
-      { text: 'A failing sensor since April', correct: true, why: 'Possible.' },
-      { text: 'Three vendors, no shared history', correct: true, why: 'Nobody saw the whole picture.' }
+      { text: 'High idle time limiting passive regen', correct: true, why: 'Idling keeps exhaust too cool to burn off soot.' },
+      { text: 'Clearing codes without finding the cause', correct: true, why: 'It hid the problem and let it come back.' },
+      { text: 'A failing sensor since April', correct: true, why: 'The first derate points to a sensor problem from the start.' },
+      { text: 'The color of the tractor', correct: false, why: 'Paint has nothing to do with aftertreatment faults.' },
+      { text: 'Three vendors, no shared history', correct: true, why: 'Nobody saw the whole pattern of repeat derates.' },
+      { text: 'The driver using cruise control on the highway', correct: false, why: 'Steady highway running helps regen; it isn\'t a cause.' }
     ] } },
     { h: '2. Read the pattern' },
     { exercise: { type: 'extract', prompt: 'Read the history.', sourceLabel: 'T-120', source: '04/02 · 401,220 mi · derate\n04/28 · 407,900 mi · derate\n05/30 · 415,300 mi · derate', fields: [
@@ -7404,8 +7352,6 @@ deepen('expert.m3.l2', {
   ],
   checks: [
     { t: 'scenario', q: 'Why did T-120\'s repairs keep failing?', o: ['They fixed the loaded DPF, not why it loaded', 'The DPF cleaning was done poorly each time', 'The driver ignored the regen requests', 'The dealer fitted the wrong sensor'], a: 0, e: 'Each fixed the immediate failure.' },
-    { t: 'wwyd', q: 'A shop wants to clear codes on the third derate in 60 days. You:', o: ['Share the history; ask for root-cause checks', 'Agree, since it gets the truck moving today', 'Move the truck to a fourth vendor at once', 'Ask the driver to avoid idling and go'], a: 0, e: 'Clearing codes isn\'t a repair.' },
-    { t: 'scenario', q: 'Which action addresses a contributing factor?', o: ['Idling guidance with operations', 'Monitoring regen data after repair', 'Checking warranty on prior work', 'Filing the RCA in the unit folder'], a: 0, e: 'Idling limited passive regen.' }
   ],
   takeaways: ['Read history across vendors for the pattern.', 'Name contributing factors, then the probable root cause.', 'Actions: verify, fix factors, recover cost, prevent elsewhere.'],
   tips: ['Send relevant history with every repair.', 'Check similar units for the same factor.'],
@@ -7459,7 +7405,6 @@ deepen('expert.m4.l1', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'Loaded reefer, brake failure, dispatch calling, vendor needs approval. First?', o: ['Safety: driver and truck secure', 'Approval for the vendor\'s quote', 'Dispatch\'s recovery plan', 'The customer update for 10:00'], a: 0, e: 'Safety is non-negotiable first.' },
     { t: 'scenario', q: 'Why a running time-stamped log?', o: ['It holds every decision for later review', 'It replaces the need for regular updates', 'The vendor asks to see it before paying', 'It lowers the repair cost later on'], a: 0, e: 'The record workstream.' },
     { t: 'wwyd', q: 'When should the load track start?', o: ['Alongside the repair track', 'After diagnosis is complete', 'Once the ETR has slipped', 'When dispatch asks for it'], a: 0, e: 'Parallel workstreams.' }
   ],
@@ -7495,11 +7440,13 @@ deepen('expert.m6.l1', {
     ] } },
     { h: '2. Claim information' },
     { exercise: { type: 'multi', prompt: 'What does a claim need? Select all that apply.', options: [
-      { text: 'VIN and component serials', correct: true, why: 'Identify.' },
-      { text: 'In-service date and mileage or hours', correct: true, why: 'Within terms.' },
-      { text: 'Complaint, cause, correction', correct: true, why: 'Failure description.' },
-      { text: 'Prior ROs if a repeat', correct: true, why: 'Proof.' },
-      { text: 'Maintenance records if asked', correct: true, why: 'E.g. PM compliance.' }
+      { text: 'VIN and component serials', correct: true, why: 'They identify the exact unit and part under warranty.' },
+      { text: 'In-service date and mileage or hours', correct: true, why: 'They show the failure is within the warranty terms.' },
+      { text: 'The driver\'s personal phone number', correct: false, why: 'Not part of a claim; keep personal details out.' },
+      { text: 'Complaint, cause, correction', correct: true, why: 'The failure description the warranty team reviews.' },
+      { text: 'Prior ROs if a repeat', correct: true, why: 'Proof the same failure was already repaired.' },
+      { text: 'A quote from a competing dealer', correct: false, why: 'Price shopping doesn\'t support a warranty claim.' },
+      { text: 'Maintenance records if asked', correct: true, why: 'E.g. PM compliance, to show the unit was looked after.' }
     ] } },
     { h: '3. Recall first' },
     { exercise: { type: 'choose', prompt: 'T-122 needs a brake valve. The VIN shows an open recall on it. Best move?', options: [
@@ -7517,7 +7464,6 @@ deepen('expert.m6.l1', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'A turbo fails 11 months after a shop replaced it. Check:', o: ['The shop\'s parts and labor warranty', 'Nothing, since the base warranty ended', 'The driver\'s record for misuse first', 'The engine maker\'s recall list only'], a: 0, e: 'Prior RO date, mileage, vendor.' },
     { t: 'wwyd', q: 'A warrantor asks for PM history. You:', o: ['Send the PM records with dates and mileage', 'Refuse, since maintenance records are internal', 'Send only the latest invoice copy', 'Ask the shop to reply for you'], a: 0, e: 'Warrantors can ask for PM compliance.' },
     { t: 'scenario', q: 'Why is missed warranty "lost money"?', o: ['The fleet pays for covered repairs', 'Warrantors charge a late fee on claims', 'Shops add premiums to warranty work', 'Recalls cost more each year'], a: 0, e: 'Nobody checked, so the fleet paid.' }
   ],
@@ -7573,8 +7519,6 @@ deepen('expert.m7.l1', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'An escalation lists situation, background and risks, then ends. Missing:', o: ['Recommendation', 'Situation update', 'Background facts', 'Assessment of risk'], a: 0, e: 'End with the ask.' },
-    { t: 'wwyd', q: 'A senior manager asks you to release a truck with an unrepaired brake defect. You:', o: ['Decline and escalate the safety concern', 'Release it, since a manager asked', 'Release it with a note in the file', 'Ask the driver to decide on the spot'], a: 0, e: 'Safety is not negotiable.' },
     { t: 'scenario', q: 'Which makes an escalation easy to act on?', o: ['A clear ask with a deadline', 'A full thread of all emails', 'A summary with no numbers', 'An apology for the trouble'], a: 0, e: 'Recommendation and timing.' }
   ],
   takeaways: ['Escalate on safety, authority, customer risk, disputes, policy, conflict.', 'Use SBAR; end with the ask.', 'Acknowledge, facts, can/can\'t, options.'],
@@ -7629,8 +7573,6 @@ deepen('expert.m7.l2', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'Dispatch acts on your recommendations though they don\'t report to you. What earned that?', o: ['Reliable ETRs and follow-through', 'Your title in the company org chart', 'Sending the most messages each day', 'Agreeing with every request'], a: 0, e: 'Influence comes from reliability.' },
-    { t: 'wwyd', q: 'A cost trend matters this month; a unit-down update matters now. You:', o: ['Match message and timing to the audience', 'Send both to everyone at the same time', 'Hold both until the weekly meeting', 'Send only the cost trend to dispatch'], a: 0, e: 'Right message, right audience, right time.' },
     { t: 'scenario', q: 'What makes an escalation lead with impact?', o: ['The ask comes first', 'The history comes first', 'An apology comes first', 'The vendor\'s view comes first'], a: 0, e: 'Lead with the ask.' }
   ],
   takeaways: ['Influence comes from reliability.', 'Match message to audience and timing.', 'Lead with the ask; bring options.'],
@@ -7684,7 +7626,6 @@ deepen('expert.m8.l1', {
   ],
   checks: [
     { t: 'scenario', q: 'Stranded driver on a narrow shoulder, warming reefer, trailer lamp out. First?', o: ['The stranded driver', 'The warming reefer', 'The trailer lamp', 'The one called first'], a: 0, e: 'Life safety first.' },
-    { t: 'wwyd', q: 'Nine units down, three people each keep their own list. Fix:', o: ['One shared status list', 'A longer daily meeting', 'More phone calls to dispatch', 'Each person keeps their own'], a: 0, e: 'One picture.' },
     { t: 'scenario', q: 'When is an overflow vendor at a higher rate worth it?', o: ['When downtime cost justifies it', 'Whenever the usual shop is busy', 'For routine work during a surge', 'When it is closer to the office'], a: 0, e: 'Compare total cost.' }
   ],
   takeaways: ['Triage: life, safety defects, cargo, revenue, routine.', 'Allocate bays by impact; mobile for light work.', 'One status list, fixed update cadence.'],
@@ -7718,11 +7659,13 @@ deepen('expert.m8.l2', {
     ] } },
     { h: '2. Update parts' },
     { exercise: { type: 'multi', prompt: 'What does leadership need in an update? Select all that apply.', options: [
-      { text: 'How many units are down', correct: true, why: 'Scale.' },
-      { text: 'Loads at risk', correct: true, why: 'Impact.' },
-      { text: 'What you\'re doing', correct: true, why: 'Actions.' },
-      { text: 'What you need from them', correct: true, why: 'The ask.' },
-      { text: 'When the next update comes', correct: true, why: 'Cadence.' }
+      { text: 'How many units are down', correct: true, why: 'Shows the scale of the problem at a glance.' },
+      { text: 'The full repair history of each down unit', correct: false, why: 'Too much detail; it belongs in the shop log, not the update.' },
+      { text: 'Loads at risk', correct: true, why: 'Shows the customer and revenue impact.' },
+      { text: 'What you\'re doing', correct: true, why: 'Shows the actions already under way.' },
+      { text: 'Which technician caused each delay', correct: false, why: 'Blame doesn\'t help a decision; give facts and next steps.' },
+      { text: 'What you need from them', correct: true, why: 'The ask: a decision, money or people.' },
+      { text: 'When the next update comes', correct: true, why: 'Sets the cadence so nobody has to chase you.' }
     ] } },
     { h: '3. Read the update' },
     { exercise: { type: 'extract', prompt: 'Read the 07:00 update above.', sourceLabel: '07:00 update', source: '9 units down (7% of fleet). 2 drivers in unsafe locations. 4 loaded units: 2 recovered by swaps, 2 late. Need: approval for overflow shop at +$25/h. Next update 08:00.', fields: [
@@ -7740,7 +7683,6 @@ deepen('expert.m8.l2', {
   ],
   checks: [
     { t: 'scenario', q: 'In a surge, the scarce resource is:', o: ['Shop bays', 'Phone lines', 'Fuel cards', 'Trailers'], a: 0, e: 'Keep bays for heavy work.' },
-    { t: 'wwyd', q: 'Your manager asks for an update during a storm. You send:', o: ['Numbers, risks, actions, ask, next update', 'A forwarded thread of every message sent', 'A note that things are under control', 'A list of each driver\'s phone number'], a: 0, e: 'Leadership needs decisions, not raw threads.' },
     { t: 'scenario', q: 'Which job goes to mobile instead of a bay?', o: ['A tire on a loaded unit', 'A derate diagnosis job', 'A full brake repair', 'An engine fault check'], a: 0, e: 'Light jobs go mobile.' }
   ],
   takeaways: ['Bays for heavy work; mobile for light work.', 'Updates: numbers, risks, actions, ask, next time.', 'Triage holds under pressure.'],
@@ -7791,7 +7733,6 @@ deepen('expert.m8.l3', {
   ],
   checks: [
     { t: 'scenario', q: 'Main goal of an after-action review?', o: ['Improve the process', 'Find who to blame', 'Close the incident file', 'Report costs to finance'], a: 0, e: 'Blame-free, process-focused.' },
-    { t: 'wwyd', q: 'An AAR ends with "prepare better for winter." You add:', o: ['An owner, a due date and a specific change', 'More detail on how bad the weather really was', 'A list of the drivers who were late', 'Nothing, since the intent is clear'], a: 0, e: 'Actions need owners and dates.' },
     { t: 'scenario', q: 'When should the AAR happen?', o: ['Soon after, before lessons are forgotten', 'Only if leadership asks for one', 'At the end of the year with the other reviews', 'Before the disruption fully ends'], a: 0, e: 'Capture lessons while attention lasts.' }
   ],
   takeaways: ['Planned, happened, why, what changes.', 'Separate the timeline from the cause.', 'Every action: owner and due date.'],
@@ -7844,7 +7785,6 @@ deepen('expert.m9.l1', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: '400 alerts a day; a low oil pressure alert was missed. Problem?', o: ['No tiering: alert fatigue', 'Too few alerts each day', 'The driver didn\'t report it', 'The telematics unit is broken'], a: 0, e: 'Tier alerts so critical ones stand out.' },
     { t: 'wwyd', q: 'An active NOx sensor code appears. Next step?', o: ['Confirm symptoms with the driver; plan visit', 'Order a new NOx sensor to fit right away', 'Clear the code remotely and wait a day', 'Stop the truck where it is parked at once'], a: 0, e: 'Confirm, then route with codes and history.' },
     { t: 'scenario', q: 'What should you do with inactive one-time codes?', o: ['Trend them over time', 'Act on them at once', 'Delete them from the log', 'Send the unit to a shop'], a: 0, e: 'Watch tier.' }
   ],
@@ -7899,7 +7839,6 @@ deepen('expert.m9.l2', {
   ],
   checks: [
     { t: 'scenario', q: 'Years of work orders say "fixed truck." What would have shown road calls by system?', o: ['Standard system codes on each work order', 'More detailed invoices from vendors', 'A bigger budget for the maintenance team', 'Longer case notes written by drivers'], a: 0, e: 'Codes make trends possible.' },
-    { t: 'wwyd', q: 'You want a number that warns before road calls rise. You pick:', o: ['Open DVIR defects', 'Road calls last month', 'Cost per mile this year', 'Repeat repairs last quarter'], a: 0, e: 'Leading indicators predict.' },
     { t: 'scenario', q: 'Why require a meter reading on every event?', o: ['PM, warranty and MTBF depend on it', 'The shop needs it to set its rates', 'It replaces the need for timestamps', 'Drivers are paid by those readings'], a: 0, e: 'Mileage drives many decisions.' }
   ],
   takeaways: ['A CMMS brings cases, work orders, PMs, parts and costs together.', 'Data rules: codes, meters, complaint-cause-correction, links, times.', 'Leading indicators predict; lagging report.'],

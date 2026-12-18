@@ -51,7 +51,7 @@ const lessonHref = (x) => `#/lesson/${x.t.id}/${x.m.id}/${x.l.id}`;
 
 /* ---------- State (localStorage) ---------- */
 const STORE_KEY = 'mca.v1';
-const DEFAULT_STATE = { completed: {}, checks: {}, quizzes: {}, finals: {}, bookmarks: [], last: null, flash: { known: {} }, scen: {}, trees: {}, glossaryViewed: {}, exercises: {}, calcUsed: {}, achievements: {}, theme: null, name: '', days: [], missed: {}, certIds: {}, edits: {}, resetAt: 0, profile: { role: '', company: '', city: '' }, avatar: { src: '', url: '', color: '' }, goal: 1, motion: null, accent: null, bg: null, prepost: {}, drill: {} };
+const DEFAULT_STATE = { completed: {}, checks: {}, quizzes: {}, finals: {}, bookmarks: [], last: null, flash: { known: {} }, scen: {}, trees: {}, glossaryViewed: {}, exercises: {}, calcUsed: {}, achievements: {}, theme: null, name: '', days: [], missed: {}, certIds: {}, edits: {}, resetAt: 0, profile: { role: '', company: '', city: '' }, avatar: { src: '', url: '', color: '' }, goal: 1, motion: null, accent: null, bg: null, prepost: {}, drill: {}, qmoves: 0 };
 /* Who the learner is and how they like the app: kept when progress is reset. */
 const PROFILE_KEYS = ['name', 'profile', 'avatar', 'goal', 'theme', 'motion', 'accent', 'bg'];
 let storageOk = true;
@@ -71,6 +71,15 @@ function migrateKeys(st) {
   ['completed', 'checks', 'quizzes', 'exercises'].forEach((f) => { st[f] = remap(st[f]); });
   st.bookmarks = (st.bookmarks || []).map((k) => { const n = move(k); if (n !== k) changed = true; return n; });
   if (st.last) { const n = move(st.last); if (n !== st.last) { changed = true; st.last = n; } }
+  // Removed or reordered lesson questions: re-point review entries once (QUESTION_MOVES).
+  if ((st.qmoves || 0) < QUESTION_MOVES_VERSION) {
+    st.missed = Object.fromEntries(Object.entries(st.missed || {}).flatMap(([id, v]) => {
+      const [k, i] = id.split('#'); const map = QUESTION_MOVES[k];
+      if (!map || i === undefined) return [[id, v]];
+      const n = map[+i]; return n === undefined || n < 0 ? [] : [[`${k}#${n}`, v]];
+    }));
+    st.qmoves = QUESTION_MOVES_VERSION; changed = true;
+  }
   return changed;
 }
 function migrateState(st) {
@@ -349,9 +358,11 @@ function renderBlock(b) {
     return `<div class="msg ${cls}"><div class="msg__head">${icon(ic)}<strong>${esc(m.title)}</strong><button type="button" class="btn-icon" data-copy aria-label="Copy text" data-tip="Copy" data-tip-pos="left">${icon('copy', 'icon--sm')}</button></div><div class="msg__body">${esc(m.text)}</div></div>`;
   }
   if (b.accordion) {
-    return `<div class="accordion">${b.accordion.map((a) => {
+    // "Show the working" after a practice exercise stays locked until that exercise is checked (see unlockWorking).
+    const working = b.accordion.length === 1 && /^show the working/i.test(b.accordion[0].title);
+    return `<div class="accordion"${working ? ' data-working' : ''}>${b.accordion.map((a) => {
       const pid = nextId('acc');
-      return `<div class="acc-item"><${hx()}><button type="button" class="acc-trigger" aria-expanded="false" aria-controls="${pid}">${esc(a.title)}${icon('chev-d')}</button></${hx()}><div class="acc-panel" id="${pid}" role="region"><div><div class="acc-panel__inner"><p>${inline(a.text)}</p></div></div></div></div>`;
+      return `<div class="acc-item"><${hx()}><button type="button" class="acc-trigger" aria-expanded="false" aria-controls="${pid}"${working ? ' disabled' : ''}>${esc(a.title)}${working ? '<span class="acc-lock small muted">Check your answer first</span>' : ''}${icon('chev-d')}</button></${hx()}><div class="acc-panel" id="${pid}" role="region"><div><div class="acc-panel__inner"><p>${inline(a.text)}</p></div></div></div></div>`;
     }).join('')}</div>`;
   }
   if (b.tabs) {
@@ -455,7 +466,8 @@ function exerciseHTML(ex, opts = {}, fixedId) {
       <div class="fields">${ex.fields.map((f, i) => `<div class="field ${f.full ? 'field--full' : ''}"><label for="${id}-f${i}">${esc(f.label)}</label><input class="input" id="${id}-f${i}" autocomplete="off" placeholder="${esc(f.placeholder || '')}"><span class="field__result" data-fr aria-live="polite"></span></div>`).join('')}</div>`;
   } else if (ex.type === 'choose' || ex.type === 'multi') {
     const type = ex.type === 'choose' ? 'radio' : 'checkbox';
-    const ord = opts.shuffle ? shuffle(ex.options.map((_, i) => i)) : ex.options.map((_, i) => i);
+    // Options are shuffled everywhere (lessons included) so the answer's place gives nothing away; opts.shuffle === false keeps the written order.
+    const ord = opts.shuffle !== false ? shuffle(ex.options.map((_, i) => i)) : ex.options.map((_, i) => i);
     body = `<fieldset><legend class="sr-only">${esc(stripTags(ex.prompt))}</legend><div class="opts">${ord.map((i, pos) => [ex.options[i], i, pos]).map(([o, i, pos]) => `<label class="opt" data-oi="${i}"><input type="${type}" name="${id}-o" value="${i}"><span class="opt__box"><span class="opt__key" aria-hidden="true">${String.fromCharCode(65 + pos)}</span><span>${inline(o.text)}<span class="opt__why" hidden></span></span></span></label>`).join('')}</div></fieldset>`;
   }
   return `<div class="exercise" data-ex="${id}">
@@ -476,7 +488,24 @@ function fieldMatch(value, accept) {
     return v.includes(normTxt(tok));
   });
 }
-function mountExercises(root) { $$('[data-ex]', root).forEach((el) => { if (!el.dataset.mounted) mountExercise(el); }); }
+function mountExercises(root) {
+  $$('[data-ex]', root).forEach((el) => { if (!el.dataset.mounted) mountExercise(el); });
+  // A "Show the working" panel with no exercise before it has nothing to wait for.
+  $$('.accordion[data-working]', root).forEach((acc) => { if (!prevExercise(acc)) unlockWorking(acc); });
+}
+function prevExercise(node) {
+  for (let n = node.previousElementSibling; n; n = n.previousElementSibling) { if (n.matches('.exercise')) return n; if (n.matches('.accordion[data-working]')) return null; }
+  return null;
+}
+function unlockWorking(acc) {
+  acc.removeAttribute('data-working');
+  $$('.acc-trigger', acc).forEach((b) => { b.disabled = false; });
+  $$('.acc-lock', acc).forEach((x) => x.remove());
+}
+// After an exercise is checked, open up the "Show the working" panel that follows it (before the next exercise).
+function unlockWorkingAfter(el) {
+  for (let n = el.nextElementSibling; n && !n.matches('.exercise'); n = n.nextElementSibling) { if (n.matches('.accordion[data-working]')) { unlockWorking(n); return; } }
+}
 function mountExercise(el) {
   el.dataset.mounted = '1';
   const id = el.dataset.ex; const reg = EX_REG.get(id); if (!reg) return;
@@ -505,6 +534,7 @@ function mountExercise(el) {
     const head = kind === 'correct' ? 'Excellent — all correct' : kind === 'partial' ? `Partially correct — ${pct(r.score)}%` : `Needs work — ${pct(r.score)}%`;
     fb.innerHTML = `<div class="feedback feedback--${kind}">${icon(kind === 'correct' ? 'check-circle' : kind === 'partial' ? 'info' : 'x-circle')}<div><strong>${head}</strong>${r.note ? `<p>${r.note}</p>` : ''}</div></div>`;
     if (opts.key) { state.exercises[opts.key] = Math.max(state.exercises[opts.key] || 0, r.score); save(); }
+    unlockWorkingAfter(el);
     if (opts.onDone) opts.onDone(r.score);
   });
   btnReset.addEventListener('click', () => {

@@ -63,6 +63,7 @@ function mergeProgress(a, b) {
   out.exercises = Object.assign({}, b.exercises, a.exercises); Object.keys(b.exercises || {}).forEach((k) => { out.exercises[k] = Math.max(a.exercises[k] || 0, b.exercises[k] || 0); });
   ['scen', 'trees', 'glossaryViewed', 'calcUsed', 'achievements', 'certIds'].forEach((k) => { out[k] = union(a[k], b[k]); });
   out.missed = keyed(a.missed, b.missed, 'mq:');
+  out.qmoves = Math.max(a.qmoves || 0, b.qmoves || 0); // both sides were migrated (migrateKeys) before merging
   out.flash = { known: keyed((a.flash || {}).known, (b.flash || {}).known, 'fk:') };
   const bm = keyed(asSet(a.bookmarks), asSet(b.bookmarks), 'bm:');
   out.bookmarks = [...new Set([...(a.bookmarks || []), ...(b.bookmarks || [])])].filter((k) => bm[k]);

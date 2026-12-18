@@ -62,3 +62,4 @@ jobs:
           node tools/profile-test.mjs
           node tools/shots-test.mjs
           node tools/dept-test.mjs
+          node tools/practice-test.mjs
