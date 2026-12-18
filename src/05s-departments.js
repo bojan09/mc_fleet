@@ -44,12 +44,12 @@ const DEPARTMENTS = [
     paths: [
       { id: 'dispatch', title: 'Dispatch path', icon: 'route', who: 'Dispatchers, driver managers and dispatch leads: book and plan loads, run the board, look after drivers and lead the floor.', tracks: ['dispatch', 'opsadvanced', 'dspexpert'] },
       { id: 'operations', title: 'Operations path', icon: 'briefcase', who: 'Operations, customer service and billing staff, and managers: orders, customers, invoicing, and running the business side.', tracks: ['operations', 'opsadvanced', 'opsexpert'] },
-      { id: 'tracking', title: 'Track & Trace path', icon: 'pin', who: 'Track and trace agents at brokers, 3PLs and carriers: follow loads from dispatch to proof of delivery, keep customers informed and handle exceptions.', tracks: ['tracking', 'opsadvanced', 'opsexpert'] }
+      { id: 'tracking', title: 'Track & Trace path', icon: 'pin', who: 'Track and trace agents at brokers, 3PLs and carriers: follow loads from dispatch to proof of delivery, keep customers informed, handle exceptions, fraud and theft risk, and run the tracking desk.', tracks: ['tracking', 'ttadvanced', 'opsexpert'] }
     ],
     roles: [
       { role: 'Maintenance coordinator', icon: 'wrench', levels: ['operations'], why: 'Understand how loads, hours and appointments shape repair decisions.' },
       { role: 'New dispatcher', icon: 'route', levels: ['dispatch', 'opsadvanced'], why: 'The daily desk, booking and assigning loads, then load management.' },
-      { role: 'Track and trace agent', icon: 'pin', levels: ['tracking', 'opsadvanced'], why: 'Check calls, tracking data, ETAs, appointments, customer updates and PODs.' },
+      { role: 'Track and trace agent', icon: 'pin', levels: ['tracking', 'ttadvanced'], why: 'Check calls, tracking data, ETAs, appointments, customer updates and PODs.' },
       { role: 'Customer service or billing', icon: 'file', levels: ['operations', 'opsadvanced'], why: 'Orders, customer updates, documents and invoicing.' },
       { role: 'Dispatch lead or supervisor', icon: 'users', levels: ['opsadvanced', 'dspexpert'], why: 'Running the board and leading the dispatch floor.' },
       { role: 'Operations manager', icon: 'briefcase', levels: ['opsadvanced', 'opsexpert'], why: 'Lanes, pricing, KPIs and capacity.' }

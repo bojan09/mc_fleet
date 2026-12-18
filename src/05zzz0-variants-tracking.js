@@ -109,3 +109,104 @@ EXAMS.tracking.variants = [
     ]
   }
 ];
+
+/* Track & Trace Advanced */
+EXAMS.ttadvanced.variants = [
+  {
+    caseTitle: 'The night the carrier vanished',
+    intro: 'Thursday, 18:00. You run the evening tracking desk. A load of phones is quiet, a carrier email looks wrong, and a reefer is drifting. Work the night. 75% is required to pass.',
+    caseFile: [['Desk', 'Evening shift, 40 loads'], ['Key load', '91020, smartphones, $600,000 (fictional)'], ['Role', 'Senior tracking agent']],
+    steps: [
+      { label: 'Email', title: 'A last-minute change',
+        blocks: [{ doc: { kind: 'Email', vendor: 'dispatch@granite-ridgefreight.com', vendorSub: 'Received 17:42 · fictional', no: 'Re: Load 91020',
+          blocks: [{ t: 'Message', text: 'Hi, our driver got sick. New driver is Kim, truck 8812, trailer 5530. Please update the shipper ASAP, pickup is 18:30. Thanks!' }],
+          foot: [['Carrier on rate confirmation', 'Granite Ridge Freight · graniteridgefreight.com'], ['Booked driver', 'Lee · truck 4410 · trailer 2207']] } }],
+        exercise: { type: 'choose', prompt: 'What do you do?', options: [
+          { text: 'Update the shipper: drivers get sick', correct: false, why: 'The sender\'s domain has an extra hyphen. It isn\'t the carrier\'s.' },
+          { text: 'Hold the change, call Granite Ridge on its known number, and tell security', correct: true, why: 'A look-alike domain, a last-minute change and urgency are classic fictitious-pickup signs.' },
+          { text: 'Reply asking them to confirm the new driver', correct: false, why: 'The sender controls the reply.' },
+          { text: 'Tell the shipper to load whichever driver arrives', correct: false, why: 'That removes the last check before a $600,000 load leaves.' }
+        ] } },
+      { label: 'Verify', title: 'What the real carrier says',
+        blocks: [{ dialog: [['Granite Ridge owner (known number)', 'We sent no email. Lee is on the way with truck 4410, should be there at 18:20.']] }],
+        exercise: { type: 'multi', prompt: 'What do you do now? Select all that apply.', options: [
+          { text: 'Tell the shipper to release only to Lee, truck 4410, trailer 2207', correct: true, why: 'The shipper needs the verified details to compare.' },
+          { text: 'Warn the shipper that someone may arrive claiming the load', correct: true, why: 'A fake driver may still turn up.' },
+          { text: 'Pass the email and its headers to security', correct: true, why: 'It is evidence of an attempted theft.' },
+          { text: 'Reply to the fake email to tell them they were caught', correct: false, why: 'It tips them off and gains nothing.' },
+          { text: 'Delete the email to keep the inbox clean', correct: false, why: 'Evidence must be kept.' }
+        ] } },
+      { label: 'Dark', title: 'Quiet after pickup',
+        blocks: [{ msg: { kind: 'note', title: 'Tracking · 19:35', text: 'Load 91020 picked up 18:50 by Lee. Last ping 19:05, 18 miles from the shipper, off the planned route. Driver not answering.' } }],
+        exercise: { type: 'choose', prompt: 'What do you do?', options: [
+          { text: 'Wait 60 minutes as the standard ladder says', correct: false, why: 'High-value freight, red zone, off route and no answer: skip the slow steps.' },
+          { text: 'Call the carrier now and bring in security at once', correct: true, why: 'Several theft signs together mean escalation now.' },
+          { text: 'Tell the customer the load is stolen', correct: false, why: 'You don\'t know that yet; security decides what is said and when.' },
+          { text: 'Ask the shipper to drive out and look', correct: false, why: 'That puts the shipper\'s staff at risk.' }
+        ] } },
+      { label: 'Found', title: 'The explanation',
+        blocks: [{ dialog: [['Granite Ridge owner', 'Lee\'s fine. Road closure, police diverted him, phone died. He\'s back on route, charging now.']] }],
+        exercise: { type: 'choose', prompt: 'What do you record and do?', options: [
+          { text: 'Close it: all good', correct: false, why: 'Record what happened and confirm the truck is back on tracking.' },
+          { text: 'Note the times, the cause and who confirmed it; confirm pings resume; tell security it is resolved', correct: true, why: 'A complete record and a closed loop with security.' },
+          { text: 'Mark the carrier as unreliable', correct: false, why: 'A diversion and dead phone, handled fast, isn\'t unreliability.' },
+          { text: 'Ask Lee to stop for a full report now', correct: false, why: 'A stop in the red zone with this load adds risk.' }
+        ] } },
+      { label: 'Reefer', title: 'Drift',
+        exercise: { type: 'order', prompt: 'A reefer of ice cream reads 8°F against a -10°F set point. Put your steps in order.', items: [
+          'Contact the driver when safe to check the unit and doors',
+          'Phone the customer with the readings and the plan',
+          'Agree a decision time to transfer the load if it doesn\'t recover',
+          'Record readings and ask for the unit\'s download at delivery'
+        ] } }
+    ]
+  },
+  {
+    caseTitle: 'Month-end review',
+    intro: 'Last day of the month, 09:00. Your manager wants the tracking desk\'s numbers, a fair carrier review and the open claims sorted before the customer meeting. 75% is required to pass.',
+    caseFile: [['Desk', '620 loads this month'], ['Meeting', 'Customer review at 15:00'], ['Role', 'Tracking desk lead']],
+    steps: [
+      { label: 'KPIs', title: 'The month in numbers',
+        blocks: [{ doc: { kind: 'Monthly desk report', vendor: 'Northbeam Logistics', vendorSub: 'Tracking desk · fictional', no: 'Month 11',
+          table: { head: ['Measure', 'Count'], rows: [{ cells: ['Loads delivered', '620'] }, { cells: ['Delivered on time', '558'] }, { cells: ['Tracked pickup to delivery', '527'] }, { cells: ['PODs within 24 hours', '589'] }] } } }],
+        exercise: { type: 'extract', sourceLabel: 'Month 11 report', source: 'Loads delivered: 620\nOn time: 558\nTracked pickup to delivery: 527\nPODs within 24 hours: 589',
+          fields: [
+            { label: 'On-time delivery (%)', accept: ['90', '90%'] },
+            { label: 'Tracking compliance (%)', accept: ['85', '85%'] },
+            { label: 'POD within 24 hours (%)', accept: ['95', '95%'] }
+          ] } },
+      { label: 'Gap', title: 'The weak number',
+        exercise: { type: 'multi', prompt: 'Tracking compliance is the weakest number. What do you check? Select all that apply.', options: [
+          { text: 'Whether untracked loads cluster on a few carriers', correct: true, why: 'A few carriers may need help.' },
+          { text: 'Whether the desk sent every link before pickup', correct: true, why: 'The desk\'s own misses count.' },
+          { text: 'Whether a lane has poor coverage', correct: true, why: 'Some gaps are geography.' },
+          { text: 'How to redefine compliance so the number rises', correct: false, why: 'That hides the problem from the customer and from you.' },
+          { text: 'Which drivers to fine', correct: false, why: 'Fines before facts; the cause may be the desk.' }
+        ] } },
+      { label: 'Scorecard', title: 'The carrier at the bottom',
+        blocks: [{ msg: { kind: 'note', title: 'Carrier review', text: 'Mesa Line: 18 exceptions in 50 loads, all reported within 15 minutes; 11 were shipper delays. 2 late deliveries.' } }],
+        exercise: { type: 'choose', prompt: 'How do you score Mesa Line?', options: [
+          { text: 'Bottom of the list: most exceptions', correct: false, why: 'Exception count rewards hiding problems.' },
+          { text: 'On late deliveries and how early problems were reported, with shipper delays recorded against the shipper', correct: true, why: 'Score outcomes and honesty, and put causes where they belong.' },
+          { text: 'Remove them from the carrier list', correct: false, why: 'The record shows a reliable, honest carrier.' },
+          { text: 'Ask them to report fewer exceptions next month', correct: false, why: 'That teaches hiding problems.' }
+        ] } },
+      { label: 'Claims', title: 'The claims list',
+        exercise: { type: 'classify', prompt: 'What does each open claim need next?', categories: ['Chase the carrier', 'Collect evidence', 'Advise the customer on timing'], items: [
+          { text: 'Claim filed 40 days ago, no acknowledgement', answer: 'Chase the carrier', why: 'Acknowledgement was due within 30 days (49 CFR 370.5).' },
+          { text: 'Concealed damage reported yesterday, no photos yet', answer: 'Collect evidence', why: 'Photos and kept packaging come first.' },
+          { text: 'Customer asks if a 3-month-old shortage can still be filed', answer: 'Advise the customer on timing', why: 'The carrier can\'t set less than 9 months; file now.' },
+          { text: 'Claim filed 5 months ago, acknowledged, no decision', answer: 'Chase the carrier', why: 'Past 120 days the carrier owes a decision or a status update.' },
+          { text: 'Reefer claim missing the temperature download', answer: 'Collect evidence', why: 'The download shows what the freight experienced.' },
+          { text: 'Customer asks how long they have after a written decline', answer: 'Advise the customer on timing', why: 'At least 2 years from the decline to sue.' }
+        ] } },
+      { label: 'Meeting', title: 'What you tell the customer',
+        exercise: { type: 'choose', prompt: 'Which summary do you open the customer meeting with?', options: [
+          { text: '"Everything is great this month."', correct: false, why: 'Customers trust numbers, not adjectives.' },
+          { text: '"90% on time, 85% tracked, 95% PODs in 24 hours. Tracking is our gap; here is what we found and what we are changing."', correct: true, why: 'Honest numbers, the weak spot, and a plan.' },
+          { text: '"Our carriers let us down on tracking."', correct: false, why: 'Blame without facts, and part of the gap may be the desk.' },
+          { text: '"We changed how we count tracking, so it is fine now."', correct: false, why: 'Redefining a measure hides the problem.' }
+        ] } }
+    ]
+  }
+];

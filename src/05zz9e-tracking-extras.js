@@ -92,3 +92,90 @@ FLASHCARDS.push(...[
   ['Track & Trace', 'Complete POD', 'Right load number, all pages, signature, printed name, date, piece count and any notes.'],
   ['Track & Trace', 'Handover line', 'Status, next action, by when, who owns it. Highest risk first.']
 ].map(([deck, front, back]) => ({ deck, front, back, dept: 'operations' })));
+
+/* ---------- Track & Trace Advanced final: The Holiday Week ---------- */
+EXAMS.ttadvanced = {
+  passing: 0.75,
+  intro: 'Wednesday before a holiday weekend, 06:00. You lead the tracking desk at Northbeam Logistics, a fictional broker: 85 loads, two agents, one of them new. Volume is high, docks are full and thieves know it. Each step is scored; 75% is required to pass.',
+  caseFile: [['Desk', '85 loads, 3 people'], ['Week', 'Holiday weekend starts Friday'], ['Role', 'Tracking desk lead']],
+  steps: [
+    { label: 'Triage', title: 'Four alerts at 06:10',
+      exercise: { type: 'order', prompt: 'Put these exceptions in the order you handle them.', items: [
+        'Driver reports a man trying trailer doors at their truck stop',
+        'Reefer of fresh fish reading 46°F, set point 34°F',
+        'Load will miss its 08:00 appointment by 90 minutes',
+        'POD missing for a load delivered Monday'
+      ] } },
+    { label: 'Recovery', title: 'The plant that can\'t wait',
+      blocks: [{ msg: { kind: 'note', title: 'Load 90301 · 07:00', text: 'Driver out of hours 240 miles from the plant after a 4-hour shipper delay yesterday (BOL times on file). Plant needs 2 of 16 pallets by 11:00 or the line stops.' } }],
+      exercise: { type: 'choose', prompt: 'What is the best recovery?', options: [
+        { text: 'Ask the driver to finish the run; it\'s an emergency', correct: false, why: 'No emergency allows a driver to drive past the hours limits.' },
+        { text: 'Get the customer\'s written approval to expedite 2 pallets; the rest follows after the driver\'s break', correct: true, why: 'It meets the real need legally, with the cost approved first.' },
+        { text: 'Reschedule the whole load for next week', correct: false, why: 'The line would stop; the need is 2 pallets by 11:00.' },
+        { text: 'Cancel the carrier and rebook the whole load', correct: false, why: 'A new truck can\'t reach the trailer and the plant in time, and the carrier did nothing wrong.' }
+      ] } },
+    { label: 'Cost', title: 'Who pays',
+      exercise: { type: 'choose', prompt: 'Who should the expedite cost go to, under a normal contract?', options: [
+        { text: 'The carrier, because its driver ran out of hours', correct: false, why: 'The hours ran out because of the shipper\'s 4-hour delay.' },
+        { text: 'The shipper\'s side, backed by the BOL times showing the late loading', correct: true, why: 'Costs follow the documented cause; the contract has the final word.' },
+        { text: 'The receiver, because the plant set the deadline', correct: false, why: 'A deadline isn\'t a cause of delay.' },
+        { text: 'Nobody: it is a holiday-week cost', correct: false, why: 'Someone pays; the records decide who.' }
+      ] } },
+    { label: 'Pickup', title: 'A mismatch at the shipper',
+      blocks: [{ dialog: [['Shipper clerk', 'Your driver\'s here for the TVs. Door says "Blue Line Carriers". Your paperwork says "Bluestone Freight".']] }],
+      exercise: { type: 'order', prompt: 'Put your steps in order.', items: [
+        'Ask the shipper to hold the freight',
+        'Call Bluestone Freight on the number in its FMCSA registration',
+        'Tell security and your lead',
+        'Tell the customer the pickup is on hold',
+        'Release only if security clears it, and record what was checked'
+      ] } },
+    { label: 'Weekend', title: 'The holiday drop',
+      exercise: { type: 'multi', prompt: 'A carrier wants to drop a loaded trailer of electronics on Friday for Tuesday delivery. What do you require? Select all that apply.', options: [
+        { text: 'Security approves the location, a secured and monitored lot', correct: true, why: 'Unattended loaded trailers over a holiday are the highest risk.' },
+        { text: 'The trailer tracker is confirmed working before the drop', correct: true, why: 'You need to know if it moves.' },
+        { text: 'High-security seal and lock as the customer requires', correct: true, why: 'They slow opportunistic theft.' },
+        { text: 'The driver sleeps in the cab all weekend', correct: false, why: 'Drivers need their time off; guarding freight isn\'t their job.' },
+        { text: 'Tracking is switched off to save the battery', correct: false, why: 'That blinds you during the riskiest days.' }
+      ] } },
+    { label: 'Alerts', title: 'The noisy board',
+      blocks: [{ msg: { kind: 'note', title: 'Alert summary · Wednesday', text: '410 alerts. 290 "off route" on one interstate detour. 6 led to action.' } }],
+      exercise: { type: 'choose', prompt: 'What do you change before the weekend?', options: [
+        { text: 'Turn off off-route alerts for the weekend', correct: false, why: 'Holiday weekends are when theft protection matters most.' },
+        { text: 'Widen the off-route rule on the known detour only, and check the next day\'s numbers', correct: true, why: 'Tune the noisy rule where it is noisy and keep the protection elsewhere.' },
+        { text: 'Ask agents to read every alert more carefully', correct: false, why: 'Noise beats effort; fix the rule.' },
+        { text: 'Add a second off-route alert to confirm the first', correct: false, why: 'More alerts mean more noise.' }
+      ] } },
+    { label: 'Claim', title: 'Concealed damage',
+      blocks: [{ msg: { kind: 'note', title: 'Customer · Thursday', text: 'Receiver opened cartons from Tuesday\'s load: 18 lamps broken. POD was clean. They want to throw them out to free space before the weekend.' } }],
+      exercise: { type: 'choose', prompt: 'What do you advise?', options: [
+        { text: 'Throw them out: the POD was clean, so there is no claim', correct: false, why: 'Concealed damage can still be claimed, but only with evidence.' },
+        { text: 'Keep the lamps and packaging, photograph everything, and notify the carrier in writing now', correct: true, why: 'Quick notice and kept evidence are what make concealed damage claims work.' },
+        { text: 'Photograph them and throw them out', correct: false, why: 'The carrier or insurer may need to inspect.' },
+        { text: 'Wait until after the holiday to decide', correct: false, why: 'Delay weakens a concealed damage claim.' }
+      ] } },
+    { label: 'Coach', title: 'The new agent',
+      exercise: { type: 'choose', prompt: 'Your new agent has called every driver twice a day and is drowning. What do you teach first?', options: [
+        { text: 'Work by exception: on-plan loads run on data, calls go to alerts and off-plan loads', correct: true, why: 'It is the only way a big board fits into a shift.' },
+        { text: 'Call faster and keep calls under a minute', correct: false, why: 'Faster calls still don\'t scale to 85 loads.' },
+        { text: 'Stop calling drivers altogether', correct: false, why: 'Exceptions still need calls.' },
+        { text: 'Take only the high-value loads', correct: false, why: 'Ordinary loads still fail and need an owner.' }
+      ] } }
+  ]
+};
+
+GLOSSARY.push(
+  { term: 'Dark truck', full: 'Dark truck', cat: 'Operations', def: 'A truck on a load that can\'t be seen on tracking and can\'t be reached by phone. Most are dead phones or planned rests; a few are theft or fraud, so desks follow a time-based escalation ladder.', simple: 'A truck you can\'t see or reach.', related: ['Ping', 'Red zone'] },
+  { term: 'Tracking compliance', full: 'Tracking compliance', cat: 'Operations', def: 'The share of loads tracked from pickup to delivery, usually loads tracked end to end divided by all loads. Brokers often score carriers on it.', simple: 'How many loads were tracked all the way.', related: ['Track and trace'] },
+  { term: 'Concealed damage', full: 'Concealed damage', cat: 'Operations', def: 'Damage found after a clean delivery, inside packaging that looked fine. Claims are harder to prove, so the receiver should report quickly, keep the packaging and allow an inspection.', simple: 'Damage found only after the boxes are opened.', related: ['OS&D', 'POD'] },
+  { term: 'Exception-based tracking', full: 'Exception-based tracking (management by exception)', cat: 'Operations', def: 'Running a large board by letting tracking data confirm the loads on plan and spending people\'s time on loads that are off plan, using alert rules that are tuned regularly.', simple: 'Only chase the loads that are going wrong.', related: ['Track and trace', 'Ping'] }
+);
+Object.assign(GLOSSARY_DEPTS, { 'Dark truck': 'O', 'Tracking compliance': 'O', 'Concealed damage': 'O', 'Exception-based tracking': 'O' });
+
+FLASHCARDS.push(...[
+  ['Track & Trace', 'Exception priority', 'People, then freight at risk, then service, then paperwork. Least time left goes first inside a priority.'],
+  ['Track & Trace', 'Dark-truck ladder', 'Driver, carrier, lead, security, police: each step with a time and an owner. Shorter for high-value freight.'],
+  ['Track & Trace', 'Verify at pickup', 'Carrier name and USDOT/MC, driver name, truck and trailer numbers, pickup number. Mismatch: hold, verify on official records, escalate.'],
+  ['Track & Trace', 'Carmack claim timelines', 'File: carrier can\'t set under 9 months. Acknowledge: 30 days. Pay or decline: 120 days. Sue: 2 years from written decline.'],
+  ['Track & Trace', 'Tracking compliance', 'Loads tracked pickup to delivery ÷ all loads.']
+].map(([deck, front, back]) => ({ deck, front, back, dept: 'operations' })));
