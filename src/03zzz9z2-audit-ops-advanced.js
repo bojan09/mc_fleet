@@ -735,7 +735,7 @@ deepen2('opsadvanced.m5.l2', {
     `Work out a delivery time for each option, not a feeling. A short repair can lose to a [[Repower|repower]] if the original driver's 14-hour window runs out after the repair; a repower can lose if the relief driver is three hours away.`,
     { ig: 'gantt', icon: 'clock', title: 'Breakdown at 10:00, 200 miles from the receiver', from: '10:00', to: '20:00', ticks: ['10:00', '12:00', '14:00', '16:00', '18:00', '20:00'], rows: [
       { l: 'Repair: shop work', s: '10:00', e: '15:30', tone: 'warning', note: 'Parts arrive 14:00' },
-      { l: 'Repair: original driver', s: '15:30', e: '17:00', tone: 'critical', note: 'Hours run out 17:00' },
+      { l: 'Repair: original driver, out of hours at 17:00', s: '15:30', e: '17:00', tone: 'critical' },
       { l: 'Repower: relief drive in', s: '10:30', e: '12:30', tone: 'neutral', note: 'Relief is 100 mi away' },
       { l: 'Repower: handover', s: '12:30', e: '13:00', tone: 'info', note: 'Seal check, photos' },
       { l: 'Repower: to receiver', s: '13:00', e: '17:00', tone: 'success', note: 'ETA 17:00' }
