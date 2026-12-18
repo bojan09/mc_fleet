@@ -1274,7 +1274,10 @@ deepen('opsexpert.m4.l4', {
     ] } },
     `Every input is an operations assumption. If seated trucks fall to 85, revenue drops by more than $1 million. That is why the budget's truck number must come from drivers you expect to have, not trucks you own.`,
     { h: 'Explain variance in operational terms' },
-    { compare: { yes: '"Fuel was $60,000 over: empty miles rose 3 points after we lost the Memphis backhaul."', no: '"Fuel was over budget."' } }
+    { compare: {
+      yes: { title: 'Cause, amount and action', items: ['"Fuel was $60,000 over: empty miles rose 3 points after we lost the Memphis backhaul. We are bidding two lanes out of Memphis to win it back."'] },
+      no: { title: 'Says nothing useful', items: ['"Fuel was over budget."'] }
+    } }
   ],
   practiceTitle: 'Build and explain',
   practice: [

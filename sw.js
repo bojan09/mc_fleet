@@ -11,13 +11,13 @@
    - Visual Library thumbnails: precached; full photos cached once viewed (stale-while-revalidate).
    VERSION is stamped by tools/build.mjs; a new release gets a new cache and
    the old one is cleared on activate. */
-const VERSION = 'mca-854a184e62';
+const VERSION = 'mca-7ee6503510';
 const APP_CACHE = `${VERSION}-app`;
 const APP_SHELL = [
   './',
   'index.html',
   'styles.css?v=8e3e5da94d',
-  'script.js?v=c1e876ca8b',
+  'script.js?v=929737615d',
   'manifest.webmanifest',
   'theme.js',
   // Lesson text per track (tools/build.mjs fills this list).
@@ -27,10 +27,10 @@ const APP_SHELL = [
   'content/expert.json?v=2442f1f78f',
   'content/operations.json?v=2284030187',
   'content/opsadvanced.json?v=c633b53eb9',
-  'content/opsexpert.json?v=b10fd97293',
+  'content/opsexpert.json?v=a7c0a23efe',
   'content/security.json?v=d2b69654ba',
-  'content/secadvanced.json?v=811b7a7a3f',
-  'content/secexpert.json?v=6e2c209d61',
+  'content/secadvanced.json?v=70ae035804',
+  'content/secexpert.json?v=a23f743f0e',
   'content/afterhours.json?v=9cd1664462',
   'content/afhadvanced.json?v=c43011bd02',
   'content/afhexpert.json?v=fc96c0e65a',

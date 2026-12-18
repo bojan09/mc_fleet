@@ -257,6 +257,16 @@ function qualityWalk(v, key) {
 A.TRACKS.forEach((t) => t.modules.forEach((m) => m.lessons.forEach((l) => {
   const key = `${t.id}.${m.id}.${l.id}`;
   qualityWalk([l.body, l.practical], key);
+  // Block shapes the renderer depends on (a wrong shape throws in the browser).
+  const shape = (b) => {
+    if (!b || typeof b !== 'object') return;
+    if (b.compare) ['yes', 'no'].forEach((k) => { const c = b.compare[k]; if (!c || typeof c.title !== 'string' || !Array.isArray(c.items)) err(key, `compare.${k} needs { title, items: [] }`); });
+    if (b.table && (!Array.isArray(b.table.head) || !Array.isArray(b.table.rows))) err(key, 'table needs head and rows arrays');
+    if (b.tabs) { if (!Array.isArray(b.tabs)) err(key, 'tabs must be an array'); else b.tabs.forEach((t) => (t.body || []).forEach(shape)); }
+    if (b.dialog && !Array.isArray(b.dialog)) err(key, 'dialog must be an array');
+    if ((b.ol && !Array.isArray(b.ol)) || (b.ul && !Array.isArray(b.ul))) err(key, 'ol/ul must be arrays');
+  };
+  (l.body || []).forEach(shape);
   const qs = (l.check || []).map((q) => [q.q, stemWords(q.q)]);
   qs.forEach(([qa, a], i) => qs.slice(i + 1).forEach(([qb, b]) => {
     const inter = [...a].filter((w) => b.has(w)).length; const uni = new Set([...a, ...b]).size;
