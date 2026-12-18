@@ -104,7 +104,7 @@ deepen2('opsadvanced.m1.l1', {
       { l: 'Pre-trip, check-in', s: '06:00', e: '07:00', tone: 'info', note: 'On duty' },
       { l: 'Loading', s: '07:00', e: '09:00', tone: 'warning', note: 'Window runs, no driving' },
       { l: 'Drive', s: '09:00', e: '14:30', tone: 'success', note: '5.5 h' },
-      { l: 'Break and fuel', s: '14:30', e: '15:20', tone: 'neutral', note: 'Resets break count' },
+      { l: 'Break and fuel', s: '14:30', e: '15:20', tone: 'neutral', note: 'Break taken' },
       { l: 'Drive', s: '15:20', e: '19:15', tone: 'success', note: '3.9 h' }
     ], note: 'The plan from "Does it fit?" below: 9.4 hours of driving fits the 11-hour clock, but after the 2-hour load only 45 minutes of window are left at arrival.' },
     { h: 'The same request, two ways' },
@@ -735,11 +735,11 @@ deepen2('opsadvanced.m5.l2', {
     `Work out a delivery time for each option, not a feeling. A short repair can lose to a [[Repower|repower]] if the original driver's 14-hour window runs out after the repair; a repower can lose if the relief driver is three hours away.`,
     { ig: 'gantt', icon: 'clock', title: 'Breakdown at 10:00, 200 miles from the receiver', from: '10:00', to: '20:00', ticks: ['10:00', '12:00', '14:00', '16:00', '18:00', '20:00'], rows: [
       { l: 'Repair: shop work', s: '10:00', e: '15:30', tone: 'warning', note: 'Parts arrive 14:00' },
-      { l: 'Repair: original driver', s: '15:30', e: '17:00', tone: 'critical', note: 'Window ends 17:00: 1.5 h of a 4 h drive' },
-      { l: 'Repower: relief drive in', s: '10:30', e: '12:30', tone: 'neutral', note: 'Relief driver 100 mi away' },
+      { l: 'Repair: original driver', s: '15:30', e: '17:00', tone: 'critical', note: 'Hours run out 17:00' },
+      { l: 'Repower: relief drive in', s: '10:30', e: '12:30', tone: 'neutral', note: 'Relief is 100 mi away' },
       { l: 'Repower: handover', s: '12:30', e: '13:00', tone: 'info', note: 'Seal check, photos' },
       { l: 'Repower: to receiver', s: '13:00', e: '17:00', tone: 'success', note: 'ETA 17:00' }
-    ], note: 'The repair looks quicker until the first driver\'s hours run out mid-trip.' },
+    ], note: 'The repair looks quicker until the first driver\'s 14-hour window ends at 17:00, with only 1.5 hours of the 4-hour drive done.' },
     { h: 'Handovers: two ways' },
     { tabs: [
       { label: 'Quick swap', body: [
