@@ -82,7 +82,7 @@ function viewWelcome() {
   const html = `<div class="page welcome">
     <section class="hero welcome-hero" aria-labelledby="welcomeTitle">
       <div class="welcome-hero__text">
-        <span class="eyebrow">T Academy · Fleet operations training</span>
+        <span class="eyebrow">Trucking Academy · Fleet operations training</span>
         <h1 id="welcomeTitle">Be ready for the call before it comes.</h1>
         <p>Hands-on training for the people who keep trucks moving: maintenance, safety, dispatch, after-hours and security. Practise real driver calls, decisions and paperwork, from your first day with no trucking experience to leading the team.</p>
         <div class="welcome-hero__cta">
@@ -104,7 +104,7 @@ function viewWelcome() {
     <ul class="welcome-stats mt-6" aria-label="What's inside">${stats.map(([n, l]) => `<li><strong class="num">${n}</strong><span>${l}</span></li>`).join('')}</ul>
 
     ${(() => { const items = WELCOME_NEW.filter((n) => n.ok()).slice(0, WELCOME_NEW_MAX); return items.length ? `<section class="welcome-sec" aria-labelledby="welcomeNewTitle">
-      <div class="welcome-sec__head"><span class="eyebrow">Just added</span><h2 id="welcomeNewTitle" class="welcome-h2">New in T Academy</h2></div>
+      <div class="welcome-sec__head"><span class="eyebrow">Just added</span><h2 id="welcomeNewTitle" class="welcome-h2">New in Trucking Academy</h2></div>
       <div class="grid grid--3 welcome-new">${items.map((n) => { const v = (x) => (typeof x === 'function' ? x() : x); return `<a class="card welcome-new__item" href="${n.href}"${n.scroll ? ` data-welcome-scroll="${n.scroll}"` : ''}>
         <div class="welcome-new__top"><span class="welcome-new__icon">${icon(n.icon)}</span><span class="welcome-new__kind">${esc(n.kind)}</span><span class="welcome-new__tag">New</span></div>
         <h3>${esc(n.title)}</h3><p>${esc(v(n.text))}</p>
@@ -174,7 +174,7 @@ function viewWelcome() {
     <footer class="welcome-footer" aria-label="Site footer">
       <div class="welcome-footer__top">
         <div class="welcome-footer__brand">
-          <a href="#/welcome" class="brand" aria-label="T Academy"><span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 32 32"><defs><linearGradient id="bsf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d6c9d"/><stop offset="1" stop-color="#1a4670"/></linearGradient></defs><rect class="brand__bg" width="32" height="32" rx="7" style="fill:url(#bsf)"/><path class="brand__s" d="M11.5 5.25 24.5 5.25 24.5 9.75 19 9.75 19 23.5 15.75 26.75 13 26.75 13 9.75 7.5 9.75Z"/></svg></span><span class="brand__text"><strong>T Academy</strong><small>Fleet Operations Training</small></span></a>
+          <a href="#/welcome" class="brand" aria-label="Trucking Academy"><span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 32 32"><defs><linearGradient id="bsf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d6c9d"/><stop offset="1" stop-color="#1a4670"/></linearGradient></defs><rect class="brand__bg" width="32" height="32" rx="7" style="fill:url(#bsf)"/><path class="brand__s" d="M11.5 5.25 24.5 5.25 24.5 9.75 19 9.75 19 23.5 15.75 26.75 13 26.75 13 9.75 7.5 9.75Z"/></svg></span><span class="brand__text"><strong>Trucking Academy</strong><small>Fleet Operations Training</small></span></a>
           <p>Be ready for the call before it comes. Fleet operations training, from your first night shift to team lead.</p>
           <a class="btn btn--primary btn--sm" href="${demoHref}">${icon('play', 'icon--sm')} Start the free lesson</a>
         </div>
@@ -186,7 +186,7 @@ function viewWelcome() {
         ].map(([h, links]) => `<div><h2>${h}</h2><ul>${links.map(([href, t]) => `<li><a href="${href}">${t}</a></li>`).join('')}</ul></div>`).join('')}</nav>
       </div>
       <div class="welcome-footer__bottom">
-        <p>© ${new Date().getFullYear()} T Academy. Training material only: companies and people in lessons are fictional, U.S. rules are summarised from 49 CFR, and your company's procedures come first.${typeof CALLDESK_VOICE_NOTE !== 'undefined' ? ' ' + esc(CALLDESK_VOICE_NOTE) : ''}</p>
+        <p>© ${new Date().getFullYear()} Trucking Academy. Training material only: companies and people in lessons are fictional, U.S. rules are summarised from 49 CFR, and your company's procedures come first.${typeof CALLDESK_VOICE_NOTE !== 'undefined' ? ' ' + esc(CALLDESK_VOICE_NOTE) : ''}</p>
         <button type="button" class="btn btn--ghost btn--sm" data-welcome-top>${icon('chev-u', 'icon--sm')} Back to top</button>
       </div>
     </footer>

@@ -1,4 +1,4 @@
-# T Academy
+# Trucking Academy
 
 Fleet Operations Training: six departments (Maintenance & Safety After-Hours,
 Maintenance, Safety & Compliance, After-Hours, Operations & Dispatch, Security),

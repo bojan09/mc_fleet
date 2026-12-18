@@ -1,4 +1,4 @@
--- T Academy — modules a trainer assigns to a group, with an optional due
+-- Trucking Academy — modules a trainer assigns to a group, with an optional due
 -- date. Run after 03. Owners manage them; members can read them.
 create table public.assignments (
   id         uuid primary key default gen_random_uuid(),

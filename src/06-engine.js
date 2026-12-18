@@ -665,7 +665,7 @@ function router() {
         if (location.hash !== hash) return;
         view.innerHTML = `<div class="page">${stateBlock({ ic: 'alert', title: 'This lesson couldn’t load', text: navigator.onLine ? 'Please try again in a moment.' : 'You’re offline and this lesson hasn’t been saved on this device yet. Connect to the internet to open it.', error: true, action: '<button type="button" class="btn btn--primary" data-retry-content>Try again</button>' })}</div>`;
         const b = $('[data-retry-content]', view); if (b) b.addEventListener('click', () => router());
-        document.title = 'Couldn’t load · T Academy';
+        document.title = 'Couldn’t load · Trucking Academy';
       });
     return;
   }
@@ -679,7 +679,7 @@ function router() {
   setCrumbs(out.crumbs || []);
   setNav(out.nav, out.bottom);
   document.documentElement.classList.toggle('is-landing', !!out.landing);
-  document.title = `${out.title ? out.title + ' · ' : ''}T Academy`;
+  document.title = `${out.title ? out.title + ' · ' : ''}Trucking Academy`;
   $('#announcer').textContent = out.title || 'Dashboard';
   mountWidgets(view);
   mountExercises(view);
@@ -874,7 +874,7 @@ function viewDashboard() {
           <a class="dash-top__avatar" href="#/profile" aria-label="Your profile">${avatarHTML(56)}</a>
           <div class="grow">
             <span class="eyebrow">${greet}</span>
-            <h1 id="dashTitle">${first ? esc(first) : 'Welcome to T Academy'}</h1>
+            <h1 id="dashTitle">${first ? esc(first) : 'Welcome to Trucking Academy'}</h1>
             <p class="dash-top__role">${roleLine || `<a href="#/profile">Add your role and company</a>`}</p>
           </div>
         </div>
@@ -1531,14 +1531,14 @@ function certificateHTML(t) {
   const date = f && f.at ? new Date(f.at).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
   return `<div class="certificate">
     <div class="cert-seal">${icon('award', 'icon--lg')}</div>
-    <p class="cert-eyebrow mt-4">T Academy · Fleet Operations Training · Certificate of Completion</p>
+    <p class="cert-eyebrow mt-4">Trucking Academy · Fleet Operations Training · Certificate of Completion</p>
     <h2>${esc(t.title)}</h2>
     <p>This certifies that</p>
     <div class="cert-name">${esc(state.name || 'Your Name')}</div>
     <p>has completed the ${t.level} curriculum and passed the final ${t.final.kind === 'sim' ? 'simulation' : 'assessment'}<br>with a score of <strong style="color:#0b1a2e">${f ? pct(f.score) : 0}%</strong>.</p>
     <div class="cert-meta"><div><strong>${date}</strong>Date awarded</div><div><strong>${t.modules.length} modules · ${t.modules.reduce((a, m) => a + m.lessons.length, 0)} lessons</strong>Curriculum</div>${(state.certIds || {})[t.id] ? `<div><strong>${esc(state.certIds[t.id])}</strong>Verification code</div>` : `<div><strong>MCA-${t.id.slice(0, 3).toUpperCase()}-${(f && f.at ? f.at : 0).toString(36).toUpperCase().slice(-6)}</strong>Record ID</div>`}</div>
     ${(state.certIds || {})[t.id] ? `<div class="cert-check">${qrSVG(VERIFY_BASE + state.certIds[t.id], 'QR code: check this certificate online')}<p class="cert-verify">Scan or visit<br>${esc(VERIFY_BASE.replace(/^https:\/\//, ''))}${esc(state.certIds[t.id])}</p></div>` : ''}
-    <p class="cert-note">A self-paced training record from T Academy; the final assessment is unsupervised. It is not a CDL, government license or third-party industry certification.</p>
+    <p class="cert-note">A self-paced training record from Trucking Academy; the final assessment is unsupervised. It is not a CDL, government license or third-party industry certification.</p>
   </div>`;
 }
 function showCertificate(t) {
@@ -2484,7 +2484,7 @@ function askInstallOnce() {
   installAskTimer = setTimeout(() => {
     if (installAnswer() || isStandalone()) return;
     setInstallAnswer('asked'); // shown once, even if it is closed without an answer
-    toast({ kind: 'info', icon: 'download', title: 'Is T Academy installed on this device?', text: 'We\'ll only ask once.', timeout: 0, actions: [
+    toast({ kind: 'info', icon: 'download', title: 'Is Trucking Academy installed on this device?', text: 'We\'ll only ask once.', timeout: 0, actions: [
       { label: 'Yes', onClick: () => { setInstallAnswer('installed'); toast({ kind: 'success', title: 'Got it, we won\'t ask again', text: `If you need it later, it\'s in ${INSTALL_WHERE}.`, timeout: 8000 }); } },
       { label: 'No', quiet: true, onClick: () => { setInstallAnswer('no'); toast({ title: 'No problem', text: `You can install it any time from ${INSTALL_WHERE}.`, timeout: 8000 }); } }
     ] });
@@ -2496,7 +2496,7 @@ async function promptInstall() {
   const ev = deferredInstall; deferredInstall = null;
   ev.prompt();
   const { outcome } = await ev.userChoice;
-  if (outcome === 'accepted') { setInstallAnswer('installed'); toast({ kind: 'success', title: 'Installing T Academy', text: 'Open it from your home screen or app list.', icon: 'download' }); }
+  if (outcome === 'accepted') { setInstallAnswer('installed'); toast({ kind: 'success', title: 'Installing Trucking Academy', text: 'Open it from your home screen or app list.', icon: 'download' }); }
   return true;
 }
 function setupPWA() {
@@ -2519,24 +2519,24 @@ function setupPWA() {
     });
   }
   if (isStandalone()) setInstallAnswer('installed'); // opened as the installed app
-  // The academy was renamed (now T Academy). Explain once per installed app
+  // The academy was renamed (now Trucking Academy). Explain once per installed app
   // how the home-screen name catches up. iPhone and iPad never refresh a
   // home-screen app's name or icon, and removing the icon also removes what it
   // stored, so explain the safe order. Other browsers update from the manifest.
   // (Key bumped for each rename so earlier notes don't hide this one.)
   if (isStandalone()) {
-    const RENAME_KEY = 'mca-rename-note-t';
+    const RENAME_KEY = 'mca-rename-note-trucking';
     let seen = 'blocked'; try { seen = localStorage.getItem(RENAME_KEY); } catch (e) { /* storage blocked */ }
     if (!seen) {
       try { localStorage.setItem(RENAME_KEY, '1'); } catch (e) { /* storage blocked */ }
       const signedIn = cloudHasSession();
       const apple = isAppleMobile();
-      setTimeout(() => toast({ kind: 'info', icon: 'download', title: 'We\'re now called T Academy', timeout: 0,
+      setTimeout(() => toast({ kind: 'info', icon: 'download', title: 'We\'re now called Trucking Academy', timeout: 0,
         text: !apple
           ? 'Same lessons, same progress, new name. If your home screen or app list still shows the old name, it updates on its own the next time your browser checks the app, usually within a few days.'
           : signedIn
-            ? 'Same lessons, same progress. iPhone and iPad keep the name and icon from when the app was added. To update them, remove the icon and add T Academy again from Safari. Your progress is saved to your account.'
-            : 'Same lessons, same progress. iPhone and iPad keep the name and icon from when the app was added. To update them, first sign in so your progress is saved to your account, then remove the icon and add T Academy again from Safari.',
+            ? 'Same lessons, same progress. iPhone and iPad keep the name and icon from when the app was added. To update them, remove the icon and add Trucking Academy again from Safari. Your progress is saved to your account.'
+            : 'Same lessons, same progress. iPhone and iPad keep the name and icon from when the app was added. To update them, first sign in so your progress is saved to your account, then remove the icon and add Trucking Academy again from Safari.',
         action: apple && !signedIn ? { label: 'Sign in', onClick: () => openAuth('in') } : undefined }), 4000);
     }
   }

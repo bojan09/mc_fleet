@@ -9,13 +9,13 @@ const TERMS_UPDATED = 'December 2026';
 function viewTerms() {
   const sec = (id, t, body) => `<section class="pv-sec" id="terms-${id}"><h2>${t}</h2>${body}</section>`;
   const p = (s) => `<p>${s}</p>`;
-  const toc = [['what', 'What T Academy is'], ['advice', 'Training, not advice'], ['certs', 'Certificates'], ['accounts', 'Accounts'], ['use', 'Using the site fairly'], ['teams', 'Trainer groups'], ['content', 'Content and credits'], ['service', 'The service can change'], ['liability', 'No guarantees'], ['changes', 'Changes to these terms']];
+  const toc = [['what', 'What Trucking Academy is'], ['advice', 'Training, not advice'], ['certs', 'Certificates'], ['accounts', 'Accounts'], ['use', 'Using the site fairly'], ['teams', 'Trainer groups'], ['content', 'Content and credits'], ['service', 'The service can change'], ['liability', 'No guarantees'], ['changes', 'Changes to these terms']];
   const html = `<div class="page page--narrow pv">
-    ${pageHead({ eyebrow: `${icon('file', 'icon--sm')} Terms`, title: 'Terms of use', text: `The rules for using T Academy, in plain words. Last updated ${TERMS_UPDATED}.` })}
-    <div class="callout callout--info" role="note"><span class="callout__icon">${icon('info')}</span><div><h2 class="pv-short">The short version</h2><p>T Academy is a free training site. It teaches the general job; your company's procedures and the regulations themselves always come first. Certificates show you finished a course here, nothing more. Use the site honestly, keep your account to yourself, and don't try to break it.</p></div></div>
+    ${pageHead({ eyebrow: `${icon('file', 'icon--sm')} Terms`, title: 'Terms of use', text: `The rules for using Trucking Academy, in plain words. Last updated ${TERMS_UPDATED}.` })}
+    <div class="callout callout--info" role="note"><span class="callout__icon">${icon('info')}</span><div><h2 class="pv-short">The short version</h2><p>Trucking Academy is a free training site. It teaches the general job; your company's procedures and the regulations themselves always come first. Certificates show you finished a course here, nothing more. Use the site honestly, keep your account to yourself, and don't try to break it.</p></div></div>
     <nav class="terms-toc" aria-label="On this page"><ol>${toc.map(([id, t]) => `<li><a href="#/terms" data-terms-jump="terms-${id}">${t}</a></li>`).join('')}</ol></nav>
 
-    ${sec('what', 'What T Academy is', p('T Academy is an online training course for fleet operations work: maintenance, safety, after-hours, dispatch, security and related desks. You can use it without an account. By using the site, you agree to these terms. If you don\'t agree, please don\'t use it.'))}
+    ${sec('what', 'What Trucking Academy is', p('Trucking Academy is an online training course for fleet operations work: maintenance, safety, after-hours, dispatch, security and related desks. You can use it without an account. By using the site, you agree to these terms. If you don\'t agree, please don\'t use it.'))}
 
     ${sec('advice', 'Training, not advice', p('Lessons explain general U.S. rules and common good practice so you can learn the job. They are <strong>not legal, compliance, medical or safety advice</strong> for a specific situation.') + `<ul class="pv-list">${[
       'Rules are summarised from Title 49 of the Code of Federal Regulations and other public sources, as checked on the dates given in the lessons. Rules change; the official text is what counts.',
@@ -37,15 +37,15 @@ function viewTerms() {
 
     ${sec('teams', 'Trainer groups', p('Trainers who create a group can see the progress, scores, certificates and answers of the people who join it, as described on the <a href="#/privacy">Privacy</a> page. If you run a group for your company, you are responsible for telling your learners this and for having any permission your workplace requires. Learners can leave a group at any time.'))}
 
-    ${sec('content', 'Content and credits', p('The lesson text, exercises, scenarios and design are © T Academy. You may use them for your own learning and to train your own team through the site; please don\'t republish them elsewhere.') + `<ul class="pv-list">${[
+    ${sec('content', 'Content and credits', p('The lesson text, exercises, scenarios and design are © Trucking Academy. You may use them for your own learning and to train your own team through the site; please don\'t republish them elsewhere.') + `<ul class="pv-list">${[
       'Photos in the Visual Library belong to their authors and are used under the licences shown with each photo.',
       'Call Desk voices are AI-generated and the people are fictional. Voices are made with Piper TTS from the LibriTTS-R dataset (CC BY 4.0).',
-      'Product and company names in Software & Platforms (for example Samsara and Fleetio) belong to their owners. T Academy is not affiliated with or endorsed by them, and doesn\'t show their screens.'
+      'Product and company names in Software & Platforms (for example Samsara and Fleetio) belong to their owners. Trucking Academy is not affiliated with or endorsed by them, and doesn\'t show their screens.'
     ].map((t) => `<li>${icon('info', 'icon--sm')}<span>${t}</span></li>`).join('')}</ul>`)}
 
-    ${sec('service', 'The service can change', p('T Academy is provided free of charge. We may add, change or remove lessons, features or the whole service at any time, and the site may sometimes be unavailable. Progress kept only in your browser can be lost if you clear your browser data; signing in keeps a copy with your account.'))}
+    ${sec('service', 'The service can change', p('Trucking Academy is provided free of charge. We may add, change or remove lessons, features or the whole service at any time, and the site may sometimes be unavailable. Progress kept only in your browser can be lost if you clear your browser data; signing in keeps a copy with your account.'))}
 
-    ${sec('liability', 'No guarantees', p('We work to keep the content accurate and up to date, but the site is provided "as is", without any promise that it is complete, current, error-free or fit for a particular purpose. To the fullest extent the law allows, T Academy is not responsible for any loss or damage that comes from using the site or relying on its content. Nothing in these terms limits rights you have by law that can\'t be limited.') + p(`Spot a mistake? <a href="#/contact">Tell us</a> and we'll fix it.`))}
+    ${sec('liability', 'No guarantees', p('We work to keep the content accurate and up to date, but the site is provided "as is", without any promise that it is complete, current, error-free or fit for a particular purpose. To the fullest extent the law allows, Trucking Academy is not responsible for any loss or damage that comes from using the site or relying on its content. Nothing in these terms limits rights you have by law that can\'t be limited.') + p(`Spot a mistake? <a href="#/contact">Tell us</a> and we'll fix it.`))}
 
     ${sec('changes', 'Changes to these terms', p('If we change these terms, we will update the date at the top of this page. Using the site after a change means you accept the new terms. Questions about the terms: see <a href="#/contact">Contact</a>.'))}
   </div>`;
@@ -69,7 +69,7 @@ const CONTACT_TOPICS = [
   { icon: 'zap', title: 'Something isn\'t working', text: 'A page that won\'t load, audio that won\'t play, progress that didn\'t sync.', subject: 'Something is not working', body: 'What you were doing:\nWhat happened:\nDevice and browser (for example iPhone, Safari):\n' },
   { icon: 'message', title: 'Ideas and anything else', text: 'A lesson you\'d like to see, feedback, or a question that fits nowhere else.', subject: 'Idea or question', body: '' }
 ];
-const contactHref = (t) => `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`T Academy: ${t.subject}`)}${t.body ? `&body=${encodeURIComponent(t.body)}` : ''}`;
+const contactHref = (t) => `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Trucking Academy: ${t.subject}`)}${t.body ? `&body=${encodeURIComponent(t.body)}` : ''}`;
 
 function viewContact() {
   const html = `<div class="page page--narrow pv">
@@ -93,7 +93,7 @@ function viewContact() {
       ].map(([h, t]) => `<li>${icon('chev-r', 'icon--sm')}<span><a href="${h}">${t}</a></span></li>`).join('')}</ul>
     </section>
 
-    <div class="callout callout--warning" role="note"><span class="callout__icon">${icon('alert')}</span><div><p><strong>Not for emergencies or live calls.</strong> T Academy is a training site. For an emergency on the road, call 911. For a real work situation, follow your company's procedure and contact your team leader.</p></div></div>
+    <div class="callout callout--warning" role="note"><span class="callout__icon">${icon('alert')}</span><div><p><strong>Not for emergencies or live calls.</strong> Trucking Academy is a training site. For an emergency on the road, call 911. For a real work situation, follow your company's procedure and contact your team leader.</p></div></div>
   </div>`;
   return {
     html, title: 'Contact', nav: 'privacy', crumbs: [['Contact']],
