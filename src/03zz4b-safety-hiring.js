@@ -377,8 +377,8 @@ SAFETY.modules.push({
         ] } },
         { h: '4. Road test skills' },
         { exercise: { type: 'multi', prompt: 'Which skills must a 391.31 road test cover? Select all that apply.', options: [
-          { text: 'Pre-trip inspection', correct: true, why: 'Listed in 391.31(c).' },
-          { text: 'Backing and parking', correct: true, why: 'Listed in 391.31(c).' },
+          { text: 'Pre-trip inspection', correct: true, why: '391.31(c) lists the pre-trip inspection.' },
+          { text: 'Backing and parking', correct: true, why: '391.31(c) lists backing and parking.' },
           { text: 'Filling in an ELD log', correct: false, why: 'Not one of the road test skills.' },
           { text: 'Coupling and uncoupling combination units', correct: true, why: 'Required if they will drive combinations.' },
           { text: 'Changing a tire on the roadside', correct: false, why: 'Not one of the road test skills.' },
@@ -499,16 +499,16 @@ SAFETY_ADV.modules.push({
       practical: { title: 'Decide and record', blocks: [
         { h: '1. Rule, standard or judgment?' },
         { exercise: { type: 'classify', prompt: 'Which kind of finding is each?', categories: ['Rule', 'Company standard', 'Judgment'], items: [
-          { text: 'License currently suspended', answer: 'Rule', why: 'Disqualified under 391.15.' },
+          { text: 'License currently suspended', answer: 'Rule', why: 'A suspended license disqualifies the driver under 391.15.' },
           { text: 'Four moving violations in 3 years; policy allows two', answer: 'Company standard', why: 'The written policy decides.' },
           { text: 'A crash the previous employer called non-preventable', answer: 'Judgment', why: 'Weigh the explanation and document it.' },
           { text: 'Clearinghouse violation, return-to-duty not complete', answer: 'Rule', why: 'Prohibited from safety-sensitive work.' },
-          { text: 'Gap of 5 months between jobs, explained as family leave', answer: 'Judgment', why: 'Reasonable explanation, recorded.' }
+          { text: 'Gap of 5 months between jobs, explained as family leave', answer: 'Judgment', why: 'A reasonable explanation; record it and decide.' }
         ] } },
         { h: '2. Write the decision note' },
         { exercise: { type: 'multi', prompt: 'What belongs in a hiring decision note? Select all that apply.', options: [
           { text: 'What the records showed', correct: true, why: 'The facts behind the decision.' },
-          { text: 'Which written standard was applied', correct: true, why: 'Shows consistency.' },
+          { text: 'Which written standard was applied', correct: true, why: 'Naming the standard shows every applicant is treated the same.' },
           { text: 'Who decided and when', correct: true, why: 'Accountability for the decision.' },
           { text: 'The recruiter\'s opinion of the driver\'s personality', correct: false, why: 'Not a safety fact.' },
           { text: 'How urgently operations needed drivers', correct: false, why: 'Need doesn\'t change the standard.' }
@@ -649,7 +649,7 @@ SAFETY_ADV.modules.push({
         { accordion: [{ title: 'Show the working', text: 'The full query must come before the first drive (May 6). It was run May 7, one day late. The drug test (May 5) was in time, and the MVRs (May 30) were within 30 days of May 4.' }] },
         { h: '3. The right fix' },
         { exercise: { type: 'choose', prompt: 'An annual review note is missing for a driver whose MVR was pulled 3 months ago. You:', options: [
-          { text: 'Write a note dated 3 months ago', correct: false, why: 'Back-dating is falsification.' },
+          { text: 'Write a note dated 3 months ago', correct: false, why: 'Back-dating a review note is falsification.' },
           { text: 'Review it today, date it today and note the gap', correct: true, why: 'An honest, dated fix plus a record.' },
           { text: 'Wait for next year\'s MVR and review then', correct: false, why: 'Leaves the gap open for 9 months.' },
           { text: 'Take the file out of the audit sample', correct: false, why: 'Hiding a file is worse than the gap.' }

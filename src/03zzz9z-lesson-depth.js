@@ -1242,10 +1242,10 @@ deepen('safexpert.m2.l2', {
     { accordion: [{ title: 'Show the working', text: '8 ÷ 4.0 = 2.0 per million miles; 6 ÷ 2.5 = 2.4. More crashes this year, but a lower rate.' }] },
     { h: '2. Trend or noise?' },
     { exercise: { type: 'classify', prompt: 'Is each a trend worth acting on, or too little data?', categories: ['Act on it', 'Too little data yet'], items: [
-      { text: '2 crashes this month after 0 last month, 30-truck fleet', answer: 'Too little data yet', why: 'Small numbers swing.' },
-      { text: 'Backing incidents up in 9 of the last 12 months', answer: 'Act on it', why: 'A sustained pattern.' },
+      { text: '2 crashes this month after 0 last month, 30-truck fleet', answer: 'Too little data yet', why: 'Small numbers swing a lot in a small fleet.' },
+      { text: 'Backing incidents up in 9 of the last 12 months', answer: 'Act on it', why: 'A sustained pattern over a year is worth acting on.' },
       { text: 'One driver with 3 hard-braking events in a day', answer: 'Too little data yet', why: 'Coach, but not a fleet trend.' },
-      { text: 'Rear-ends cause half of claim cost over 12 months', answer: 'Act on it', why: 'Clear cost concentration.' }
+      { text: 'Rear-ends cause half of claim cost over 12 months', answer: 'Act on it', why: 'A clear cost concentration over a year shows where to act.' }
     ] } },
     { h: '3. Plan steps' },
     { exercise: { type: 'order', prompt: 'Put the trend-to-plan steps in order.', items: ['Check the data: enough points, normalized, same definitions', 'Rank by severity and frequency', 'Choose controls for the top items', 'Set a review date and a measure'] } },
@@ -1545,19 +1545,19 @@ deepen('safety.m3.l1', {
       { text: 'Driving at hour 15 after coming on duty', answer: 'Violation', why: 'Past the 14-hour window.' },
       { text: '30-minute break after 7 hours of driving', answer: 'Within the rules', why: 'Before the 8-hour mark.' },
       { text: '9 hours of driving with no break', answer: 'Violation', why: 'Break needed after 8 hours of driving.' },
-      { text: 'Driving 2 hours logged as off duty', answer: 'Violation', why: 'Falsified record.' },
+      { text: 'Driving 2 hours logged as off duty', answer: 'Violation', why: 'Logging driving as off duty is a falsified record.' },
       { text: '11 hours of driving within a 14-hour window, after 10 hours off', answer: 'Within the rules', why: 'At the limits, not over.' }
     ] } },
     { h: '3. Who decides?' },
     { exercise: { type: 'classify', prompt: 'Who decides each?', categories: ['Driver', 'Dispatch', 'Safety'], items: [
       { text: 'Whether they are too tired to drive', answer: 'Driver', why: 'Only the driver knows.' },
-      { text: 'Replanning a load that won\'t fit the hours', answer: 'Dispatch', why: 'Planning is theirs.' },
+      { text: 'Replanning a load that won\'t fit the hours', answer: 'Dispatch', why: 'Planning is dispatch\'s job.' },
       { text: 'Whether an exception in the rules applies', answer: 'Safety', why: 'Rule questions go to safety.' }
     ] } },
     { h: '4. Unassigned driving' },
     { exercise: { type: 'choose', prompt: 'A log audit shows 2 hours of driving on a truck with nobody logged in. What happens?', options: [
       { text: 'It is assigned to the driver who drove, or explained in writing', correct: true, why: 'Unassigned driving must be resolved.' },
-      { text: 'It is deleted as a system error', correct: false, why: 'Not without checking.' },
+      { text: 'It is deleted as a system error', correct: false, why: 'Unassigned driving must be checked, not deleted.' },
       { text: 'It is ignored if under 3 hours', correct: false, why: 'There is no such exemption.' },
       { text: 'The truck goes out of service', correct: false, why: 'The record needs fixing, not the truck.' }
     ] } }
@@ -1601,24 +1601,24 @@ deepen('safexpert.m3.l2', {
     { exercise: { type: 'order', prompt: 'Rank these fixes for repeated dock backing incidents, strongest first.', items: ['Stop night deliveries to the unlit dock', 'Install a backup camera on the tractors', 'Get-out-and-look rule with monthly audits', 'Backing refresher training', 'Poster in the break room'] } },
     { h: '2. Root cause or symptom?' },
     { exercise: { type: 'classify', prompt: 'Is each a root cause the company can change, or a symptom?', categories: ['Root cause we control', 'Symptom'], items: [
-      { text: 'Driver followed too closely', answer: 'Symptom', why: 'Ask why.' },
+      { text: 'Driver followed too closely', answer: 'Symptom', why: 'This is what happened; ask why it happened.' },
       { text: 'No rule to replan after late pickups', answer: 'Root cause we control', why: 'A process the company owns.' },
       { text: 'Driver was rushing', answer: 'Symptom', why: 'Why was there pressure?' },
-      { text: 'Appointments booked with no slack on a congested route', answer: 'Root cause we control', why: 'Planning can change.' }
+      { text: 'Appointments booked with no slack on a congested route', answer: 'Root cause we control', why: 'Planning is a process the company can change.' }
     ] } },
     { h: '3. Write the action' },
     { exercise: { type: 'choose', prompt: 'Which corrective action is written well?', options: [
       { text: '"Add replan rule for pickups >2 h late. Owner: ops manager. Due 15 Jan. Check: audit 20 late pickups in Feb."', correct: true, why: 'What, who, when and how it is checked.' },
       { text: '"Drivers to be more careful."', correct: false, why: 'No owner, date or check.' },
-      { text: '"Look into planning issues."', correct: false, why: 'Vague.' },
-      { text: '"Remind dispatch about safety."', correct: false, why: 'A weak reminder.' }
+      { text: '"Look into planning issues."', correct: false, why: 'Too vague: no owner, date or check.' },
+      { text: '"Remind dispatch about safety."', correct: false, why: 'A reminder is a weak action with no check.' }
     ] } },
     { h: '4. Closed?' },
     { exercise: { type: 'multi', prompt: 'Which show a corrective action is truly closed? Select all that apply.', options: [
-      { text: 'The change is in place', correct: true, why: 'Done.' },
-      { text: 'A check confirmed it works as intended', correct: true, why: 'Verified.' },
-      { text: 'The measure it targeted has moved', correct: true, why: 'Effective.' },
-      { text: 'An email announced it', correct: false, why: 'Announced, not done.' }
+      { text: 'The change is in place', correct: true, why: 'First, the change must actually be done.' },
+      { text: 'A check confirmed it works as intended', correct: true, why: 'A check verifies it works as intended.' },
+      { text: 'The measure it targeted has moved', correct: true, why: 'The target measure moving shows it was effective.' },
+      { text: 'An email announced it', correct: false, why: 'Announcing a change isn\'t doing it.' }
     ] } }
   ],
   checks: [
@@ -1656,10 +1656,10 @@ deepen('safexpert.m2.l1', {
     { h: '1. Leading or lagging?' },
     { exercise: { type: 'classify', prompt: 'Sort each measure.', categories: ['Leading', 'Lagging'], items: [
       { text: 'Injuries this quarter', answer: 'Lagging', why: 'Harm after it happens.' },
-      { text: 'Hard-braking events per 1,000 miles', answer: 'Leading', why: 'Behavior before harm.' },
-      { text: 'Out-of-service orders at roadside', answer: 'Lagging', why: 'A result.' },
+      { text: 'Hard-braking events per 1,000 miles', answer: 'Leading', why: 'It measures behavior before harm, so it\'s leading.' },
+      { text: 'Out-of-service orders at roadside', answer: 'Lagging', why: 'An OOS order is a result after the fact, so it\'s lagging.' },
       { text: 'Coaching sessions done on time', answer: 'Leading', why: 'Activity that prevents harm.' },
-      { text: 'Pre-trip defects reported and repaired', answer: 'Leading', why: 'Checks before harm.' }
+      { text: 'Pre-trip defects reported and repaired', answer: 'Leading', why: 'Checks done before harm are a leading measure.' }
     ] } },
     { h: '2. Normalize it' },
     { exercise: { type: 'extract', sourceLabel: 'Inspection data', source: 'Q1: 6 OOS orders in 40 inspections. Q2: 8 OOS orders in 80 inspections.', fields: [
@@ -1669,15 +1669,15 @@ deepen('safexpert.m2.l1', {
     { h: '3. Build the dashboard' },
     { exercise: { type: 'multi', prompt: 'What does each dashboard measure need? Select all that apply.', options: [
       { text: 'An owner', correct: true, why: 'Someone acts on it.' },
-      { text: 'A response when it moves', correct: true, why: 'Otherwise nothing changes.' },
-      { text: 'Normalized by miles or inspections where it makes sense', correct: true, why: 'Fair comparison.' },
-      { text: 'As many measures as the system can produce', correct: false, why: 'Fewer, better measures.' }
+      { text: 'A response when it moves', correct: true, why: 'Without a planned response, nothing changes when it moves.' },
+      { text: 'Normalized by miles or inspections where it makes sense', correct: true, why: 'Per-mile or per-inspection rates allow fair comparison.' },
+      { text: 'As many measures as the system can produce', correct: false, why: 'Fewer, owned measures get acted on; too many get ignored.' }
     ] } },
     { h: '4. Read the mix' },
     { exercise: { type: 'choose', prompt: 'Crashes fell this quarter, but speeding events rose and coaching fell behind. What do you tell leadership?', options: [
       { text: 'Good result, but risk is building; act on coaching', correct: true, why: 'Leading measures warn early.' },
       { text: 'Safety is improving; no action needed', correct: false, why: 'Ignores the warning signs.' },
-      { text: 'Crashes will certainly rise next quarter', correct: false, why: 'Too certain.' },
+      { text: 'Crashes will certainly rise next quarter', correct: false, why: 'Leading measures warn of risk; they can\'t promise an outcome.' },
       { text: 'The data is too mixed to say anything', correct: false, why: 'It says something useful.' }
     ] } }
   ],
@@ -1716,26 +1716,26 @@ deepen('safexpert.m3.l1', {
   practice: [
     { h: '1. Gather the facts' },
     { exercise: { type: 'multi', prompt: 'What should the board have before deciding? Select all that apply.', options: [
-      { text: 'Police report and photos', correct: true, why: 'Independent facts.' },
-      { text: 'Video and ELD or telematics data', correct: true, why: 'Speed, time, braking.' },
-      { text: 'The driver\'s account', correct: true, why: 'Fairness and context.' },
+      { text: 'Police report and photos', correct: true, why: 'They give independent facts about the crash.' },
+      { text: 'Video and ELD or telematics data', correct: true, why: 'They show speed, time and braking.' },
+      { text: 'The driver\'s account', correct: true, why: 'Hearing the driver gives fairness and context.' },
       { text: 'The driver\'s manager\'s opinion of their attitude', correct: false, why: 'Opinion, not evidence of the crash.' }
     ] } },
     { h: '2. Order the meeting' },
     { exercise: { type: 'order', prompt: 'Put the board steps in order.', items: ['State the written standard', 'Review the facts and video', 'Hear the driver\'s account', 'Decide the outcome by the standard', 'Record coaching and system fixes with a follow-up date'] } },
     { h: '3. Fair or not?' },
     { exercise: { type: 'classify', prompt: 'Does each practice keep the board fair and consistent?', categories: ['Fair', 'Unfair'], items: [
-      { text: 'Same written standard for every driver', answer: 'Fair', why: 'Consistency.' },
+      { text: 'Same written standard for every driver', answer: 'Fair', why: 'The same standard keeps outcomes consistent.' },
       { text: 'The driver\'s manager decides alone', answer: 'Unfair', why: 'Use members not directly involved.' },
-      { text: 'Outcome depends on the driver\'s tenure', answer: 'Unfair', why: 'Facts, not seniority.' },
-      { text: 'Driver can give their account', answer: 'Fair', why: 'Heard before deciding.' }
+      { text: 'Outcome depends on the driver\'s tenure', answer: 'Unfair', why: 'Decide on facts, not seniority.' },
+      { text: 'Driver can give their account', answer: 'Fair', why: 'The driver is heard before the decision.' }
     ] } },
     { h: '4. What does it change?' },
     { exercise: { type: 'choose', prompt: 'The board finds a crash not preventable. What changes in FMCSA\'s data?', options: [
       { text: 'Nothing, unless a CPDP request is accepted', correct: true, why: 'The decisions are separate.' },
       { text: 'The crash is removed from FMCSA\'s data', correct: false, why: 'Only CPDP affects that.' },
       { text: 'The police report is amended', correct: false, why: 'Not the board\'s role.' },
-      { text: 'The insurer must close the claim', correct: false, why: 'Liability is separate.' }
+      { text: 'The insurer must close the claim', correct: false, why: 'Insurance liability is separate from the board\'s decision.' }
     ] } }
   ],
   checks: [
@@ -1787,25 +1787,25 @@ deepen('safexpert.m5.l1', {
     { exercise: { type: 'classify', prompt: 'Is each training required by rule or the carrier\'s choice?', categories: ['Required', 'Company choice'], items: [
       { text: 'Entry-level driver training before a first Class A CDL', answer: 'Required', why: '49 CFR 380 subpart F.' },
       { text: 'Hazmat employee training', answer: 'Required', why: '49 CFR 172.704, at least every 3 years.' },
-      { text: 'Reasonable suspicion training for supervisors', answer: 'Required', why: '49 CFR 382.603.' },
+      { text: 'Reasonable suspicion training for supervisors', answer: 'Required', why: '49 CFR 382.603 requires it for supervisors.' },
       { text: 'Defensive driving refresher', answer: 'Company choice', why: 'Chosen from your risks.' },
       { text: 'Dock backing walk-through', answer: 'Company choice', why: 'Chosen from your data.' }
     ] } },
     { h: '2. Observable behavior' },
     { exercise: { type: 'choose', prompt: 'Which training goal is written as observable behavior?', options: [
       { text: 'Get out and look before every backing move at a dock', correct: true, why: 'Can be seen and checked.' },
-      { text: 'Be more aware when backing', correct: false, why: 'Can\'t be observed.' },
-      { text: 'Have a better safety attitude', correct: false, why: 'Vague.' },
-      { text: 'Understand the importance of backing safely', correct: false, why: 'Not a behavior.' }
+      { text: 'Be more aware when backing', correct: false, why: 'Awareness can\'t be observed or checked.' },
+      { text: 'Have a better safety attitude', correct: false, why: 'An attitude is too vague to observe.' },
+      { text: 'Understand the importance of backing safely', correct: false, why: 'Understanding isn\'t a behavior you can see.' }
     ] } },
     { h: '3. Order the steps' },
     { exercise: { type: 'order', prompt: 'Put the training cycle in order.', items: ['Find your top loss types', 'Write the behavior that should change', 'Train it short and practical', 'Check the data afterwards', 'Record who, what, when and by whom'] } },
     { h: '4. Prove it' },
     { exercise: { type: 'multi', prompt: 'An investigator asks for proof of a securement refresher. What helps? Select all that apply.', options: [
-      { text: 'Signed sign-in records with dates', correct: true, why: 'Shows who attended.' },
+      { text: 'Signed sign-in records with dates', correct: true, why: 'They show who attended and when.' },
       { text: 'The content version used', correct: true, why: 'Shows what was taught.' },
       { text: 'Results of a practical check', correct: true, why: 'Shows it was learned.' },
-      { text: 'A manager\'s statement that it was done', correct: false, why: 'Not a record.' }
+      { text: 'A manager\'s statement that it was done', correct: false, why: 'A statement isn\'t a training record.' }
     ] } }
   ],
   checks: [
@@ -1848,9 +1848,9 @@ deepen('safadvanced.m2.l3', {
     { h: '2. Is it a violation?' },
     { exercise: { type: 'classify', prompt: 'Does each start the return-to-duty process?', categories: ['Violation', 'Not a violation'], items: [
       { text: 'Verified positive drug test', answer: 'Violation', why: 'Verified by the MRO.' },
-      { text: 'Alcohol result of 0.04', answer: 'Violation', why: '0.04 or more.' },
-      { text: 'Refusal to test', answer: 'Violation', why: 'A refusal counts.' },
-      { text: 'Negative drug test', answer: 'Not a violation', why: 'Negative result.' }
+      { text: 'Alcohol result of 0.04', answer: 'Violation', why: '0.04 or more is a violation that starts return-to-duty.' },
+      { text: 'Refusal to test', answer: 'Violation', why: 'A refusal counts as a violation.' },
+      { text: 'Negative drug test', answer: 'Not a violation', why: 'A negative result is not a violation.' }
     ] } },
     { h: '3. Follow-up' },
     { exercise: { type: 'extract', sourceLabel: 'SAP plan', source: 'Driver 158: follow-up testing, 6 tests in the first 12 months, then 2 per year for the next 2 years. Return to duty: May 2026.', fields: [
@@ -1860,9 +1860,9 @@ deepen('safadvanced.m2.l3', {
     { accordion: [{ title: 'Show the working', text: '6 in the first year + 2 × 2 later years = 10 tests. The SAP sets the plan, which can last up to 5 years; 6 in 12 months is the minimum.' }] },
     { h: '4. Rehire' },
     { exercise: { type: 'choose', prompt: 'A driver completed return-to-duty and asks to come back. Must you rehire them?', options: [
-      { text: 'No; rehiring is company policy', correct: true, why: 'Not required.' },
+      { text: 'No; rehiring is company policy', correct: true, why: 'The rules allow a return; whether to rehire is the company\'s choice.' },
       { text: 'Yes; the rules require it', correct: false, why: 'Rehire is not required.' },
-      { text: 'Yes, after a 30-day wait', correct: false, why: 'No such rule.' },
+      { text: 'Yes, after a 30-day wait', correct: false, why: 'No such waiting period exists in the rules.' },
       { text: 'No; they can never drive again', correct: false, why: 'They can, once return-to-duty is done.' }
     ] } }
   ],
@@ -1956,18 +1956,18 @@ deepen('safadvanced.m4.l2', {
   practice: [
     { h: '1. Match the period' },
     { exercise: { type: 'classify', prompt: 'How long is each kept?', categories: ['3 months', '6 months', '1 year', '5 years'], items: [
-      { text: 'DVIRs', answer: '3 months', why: '396.11.' },
-      { text: 'Hours of service records', answer: '6 months', why: '395.8(k).' },
-      { text: 'Negative drug test results', answer: '1 year', why: '382.401.' },
-      { text: 'Verified positive results', answer: '5 years', why: '382.401.' },
-      { text: 'Refusal records', answer: '5 years', why: '382.401.' }
+      { text: 'DVIRs', answer: '3 months', why: '49 CFR 396.11 keeps DVIRs for 3 months.' },
+      { text: 'Hours of service records', answer: '6 months', why: '395.8(k) keeps hours records for 6 months.' },
+      { text: 'Negative drug test results', answer: '1 year', why: '382.401 keeps negative results for 1 year.' },
+      { text: 'Verified positive results', answer: '5 years', why: '382.401 keeps verified positives for 5 years.' },
+      { text: 'Refusal records', answer: '5 years', why: '382.401 keeps refusals for 5 years.' }
     ] } },
     { h: '2. Keep or destroy?' },
     { exercise: { type: 'classify', prompt: 'It is January 2027. Keep or destroy?', categories: ['Keep', 'Destroy'], items: [
-      { text: 'DVIR from August 2026', answer: 'Destroy', why: 'Past 3 months.' },
-      { text: 'Hours records tied to an open lawsuit', answer: 'Keep', why: 'Legal hold.' },
+      { text: 'DVIR from August 2026', answer: 'Destroy', why: 'More than 3 months old, so it can be destroyed.' },
+      { text: 'Hours records tied to an open lawsuit', answer: 'Keep', why: 'A legal hold overrides normal retention.' },
       { text: 'Qualification file, driver left in 2025', answer: 'Keep', why: 'Employment + 3 years.' },
-      { text: 'Accident register entry from 2025', answer: 'Keep', why: '3 years.' }
+      { text: 'Accident register entry from 2025', answer: 'Keep', why: 'The register is kept 3 years, so 2025 entries stay.' }
     ] } },
     { h: '3. Work out the date' },
     { exercise: { type: 'extract', sourceLabel: 'Record', source: 'Driver 640 left the company on 30 June 2026. Truck 715 was sold on 15 January 2027.', fields: [
@@ -1977,8 +1977,8 @@ deepen('safadvanced.m4.l2', {
     { accordion: [{ title: 'Show the working', text: 'DQ file: employment end June 2026 + 3 years = June 2029. Maintenance: 6 months after the truck leaves your control, 15 January + 6 months = 15 July 2027.' }] },
     { h: '4. Store it right' },
     { exercise: { type: 'choose', prompt: 'Where are drug and alcohol records kept?', options: [
-      { text: 'Separately and securely, with limited access', correct: true, why: 'Private records.' },
-      { text: 'In the driver\'s qualification file', correct: false, why: 'Keep them separate.' },
+      { text: 'Separately and securely, with limited access', correct: true, why: 'Drug and alcohol records are confidential and kept apart.' },
+      { text: 'In the driver\'s qualification file', correct: false, why: 'They must be kept separate from the DQ file.' },
       { text: 'In the shared dispatch folder', correct: false, why: 'Too many people can see it.' },
       { text: 'With the driver\'s payroll file', correct: false, why: 'Not secure for this.' }
     ] } }
@@ -2309,31 +2309,31 @@ deepen('safety.m1.l1', {
   practice: [
     { h: '1. Who sets the rule?' },
     { exercise: { type: 'classify', prompt: 'Who is behind each?', categories: ['FMCSA', 'State', 'CVSA', 'PHMSA'], items: [
-      { text: 'Writes the federal motor carrier safety regulations', answer: 'FMCSA', why: 'The FMCSRs.' },
-      { text: 'Issues CDLs', answer: 'State', why: 'States license drivers.' },
-      { text: 'Out-of-service criteria for inspectors', answer: 'CVSA', why: 'CVSA sets them.' },
-      { text: 'Hazardous materials rules', answer: 'PHMSA', why: 'PHMSA writes them.' }
+      { text: 'Writes the federal motor carrier safety regulations', answer: 'FMCSA', why: 'FMCSA writes the FMCSRs in 49 CFR Parts 350–399.' },
+      { text: 'Issues CDLs', answer: 'State', why: 'States issue CDLs, following federal Part 383 rules.' },
+      { text: 'Out-of-service criteria for inspectors', answer: 'CVSA', why: 'CVSA publishes the out-of-service criteria inspectors use.' },
+      { text: 'Hazardous materials rules', answer: 'PHMSA', why: 'PHMSA writes the hazmat rules in 49 CFR Parts 171–180.' }
     ] } },
     { h: '2. Which safety job?' },
     { exercise: { type: 'classify', prompt: 'Which part of safety\'s work is each?', categories: ['Qualify', 'Test', 'Monitor', 'Respond'], items: [
-      { text: 'Checking a new driver\'s medical status', answer: 'Qualify', why: 'Driver qualification.' },
+      { text: 'Checking a new driver\'s medical status', answer: 'Qualify', why: 'Medical status is part of driver qualification.' },
       { text: 'Random drug test selection', answer: 'Test', why: 'Drug and alcohol program.' },
-      { text: 'Reviewing hours-of-service logs', answer: 'Monitor', why: 'Hours and logs.' },
-      { text: 'Handling an audit notice', answer: 'Respond', why: 'Audits and crashes.' }
+      { text: 'Reviewing hours-of-service logs', answer: 'Monitor', why: 'Log reviews are how safety monitors hours.' },
+      { text: 'Handling an audit notice', answer: 'Respond', why: 'Audits are something safety responds to.' }
     ] } },
     { h: '3. Your part' },
     { exercise: { type: 'multi', prompt: 'What does every department owe safety? Select all that apply.', options: [
-      { text: 'Follow the rules for its own work', correct: true, why: 'Everyone does.' },
+      { text: 'Follow the rules for its own work', correct: true, why: 'Every department follows the rules for its own work.' },
       { text: 'Pass safety facts on quickly and accurately', correct: true, why: 'Safety acts on them.' },
-      { text: 'Stop work that looks unsafe and ask', correct: true, why: 'Stop and ask.' },
-      { text: 'Decide whether a driver is qualified', correct: false, why: 'Safety decides.' }
+      { text: 'Stop work that looks unsafe and ask', correct: true, why: 'Anyone can stop and ask when work looks unsafe.' },
+      { text: 'Decide whether a driver is qualified', correct: false, why: 'Only safety decides qualification.' }
     ] } },
     { h: '4. Quick fact' },
     { exercise: { type: 'choose', prompt: 'A dispatcher hears a driver\'s license was suspended. What first?', options: [
-      { text: 'Tell safety now; don\'t dispatch until they confirm', correct: true, why: 'Safety checks qualification.' },
+      { text: 'Tell safety now; don\'t dispatch until they confirm', correct: true, why: 'Safety checks qualification before the driver runs.' },
       { text: 'Dispatch the load; check later', correct: false, why: 'Could put an unqualified driver on the road.' },
       { text: 'Ask the driver to show their license', correct: false, why: 'Safety checks the record.' },
-      { text: 'Wait for the annual review', correct: false, why: 'Too late.' }
+      { text: 'Wait for the annual review', correct: false, why: 'A suspended driver can\'t drive today; waiting is too late.' }
     ] } }
   ],
   checks: [
@@ -2366,31 +2366,31 @@ deepen('safety.m1.l2', {
     { h: '1. Match the question' },
     { exercise: { type: 'classify', prompt: 'Which part covers each question?', categories: ['382', '391', '393', '395', '396'], items: [
       { text: 'When is a random drug test due?', answer: '382', why: 'Drug and alcohol testing.' },
-      { text: 'What goes in a driver qualification file?', answer: '391', why: 'Driver qualification.' },
-      { text: 'How many tie-downs does this load need?', answer: '393', why: 'Cargo securement.' },
-      { text: 'Can the driver use personal conveyance?', answer: '395', why: 'Hours of service.' },
-      { text: 'When is the annual inspection due?', answer: '396', why: 'Inspection and maintenance.' }
+      { text: 'What goes in a driver qualification file?', answer: '391', why: 'Part 391 covers driver qualification files.' },
+      { text: 'How many tie-downs does this load need?', answer: '393', why: 'Part 393 covers cargo securement.' },
+      { text: 'Can the driver use personal conveyance?', answer: '395', why: 'Part 395 covers hours of service, including personal conveyance.' },
+      { text: 'When is the annual inspection due?', answer: '396', why: 'Part 396 covers inspection and maintenance.' }
     ] } },
     { h: '2. More parts' },
     { exercise: { type: 'classify', prompt: 'Which part covers each?', categories: ['383', '387', '390', '392'], items: [
-      { text: 'CDL classes and endorsements', answer: '383', why: 'CDLs.' },
-      { text: 'Minimum insurance', answer: '387', why: 'Financial responsibility.' },
+      { text: 'CDL classes and endorsements', answer: '383', why: 'Part 383 covers CDLs, classes and endorsements.' },
+      { text: 'Minimum insurance', answer: '387', why: 'Part 387 sets minimum financial responsibility.' },
       { text: 'Definition of an "accident"', answer: '390', why: 'General rules and definitions.' },
-      { text: 'Rules on distracted driving', answer: '392', why: 'Driving rules.' }
+      { text: 'Rules on distracted driving', answer: '392', why: 'Part 392 covers driving rules, including phones.' }
     ] } },
     { h: '3. Where to read' },
     { exercise: { type: 'choose', prompt: 'Where do you read the current text of 49 CFR 395.3?', options: [
       { text: 'eCFR.gov', correct: true, why: 'The current official text, free.' },
-      { text: 'A trucking forum thread', correct: false, why: 'Not authoritative.' },
+      { text: 'A trucking forum thread', correct: false, why: 'Forums aren\'t authoritative; read eCFR.' },
       { text: 'Last year\'s training slides', correct: false, why: 'May be out of date.' },
-      { text: 'A driver\'s memory of the rule', correct: false, why: 'Not reliable.' }
+      { text: 'A driver\'s memory of the rule', correct: false, why: 'Memory isn\'t reliable for exact rule text.' }
     ] } },
     { h: '4. Ask well' },
     { exercise: { type: 'choose', prompt: 'Which question gets the fastest answer from safety?', options: [
       { text: '"A 395 question: can driver 214 restart after 34 hours off?"', correct: true, why: 'Names the part and the facts.' },
-      { text: '"Quick question about a driver."', correct: false, why: 'No facts.' },
-      { text: '"Is this legal?"', correct: false, why: 'Too vague.' },
-      { text: '"Can you call me?"', correct: false, why: 'No facts.' }
+      { text: '"Quick question about a driver."', correct: false, why: 'No part or facts, so safety must ask follow-ups.' },
+      { text: '"Is this legal?"', correct: false, why: 'Too vague to answer without the facts.' },
+      { text: '"Can you call me?"', correct: false, why: 'No facts, so safety can\'t start on the answer.' }
     ] } }
   ],
   checks: [
@@ -2427,10 +2427,10 @@ deepen('safety.m2.l1', {
   practice: [
     { h: '1. In the file or not?' },
     { exercise: { type: 'classify', prompt: 'Does each go in the DQ file?', categories: ['DQ file', 'Kept elsewhere'], items: [
-      { text: 'Employment application', answer: 'DQ file', why: '391.21.' },
-      { text: 'Annual driving record review', answer: 'DQ file', why: '391.25.' },
+      { text: 'Employment application', answer: 'DQ file', why: '391.21 puts the application in the DQ file.' },
+      { text: 'Annual driving record review', answer: 'DQ file', why: '391.25 puts the annual review in the DQ file.' },
       { text: 'Drug test results', answer: 'Kept elsewhere', why: 'Kept separately under Part 382.' },
-      { text: 'Road test certificate or CDL copy', answer: 'DQ file', why: '391.31, 391.33.' }
+      { text: 'Road test certificate or CDL copy', answer: 'DQ file', why: '391.31 and 391.33 put it in the DQ file.' }
     ] } },
     { h: '2. Order the checks' },
     { exercise: { type: 'order', prompt: 'Put the qualification steps in order.', items: ['Employment application', 'Driving records, past employers, Clearinghouse', 'Medical and road test or CDL', 'New driving record and review every 12 months'] } },
@@ -2445,7 +2445,7 @@ deepen('safety.m2.l1', {
       { text: 'One from each state', correct: true, why: 'Each state with a license in the past 3 years.' },
       { text: 'Only the current state', correct: false, why: 'All states in the past 3 years.' },
       { text: 'None if they have a valid CDL', correct: false, why: 'Records are still checked.' },
-      { text: 'Only if they had a violation', correct: false, why: 'Always required.' }
+      { text: 'Only if they had a violation', correct: false, why: 'The check is required for every hire.' }
     ] } }
   ],
   checks: [
@@ -2481,16 +2481,16 @@ deepen('safety.m2.l2', {
   practice: [
     { h: '1. Who decides?' },
     { exercise: { type: 'classify', prompt: 'Who is responsible for each?', categories: ['Dispatch', 'Safety', 'Medical examiner'], items: [
-      { text: 'Planning the exam into home time', answer: 'Dispatch', why: 'Planning.' },
-      { text: 'Deciding if the driver is physically qualified', answer: 'Medical examiner', why: 'The examiner decides.' },
-      { text: 'Deciding when the driver returns to the board', answer: 'Safety', why: 'Safety decides.' },
+      { text: 'Planning the exam into home time', answer: 'Dispatch', why: 'Planning time for the exam is dispatch\'s job.' },
+      { text: 'Deciding if the driver is physically qualified', answer: 'Medical examiner', why: 'Only the medical examiner decides fitness.' },
+      { text: 'Deciding when the driver returns to the board', answer: 'Safety', why: 'Safety confirms the new certificate before the driver returns.' },
       { text: 'Setting a shorter certificate period', answer: 'Medical examiner', why: 'To monitor a condition.' }
     ] } },
     { h: '2. Read the list' },
     { exercise: { type: 'multi', prompt: 'Which of these drivers need action this week? Select all that apply.', options: [
       { text: 'Driver 204: 18 days, not booked', correct: true, why: 'Plan the exam now.' },
       { text: 'Driver 331: expired', correct: true, why: 'Off the board until a new exam.' },
-      { text: 'Driver 117: booked for 9 May', correct: false, why: 'Already planned.' },
+      { text: 'Driver 117: booked for 9 May', correct: false, why: 'The exam is already booked, so no action is needed.' },
       { text: 'Driver 415: valid to 30 June', correct: false, why: 'Watch, no action yet.' }
     ] } },
     { h: '3. Where to check' },
@@ -2504,8 +2504,8 @@ deepen('safety.m2.l2', {
     { exercise: { type: 'choose', prompt: 'A driver has a vision exemption. What must they carry?', options: [
       { text: 'The variance document', correct: true, why: 'Variances must still be carried.' },
       { text: 'Nothing; it\'s all on the state record', correct: false, why: 'The variance is still carried.' },
-      { text: 'Their eye doctor\'s phone number', correct: false, why: 'Not the requirement.' },
-      { text: 'A copy of the DQ file', correct: false, why: 'Not required.' }
+      { text: 'Their eye doctor\'s phone number', correct: false, why: 'A phone number isn\'t required; the variance document is.' },
+      { text: 'A copy of the DQ file', correct: false, why: 'The DQ file stays with the carrier, not in the truck.' }
     ] } }
   ],
   checks: [
@@ -2540,17 +2540,17 @@ deepen('safety.m2.l3', {
   practice: [
     { h: '1. Which test?' },
     { exercise: { type: 'classify', prompt: 'Which test type fits each?', categories: ['Pre-employment', 'Random', 'Reasonable suspicion', 'Follow-up'], items: [
-      { text: 'New hire before their first load', answer: 'Pre-employment', why: 'Negative result first.' },
-      { text: 'Unannounced selection from the pool', answer: 'Random', why: 'Through the year.' },
+      { text: 'New hire before their first load', answer: 'Pre-employment', why: 'A negative result is needed before the first load.' },
+      { text: 'Unannounced selection from the pool', answer: 'Random', why: 'Random tests are unannounced and spread through the year.' },
       { text: 'Supervisor observes slurred speech and smell of alcohol', answer: 'Reasonable suspicion', why: 'Trained supervisor, specific signs.' },
       { text: 'Driver returned after a violation and SAP program', answer: 'Follow-up', why: 'Set by the SAP.' }
     ] } },
     { h: '2. Confidential?' },
     { exercise: { type: 'classify', prompt: 'Who may know each?', categories: ['Dispatch may know', 'DER only'], items: [
-      { text: 'Driver 309 is unavailable today', answer: 'Dispatch may know', why: 'Needed for planning.' },
-      { text: 'Driver 309\'s test result', answer: 'DER only', why: 'Confidential.' },
-      { text: 'Driver 309 is available again', answer: 'Dispatch may know', why: 'Planning.' },
-      { text: 'Why driver 309 was removed', answer: 'DER only', why: 'Confidential.' }
+      { text: 'Driver 309 is unavailable today', answer: 'Dispatch may know', why: 'Dispatch needs to know availability to plan.' },
+      { text: 'Driver 309\'s test result', answer: 'DER only', why: 'Test results are confidential to the DER.' },
+      { text: 'Driver 309 is available again', answer: 'Dispatch may know', why: 'Dispatch needs to know availability to plan.' },
+      { text: 'Why driver 309 was removed', answer: 'DER only', why: 'The reason is confidential to the DER.' }
     ] } },
     { h: '3. Work out the numbers' },
     { exercise: { type: 'extract', sourceLabel: 'Testing pool', source: 'The carrier has 200 drivers in its 2026 random pool. Minimum rates: 50% drugs, 10% alcohol.', fields: [
@@ -2559,7 +2559,7 @@ deepen('safety.m2.l3', {
     ] } },
     { h: '4. Limited query hit' },
     { exercise: { type: 'choose', prompt: 'A limited annual query shows a record for a driver. What must happen?', options: [
-      { text: 'Full query within 24 hours, or driver comes off', correct: true, why: 'The rule.' },
+      { text: 'Full query within 24 hours, or driver comes off', correct: true, why: '382.701 requires a full query within 24 hours, or the driver stops.' },
       { text: 'Nothing until next year\'s query', correct: false, why: 'Must act within 24 hours.' },
       { text: 'Fire the driver immediately', correct: false, why: 'Run the full query first.' },
       { text: 'Ask the driver what the record is', correct: false, why: 'Run the full query.' }
@@ -2596,24 +2596,24 @@ deepen('safety.m3.l2', {
     { h: '1. Who does what?' },
     { exercise: { type: 'classify', prompt: 'Who does each?', categories: ['Driver', 'Carrier'], items: [
       { text: 'Certifies the day\'s log', answer: 'Driver', why: 'Drivers certify their own logs.' },
-      { text: 'Proposes an edit with a note', answer: 'Carrier', why: 'Carrier proposes.' },
+      { text: 'Proposes an edit with a note', answer: 'Carrier', why: 'The carrier proposes edits with a note explaining why.' },
       { text: 'Accepts or rejects a proposed edit', answer: 'Driver', why: 'Takes effect only if accepted.' },
-      { text: 'Gets a broken ELD fixed within 8 days', answer: 'Carrier', why: '395.34.' }
+      { text: 'Gets a broken ELD fixed within 8 days', answer: 'Carrier', why: '395.34 gives the carrier 8 days to fix a broken ELD.' }
     ] } },
     { h: '2. ELD down' },
     { exercise: { type: 'order', prompt: 'An ELD fails on the road. Put the steps in order.', items: ['Driver notes the malfunction and tells the carrier', 'Driver rebuilds the current day and previous 7 days on paper', 'Driver keeps paper logs going', 'Carrier repairs or replaces the ELD within 8 days'] } },
     { h: '3. Spot coercion' },
     { exercise: { type: 'classify', prompt: 'Is each message a fair question or possible coercion?', categories: ['Fair question', 'Possible coercion'], items: [
-      { text: '"Can you make it legally?"', answer: 'Fair question', why: 'Asks, doesn\'t threaten.' },
+      { text: '"Can you make it legally?"', answer: 'Fair question', why: 'It asks without threatening.' },
       { text: '"Run it or lose your truck."', answer: 'Possible coercion', why: 'Threat of loss of work.' },
       { text: '"Do you want a relay at Gary?"', answer: 'Fair question', why: 'Offers a legal option.' },
-      { text: '"Change your status to off duty while waiting."', answer: 'Possible coercion', why: 'Falsifying.' }
+      { text: '"Change your status to off duty while waiting."', answer: 'Possible coercion', why: 'Asking for a false status is pressure to falsify.' }
     ] } },
     { h: '4. Supporting documents' },
     { exercise: { type: 'multi', prompt: 'Which help audit a log? Select all that apply.', options: [
-      { text: 'Fuel receipts', correct: true, why: 'Time and place.' },
+      { text: 'Fuel receipts', correct: true, why: 'Receipts show time and place to check against the log.' },
       { text: 'Bills of lading', correct: true, why: 'Pickup and delivery times.' },
-      { text: 'Toll records', correct: true, why: 'Time and place.' },
+      { text: 'Toll records', correct: true, why: 'Toll records show time and place to check against the log.' },
       { text: 'The driver\'s pay rate', correct: false, why: 'Not evidence of duty status.' }
     ] } }
   ],
@@ -2654,7 +2654,7 @@ deepen('safety.m4.l1', {
     { exercise: { type: 'order', prompt: 'Put the DVIR steps in order.', items: ['Driver reports the defect on the DVIR', 'Repair, or certify none is needed', 'Carrier certifies the fix', 'Next driver reviews and signs'] } },
     { h: '2. DVIR needed?' },
     { exercise: { type: 'classify', prompt: 'For a property carrier, is a written DVIR needed?', categories: ['DVIR needed', 'Not needed'], items: [
-      { text: 'Driver finds a cracked windshield at end of day', answer: 'DVIR needed', why: 'Safety defect found.' },
+      { text: 'Driver finds a cracked windshield at end of day', answer: 'DVIR needed', why: 'A safety defect found means a written DVIR is required.' },
       { text: 'No defects found or reported', answer: 'Not needed', why: 'Property carriers: only with defects.' },
       { text: 'Another driver tells them the brake light is out', answer: 'DVIR needed', why: 'Told of a defect.' }
     ] } },
@@ -2666,10 +2666,10 @@ deepen('safety.m4.l1', {
     { accordion: [{ title: 'Show the working', text: 'Annual at least every 12 months: June 2026. Report kept 14 months: June 2025 + 14 = August 2026.' }] },
     { h: '4. Who owns it?' },
     { exercise: { type: 'classify', prompt: 'Who owns each?', categories: ['Maintenance', 'Safety'], items: [
-      { text: 'Repairing and certifying DVIR defects', answer: 'Maintenance', why: 'Repairs.' },
-      { text: 'Auditing that every defect was closed before the unit ran', answer: 'Safety', why: 'Audit.' },
-      { text: 'Scheduling annual inspections', answer: 'Maintenance', why: 'Scheduling.' },
-      { text: 'Checking no annual is overdue', answer: 'Safety', why: 'Audit.' }
+      { text: 'Repairing and certifying DVIR defects', answer: 'Maintenance', why: 'Maintenance repairs and certifies defects.' },
+      { text: 'Auditing that every defect was closed before the unit ran', answer: 'Safety', why: 'Safety audits that defects were closed.' },
+      { text: 'Scheduling annual inspections', answer: 'Maintenance', why: 'Maintenance schedules the work.' },
+      { text: 'Checking no annual is overdue', answer: 'Safety', why: 'Safety audits that annuals are current.' }
     ] } }
   ],
   checks: [
@@ -2708,26 +2708,26 @@ deepen('safety.m4.l2', {
   practice: [
     { h: '1. Which level?' },
     { exercise: { type: 'classify', prompt: 'Which inspection level is each?', categories: ['Level I', 'Level II', 'Level III', 'Level V'], items: [
-      { text: 'Driver documents and the vehicle, including underneath', answer: 'Level I', why: 'Full inspection.' },
-      { text: 'Walk-around of driver and vehicle, no crawling under', answer: 'Level II', why: 'Walk-around.' },
-      { text: 'License, medical, hours and records only', answer: 'Level III', why: 'Driver only.' },
-      { text: 'Vehicle only, at the carrier\'s terminal', answer: 'Level V', why: 'Vehicle only.' }
+      { text: 'Driver documents and the vehicle, including underneath', answer: 'Level I', why: 'Level I is the full inspection.' },
+      { text: 'Walk-around of driver and vehicle, no crawling under', answer: 'Level II', why: 'Level II is a walk-around without going underneath.' },
+      { text: 'License, medical, hours and records only', answer: 'Level III', why: 'Level III checks the driver only.' },
+      { text: 'Vehicle only, at the carrier\'s terminal', answer: 'Level V', why: 'Level V is vehicle-only, done at the carrier\'s location.' }
     ] } },
     { h: '2. Order the follow-up' },
     { exercise: { type: 'order', prompt: 'Put the steps after an inspection with violations in order.', items: ['Driver sends the report the same day', 'Maintenance repairs vehicle violations', 'Carrier certifies corrections and returns the report', 'Safety checks the record when it posts'] } },
     { h: '3. OOS or not?' },
     { exercise: { type: 'choose', prompt: 'A truck is OOS for brakes 5 miles from your shop. What is allowed?', options: [
       { text: 'Repair on site or tow, unless the inspector allows a move', correct: true, why: 'OOS means it doesn\'t move.' },
-      { text: 'Drive slowly to the shop with flashers on', correct: false, why: 'Serious violation.' },
+      { text: 'Drive slowly to the shop with flashers on', correct: false, why: 'Moving an OOS vehicle without permission is a serious violation.' },
       { text: 'Wait 10 hours and then drive it', correct: false, why: 'Time only applies to some driver OOS.' },
-      { text: 'Send another driver to move it', correct: false, why: 'Still OOS.' }
+      { text: 'Send another driver to move it', correct: false, why: 'The vehicle is OOS, whoever drives it.' }
     ] } },
     { h: '4. Challenge it?' },
     { exercise: { type: 'choose', prompt: 'A report lists a violation for a part your truck doesn\'t have. Safety:', options: [
       { text: 'Files a DataQs request with evidence', correct: true, why: 'Real errors are challenged there.' },
       { text: 'Ignores it; it will fall off', correct: false, why: 'It affects your record.' },
-      { text: 'Calls the inspector to argue', correct: false, why: 'Use DataQs.' },
-      { text: 'Deletes it from the carrier\'s copy', correct: false, why: 'Never alter records.' }
+      { text: 'Calls the inspector to argue', correct: false, why: 'Report errors are fixed through DataQs.' },
+      { text: 'Deletes it from the carrier\'s copy', correct: false, why: 'Never alter records; challenge errors through DataQs.' }
     ] } }
   ],
   checks: [
@@ -2770,7 +2770,7 @@ deepen('safety.m5.l1', {
     { exercise: { type: 'classify', prompt: 'Does each meet the 390.5 accident definition?', categories: ['Accident', 'Not an accident'], items: [
       { text: 'Car driver taken to hospital for treatment', answer: 'Accident', why: 'Injury treated away from the scene.' },
       { text: 'Minor scrape, both drive away', answer: 'Not an accident', why: 'No fatality, treated injury or tow.' },
-      { text: 'Pickup truck towed with a broken axle', answer: 'Accident', why: 'Disabling damage, tow.' },
+      { text: 'Pickup truck towed with a broken axle', answer: 'Accident', why: 'Disabling damage that needs a tow meets 390.5.' },
       { text: 'Bandage given at the scene, no hospital', answer: 'Not an accident', why: 'Treated at the scene only.' }
     ] } },
     { h: '3. The clock' },
@@ -2783,7 +2783,7 @@ deepen('safety.m5.l1', {
     { exercise: { type: 'choose', prompt: 'How do you record what happened?', options: [
       { text: 'In the driver\'s words, with facts and times', correct: true, why: 'Fault is for others.' },
       { text: 'With your view of who caused it', correct: false, why: 'Leave fault to safety and insurers.' },
-      { text: 'Only after the police report arrives', correct: false, why: 'Record now.' },
+      { text: 'Only after the police report arrives', correct: false, why: 'Record the driver\'s account now, while it\'s fresh.' },
       { text: 'In a group chat for speed', correct: false, why: 'Use the proper record.' }
     ] } }
   ],
@@ -2819,28 +2819,28 @@ deepen('safety.m5.l2', {
   practice: [
     { h: '1. Decide or bring to safety?' },
     { exercise: { type: 'classify', prompt: 'For a dispatcher, is each theirs to decide or to bring to safety?', categories: ['Dispatcher decides', 'Bring to safety'], items: [
-      { text: 'Replanning a load for a tired driver', answer: 'Dispatcher decides', why: 'Planning is theirs.' },
-      { text: 'A doubt about whether hours are legal', answer: 'Bring to safety', why: 'Rule question.' },
+      { text: 'Replanning a load for a tired driver', answer: 'Dispatcher decides', why: 'Planning is dispatch\'s job.' },
+      { text: 'A doubt about whether hours are legal', answer: 'Bring to safety', why: 'Rule questions go to safety.' },
       { text: 'A crash call', answer: 'Bring to safety', why: 'Safety decides reports and tests.' },
-      { text: 'A plan that fits the hours', answer: 'Dispatcher decides', why: 'Planning.' }
+      { text: 'A plan that fits the hours', answer: 'Dispatcher decides', why: 'Building a legal plan is dispatch\'s work.' }
     ] } },
     { h: '2. Who brings what?' },
     { exercise: { type: 'classify', prompt: 'Who usually brings each to safety?', categories: ['Maintenance coordinator', 'After-hours agent', 'Manager'], items: [
-      { text: 'A recurring brake defect on several trucks', answer: 'Maintenance coordinator', why: 'Recurring defects.' },
-      { text: 'A crash with an injury at 01:00', answer: 'After-hours agent', why: 'Night crashes.' },
-      { text: 'A target that would need bending a rule', answer: 'Manager', why: 'Priorities and resources.' }
+      { text: 'A recurring brake defect on several trucks', answer: 'Maintenance coordinator', why: 'Recurring defects come from maintenance.' },
+      { text: 'A crash with an injury at 01:00', answer: 'After-hours agent', why: 'Night crashes come in through the after-hours desk.' },
+      { text: 'A target that would need bending a rule', answer: 'Manager', why: 'Managers own priorities and resources.' }
     ] } },
     { h: '3. Fix the record' },
     { exercise: { type: 'choose', prompt: 'A DVIR has the wrong date. What is right?', options: [
-      { text: 'A dated correction through the proper process', correct: true, why: 'Records stay true.' },
-      { text: 'Overwrite the date', correct: false, why: 'Never change records.' },
-      { text: 'Make a new copy with the right date', correct: false, why: 'That\'s back-dating.' },
-      { text: 'Delete it', correct: false, why: 'Never delete records.' }
+      { text: 'A dated correction through the proper process', correct: true, why: 'A dated correction keeps records true.' },
+      { text: 'Overwrite the date', correct: false, why: 'Overwriting hides the original record.' },
+      { text: 'Make a new copy with the right date', correct: false, why: 'A new copy with a changed date is back-dating.' },
+      { text: 'Delete it', correct: false, why: 'Deleting records is never allowed.' }
     ] } },
     { h: '4. Speaking up' },
     { exercise: { type: 'multi', prompt: 'Which are protected? Select all that apply.', options: [
-      { text: 'Reporting a safety violation to the safety manager', correct: true, why: 'STAA protection.' },
-      { text: 'Refusing to drive in violation of safety rules', correct: true, why: 'STAA protection.' },
+      { text: 'Reporting a safety violation to the safety manager', correct: true, why: 'STAA protects reporting safety violations.' },
+      { text: 'Refusing to drive in violation of safety rules', correct: true, why: 'STAA protects refusing to break safety rules.' },
       { text: 'A good-faith safety stop', correct: true, why: 'Nobody is punished for it.' },
       { text: 'Skipping a load because it is inconvenient', correct: false, why: 'Not a safety reason.' }
     ] } }
@@ -2874,9 +2874,9 @@ deepen('safadvanced.m1.l1', {
     { h: '1. Required?' },
     { exercise: { type: 'classify', prompt: 'Is a post-accident test required?', categories: ['Required', 'Not required'], items: [
       { text: 'A death, no citation', answer: 'Required', why: 'Always after a fatality.' },
-      { text: 'Injury treated away, our driver cited', answer: 'Required', why: 'Injury + citation.' },
-      { text: 'Injury treated away, no citation', answer: 'Not required', why: 'Needs a citation.' },
-      { text: 'Tow for disabling damage, our driver cited', answer: 'Required', why: 'Tow + citation.' },
+      { text: 'Injury treated away, our driver cited', answer: 'Required', why: 'Injury treated away from the scene plus a citation to our driver requires a test.' },
+      { text: 'Injury treated away, no citation', answer: 'Not required', why: 'Without a citation to our driver, an injury alone doesn\'t require a test.' },
+      { text: 'Tow for disabling damage, our driver cited', answer: 'Required', why: 'A disabling-damage tow plus a citation to our driver requires a test.' },
       { text: 'Tow for disabling damage, other driver cited', answer: 'Not required', why: 'Our driver wasn\'t cited.' }
     ] } },
     { h: '2. The clock' },
@@ -2887,16 +2887,16 @@ deepen('safadvanced.m1.l1', {
     { accordion: [{ title: 'Show the working', text: '21:00 to 11:00 = 14 hours. Past the 8-hour alcohol limit, inside the 32-hour drug limit: do the drug test and record why alcohol wasn\'t done.' }] },
     { h: '3. Write it down' },
     { exercise: { type: 'multi', prompt: 'What goes in the decision record? Select all that apply.', options: [
-      { text: 'Time of the crash', correct: true, why: 'Starts the clock.' },
-      { text: 'What was known when you decided', correct: true, why: 'Shows the basis.' },
-      { text: 'Who decided and when', correct: true, why: 'Accountability.' },
-      { text: 'Why a test was late or not done', correct: true, why: 'Required.' },
+      { text: 'Time of the crash', correct: true, why: 'The crash time starts the 8-hour and 32-hour testing clocks.' },
+      { text: 'What was known when you decided', correct: true, why: 'It shows the decision fit the facts available at the time.' },
+      { text: 'Who decided and when', correct: true, why: 'Names the person accountable for the testing decision.' },
+      { text: 'Why a test was late or not done', correct: true, why: 'The rules require a written reason when a test is late or not done.' },
       { text: 'Your guess at who caused the crash', correct: false, why: 'Not part of the decision.' }
     ] } },
     { h: '4. Police tests' },
     { exercise: { type: 'choose', prompt: 'Police did a breath test at the scene. What do you do?', options: [
       { text: 'Get the results; they may substitute if they meet the rule', correct: true, why: 'Police tests can substitute.' },
-      { text: 'Ignore them; only DOT tests count', correct: false, why: 'They may substitute.' },
+      { text: 'Ignore them; only DOT tests count', correct: false, why: 'Police tests can stand in if they meet the rule, so get them.' },
       { text: 'Skip all testing since police tested', correct: false, why: 'Check they meet the rule.' },
       { text: 'Ask the driver what the result was', correct: false, why: 'Get the actual results.' }
     ] } }
@@ -2934,25 +2934,25 @@ deepen('safadvanced.m1.l2', {
   practice: [
     { h: '1. Register or crash file?' },
     { exercise: { type: 'classify', prompt: 'Where does each go?', categories: ['Accident register', 'Crash file only'], items: [
-      { text: 'Number of injuries and deaths', answer: 'Accident register', why: '390.15 field.' },
-      { text: 'Dash camera video', answer: 'Crash file only', why: 'Evidence.' },
-      { text: 'Date, city and state', answer: 'Accident register', why: '390.15 field.' },
-      { text: 'Driver statement', answer: 'Crash file only', why: 'Evidence.' },
-      { text: 'Hazmat released other than fuel', answer: 'Accident register', why: '390.15 field.' }
+      { text: 'Number of injuries and deaths', answer: 'Accident register', why: 'Injuries and deaths are required fields in the accident register (390.15).' },
+      { text: 'Dash camera video', answer: 'Crash file only', why: 'Video is evidence for the crash file, not a register field.' },
+      { text: 'Date, city and state', answer: 'Accident register', why: 'Date and location are required register fields (390.15).' },
+      { text: 'Driver statement', answer: 'Crash file only', why: 'A statement is evidence for the crash file, not a register field.' },
+      { text: 'Hazmat released other than fuel', answer: 'Accident register', why: 'A hazmat release is a required register field (390.15).' }
     ] } },
     { h: '2. Same day' },
     { exercise: { type: 'multi', prompt: 'What must happen the same day? Select all that apply.', options: [
       { text: 'Save the camera clip', correct: true, why: 'Systems overwrite after days.' },
-      { text: 'Driver statement in their own words', correct: true, why: 'Memory fades.' },
-      { text: 'Download ELD data', correct: true, why: 'Preserve it.' },
-      { text: 'Decide who pays for the damage', correct: false, why: 'Not same-day work.' }
+      { text: 'Driver statement in their own words', correct: true, why: 'Memory fades fast, so capture it the same day.' },
+      { text: 'Download ELD data', correct: true, why: 'ELD data can be overwritten; download it the same day.' },
+      { text: 'Decide who pays for the damage', correct: false, why: 'Liability is settled later, not on the day of the crash.' }
     ] } },
     { h: '3. Legal hold' },
     { exercise: { type: 'choose', prompt: 'A lawsuit is likely. Maintenance wants to scrap the damaged bumper. You:', options: [
-      { text: 'Keep it, tagged; nothing is destroyed', correct: true, why: 'Parts are evidence.' },
-      { text: 'Scrap it after photos', correct: false, why: 'Keep the part.' },
-      { text: 'Let maintenance decide', correct: false, why: 'Legal hold applies.' },
-      { text: 'Sell it for scrap value', correct: false, why: 'Evidence.' }
+      { text: 'Keep it, tagged; nothing is destroyed', correct: true, why: 'With a lawsuit likely, damaged parts are evidence under legal hold.' },
+      { text: 'Scrap it after photos', correct: false, why: 'Photos don\'t replace the part itself as evidence.' },
+      { text: 'Let maintenance decide', correct: false, why: 'A legal hold overrides maintenance\'s normal disposal.' },
+      { text: 'Sell it for scrap value', correct: false, why: 'Selling evidence can count as destroying it.' }
     ] } },
     { h: '4. Retention' },
     { exercise: { type: 'extract', sourceLabel: 'Register', source: 'Crash on 14 February 2026 entered in the accident register.', fields: [
@@ -2988,16 +2988,16 @@ deepen('safadvanced.m1.l3', {
   practice: [
     { h: '1. Which question?' },
     { exercise: { type: 'classify', prompt: 'Which question does each belong to?', categories: ['Internal review', 'FMCSA CPDP'], items: [
-      { text: 'Could our driver reasonably have prevented it?', answer: 'Internal review', why: 'Drives coaching.' },
-      { text: 'Should it count in our Crash Indicator?', answer: 'FMCSA CPDP', why: 'FMCSA data.' },
-      { text: 'Was following distance enough?', answer: 'Internal review', why: 'Reasonable driver test.' },
-      { text: 'Is the crash type eligible?', answer: 'FMCSA CPDP', why: '21 eligible types.' }
+      { text: 'Could our driver reasonably have prevented it?', answer: 'Internal review', why: 'Your own preventability review drives coaching.' },
+      { text: 'Should it count in our Crash Indicator?', answer: 'FMCSA CPDP', why: 'FMCSA\'s CPDP decides what counts in the Crash Indicator.' },
+      { text: 'Was following distance enough?', answer: 'Internal review', why: 'A reasonable-driver question for your internal review.' },
+      { text: 'Is the crash type eligible?', answer: 'FMCSA CPDP', why: 'CPDP accepts only listed crash types, so check eligibility first.' }
     ] } },
     { h: '2. Evidence' },
     { exercise: { type: 'multi', prompt: 'What makes a CPDP request strong? Select all that apply.', options: [
-      { text: 'Police report', correct: true, why: 'Independent facts.' },
-      { text: 'Video', correct: true, why: 'Shows what happened.' },
-      { text: 'Photos', correct: true, why: 'Damage and scene.' },
+      { text: 'Police report', correct: true, why: 'An independent account of how the crash happened.' },
+      { text: 'Video', correct: true, why: 'Video shows exactly what happened.' },
+      { text: 'Photos', correct: true, why: 'Photos show the damage and scene layout.' },
       { text: 'A letter about the driver\'s years of service', correct: false, why: 'Not evidence of this crash.' }
     ] } },
     { h: '3. Order it' },
@@ -3006,8 +3006,8 @@ deepen('safadvanced.m1.l3', {
     { exercise: { type: 'choose', prompt: 'FMCSA finds a crash not preventable. What happens?', options: [
       { text: 'Noted on the record and removed from the Crash Indicator calculation', correct: true, why: 'That is the CPDP effect.' },
       { text: 'The crash is erased from all records', correct: false, why: 'It stays, noted as not preventable.' },
-      { text: 'The insurer must pay the claim', correct: false, why: 'Separate.' },
-      { text: 'The police report is changed', correct: false, why: 'Separate.' }
+      { text: 'The insurer must pay the claim', correct: false, why: 'Insurance claims are a separate process from CPDP.' },
+      { text: 'The police report is changed', correct: false, why: 'FMCSA can\'t change a police report.' }
     ] } }
   ],
   checks: [
@@ -3050,25 +3050,25 @@ deepen('safadvanced.m2.l1', {
     ] } },
     { h: '2. Valid skip?' },
     { exercise: { type: 'classify', prompt: 'Is each a valid reason to skip a selected driver?', categories: ['Valid, documented', 'Not valid'], items: [
-      { text: 'On long-term medical leave', answer: 'Valid, documented', why: 'Legitimate.' },
-      { text: 'No longer employed', answer: 'Valid, documented', why: 'Legitimate.' },
+      { text: 'On long-term medical leave', answer: 'Valid, documented', why: 'A driver on documented leave isn\'t performing safety-sensitive work.' },
+      { text: 'No longer employed', answer: 'Valid, documented', why: 'A driver who has left can\'t be tested; record why.' },
       { text: 'On a load', answer: 'Not valid', why: 'Plan the load around it.' },
       { text: 'Tested last month', answer: 'Not valid', why: 'Equal chance every time.' }
     ] } },
     { h: '3. Rules of random' },
     { exercise: { type: 'multi', prompt: 'Which keep random testing valid? Select all that apply.', options: [
-      { text: 'Selections spread through the year', correct: true, why: 'Unpredictable.' },
+      { text: 'Selections spread through the year', correct: true, why: 'Spread selections keep tests unpredictable.' },
       { text: 'Equal chance each selection', correct: true, why: 'Even if tested before.' },
-      { text: 'Straight to the site once notified', correct: true, why: 'Unannounced.' },
+      { text: 'Straight to the site once notified', correct: true, why: 'Going straight away keeps the test unannounced.' },
       { text: 'Supervisor picks who to test', correct: false, why: 'Must be scientifically valid.' }
     ] } },
     { h: '4. Records' },
     { exercise: { type: 'multi', prompt: 'What records prove the program? Select all that apply.', options: [
-      { text: 'Pool lists', correct: true, why: 'Who was covered.' },
-      { text: 'Selection lists', correct: true, why: 'Who was picked.' },
-      { text: 'Reasons any selected driver wasn\'t tested', correct: true, why: 'Documented skips.' },
+      { text: 'Pool lists', correct: true, why: 'They show which drivers were covered.' },
+      { text: 'Selection lists', correct: true, why: 'They show who was picked and when.' },
+      { text: 'Reasons any selected driver wasn\'t tested', correct: true, why: 'Documented reasons show each skip was valid.' },
       { text: 'The rate calculation', correct: true, why: 'Shows the rate was met.' },
-      { text: 'Driver home addresses', correct: false, why: 'Not needed.' }
+      { text: 'Driver home addresses', correct: false, why: 'Addresses don\'t prove anything about the program.' }
     ] } }
   ],
   checks: [
@@ -3099,17 +3099,17 @@ deepen('safadvanced.m2.l2', {
   practice: [
     { h: '1. Enough for a test?' },
     { exercise: { type: 'classify', prompt: 'Is each a basis for reasonable suspicion?', categories: ['Basis', 'Not enough'], items: [
-      { text: 'Trained supervisor sees unsteady walk and smells alcohol now', answer: 'Basis', why: 'Specific and contemporaneous.' },
-      { text: 'Anonymous tip by text', answer: 'Not enough', why: 'Not an observation.' },
-      { text: 'Rumor from another driver', answer: 'Not enough', why: 'Not an observation.' },
-      { text: 'Trained supervisor hears slurred speech in person', answer: 'Basis', why: 'Observed now.' }
+      { text: 'Trained supervisor sees unsteady walk and smells alcohol now', answer: 'Basis', why: 'Specific signs seen now by a trained supervisor are a valid basis.' },
+      { text: 'Anonymous tip by text', answer: 'Not enough', why: 'A tip isn\'t a trained supervisor\'s own observation.' },
+      { text: 'Rumor from another driver', answer: 'Not enough', why: 'Hearsay isn\'t a trained supervisor\'s own observation.' },
+      { text: 'Trained supervisor hears slurred speech in person', answer: 'Basis', why: 'A trained supervisor\'s own observation, made now, is a valid basis.' }
     ] } },
     { h: '2. Refusal or not?' },
     { exercise: { type: 'classify', prompt: 'Is each a refusal?', categories: ['Refusal', 'Not a refusal'], items: [
-      { text: 'Leaves before the test is done', answer: 'Refusal', why: 'Listed.' },
-      { text: 'Substitutes a sample', answer: 'Refusal', why: 'Listed.' },
-      { text: 'Can\'t give a sample, with a verified medical reason', answer: 'Not a refusal', why: 'Medical reason.' },
-      { text: 'Doesn\'t show up in a reasonable time', answer: 'Refusal', why: 'Listed.' }
+      { text: 'Leaves before the test is done', answer: 'Refusal', why: 'Leaving the site before the test is finished is a refusal (40.191).' },
+      { text: 'Substitutes a sample', answer: 'Refusal', why: 'Substituting a sample is a refusal (40.191).' },
+      { text: 'Can\'t give a sample, with a verified medical reason', answer: 'Not a refusal', why: 'A verified medical explanation means it isn\'t a refusal.' },
+      { text: 'Doesn\'t show up in a reasonable time', answer: 'Refusal', why: 'Not reporting for the test in time is a refusal (40.191).' }
     ] } },
     { h: '3. The deadline' },
     { exercise: { type: 'extract', sourceLabel: 'Observation', source: 'Supervisor observed signs at 06:40 on Tuesday. Drug results will be released Thursday at 09:00.', fields: [
@@ -3119,9 +3119,9 @@ deepen('safadvanced.m2.l2', {
     { h: '4. Getting there' },
     { exercise: { type: 'choose', prompt: 'How does a driver who seems impaired get to the site?', options: [
       { text: 'Someone else drives them', correct: true, why: 'Never let them drive.' },
-      { text: 'They drive themselves slowly', correct: false, why: 'Never.' },
-      { text: 'They wait an hour, then drive', correct: false, why: 'Never.' },
-      { text: 'They drive the company pickup, not the truck', correct: false, why: 'Still driving.' }
+      { text: 'They drive themselves slowly', correct: false, why: 'A driver who seems impaired must not drive any vehicle.' },
+      { text: 'They wait an hour, then drive', correct: false, why: 'Waiting doesn\'t prove they are fit to drive.' },
+      { text: 'They drive the company pickup, not the truck', correct: false, why: 'Any vehicle is unsafe if the driver seems impaired.' }
     ] } }
   ],
   checks: [
@@ -3158,31 +3158,31 @@ deepen('safadvanced.m3.l1', {
   practice: [
     { h: '1. Which BASIC?' },
     { exercise: { type: 'classify', prompt: 'Which BASIC does each feed?', categories: ['Unsafe Driving', 'HOS Compliance', 'Vehicle Maintenance', 'Driver Fitness'], items: [
-      { text: 'Hand-held phone while driving', answer: 'Unsafe Driving', why: 'Driving behavior.' },
-      { text: 'False log', answer: 'HOS Compliance', why: 'Hours and logs.' },
-      { text: 'Tire tread below minimum', answer: 'Vehicle Maintenance', why: 'Defects.' },
-      { text: 'No valid CDL for the vehicle', answer: 'Driver Fitness', why: 'License.' },
+      { text: 'Hand-held phone while driving', answer: 'Unsafe Driving', why: 'Phone use while driving is a behavior: Unsafe Driving.' },
+      { text: 'False log', answer: 'HOS Compliance', why: 'Log violations feed HOS Compliance.' },
+      { text: 'Tire tread below minimum', answer: 'Vehicle Maintenance', why: 'A tire defect feeds Vehicle Maintenance.' },
+      { text: 'No valid CDL for the vehicle', answer: 'Driver Fitness', why: 'License problems feed Driver Fitness.' },
       { text: 'No seat belt', answer: 'Unsafe Driving', why: 'Listed under Unsafe Driving.' }
     ] } },
     { h: '2. Weighting' },
     { exercise: { type: 'choose', prompt: 'Two brake violations: one 2 months ago, one 20 months ago. Which weighs more?', options: [
       { text: 'The one 2 months ago', correct: true, why: 'Recent events weigh more.' },
-      { text: 'The one 20 months ago', correct: false, why: 'Older weighs less.' },
-      { text: 'They weigh the same', correct: false, why: 'Time weighting applies.' },
+      { text: 'The one 20 months ago', correct: false, why: 'Older violations carry less weight in the measure.' },
+      { text: 'They weigh the same', correct: false, why: 'SMS weights violations by age, so they don\'t.' },
       { text: 'Neither counts after 12 months', correct: false, why: '24 months of data.' }
     ] } },
     { h: '3. What lowers a measure?' },
     { exercise: { type: 'multi', prompt: 'Which help lower a BASIC measure over time? Select all that apply.', options: [
       { text: 'Clean inspections', correct: true, why: 'They count in the calculation.' },
-      { text: 'Old violations aging out', correct: true, why: '24-month window.' },
-      { text: 'Fixing the cause of repeated violations', correct: true, why: 'Fewer new ones.' },
+      { text: 'Old violations aging out', correct: true, why: 'Violations leave the measure after 24 months.' },
+      { text: 'Fixing the cause of repeated violations', correct: true, why: 'Fewer new violations lowers the measure over time.' },
       { text: 'Telling drivers to avoid scales', correct: false, why: 'Unsafe and illegal where required.' }
     ] } },
     { h: '4. Check the status' },
     { exercise: { type: 'choose', prompt: 'A vendor says the new SMS replaced the BASICs in 2026. You:', options: [
       { text: 'Check csa.fmcsa.dot.gov for the status', correct: true, why: 'As of late 2026 it has not launched.' },
       { text: 'Believe the vendor', correct: false, why: 'Check the official source.' },
-      { text: 'Stop watching the BASICs', correct: false, why: 'Still in use.' },
+      { text: 'Stop watching the BASICs', correct: false, why: 'BASICs are still in use until FMCSA says otherwise.' },
       { text: 'Ask a driver', correct: false, why: 'Check the official source.' }
     ] } }
   ],
@@ -3217,25 +3217,25 @@ deepen('safadvanced.m3.l2', {
   practice: [
     { h: '1. File or fix?' },
     { exercise: { type: 'classify', prompt: 'DataQs request or fix it internally?', categories: ['DataQs request', 'Fix internally'], items: [
-      { text: 'Crash on a unit we never owned', answer: 'DataQs request', why: 'Wrong carrier.' },
-      { text: 'Real tire violations on three trucks', answer: 'Fix internally', why: 'Real problem.' },
+      { text: 'Crash on a unit we never owned', answer: 'DataQs request', why: 'Wrong carrier assignment can be corrected through DataQs.' },
+      { text: 'Real tire violations on three trucks', answer: 'Fix internally', why: 'Real violations need a real fix, not a data challenge.' },
       { text: 'Violation for an air brake on a hydraulic-brake truck', answer: 'DataQs request', why: 'Equipment it doesn\'t have.' },
       { text: 'Real brake violations on two trucks last month', answer: 'Fix internally', why: 'Real problem: fix the cause.' }
     ] } },
     { h: '2. Attach the proof' },
     { exercise: { type: 'classify', prompt: 'Which document proves each request?', categories: ['Court disposition', 'Fleet list / bill of sale', 'Photos or registration'], items: [
-      { text: 'Citation dismissed', answer: 'Court disposition', why: 'Shows the outcome.' },
-      { text: 'Inspection on a unit sold before the date', answer: 'Fleet list / bill of sale', why: 'Shows ownership.' },
-      { text: 'Violation for equipment the truck doesn\'t have', answer: 'Photos or registration', why: 'Shows the equipment.' }
+      { text: 'Citation dismissed', answer: 'Court disposition', why: 'The court disposition proves the outcome.' },
+      { text: 'Inspection on a unit sold before the date', answer: 'Fleet list / bill of sale', why: 'A fleet list or bill of sale proves who owned it.' },
+      { text: 'Violation for equipment the truck doesn\'t have', answer: 'Photos or registration', why: 'Photos or registration prove what equipment the truck has.' }
     ] } },
     { h: '3. Order the review' },
     { exercise: { type: 'order', prompt: 'Put the monthly review in order.', items: ['Log in to the SMS profile', 'Match each inspection and crash to your records', 'Fix real problems internally', 'File DataQs for real errors with proof', 'Track decisions'] } },
     { h: '4. Unchanged decision' },
     { exercise: { type: 'choose', prompt: 'A DataQs decision leaves the data unchanged. What must it include since 2026?', options: [
       { text: 'The evidence reviewed and the next steps', correct: true, why: 'Required in the three-stage review.' },
-      { text: 'Nothing; it is final', correct: false, why: 'Must explain.' },
-      { text: 'An apology letter', correct: false, why: 'No.' },
-      { text: 'A fine notice', correct: false, why: 'No.' }
+      { text: 'Nothing; it is final', correct: false, why: 'Since 2026, a decision must explain the evidence and next steps.' },
+      { text: 'An apology letter', correct: false, why: 'The rule requires reasons and next steps, not an apology.' },
+      { text: 'A fine notice', correct: false, why: 'DataQs decisions don\'t issue fines.' }
     ] } }
   ],
   checks: [
@@ -3270,15 +3270,15 @@ deepen('safadvanced.m3.l3', {
   practice: [
     { h: '1. Acute or critical?' },
     { exercise: { type: 'classify', prompt: 'Is each an acute or critical violation?', categories: ['Acute', 'Critical'], items: [
-      { text: 'Letting a driver drive with no valid CDL', answer: 'Acute', why: 'One instance counts.' },
-      { text: 'No drug and alcohol program', answer: 'Acute', why: 'One instance counts.' },
+      { text: 'Letting a driver drive with no valid CDL', answer: 'Acute', why: 'One instance is enough for an acute violation.' },
+      { text: 'No drug and alcohol program', answer: 'Acute', why: 'One instance is enough for an acute violation.' },
       { text: 'False logs found in a pattern', answer: 'Critical', why: 'Shows a breakdown in controls.' }
     ] } },
     { h: '2. What the rating means' },
     { exercise: { type: 'classify', prompt: 'Match each meaning to the rating.', categories: ['Satisfactory', 'Conditional', 'Unsatisfactory'], items: [
-      { text: 'Adequate safety management controls', answer: 'Satisfactory', why: 'Meets the standard.' },
-      { text: 'Controls don\'t fully meet the standard; may operate', answer: 'Conditional', why: 'Middle rating.' },
-      { text: 'Inadequate controls; prohibited unless it improves', answer: 'Unsatisfactory', why: 'Lowest rating.' }
+      { text: 'Adequate safety management controls', answer: 'Satisfactory', why: 'Controls meet the standard: Satisfactory.' },
+      { text: 'Controls don\'t fully meet the standard; may operate', answer: 'Conditional', why: 'The middle rating, Conditional, still allows operating.' },
+      { text: 'Inadequate controls; prohibited unless it improves', answer: 'Unsatisfactory', why: 'Unsatisfactory: the carrier must improve or stop operating.' }
     ] } },
     { h: '3. Count the days' },
     { exercise: { type: 'extract', sourceLabel: 'Notice', source: 'A property carrier receives a proposed Unsatisfactory rating dated 1 March.', fields: [
@@ -3290,7 +3290,7 @@ deepen('safadvanced.m3.l3', {
       { text: 'Ask for an upgrade with evidence', correct: true, why: '385.17, at any time.' },
       { text: 'Wait 3 years for it to drop off', correct: false, why: 'Can ask any time.' },
       { text: 'File a DataQs request', correct: false, why: 'Upgrades aren\'t done in DataQs.' },
-      { text: 'Nothing; ratings are permanent', correct: false, why: 'Upgrades exist.' }
+      { text: 'Nothing; ratings are permanent', correct: false, why: 'A carrier can ask for an upgrade at any time under 385.17.' }
     ] } }
   ],
   checks: [
@@ -3325,16 +3325,16 @@ deepen('safadvanced.m4.l1', {
   practice: [
     { h: '1. What will they ask?' },
     { exercise: { type: 'multi', prompt: 'What do auditors usually ask for? Select all that apply.', options: [
-      { text: 'DQ files for a sample of drivers', correct: true, why: 'Qualification.' },
-      { text: 'Drug and alcohol program records', correct: true, why: 'Testing.' },
-      { text: 'HOS records and supporting documents', correct: true, why: 'Hours.' },
-      { text: 'The accident register', correct: true, why: 'Crashes.' },
+      { text: 'DQ files for a sample of drivers', correct: true, why: 'Auditors check driver qualification on a sample.' },
+      { text: 'Drug and alcohol program records', correct: true, why: 'They show the testing program is working.' },
+      { text: 'HOS records and supporting documents', correct: true, why: 'Logs and receipts show hours compliance.' },
+      { text: 'The accident register', correct: true, why: 'It lists recordable crashes for the review.' },
       { text: 'Customer rate sheets', correct: false, why: 'Not a safety record.' }
     ] } },
     { h: '2. Automatic fail?' },
     { exercise: { type: 'classify', prompt: 'Would each cause a new entrant to fail automatically?', categories: ['Automatic fail', 'Not automatic'], items: [
-      { text: 'No drug and alcohol testing program', answer: 'Automatic fail', why: 'Listed.' },
-      { text: 'Using a driver without a valid CDL', answer: 'Automatic fail', why: 'Listed.' },
+      { text: 'No drug and alcohol testing program', answer: 'Automatic fail', why: 'Having no testing program is an automatic failure for a new entrant.' },
+      { text: 'Using a driver without a valid CDL', answer: 'Automatic fail', why: 'Using an unlicensed driver is an automatic failure.' },
       { text: 'One DVIR with a late signature', answer: 'Not automatic', why: 'Fix it, but not automatic.' }
     ] } },
     { h: '3. Dates' },
@@ -3344,10 +3344,10 @@ deepen('safadvanced.m4.l1', {
     ] } },
     { h: '4. Fix the gap' },
     { exercise: { type: 'choose', prompt: 'A DQ file is missing a record. What do you do?', options: [
-      { text: 'Do it now, date it today, add a note', correct: true, why: 'Honest and fixed.' },
-      { text: 'Date it to the hire date', correct: false, why: 'False record.' },
-      { text: 'Remove the file from the sample', correct: false, why: 'Hiding it.' },
-      { text: 'Leave it; one gap is fine', correct: false, why: 'Fix it.' }
+      { text: 'Do it now, date it today, add a note', correct: true, why: 'An honest, dated fix with a note is the only defensible fix.' },
+      { text: 'Date it to the hire date', correct: false, why: 'Back-dating creates a false record.' },
+      { text: 'Remove the file from the sample', correct: false, why: 'Hiding a file from auditors is worse than the gap.' },
+      { text: 'Leave it; one gap is fine', correct: false, why: 'Every missing record must be fixed.' }
     ] } }
   ],
   checks: [
@@ -3385,7 +3385,7 @@ deepen('safadvanced.m5.l1', {
     { exercise: { type: 'classify', prompt: 'How many tie-downs at minimum (not blocked at the front)?', categories: ['1', '2', '3'], items: [
       { text: '5 ft article, 1,000 lb', answer: '1', why: '≤5 ft and ≤1,100 lb.' },
       { text: '5 ft article, 1,500 lb', answer: '2', why: '≤5 ft, over 1,100 lb.' },
-      { text: '9 ft article, 800 lb', answer: '2', why: '5–10 ft.' },
+      { text: '9 ft article, 800 lb', answer: '2', why: 'Articles over 5 ft up to 10 ft need at least 2 tie-downs.' },
       { text: '18 ft article', answer: '3', why: '2 + 1 for the extra 8 ft.' }
     ] } },
     { h: '2. Working load limit' },
@@ -3398,9 +3398,9 @@ deepen('safadvanced.m5.l1', {
     { exercise: { type: 'order', prompt: 'Put the driver\'s checks in order.', items: ['Before leaving: securement in place', 'Within the first 50 miles', 'At a change of duty status, or every 3 hours or 150 miles'] } },
     { h: '4. Who owns it?' },
     { exercise: { type: 'classify', prompt: 'Who owns each?', categories: ['Driver', 'Safety', 'Operations'], items: [
-      { text: 'Securing and checking the load', answer: 'Driver', why: 'Driver secures.' },
-      { text: 'Answering rule questions', answer: 'Safety', why: 'Policy and rules.' },
-      { text: 'Enough straps and edge protectors', answer: 'Operations', why: 'Equipment.' }
+      { text: 'Securing and checking the load', answer: 'Driver', why: 'The driver secures the load and checks it on the trip.' },
+      { text: 'Answering rule questions', answer: 'Safety', why: 'Safety owns policy and rule interpretation.' },
+      { text: 'Enough straps and edge protectors', answer: 'Operations', why: 'Operations supplies the equipment drivers need.' }
     ] } }
   ],
   checks: [
@@ -3437,10 +3437,10 @@ deepen('safadvanced.m5.l2', {
   practice: [
     { h: '1. Hazmat employee?' },
     { exercise: { type: 'classify', prompt: 'Is each person a hazmat employee who needs training?', categories: ['Needs training', 'Doesn\'t'], items: [
-      { text: 'Dock worker who loads hazmat', answer: 'Needs training', why: 'Loads hazmat.' },
-      { text: 'Dispatcher who prepares hazmat shipping papers', answer: 'Needs training', why: 'Handles hazmat paperwork.' },
-      { text: 'Driver who transports placarded loads', answer: 'Needs training', why: 'Transports.' },
-      { text: 'Payroll clerk', answer: 'Doesn\'t', why: 'No hazmat function.' }
+      { text: 'Dock worker who loads hazmat', answer: 'Needs training', why: 'Loading hazmat makes them a hazmat employee.' },
+      { text: 'Dispatcher who prepares hazmat shipping papers', answer: 'Needs training', why: 'Preparing hazmat papers makes them a hazmat employee.' },
+      { text: 'Driver who transports placarded loads', answer: 'Needs training', why: 'Transporting hazmat makes them a hazmat employee.' },
+      { text: 'Payroll clerk', answer: 'Doesn\'t', why: 'No hazmat function, so no hazmat training needed.' }
     ] } },
     { h: '2. Training dates' },
     { exercise: { type: 'extract', sourceLabel: 'Records', source: 'Dock worker trained 10 May 2023. A new hire started 1 June 2026.', fields: [
@@ -3449,17 +3449,17 @@ deepen('safadvanced.m5.l2', {
     ] } },
     { h: '3. Load waits?' },
     { exercise: { type: 'multi', prompt: 'Which problems make the load wait? Select all that apply.', options: [
-      { text: 'No emergency response number on the papers', correct: true, why: '172.604.' },
-      { text: 'Placards don\'t match the papers', correct: true, why: 'Shipper must fix.' },
-      { text: 'Driver has no hazmat endorsement', correct: true, why: 'Required.' },
+      { text: 'No emergency response number on the papers', correct: true, why: '172.604 requires it before the load moves.' },
+      { text: 'Placards don\'t match the papers', correct: true, why: 'Mismatched placards must be fixed by the shipper first.' },
+      { text: 'Driver has no hazmat endorsement', correct: true, why: 'Placarded loads need a driver with a hazmat endorsement.' },
       { text: 'Driver prefers a different route', correct: false, why: 'Plan it per Part 397.' }
     ] } },
     { h: '4. Who classifies?' },
     { exercise: { type: 'choose', prompt: 'Who classifies the hazardous material?', options: [
-      { text: 'The shipper; the carrier checks', correct: true, why: 'Safety doesn\'t reclassify.' },
-      { text: 'The carrier\'s safety team', correct: false, why: 'Carrier checks.' },
-      { text: 'The driver at pickup', correct: false, why: 'Driver checks.' },
-      { text: 'The receiver', correct: false, why: 'Shipper classifies.' }
+      { text: 'The shipper; the carrier checks', correct: true, why: 'The shipper classifies; the carrier checks the papers and placards.' },
+      { text: 'The carrier\'s safety team', correct: false, why: 'Safety checks the shipper\'s work but doesn\'t classify.' },
+      { text: 'The driver at pickup', correct: false, why: 'The driver checks papers and placards; the shipper classifies.' },
+      { text: 'The receiver', correct: false, why: 'The receiver gets the load; classification is the shipper\'s duty.' }
     ] } }
   ],
   checks: [
@@ -3496,10 +3496,10 @@ deepen('safadvanced.m5.l3', {
   practice: [
     { h: '1. Which complaint?' },
     { exercise: { type: 'classify', prompt: 'Which route fits each?', categories: ['FMCSA coercion (90 days)', 'OSHA STAA (180 days)'], items: [
-      { text: 'Broker threatened to cut loads unless driver ran over hours', answer: 'FMCSA coercion (90 days)', why: '390.6.' },
-      { text: 'Driver fired after refusing an over-hours load', answer: 'OSHA STAA (180 days)', why: 'Retaliation.' },
-      { text: 'Shipper pushed driver to leave with an overweight load or lose the account', answer: 'FMCSA coercion (90 days)', why: 'Shippers can coerce.' },
-      { text: 'Miles cut after reporting a safety violation', answer: 'OSHA STAA (180 days)', why: 'Retaliation.' }
+      { text: 'Broker threatened to cut loads unless driver ran over hours', answer: 'FMCSA coercion (90 days)', why: 'Pressure to break the rules is coercion under 390.6; file within 90 days.' },
+      { text: 'Driver fired after refusing an over-hours load', answer: 'OSHA STAA (180 days)', why: 'Punishment for refusing is retaliation under STAA; file within 180 days.' },
+      { text: 'Shipper pushed driver to leave with an overweight load or lose the account', answer: 'FMCSA coercion (90 days)', why: 'Shippers can be guilty of coercion under 390.6 too.' },
+      { text: 'Miles cut after reporting a safety violation', answer: 'OSHA STAA (180 days)', why: 'Worse treatment after a report is STAA retaliation.' }
     ] } },
     { h: '2. Order the response' },
     { exercise: { type: 'order', prompt: 'Put the internal steps in order.', items: ['Thank the person and take it seriously', 'Record facts, dates and people', 'Investigate logs, messages and calls', 'Fix the problem and coach or discipline', 'Protect the reporter and watch for retaliation'] } },
@@ -3510,10 +3510,10 @@ deepen('safadvanced.m5.l3', {
     ] } },
     { h: '4. Retaliation?' },
     { exercise: { type: 'multi', prompt: 'Which could be retaliation after a report? Select all that apply.', options: [
-      { text: 'Fewer miles', correct: true, why: 'Worse treatment.' },
-      { text: 'Worse loads', correct: true, why: 'Worse treatment.' },
-      { text: 'Schedule changed for the worse', correct: true, why: 'Worse treatment.' },
-      { text: 'Same loads and miles as before', correct: false, why: 'No change.' }
+      { text: 'Fewer miles', correct: true, why: 'Cutting miles after a report is worse treatment.' },
+      { text: 'Worse loads', correct: true, why: 'Giving worse loads after a report is worse treatment.' },
+      { text: 'Schedule changed for the worse', correct: true, why: 'A worse schedule after a report is worse treatment.' },
+      { text: 'Same loads and miles as before', correct: false, why: 'Nothing changed, so there is no sign of retaliation.' }
     ] } }
   ],
   checks: [
@@ -3549,24 +3549,24 @@ deepen('safexpert.m1.l1', {
   practice: [
     { h: '1. Match the process' },
     { exercise: { type: 'classify', prompt: 'Which process is weakest in each case?', categories: ['Roles', 'Training', 'Monitoring', 'Meaningful action'], items: [
-      { text: 'Nobody owns expiry tracking after a staff change', answer: 'Roles', why: 'Owner missing.' },
-      { text: 'Drivers never shown how to log yard moves', answer: 'Training', why: 'Not taught.' },
-      { text: 'Speeding events never reviewed', answer: 'Monitoring', why: 'Nobody looks.' },
-      { text: 'Same driver speeds monthly; nothing follows', answer: 'Meaningful action', why: 'No consequence.' }
+      { text: 'Nobody owns expiry tracking after a staff change', answer: 'Roles', why: 'No one owns the task anymore, so it\'s a roles gap.' },
+      { text: 'Drivers never shown how to log yard moves', answer: 'Training', why: 'Drivers were never taught, so it\'s a training gap.' },
+      { text: 'Speeding events never reviewed', answer: 'Monitoring', why: 'Data exists but nobody looks at it: a monitoring gap.' },
+      { text: 'Same driver speeds monthly; nothing follows', answer: 'Meaningful action', why: 'Repeats with no consequence mean the action step is missing.' }
     ] } },
     { h: '2. Order the cycle' },
     { exercise: { type: 'order', prompt: 'Put the six processes in the cycle\'s order.', items: ['Policies and procedures', 'Roles and responsibilities', 'Qualification and hiring', 'Training and communication', 'Monitoring and tracking', 'Meaningful action'] } },
     { h: '3. Stronger fix' },
     { exercise: { type: 'choose', prompt: 'Repeated form-and-manner log violations. Which fix is strongest?', options: [
       { text: 'Train drivers on logs and audit logs monthly', correct: true, why: 'Fixes training and monitoring.' },
-      { text: 'Warn the drivers involved', correct: false, why: 'Event only.' },
-      { text: 'Post a reminder in the break room', correct: false, why: 'Weak.' },
-      { text: 'Wait for the next roadside inspection', correct: false, why: 'No action.' }
+      { text: 'Warn the drivers involved', correct: false, why: 'Warning a few drivers fixes the event, not the process.' },
+      { text: 'Post a reminder in the break room', correct: false, why: 'A poster is a weak control that fades fast.' },
+      { text: 'Wait for the next roadside inspection', correct: false, why: 'Waiting means no action while violations continue.' }
     ] } },
     { h: '4. Hiring gap' },
     { exercise: { type: 'multi', prompt: 'New hires keep arriving with poor records. Which processes do you check? Select all that apply.', options: [
       { text: 'Policies: what the hiring standard says', correct: true, why: 'Is there a standard?' },
-      { text: 'Qualification: how records are checked', correct: true, why: 'Is it applied?' },
+      { text: 'Qualification: how records are checked', correct: true, why: 'A standard only works if the record checks apply it.' },
       { text: 'Roles: who approves exceptions', correct: true, why: 'Who lets them through?' },
       { text: 'The drivers\' home terminals', correct: false, why: 'Not a cycle process.' }
     ] } }
@@ -3597,24 +3597,24 @@ deepen('safexpert.m1.l2', {
   practice: [
     { h: '1. Works or fails?' },
     { exercise: { type: 'classify', prompt: 'Does each feature make a policy work or fail?', categories: ['Works', 'Fails'], items: [
-      { text: 'Names the owner and the backup', answer: 'Works', why: 'Someone is accountable.' },
-      { text: '"Drivers should drive safely"', answer: 'Fails', why: 'Not specific.' },
-      { text: 'Has a review date', answer: 'Works', why: 'Stays current.' },
-      { text: 'Conflicts with what dispatch is told', answer: 'Fails', why: 'People follow dispatch.' },
+      { text: 'Names the owner and the backup', answer: 'Works', why: 'Someone is accountable, even when the owner is away.' },
+      { text: '"Drivers should drive safely"', answer: 'Fails', why: 'Too vague to follow or check.' },
+      { text: 'Has a review date', answer: 'Works', why: 'A review date keeps the policy current.' },
+      { text: 'Conflicts with what dispatch is told', answer: 'Fails', why: 'When rules conflict, people follow dispatch\'s instructions.' },
       { text: 'Says what to do when it can\'t be followed', answer: 'Works', why: 'Covers the hard case.' }
     ] } },
     { h: '2. Who decides?' },
     { exercise: { type: 'classify', prompt: 'Who typically decides each?', categories: ['Safety', 'Maintenance and safety', 'Named senior manager'], items: [
-      { text: 'Driver is not qualified', answer: 'Safety', why: 'Qualification.' },
-      { text: 'Truck is out of service', answer: 'Maintenance and safety', why: 'Vehicle condition.' },
-      { text: 'Exception to a safety policy', answer: 'Named senior manager', why: 'In writing.' }
+      { text: 'Driver is not qualified', answer: 'Safety', why: 'Qualification decisions belong to safety.' },
+      { text: 'Truck is out of service', answer: 'Maintenance and safety', why: 'Vehicle condition is decided by maintenance with safety.' },
+      { text: 'Exception to a safety policy', answer: 'Named senior manager', why: 'Exceptions need a named senior manager, in writing.' }
     ] } },
     { h: '3. Exception request' },
     { exercise: { type: 'choose', prompt: 'A driver manager wants an expired-medical driver to run "one more load". You:', options: [
       { text: 'No: qualification has no exceptions', correct: true, why: 'Not qualified means no driving.' },
-      { text: 'Yes, if the exam is booked', correct: false, why: 'Still unqualified.' },
+      { text: 'Yes, if the exam is booked', correct: false, why: 'A booked exam doesn\'t make the driver qualified today.' },
       { text: 'Yes, with the manager\'s approval', correct: false, why: 'No one can approve this.' },
-      { text: 'Yes, for a short local load', correct: false, why: 'Still unqualified.' }
+      { text: 'Yes, for a short local load', correct: false, why: 'Load length doesn\'t matter; the driver is still unqualified.' }
     ] } },
     { h: '4. After a stop' },
     { exercise: { type: 'order', prompt: 'A coordinator stops a load for safety. Put the leader\'s steps in order.', items: ['Back the person who stopped it', 'Handle the customer with a time for an update', 'Check the facts', 'Review together and improve the process'] } }
@@ -3655,23 +3655,23 @@ deepen('safexpert.m4.l1', {
     { exercise: { type: 'order', prompt: 'Put the event-to-change steps in order.', items: ['Device flags the event', 'Trained reviewer checks context', 'Coach the driver: short, private, specific', 'Follow up: did it change?'] } },
     { h: '2. Coach or not?' },
     { exercise: { type: 'classify', prompt: 'After review, what fits each clip?', categories: ['Coach', 'No coaching needed', 'Recognize'], items: [
-      { text: 'Hard brake: a car cut in, driver had a good gap', answer: 'Recognize', why: 'Good catch.' },
-      { text: 'Following distance 2 seconds at 65 mph, repeated', answer: 'Coach', why: 'Risky pattern.' },
-      { text: 'Hard brake on a pothole, nothing risky', answer: 'No coaching needed', why: 'Not risky.' },
-      { text: 'Phone in hand while moving', answer: 'Coach', why: 'Risky.' }
+      { text: 'Hard brake: a car cut in, driver had a good gap', answer: 'Recognize', why: 'Good space management avoided a crash; recognize it.' },
+      { text: 'Following distance 2 seconds at 65 mph, repeated', answer: 'Coach', why: 'A repeated short gap at speed is a risky pattern.' },
+      { text: 'Hard brake on a pothole, nothing risky', answer: 'No coaching needed', why: 'Nothing risky happened, so no coaching is needed.' },
+      { text: 'Phone in hand while moving', answer: 'Coach', why: 'Hand-held phone use while moving is risky and illegal for CMV drivers.' }
     ] } },
     { h: '3. Mounting' },
     { exercise: { type: 'choose', prompt: 'Where may a camera be mounted on the windshield (393.60(e))?', options: [
       { text: 'Up to 8.5 in below the top of the wiper sweep, out of sight lines', correct: true, why: 'Or 7 in above the bottom.' },
-      { text: 'Anywhere the driver prefers', correct: false, why: 'Limits apply.' },
-      { text: 'In the center of the windshield', correct: false, why: 'Blocks sight lines.' },
+      { text: 'Anywhere the driver prefers', correct: false, why: '393.60(e) sets limits on where devices can go.' },
+      { text: 'In the center of the windshield', correct: false, why: 'The center blocks the driver\'s sight lines.' },
       { text: 'Only on the dashboard', correct: false, why: 'Windshield mounting is allowed within limits.' }
     ] } },
     { h: '4. Footage rules' },
     { exercise: { type: 'multi', prompt: 'What belongs in a footage policy? Select all that apply.', options: [
-      { text: 'What is recorded', correct: true, why: 'Clarity.' },
-      { text: 'Who may view it and why', correct: true, why: 'Limits access.' },
-      { text: 'How long it is kept', correct: true, why: 'Retention.' },
+      { text: 'What is recorded', correct: true, why: 'Drivers need to know what the camera records.' },
+      { text: 'Who may view it and why', correct: true, why: 'Limiting viewers protects driver privacy.' },
+      { text: 'How long it is kept', correct: true, why: 'A retention period tells everyone when footage is deleted.' },
       { text: 'Permission for any manager to browse clips', correct: false, why: 'Named, trained roles only.' }
     ] } }
   ],
@@ -3706,31 +3706,31 @@ deepen('safexpert.m4.l2', {
   practice: [
     { h: '1. Which behavior?' },
     { exercise: { type: 'classify', prompt: 'Sort each behavior.', categories: ['Honest error', 'At-risk choice', 'Reckless choice'], items: [
-      { text: 'Misread a confusing sign at a new yard', answer: 'Honest error', why: 'Unintended.' },
-      { text: 'Stopped using a checklist because it never finds anything', answer: 'At-risk choice', why: 'Drifted shortcut.' },
-      { text: 'Driving after drinking', answer: 'Reckless choice', why: 'Conscious disregard.' },
-      { text: 'Disabling the camera', answer: 'Reckless choice', why: 'Deliberate.' }
+      { text: 'Misread a confusing sign at a new yard', answer: 'Honest error', why: 'An unintended mistake is an honest error.' },
+      { text: 'Stopped using a checklist because it never finds anything', answer: 'At-risk choice', why: 'A shortcut that drifted in over time is an at-risk choice.' },
+      { text: 'Driving after drinking', answer: 'Reckless choice', why: 'Conscious disregard of a known risk is reckless.' },
+      { text: 'Disabling the camera', answer: 'Reckless choice', why: 'A deliberate act to avoid a control is reckless.' }
     ] } },
     { h: '2. Consistent?' },
     { exercise: { type: 'classify', prompt: 'Is each practice consistent?', categories: ['Consistent', 'Inconsistent'], items: [
-      { text: 'Same behavior, same response', answer: 'Consistent', why: 'Fair.' },
+      { text: 'Same behavior, same response', answer: 'Consistent', why: 'Matching responses to behavior is fair.' },
       { text: 'Response depends on whether there was a crash', answer: 'Inconsistent', why: 'Outcome shouldn\'t decide alone.' },
-      { text: 'Written matrix used by HR and safety', answer: 'Consistent', why: 'Shared standard.' },
-      { text: 'Favorite drivers get warnings, others get fired', answer: 'Inconsistent', why: 'Unfair.' }
+      { text: 'Written matrix used by HR and safety', answer: 'Consistent', why: 'A shared written standard keeps responses consistent.' },
+      { text: 'Favorite drivers get warnings, others get fired', answer: 'Inconsistent', why: 'Different outcomes for the same behavior is unfair.' }
     ] } },
     { h: '3. Match the response' },
     { exercise: { type: 'choose', prompt: 'A driver stopped doing walk-arounds because "nothing ever happens". Best response?', options: [
-      { text: 'Coach and remove the reasons for the shortcut', correct: true, why: 'At-risk choice.' },
-      { text: 'Fire the driver', correct: false, why: 'Disproportionate.' },
+      { text: 'Coach and remove the reasons for the shortcut', correct: true, why: 'It\'s an at-risk choice, so coach and fix the reason.' },
+      { text: 'Fire the driver', correct: false, why: 'Firing is disproportionate for an at-risk choice.' },
       { text: 'Console and move on', correct: false, why: 'Not an honest error.' },
-      { text: 'Wait for a crash', correct: false, why: 'Act now.' }
+      { text: 'Wait for a crash', correct: false, why: 'Act now, before the shortcut causes harm.' }
     ] } },
     { h: '4. Keep reports coming' },
     { exercise: { type: 'multi', prompt: 'What keeps people reporting problems? Select all that apply.', options: [
-      { text: 'Fair, predictable responses', correct: true, why: 'Trust.' },
-      { text: 'Recognition for good catches', correct: true, why: 'Positive.' },
-      { text: 'Fixing the system causes they report', correct: true, why: 'Shows it matters.' },
-      { text: 'Punishing every reported mistake', correct: false, why: 'Stops reporting.' }
+      { text: 'Fair, predictable responses', correct: true, why: 'Predictable responses build trust to report.' },
+      { text: 'Recognition for good catches', correct: true, why: 'Recognition makes reporting positive.' },
+      { text: 'Fixing the system causes they report', correct: true, why: 'Fixing what they report shows it matters.' },
+      { text: 'Punishing every reported mistake', correct: false, why: 'Punishment teaches people to stop reporting.' }
     ] } }
   ],
   checks: [
@@ -3765,23 +3765,23 @@ deepen('safexpert.m5.l2', {
     { exercise: { type: 'order', prompt: 'Put the mock audit steps in order.', items: ['Sample drivers and units, plus known problem areas', 'Check DQ, D&A, HOS, maintenance, crash register, hazmat', 'Grade: acute and critical first', 'Corrective action plan: owner, date, proof', 'Recheck with a new sample'] } },
     { h: '2. Grade it' },
     { exercise: { type: 'classify', prompt: 'Grade each finding.', categories: ['Acute', 'Critical', 'Minor'], items: [
-      { text: 'Driver used without a valid CDL', answer: 'Acute', why: 'One instance counts.' },
-      { text: 'Missing pre-employment queries in many files', answer: 'Critical', why: 'Pattern.' },
+      { text: 'Driver used without a valid CDL', answer: 'Acute', why: 'One instance is enough for an acute violation.' },
+      { text: 'Missing pre-employment queries in many files', answer: 'Critical', why: 'A pattern across many files makes it critical.' },
       { text: 'One DVIR signed in the wrong box', answer: 'Minor', why: 'Fix, not a pattern.' }
     ] } },
     { h: '3. Strong or weak?' },
     { exercise: { type: 'classify', prompt: 'Is each response strong or weak in an upgrade request?', categories: ['Strong', 'Weak'], items: [
-      { text: '"Drivers were told"', answer: 'Weak', why: 'No proof.' },
-      { text: 'Monthly log audit results and discipline records', answer: 'Strong', why: 'Evidence.' },
-      { text: '"Inspections done"', answer: 'Weak', why: 'No reports.' },
-      { text: 'Reports for every unit plus a tracker and owner', answer: 'Strong', why: 'Evidence and system.' }
+      { text: '"Drivers were told"', answer: 'Weak', why: 'There\'s no proof drivers were told.' },
+      { text: 'Monthly log audit results and discipline records', answer: 'Strong', why: 'Records are evidence the fix is working.' },
+      { text: '"Inspections done"', answer: 'Weak', why: 'A claim without the reports proves nothing.' },
+      { text: 'Reports for every unit plus a tracker and owner', answer: 'Strong', why: 'Evidence plus a system shows it will last.' }
     ] } },
     { h: '4. Old gap' },
     { exercise: { type: 'choose', prompt: 'A mock audit finds a missing 2023 road test record. You:', options: [
-      { text: 'Fix it now, date it today, explain the gap', correct: true, why: 'Honest correction.' },
-      { text: 'Create a record dated 2023', correct: false, why: 'False record.' },
-      { text: 'Remove the driver from the sample', correct: false, why: 'Hiding.' },
-      { text: 'Leave it; it\'s old', correct: false, why: 'Fix it.' }
+      { text: 'Fix it now, date it today, explain the gap', correct: true, why: 'An honest, dated correction is the only defensible fix.' },
+      { text: 'Create a record dated 2023', correct: false, why: 'Back-dating creates a false record.' },
+      { text: 'Remove the driver from the sample', correct: false, why: 'Hiding a file from auditors is worse than the gap.' },
+      { text: 'Leave it; it\'s old', correct: false, why: 'Old gaps still need to be fixed.' }
     ] } }
   ],
   checks: [
@@ -3820,25 +3820,25 @@ deepen('safexpert.m5.l3', {
     ] } },
     { h: '2. What to look for' },
     { exercise: { type: 'multi', prompt: 'What do you look for in a loss run? Select all that apply.', options: [
-      { text: 'Clusters by type, terminal or season', correct: true, why: 'Patterns.' },
-      { text: 'A few large claims vs many small ones', correct: true, why: 'Size.' },
-      { text: 'Old open claims with growing reserves', correct: true, why: 'Risk.' },
-      { text: 'The insurer\'s office address', correct: false, why: 'Not relevant.' }
+      { text: 'Clusters by type, terminal or season', correct: true, why: 'Clusters show patterns to target.' },
+      { text: 'A few large claims vs many small ones', correct: true, why: 'The size mix shows whether frequency or severity drives cost.' },
+      { text: 'Old open claims with growing reserves', correct: true, why: 'Growing reserves show rising cost risk.' },
+      { text: 'The insurer\'s office address', correct: false, why: 'The address doesn\'t tell you anything about losses.' }
     ] } },
     { h: '3. One-page report' },
     { exercise: { type: 'classify', prompt: 'Does each belong in a one-page report to leadership?', categories: ['Belongs', 'Leave out'], items: [
-      { text: '3 to 5 measures with trends', answer: 'Belongs', why: 'Clear picture.' },
-      { text: 'The biggest risk now and why', answer: 'Belongs', why: 'Focus.' },
-      { text: 'Your ask, with the cost of doing nothing', answer: 'Belongs', why: 'A decision.' },
-      { text: 'Every claim detail for the year', answer: 'Leave out', why: 'Too much.' },
-      { text: 'A promised premium cut', answer: 'Leave out', why: 'Don\'t promise.' }
+      { text: '3 to 5 measures with trends', answer: 'Belongs', why: 'A few measures with trends give a clear picture.' },
+      { text: 'The biggest risk now and why', answer: 'Belongs', why: 'Naming one risk focuses leadership.' },
+      { text: 'Your ask, with the cost of doing nothing', answer: 'Belongs', why: 'An ask with costs leads to a decision.' },
+      { text: 'Every claim detail for the year', answer: 'Leave out', why: 'Too much detail hides the message.' },
+      { text: 'A promised premium cut', answer: 'Leave out', why: 'Premiums depend on the insurer, so don\'t promise a cut.' }
     ] } },
     { h: '4. Link the ask' },
     { exercise: { type: 'choose', prompt: 'How do you frame an ask for camera kits?', options: [
-      { text: 'Cost of kits vs cost of the loss trend', correct: true, why: 'Cost and risk.' },
-      { text: 'Every other carrier has them', correct: false, why: 'Not their language.' },
+      { text: 'Cost of kits vs cost of the loss trend', correct: true, why: 'Leadership decides on cost and risk.' },
+      { text: 'Every other carrier has them', correct: false, why: 'What others do isn\'t a cost-and-risk argument.' },
       { text: 'Drivers would like them', correct: false, why: 'Not a business case.' },
-      { text: 'It will certainly cut the premium', correct: false, why: 'Don\'t promise.' }
+      { text: 'It will certainly cut the premium', correct: false, why: 'Premiums depend on the insurer, so don\'t promise a cut.' }
     ] } }
   ],
   checks: [

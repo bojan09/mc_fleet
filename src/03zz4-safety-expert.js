@@ -217,10 +217,10 @@ const SAFETY_EXP = {
           example: { title: 'Video changes the story', text: 'A car cut in and braked; our truck struck it. The police report was unclear. Forward video showed our driver at a safe following distance and braking within a second. The board found the crash not preventable, coached nothing, and filed a CPDP request with the video because the crash type was eligible.' },
           practical: { title: 'Board ready?', blocks: [
             { exercise: { type: 'classify', prompt: 'Does each practice help or hurt a fair review?', categories: ['Helps', 'Hurts'], items: [
-              { text: 'Reviewing forward and inward video before deciding', answer: 'Helps', why: 'Facts first.' },
+              { text: 'Reviewing forward and inward video before deciding', answer: 'Helps', why: 'Getting the facts first makes the review fair.' },
               { text: 'The driver\'s own manager chairs the board', answer: 'Hurts', why: 'Too close to the driver to look neutral.' },
-              { text: 'Using the same written standard for every crash', answer: 'Helps', why: 'Consistent outcomes.' },
-              { text: 'Deciding before the police report arrives', answer: 'Hurts', why: 'Missing key facts.' }
+              { text: 'Using the same written standard for every crash', answer: 'Helps', why: 'One standard gives consistent outcomes.' },
+              { text: 'Deciding before the police report arrives', answer: 'Hurts', why: 'Deciding early means missing key facts.' }
             ] } }
           ] },
           check: [
@@ -256,8 +256,8 @@ const SAFETY_EXP = {
           practical: { title: 'Pick the stronger fix', blocks: [
             { exercise: { type: 'choose', prompt: 'Drivers keep missing post-trip defect write-ups on one terminal. Which fix is strongest?', options: [
               { text: 'Add a DVIR check to the yard exit and review misses weekly', correct: true, why: 'A process with a built-in check.' },
-              { text: 'Send all drivers a reminder about DVIR rules', correct: false, why: 'Reminders fade fast.' },
-              { text: 'Post a sign about DVIRs in the drivers\' lounge', correct: false, why: 'Weak, passive control.' },
+              { text: 'Send all drivers a reminder about DVIR rules', correct: false, why: 'Reminders fade fast and add no check.' },
+              { text: 'Post a sign about DVIRs in the drivers\' lounge', correct: false, why: 'A sign is a weak, passive control.' },
               { text: 'Discipline the next driver who is caught missing a DVIR', correct: false, why: 'Reacts to one person; the gap stays.' }
             ] } }
           ] },
@@ -295,7 +295,7 @@ const SAFETY_EXP = {
           example: { title: 'Coaching that worked', text: 'A driver had eight following-distance events in two weeks. The coach watched three clips with him, asked what was happening (late on every leg), agreed a target, and checked again in two weeks: one event. The coach also passed the scheduling issue to operations.' },
           practical: { title: 'Good coaching?', blocks: [
             { exercise: { type: 'classify', prompt: 'Is each practice good or poor coaching?', categories: ['Good', 'Poor'], items: [
-              { text: 'Coaching within a few days, privately, with the clip', answer: 'Good', why: 'Timely, specific, respectful.' },
+              { text: 'Coaching within a few days, privately, with the clip', answer: 'Good', why: 'It\'s timely, specific and respectful.' },
               { text: 'Posting a driver\'s clip in a group chat as a warning', answer: 'Poor', why: 'Shames the driver and breaks viewing rules.' },
               { text: 'Reviewing context before coaching a hard-brake event', answer: 'Good', why: 'Some hard brakes avoid crashes.' },
               { text: 'Saving up events for the annual review', answer: 'Poor', why: 'Too late to change behavior.' }
@@ -369,7 +369,7 @@ const SAFETY_EXP = {
           example: { title: 'Securement refresher that paid off', text: 'Cargo claims on flatbed loads came mostly from shifted coils. The lead ran a 30-minute hands-on refresher at the yard with a real coil, recorded attendance and content, and tracked claims for six months. Coil claims fell to one.' },
           practical: { title: 'Required or company choice?', blocks: [
             { exercise: { type: 'classify', prompt: 'Sort each training.', categories: ['Required by rule', 'Company choice'], items: [
-              { text: 'Hazmat training for a dock worker who loads placarded freight', answer: 'Required by rule', why: '172.704.' },
+              { text: 'Hazmat training for a dock worker who loads placarded freight', answer: 'Required by rule', why: '49 CFR 172.704 requires training for hazmat employees.' },
               { text: 'Winter driving refresher every November', answer: 'Company choice', why: 'Good practice, not a federal rule.' },
               { text: 'ELDT for a new student going for a Class A CDL', answer: 'Required by rule', why: 'Part 380 subpart F.' },
               { text: 'Backing course for drivers with backing incidents', answer: 'Company choice', why: 'Aimed at your own losses.' }
