@@ -11,36 +11,36 @@
    - Visual Library thumbnails: precached; full photos cached once viewed (stale-while-revalidate).
    VERSION is stamped by tools/build.mjs; a new release gets a new cache and
    the old one is cleared on activate. */
-const VERSION = 'mca-a54ea807ec';
+const VERSION = 'mca-23ac1d1ca5';
 const APP_CACHE = `${VERSION}-app`;
 const APP_SHELL = [
   './',
   'index.html',
   'styles.css?v=45db66cfa1',
-  'script.js?v=ca98a4f4cf',
+  'script.js?v=90abeb0889',
   'manifest.webmanifest',
   'theme.js',
   // Lesson text per track (tools/build.mjs fills this list).
   // content:start
-  'content/beginner.json?v=6b808bf378',
-  'content/advanced.json?v=8dc3098c53',
-  'content/expert.json?v=5d3d2a94b7',
+  'content/beginner.json?v=f5262d9d15',
+  'content/advanced.json?v=c17e5cc16a',
+  'content/expert.json?v=02ec28bd9c',
   'content/operations.json?v=aa6ee96c08',
-  'content/opsadvanced.json?v=c4a73e4662',
-  'content/opsexpert.json?v=b8f2bb399d',
-  'content/security.json?v=3ea6e9c98b',
-  'content/secadvanced.json?v=d89ec338ab',
-  'content/secexpert.json?v=52e19edf30',
+  'content/opsadvanced.json?v=94d5be48d5',
+  'content/opsexpert.json?v=59cc6d2ada',
+  'content/security.json?v=02720d6607',
+  'content/secadvanced.json?v=b66d73d951',
+  'content/secexpert.json?v=ad54894c9e',
   'content/afterhours.json?v=f958f94b24',
-  'content/afhadvanced.json?v=bf61446cd0',
-  'content/afhexpert.json?v=a85ccf1e69',
-  'content/dispatch.json?v=cb7c4be1fb',
-  'content/dspexpert.json?v=4f43489fe0',
+  'content/afhadvanced.json?v=e7f5e696bb',
+  'content/afhexpert.json?v=08c19ded32',
+  'content/dispatch.json?v=e530baf330',
+  'content/dspexpert.json?v=7cb37237dc',
   'content/safety.json?v=23b24c7a58',
-  'content/safadvanced.json?v=a2509b4aed',
-  'content/safexpert.json?v=86b01e2577',
+  'content/safadvanced.json?v=7014d7aa26',
+  'content/safexpert.json?v=3c2b1f6069',
   'content/msah.json?v=0199fb0d00',
-  'content/msahadvanced.json?v=ff2879c260',
+  'content/msahadvanced.json?v=a8ff973d63',
   'content/software.json?v=0d40c85e71',
   'content/finals.json?v=6af9961a22',
   // content:end
