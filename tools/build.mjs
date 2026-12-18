@@ -33,6 +33,8 @@ CONTENT.push('03zzz9-lesson-visuals.js'); // infographics for lessons that had n
 CONTENT.push('03zzz9z-lesson-depth.js'); // deeper versions of the thinnest lessons (tools/depth-audit.mjs)
 CONTENT.push('03zzz9z2-depth-ops.js'); // Operations Advanced and Expert depth
 CONTENT.push('03zzz9z3-depth-sec.js'); // Security Advanced and Expert depth
+CONTENT.push('03zzz9z4-depth-dispatch.js'); // Dispatch Beginner and Expert depth
+CONTENT.push('03zzz9z5-depth-beginner.js'); // Security and Operations Beginner depth
 const LIGHT = ['id', 'title', 'minutes']; // lesson fields kept in script.js
 const missing = CONTENT.filter((f) => !files.includes(f));
 if (missing.length) throw new Error(`content modules not found: ${missing.join(', ')}`);
