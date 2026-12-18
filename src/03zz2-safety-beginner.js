@@ -157,8 +157,8 @@ const SAFETY = {
           example: { title: 'The missing review', text: 'An audit of 40 DQ files found three drivers whose annual MVR review was 14 months old. Nothing was wrong on the records, but the files couldn\'t prove it. The safety specialist added a 30-day warning to the review calendar.' },
           practical: { title: 'Audit a file', blocks: [
             { exercise: { type: 'multi', prompt: 'Driver 214 was hired 18 months ago. Which items should be in the file?', options: [
-              { text: 'Signed employment application', correct: true, why: 'Required at hire.' },
-              { text: 'MVRs from the states licensed in the 3 years before hire', correct: true, why: 'Required at hire.' },
+              { text: 'Signed employment application', correct: true, why: '391.21 requires it at hire.' },
+              { text: 'MVRs from the states licensed in the 3 years before hire', correct: true, why: '391.23 requires them at hire.' },
               { text: 'An annual MVR and review from the last 12 months', correct: true, why: 'The first annual review was due at 12 months.' },
               { text: 'The driver\'s bank details for pay', correct: false, why: 'Payroll records don\'t belong in the DQ file.' }
             ] } }
@@ -221,8 +221,8 @@ const SAFETY = {
           practical: { title: 'Which test?', blocks: [
             { exercise: { type: 'classify', prompt: 'Which test applies?', categories: ['Pre-employment', 'Random', 'Reasonable suspicion', 'Return-to-duty'], items: [
               { text: 'A new hire before their first load', answer: 'Pre-employment', why: 'Negative result needed before safety-sensitive work.' },
-              { text: 'A driver picked in the quarterly selection', answer: 'Random', why: 'Unannounced selection.' },
-              { text: 'A trained supervisor smells alcohol and sees slurred speech', answer: 'Reasonable suspicion', why: 'Specific, observed signs.' },
+              { text: 'A driver picked in the quarterly selection', answer: 'Random', why: 'An unannounced selection from the pool is a random test.' },
+              { text: 'A trained supervisor smells alcohol and sees slurred speech', answer: 'Reasonable suspicion', why: 'Specific signs observed by a trained supervisor support a reasonable suspicion test.' },
               { text: 'A driver who completed the SAP process', answer: 'Return-to-duty', why: 'Needed before returning to safety-sensitive work.' }
             ] } }
           ] },
@@ -262,7 +262,7 @@ const SAFETY = {
               { text: 'On duty 06:00, still driving at 20:30', answer: 'Violation', why: 'The 14-hour window ended at 20:00.' },
               { text: '9 hours driving with no break', answer: 'Violation', why: 'A 30-minute break is needed after 8 hours driving.' },
               { text: '68 hours on duty in 8 days, then a 34-hour restart', answer: 'Legal', why: 'Under 70 in 8; the restart resets the count.' },
-              { text: '11.5 hours driving after a 10-hour break', answer: 'Violation', why: '11-hour driving limit.' }
+              { text: '11.5 hours driving after a 10-hour break', answer: 'Violation', why: 'The limit is 11 hours of driving after 10 hours off.' }
             ] } }
           ] },
           check: [

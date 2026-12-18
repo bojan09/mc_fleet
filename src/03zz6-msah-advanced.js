@@ -417,7 +417,7 @@ const MSAH_ADV = {
           practical: { title: 'Get the facts in time', blocks: [
             { h: '1. Which facts go to safety now?' },
             { exercise: { type: 'classify', prompt: 'A driver reports a low-speed crash. Which facts must reach safety tonight?', categories: ['Safety needs it tonight', 'Can wait for the report'], items: [
-              { text: 'The other driver went to hospital to be checked', answer: 'Safety needs it tonight', why: 'Possible recordable crash.' },
+              { text: 'The other driver went to hospital to be checked', answer: 'Safety needs it tonight', why: 'Hospital treatment can make it a recordable crash.' },
               { text: 'Our driver got a ticket from the police', answer: 'Safety needs it tonight', why: 'May require post-accident testing within time limits.' },
               { text: 'The exact time of the crash', answer: 'Safety needs it tonight', why: 'Testing time limits run from it.' },
               { text: 'The paint color code for the bumper repair', answer: 'Can wait for the report', why: 'A repair detail for later.' },
@@ -494,7 +494,7 @@ const MSAH_ADV = {
               { text: 'Driver was careless', answer: 'Opinion', why: 'A judgment; leave it out.' },
               { text: 'Safety on-call told at 00:50', answer: 'Fact', why: 'A time and an action.' },
               { text: 'The other car was parked badly anyway', answer: 'Opinion', why: 'A judgment, not an observation.' },
-              { text: 'Rear bumper bent; lights working', answer: 'Fact', why: 'What was seen.' },
+              { text: 'Rear bumper bent; lights working', answer: 'Fact', why: 'It describes what was seen.' },
               { text: 'Should be a cheap fix', answer: 'Opinion', why: 'A guess; write "quote to follow".' },
               { text: 'Other driver says their neck hurts', answer: 'Fact', why: 'It reports what someone said, as theirs.' }
             ] } },

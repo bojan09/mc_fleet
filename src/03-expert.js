@@ -42,7 +42,7 @@ const EXPERT = {
               { text: 'Engine oil and filters', answer: 'Interval-based', why: 'Classic interval item (sometimes extended with oil analysis).' },
               { text: 'Brake linings on a mixed-duty fleet', answer: 'Condition-based', why: 'Wear varies by duty — measure and replace when needed.' },
               { text: 'Aftertreatment faults trending across the fleet', answer: 'Predictive', why: 'Fault-code trends can predict failures before derates.' },
-              { text: 'Annual inspection', answer: 'Interval-based', why: 'Regulatory interval.' }
+              { text: 'Annual inspection', answer: 'Interval-based', why: 'The law sets a fixed yearly interval, so it is interval-based.' }
             ]
           } },
           check: [
@@ -253,10 +253,10 @@ const EXPERT = {
           practical: { title: 'Assign the workstream', exercise: {
             type: 'classify', prompt: 'Which workstream does each action belong to?', categories: ['Safety', 'Repair', 'Load', 'People'],
             items: [
-              { text: 'Confirm warning triangles are placed', answer: 'Safety', why: 'Securing the scene.' },
-              { text: 'Ask the dealer for parts availability', answer: 'Repair', why: 'Fixing the truck.' },
-              { text: 'Ask dispatch for a recovery tractor option', answer: 'Load', why: 'Protecting the freight.' },
-              { text: 'Book a hotel for the driver near the shop', answer: 'People', why: 'Driver care.' }
+              { text: 'Confirm warning triangles are placed', answer: 'Safety', why: 'Securing the scene protects the driver: safety.' },
+              { text: 'Ask the dealer for parts availability', answer: 'Repair', why: 'Parts are about getting the truck fixed: repair.' },
+              { text: 'Ask dispatch for a recovery tractor option', answer: 'Load', why: 'A recovery tractor protects the freight: load.' },
+              { text: 'Book a hotel for the driver near the shop', answer: 'People', why: 'Lodging is driver care: people.' }
             ]
           } },
           check: [
@@ -432,9 +432,9 @@ const EXPERT = {
             type: 'classify', prompt: 'Place each sentence in the SBAR structure.', categories: ['Situation', 'Background', 'Assessment', 'Recommendation'],
             items: [
               { text: 'Five units are down this morning, two with loads due today.', answer: 'Situation', why: 'What is happening now.' },
-              { text: 'Our main shop lost two technicians last week.', answer: 'Background', why: 'Relevant context.' },
-              { text: 'Without added capacity, we\'ll miss both deliveries.', answer: 'Assessment', why: 'Analysis of risk.' },
-              { text: 'Approve overflow to Dealer C today at a higher rate.', answer: 'Recommendation', why: 'The ask.' }
+              { text: 'Our main shop lost two technicians last week.', answer: 'Background', why: 'Context that explains why capacity is short: background.' },
+              { text: 'Without added capacity, we\'ll miss both deliveries.', answer: 'Assessment', why: 'Your judgment of the risk: assessment.' },
+              { text: 'Approve overflow to Dealer C today at a higher rate.', answer: 'Recommendation', why: 'The specific ask: recommendation.' }
             ]
           } },
           check: [

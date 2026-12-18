@@ -67,12 +67,8 @@ repairExercise('afterhours.m1.l1', 'The team leader doesn\'t answer about spendi
   }
 });
 
-// "Who do you contact first?" appears twice in this lesson (03x and lesson depth), so
-// repairExercise can't single it out; the depth copy's one-word whys are fixed by text.
-fixText('afterhours.m1.l2', 'Fire.', 'Fire can spread to the fuel or the load in minutes: 911 comes before any other call.');
-fixText('afterhours.m1.l2', 'Decides spending.', 'Only the team leader can approve spending on a repair that can\'t wait for working hours.');
-fixText('afterhours.m1.l2', 'Possible theft.', 'A pickup nobody can verify may be cargo theft, which security on-call handles straight away.');
-fixText('afterhours.m1.l2', 'Appointments.', 'Dispatch on-call owns appointments and tells the customer, so they hear about the delay first.');
+// "Who do you contact first?" appears twice in this lesson (03x and lesson depth); the
+// depth copy's one-word whys were rewritten in src/03zzz9z-lesson-depth.js on master.
 repairExercise('afterhours.m1.l2', 'What goes in an escalation voicemail?', {
   why: {
     'Unit': 'The unit number tells the leader which truck and which records to look up.',

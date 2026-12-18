@@ -104,7 +104,7 @@ OPS_ADV.modules.push(
         example: { title: 'The driver without the endorsement', text: 'A placarded load of paint thinner is booked. The only available driver doesn\'t have a hazmat endorsement. The dispatcher declines to swap the paperwork or skip the placards and asks the broker to move the pickup by six hours, when a qualified driver is free.' },
         practical: { title: 'Ready to go?', exercise: { type: 'multi', prompt: 'A placarded hazmat load. Which must be in place before dispatch? Select all that apply.', options: [
           { text: 'Driver with a hazmat endorsement', correct: true, why: 'Required for placarded loads.' },
-          { text: 'Shipping papers within the driver\'s reach', correct: true, why: '49 CFR 177.817.' },
+          { text: 'Shipping papers within the driver\'s reach', correct: true, why: '49 CFR 177.817 requires the papers within reach.' },
           { text: 'A route checked for hazmat restrictions', correct: true, why: 'Tunnels and some areas restrict hazmat.' },
           { text: 'A driver with at least 10 years of experience', correct: false, why: 'Not a regulatory requirement, though some shippers ask for it.' }
         ] } },
@@ -139,8 +139,8 @@ OPS_ADV.modules.push(
         example: { title: 'The Friday afternoon excavator', text: 'An 11-foot-wide excavator is booked for Friday afternoon pickup. The permits for the three states on the route allow daylight travel only and ban weekend moves in one state. The dispatcher moves the pickup to Monday morning so the load can run in daylight hours, instead of sitting loaded on a trailer all weekend.' },
         practical: { title: 'Permit needed?', exercise: { type: 'classify', prompt: 'Does the load need an oversize or overweight permit?', categories: ['Permit needed', 'Legal'], items: [
           { text: 'A 10-foot-wide machine on a flatbed', answer: 'Permit needed', why: 'Over 8 ft 6 in wide.' },
-          { text: 'Palletized freight, 44,000 lb, in a 53-foot van', answer: 'Legal', why: 'Within normal limits.' },
-          { text: 'A one-piece 52,000 lb transformer that puts the truck at 86,000 lb gross', answer: 'Permit needed', why: 'Over 80,000 lb.' }
+          { text: 'Palletized freight, 44,000 lb, in a 53-foot van', answer: 'Legal', why: 'A normal van load stays within legal limits.' },
+          { text: 'A one-piece 52,000 lb transformer that puts the truck at 86,000 lb gross', answer: 'Permit needed', why: 'It can\'t be split, and 86,000 lb is over the 80,000 lb federal gross limit, so it needs a permit.' }
         ] } },
         check: [
           { t: 'mc', q: 'What is the federal width limit for trucks on federal highways?', o: ['8 ft 0 in', '8 ft 6 in', '9 ft 6 in', '10 ft 0 in'], a: 1, e: '102 inches (23 CFR 658.15).' },
@@ -178,8 +178,8 @@ OPS_ADV.modules.push(
         ],
         example: { title: 'Six hours at the bridge', text: 'A truck arrives at the Canadian border, but the importer never sent the commercial invoice to its customs broker. The entry can\'t be released, and the truck waits six hours. The dispatcher now asks for "broker confirmed, documents sent" before every northbound load leaves the shipper.' },
         practical: { title: 'Who handles it?', exercise: { type: 'classify', prompt: 'Who handles each task?', categories: ['Dispatch', 'Customs broker or compliance'], items: [
-          { text: 'Confirming documents reached the customs broker', answer: 'Dispatch', why: 'Coordination before departure.' },
-          { text: 'Deciding the tariff classification of the goods', answer: 'Customs broker or compliance', why: 'Specialist work.' },
+          { text: 'Confirming documents reached the customs broker', answer: 'Dispatch', why: 'Coordinating before departure is dispatch\'s job.' },
+          { text: 'Deciding the tariff classification of the goods', answer: 'Customs broker or compliance', why: 'Classification is specialist work for the customs broker.' },
           { text: 'Planning extra time for the border crossing', answer: 'Dispatch', why: 'Part of the ETA.' },
           { text: 'Confirming whether a driver may legally cross', answer: 'Customs broker or compliance', why: 'Eligibility belongs to compliance.' }
         ] } },

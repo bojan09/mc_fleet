@@ -99,7 +99,7 @@ OPERATIONS.modules.push(
         ],
         example: { title: 'Two hours of warning', text: 'At 05:30, a driver reports a closed highway and a 90-minute detour. The dispatcher calls the broker at 05:40, before the 08:00 appointment. The receiver moves it to 10:30. A second carrier who called at 08:15 was rescheduled to the next day.' },
         practical: { title: 'Which pickup type?', exercise: { type: 'classify', prompt: 'Match each instruction to its type.', categories: ['Appointment', 'Window', 'FCFS'], items: [
-          { text: '"Arrive at 07:30, door 12"', answer: 'Appointment', why: 'A set time.' },
+          { text: '"Arrive at 07:30, door 12"', answer: 'Appointment', why: 'A set time and door is an appointment.' },
           { text: '"Pickup between 06:00 and 15:00"', answer: 'Window', why: 'Any time within a range.' },
           { text: '"Open 07:00–16:00, no appointment needed"', answer: 'FCFS', why: 'Served in order of arrival.' }
         ] } },
@@ -208,10 +208,10 @@ OPERATIONS.modules.push(
         ],
         example: { title: 'Under 80,000 but still overweight', text: 'A loaded truck scales at 78,600 lb gross, under the limit, but the drive tandem shows 35,400 lb. The driver slides the trailer tandems forward, which moves weight from the drives to the trailer axles, rescales, and gets 33,900 lb on the drives with the trailer tandem still under 34,000 lb. No ticket, no shipper rework. (Sliding the fifth wheel moves weight between the steer and drive axles instead, and some states limit how far the tandems can go.)' },
         practical: { title: 'Legal or not?', exercise: { type: 'classify', prompt: 'Federal Interstate limits. Legal or overweight?', categories: ['Legal', 'Overweight'], items: [
-          { text: 'Gross 79,500 lb, drives 33,800 lb, trailer tandem 33,900 lb', answer: 'Legal', why: 'All within limits.' },
+          { text: 'Gross 79,500 lb, drives 33,800 lb, trailer tandem 33,900 lb', answer: 'Legal', why: 'All are under 80,000 lb gross and 34,000 lb per tandem.' },
           { text: 'Gross 81,200 lb', answer: 'Overweight', why: 'Above 80,000 lb gross.' },
           { text: 'Gross 77,000 lb, trailer tandem 35,100 lb', answer: 'Overweight', why: 'Tandem above 34,000 lb.' },
-          { text: 'Gross 72,000 lb, steer 11,800 lb, drives 30,100 lb', answer: 'Legal', why: 'All within limits.' }
+          { text: 'Gross 72,000 lb, steer 11,800 lb, drives 30,100 lb', answer: 'Legal', why: 'All are within the federal limits.' }
         ] } },
         check: [
           { t: 'mc', q: 'What is the federal gross weight limit on the Interstate?', o: ['60,000 lb', '80,000 lb', '100,000 lb', '120,000 lb'], a: 1, e: '80,000 lb gross, plus axle limits.' },
@@ -239,8 +239,8 @@ OPERATIONS.modules.push(
         example: { title: 'The empty trailer and the wind', text: 'A forecast shows 55 mph gusts across a stretch of open highway. Two trucks are due to cross it empty after deliveries. The dispatcher holds both at the receiver\'s lot for six hours and tells the next shippers. That afternoon, three empty trailers blow over on the same stretch.' },
         practical: { title: 'Hold or go?', exercise: { type: 'classify', prompt: 'Decide for each situation.', categories: ['Go with caution', 'Hold or stop'], items: [
           { text: 'Light rain, normal visibility, loaded trailer', answer: 'Go with caution', why: 'Manageable with lower speed.' },
-          { text: 'Empty trailer, 60 mph crosswind gusts forecast', answer: 'Hold or stop', why: 'Blow-over risk.' },
-          { text: 'Interstate closed by state DOT for ice', answer: 'Hold or stop', why: 'Closed is closed.' },
+          { text: 'Empty trailer, 60 mph crosswind gusts forecast', answer: 'Hold or stop', why: 'An empty trailer in strong gusts can blow over.' },
+          { text: 'Interstate closed by state DOT for ice', answer: 'Hold or stop', why: 'A closed road is closed; hold the load.' },
           { text: 'Driver says freezing fog makes it unsafe', answer: 'Hold or stop', why: 'The driver\'s safety call.' }
         ] } },
         check: [

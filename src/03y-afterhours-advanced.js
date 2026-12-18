@@ -297,10 +297,10 @@ const AFTERHOURS_ADV = {
           example: { title: 'The trailer that moved', text: 'At 00:40 telematics shows TR-604, loaded and dropped at a yard, moving at 45 mph with no tractor assigned. The agent calls security on-call at 00:42, then 911 with the last location at the security lead\'s request, and records each update. Nobody is sent to follow it. By 01:30 police have the trailer.' },
           practical: { title: 'Sort the signs', blocks: [
             { exercise: { type: 'classify', prompt: 'Normal tonight, or a warning sign?', categories: ['Normal', 'Warning sign'], items: [
-              { text: 'Truck stopped at a planned fuel stop for 25 minutes', answer: 'Normal', why: 'Planned and consistent.' },
-              { text: 'Dropped trailer moving with no tractor assigned', answer: 'Warning sign', why: 'Possible hook-and-go theft.' },
+              { text: 'Truck stopped at a planned fuel stop for 25 minutes', answer: 'Normal', why: 'Planned and consistent with the trip.' },
+              { text: 'Dropped trailer moving with no tractor assigned', answer: 'Warning sign', why: 'A trailer moving with no tractor may be hook-and-go theft.' },
               { text: 'GPS stops reporting right after an off-route stop', answer: 'Warning sign', why: 'Devices can be unplugged or jammed.' },
-              { text: 'Driver texts that they are starting their 10-hour break at a truck stop on route', answer: 'Normal', why: 'Expected rest.' }
+              { text: 'Driver texts that they are starting their 10-hour break at a truck stop on route', answer: 'Normal', why: 'An expected rest stop on the route.' }
             ] } }
           ] },
           check: [

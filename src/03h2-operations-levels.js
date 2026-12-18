@@ -515,9 +515,9 @@ const OPS_EXP = {
           practical: { title: 'Approve or check?', blocks: [
             { exercise: { type: 'classify', prompt: 'Sort each request.', categories: ['Proceed normally', 'Check and second approver'], items: [
               { text: 'Regular broker sends a load through its usual system and contacts', answer: 'Proceed normally', why: 'Known partner, known channel.' },
-              { text: 'New broker, rate well above market, wants pickup in one hour', answer: 'Check and second approver', why: 'Classic fraud signs.' },
-              { text: 'Partner carrier asks to be paid to a new bank account', answer: 'Check and second approver', why: 'Payment diversion pattern.' },
-              { text: 'A carrier you use often, but with a new email domain', answer: 'Check and second approver', why: 'Possible identity theft.' }
+              { text: 'New broker, rate well above market, wants pickup in one hour', answer: 'Check and second approver', why: 'A new broker, a high rate and a rush are classic fraud signs.' },
+              { text: 'Partner carrier asks to be paid to a new bank account', answer: 'Check and second approver', why: 'A bank change request is the payment diversion pattern.' },
+              { text: 'A carrier you use often, but with a new email domain', answer: 'Check and second approver', why: 'A new domain can mean someone is impersonating the carrier.' }
             ] } }
           ] },
           check: [

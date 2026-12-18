@@ -67,9 +67,9 @@ OPS_EXP.modules.push(
         ],
         example: { title: 'One customer, 40% of revenue', text: 'A fleet grows a dedicated account to 40% of its revenue. When the customer moves a distribution center, half the dedicated trucks lose their work overnight. The fleet now caps any one customer at 20% of revenue and keeps a one-way network to absorb changes.' },
         practical: { title: 'Pick the model', exercise: { type: 'classify', prompt: 'Which model fits each customer need?', categories: ['Dedicated', 'One-way', 'Brokerage'], items: [
-          { text: 'Daily store deliveries with the same drivers every day', answer: 'Dedicated', why: 'Stable, repeating routes.' },
-          { text: 'Occasional loads to many destinations', answer: 'One-way', why: 'Flexible network.' },
-          { text: 'A surge of loads beyond your fleet\'s capacity', answer: 'Brokerage', why: 'Use partner carriers.' }
+          { text: 'Daily store deliveries with the same drivers every day', answer: 'Dedicated', why: 'Stable, repeating routes fit a dedicated model.' },
+          { text: 'Occasional loads to many destinations', answer: 'One-way', why: 'Varied lanes fit a flexible one-way network.' },
+          { text: 'A surge of loads beyond your fleet\'s capacity', answer: 'Brokerage', why: 'Brokerage moves the extra loads with partner carriers.' }
         ] } },
         check: [
           { t: 'mc', q: 'What is a main risk of dedicated contracts?', o: ['Too many empty miles', 'Dependence on one customer', 'No predictable schedule', 'No trucks needed'], a: 1, e: 'Concentration risk if the customer changes.' },
@@ -184,9 +184,9 @@ OPS_EXP.modules.push(
         ],
         example: { title: 'The schedule that caused tickets', text: 'Unsafe Driving measures rise for a regional fleet. The safety team finds speeding tickets cluster on one customer\'s lane, where appointments left no slack. Operations renegotiates the appointment times. Speeding violations on the lane drop within two months.' },
         practical: { title: 'Which BASIC?', exercise: { type: 'classify', prompt: 'Which BASIC does each violation affect?', categories: ['Hours-of-Service Compliance', 'Vehicle Maintenance', 'Unsafe Driving'], items: [
-          { text: 'Driving beyond the 11-hour limit', answer: 'Hours-of-Service Compliance', why: 'Hours rules.' },
-          { text: 'Inoperative brake lamp at roadside', answer: 'Vehicle Maintenance', why: 'Equipment defect.' },
-          { text: 'Speeding 15 mph over the limit', answer: 'Unsafe Driving', why: 'Driver behavior.' }
+          { text: 'Driving beyond the 11-hour limit', answer: 'Hours-of-Service Compliance', why: 'Hours violations feed HOS Compliance.' },
+          { text: 'Inoperative brake lamp at roadside', answer: 'Vehicle Maintenance', why: 'An equipment defect feeds Vehicle Maintenance.' },
+          { text: 'Speeding 15 mph over the limit', answer: 'Unsafe Driving', why: 'Speeding is a driving behavior: Unsafe Driving.' }
         ] } },
         check: [
           { t: 'mc', q: 'Where does CSA data mainly come from?', o: ['Customer satisfaction surveys sent each year', 'Roadside inspections, crashes and investigations', 'Fuel receipts submitted by the carrier', 'Load board postings and rate history'], a: 1, e: 'Inspection and crash records drive the measures.' },
@@ -220,7 +220,7 @@ OPS_EXP.modules.push(
         practical: { title: 'Ratio', exercise: { type: 'choose', prompt: 'A fleet has 200 tractors and 560 trailers. What is the trailer-to-tractor ratio?', options: [
           { text: '2.8 to 1', correct: true, why: '560 ÷ 200 = 2.8.' },
           { text: '0.36 to 1', correct: false, why: 'That\'s tractors per trailer.' },
-          { text: '3.6 to 1', correct: false, why: 'Calculation error.' }
+          { text: '3.6 to 1', correct: false, why: '560 ÷ 200 is 2.8, not 3.6.' }
         ] } },
         check: [
           { t: 'mc', q: 'What does trailer dwell time show?', o: ['Fuel use per trailer', 'How long trailers sit at customers', 'Trailer paint condition', 'Driver hours'], a: 1, e: 'Long dwell ties up capacity.' },
@@ -249,10 +249,10 @@ OPS_EXP.modules.push(
         ],
         example: { title: 'Fifty trucks, one dispatcher', text: 'Driver turnover on one board runs twice the fleet average. The board has 50 trucks and one dispatcher, who has no time to call drivers back. Splitting it into two boards of 25 cuts turnover on that board by a third within six months.' },
         practical: { title: 'What would you measure?', exercise: { type: 'multi', prompt: 'Which measures fit a dispatcher scorecard? Select all that apply.', options: [
-          { text: 'On-time pickup and delivery', correct: true, why: 'Service.' },
-          { text: 'Driver home time kept as promised', correct: true, why: 'Retention.' },
-          { text: 'Hours violations on their board', correct: true, why: 'Safety and compliance.' },
-          { text: 'Number of phone calls made', correct: false, why: 'Activity, not outcome.' }
+          { text: 'On-time pickup and delivery', correct: true, why: 'On-time performance measures service.' },
+          { text: 'Driver home time kept as promised', correct: true, why: 'Keeping home-time promises helps retain drivers.' },
+          { text: 'Hours violations on their board', correct: true, why: 'It measures safety and compliance on their board.' },
+          { text: 'Number of phone calls made', correct: false, why: 'Calls are activity, not an outcome.' }
         ] } },
         check: [
           { t: 'mc', q: 'Which freight usually needs fewer trucks per dispatcher?', o: ['Long-haul one-way', 'Regional with many stops', 'Dedicated single-stop', 'Drop-and-hook'], a: 1, e: 'More stops mean more decisions per truck.' },
@@ -313,7 +313,7 @@ OPS_EXP.modules.push(
         example: { title: 'Idle time in winter', text: 'A fleet\'s idle time doubles each winter as drivers run engines overnight for heat. Installing fuel-fired cab heaters on the worst-affected units cuts winter idling sharply, keeps drivers warm and saves more than the heaters cost in one season.' },
         practical: { title: 'Fair comparison', exercise: { type: 'choose', prompt: 'Driver A averages 6.1 MPG on flat lanes with light loads. Driver B averages 5.7 MPG on mountain lanes with heavy loads. What is fair?', options: [
           { text: 'Coach driver B for low MPG', correct: false, why: 'Terrain and weight differ.' },
-          { text: 'Compare each driver to others on similar lanes and loads', correct: true, why: 'Like with like.' },
+          { text: 'Compare each driver to others on similar lanes and loads', correct: true, why: 'Terrain and weight affect MPG, so compare like with like.' },
           { text: 'Give driver A a bonus', correct: false, why: 'Not a fair comparison yet.' }
         ] } },
         check: [

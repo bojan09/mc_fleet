@@ -33,10 +33,10 @@ SECURITY_EXP.modules.push(
         ],
         example: { title: 'Procedures on paper only', text: 'A carrier\'s written procedure required seal checks at every stop, but drivers had never been trained on it. A customer audit found no seal logs. The carrier trained drivers, added seal fields to the driver app, and passed the re-audit three months later with real records.' },
         practical: { title: 'Map the requirement', exercise: { type: 'classify', prompt: 'Which control area does each requirement belong to?', categories: ['Physical security', 'People', 'Procedures and records'], items: [
-          { text: 'Fenced, lit yard with controlled gates', answer: 'Physical security', why: 'Site protection.' },
-          { text: 'Background screening for staff in sensitive roles', answer: 'People', why: 'Personnel security.' },
-          { text: 'Seal logs at pickup, stops and delivery', answer: 'Procedures and records', why: 'Documented practice.' },
-          { text: 'Security awareness training records', answer: 'People', why: 'Training.' }
+          { text: 'Fenced, lit yard with controlled gates', answer: 'Physical security', why: 'Fences, lights and gates protect the site.' },
+          { text: 'Background screening for staff in sensitive roles', answer: 'People', why: 'Screening is personnel security.' },
+          { text: 'Seal logs at pickup, stops and delivery', answer: 'Procedures and records', why: 'Seal logs are a documented practice.' },
+          { text: 'Security awareness training records', answer: 'People', why: 'Training records belong to the people area.' }
         ] } },
         check: [
           { t: 'mc', q: 'Who runs CTPAT?', o: ['A cargo insurance company', 'U.S. Customs and Border Protection', 'A national trucking association', 'A group of trailer manufacturers'], a: 1, e: 'CTPAT is a CBP program.' },
@@ -70,9 +70,9 @@ SECURITY_EXP.modules.push(
         ],
         example: { title: 'Dispatch on paper', text: 'Ransomware encrypts a fleet\'s TMS at 04:00. Because the fleet had practiced, dispatch switches to the printed board from the previous night\'s export and calls drivers from a printed phone list. Loads keep moving while IT restores from offline backups. Billing is delayed three days, but no freight is lost.' },
         practical: { title: 'Which NIST function?', exercise: { type: 'classify', prompt: 'Match each control to a function.', categories: ['Protect', 'Detect', 'Recover'], items: [
-          { text: 'Two-step sign-in on the TMS', answer: 'Protect', why: 'Prevents access.' },
-          { text: 'Alerts on unusual sign-ins', answer: 'Detect', why: 'Finds attacks.' },
-          { text: 'Restoring from offline backups', answer: 'Recover', why: 'Gets systems back.' }
+          { text: 'Two-step sign-in on the TMS', answer: 'Protect', why: 'It protects by preventing access.' },
+          { text: 'Alerts on unusual sign-ins', answer: 'Detect', why: 'Alerts detect attacks in progress.' },
+          { text: 'Restoring from offline backups', answer: 'Recover', why: 'Backups recover systems after an attack.' }
         ] } },
         check: [
           { t: 'mc', q: 'Which control best limits ransomware damage?', o: ['Longer passwords only', 'Tested offline backups', 'A bigger email inbox', 'More printers'], a: 1, e: 'Offline backups let you restore without paying.' },
@@ -107,8 +107,8 @@ SECURITY_EXP.modules.push(
         practical: { title: 'Fix the access', exercise: { type: 'multi', prompt: 'Which findings need action? Select all that apply.', options: [
           { text: 'Tow company with a shared login to the telematics map', correct: true, why: 'Shared and probably broader than needed.' },
           { text: 'Former IT provider\'s remote tool still installed', correct: true, why: 'Remove access when work ends.' },
-          { text: 'Current repair vendor with a named yard badge valid during contracted hours', correct: false, why: 'Appropriate.' },
-          { text: 'Factoring company contract without a breach-notice clause', correct: true, why: 'Add security terms.' }
+          { text: 'Current repair vendor with a named yard badge valid during contracted hours', correct: false, why: 'The access is appropriate, so no action is needed.' },
+          { text: 'Factoring company contract without a breach-notice clause', correct: true, why: 'Add security terms so they must tell you about breaches.' }
         ] } },
         check: [
           { t: 'mc', q: 'What should vendor access be based on?', o: ['Whatever the vendor asks for', 'The minimum needed, for the time needed', 'Full admin rights for simplicity', 'The vendor\'s size'], a: 1, e: 'Least privilege applies to vendors too.' },
@@ -142,9 +142,9 @@ SECURITY_EXP.modules.push(
         ],
         example: { title: 'Rewarding reports', text: 'A fleet\'s phishing tests showed 18% clicking and 5% reporting. It stopped publishing "who clicked" lists and started thanking people who reported. Within a year, clicks dropped to 6% and reports rose to 45%: more people catching attacks early.' },
         practical: { title: 'Right training', exercise: { type: 'classify', prompt: 'Which group needs this training most?', categories: ['Drivers', 'Accounts payable', 'Gate staff'], items: [
-          { text: 'Verifying bank detail changes', answer: 'Accounts payable', why: 'They pay vendors.' },
-          { text: 'Red zone and safe parking', answer: 'Drivers', why: 'On the road.' },
-          { text: 'Matching releases to drivers and trailers', answer: 'Gate staff', why: 'Gate checks.' }
+          { text: 'Verifying bank detail changes', answer: 'Accounts payable', why: 'Accounts payable pays vendors, so they verify bank changes.' },
+          { text: 'Red zone and safe parking', answer: 'Drivers', why: 'Drivers face these risks on the road.' },
+          { text: 'Matching releases to drivers and trailers', answer: 'Gate staff', why: 'Gate staff do these checks.' }
         ] } },
         check: [
           { t: 'mc', q: 'Which measure best shows training works?', o: ['Attendance numbers for each course', 'Behavior, such as reporting rates and seal logs', 'The length of the training course', 'Scores on a quiz taken the same day'], a: 1, e: 'Measure what people do.' },
@@ -186,9 +186,9 @@ SECURITY_EXP.modules.push(
         ],
         example: { title: 'The terminal fire', text: 'A fire closes a terminal at 02:00. The crisis lead activates the plan: operations moves dispatch to a second terminal using the offline contact list, HR contacts staff, communications tells customers by 07:00, and the insurer is notified. Freight is delayed a day, not a week.' },
         practical: { title: 'Who does it?', exercise: { type: 'classify', prompt: 'Which crisis role handles each task?', categories: ['Operations', 'Communications', 'HR'], items: [
-          { text: 'Move dispatch to the backup site', answer: 'Operations', why: 'Keep freight moving.' },
-          { text: 'Statement to customers and media', answer: 'Communications', why: 'One voice.' },
-          { text: 'Support for staff affected', answer: 'HR', why: 'People.' }
+          { text: 'Move dispatch to the backup site', answer: 'Operations', why: 'Operations keeps freight moving.' },
+          { text: 'Statement to customers and media', answer: 'Communications', why: 'Communications gives one voice.' },
+          { text: 'Support for staff affected', answer: 'HR', why: 'HR supports the people affected.' }
         ] } },
         check: [
           { t: 'mc', q: 'Who should speak to the media during a crisis?', o: ['Any employee asked', 'One designated spokesperson', 'Drivers at the scene', 'Nobody, ever'], a: 1, e: 'One voice, factual.' },
@@ -248,9 +248,9 @@ SECURITY_EXP.modules.push(
         example: { title: 'Fingerprint time clocks', text: 'A terminal manager installed fingerprint time clocks to stop buddy punching, without written consent. In a state with a biometric privacy law, this created significant legal exposure. Legal paused the system, added consent and retention policies, and then restarted it.' },
         practical: { title: 'Needs legal review?', exercise: { type: 'classify', prompt: 'Does it need legal or HR review first?', categories: ['Review first', 'Routine'], items: [
           { text: 'Adding driver-facing cameras fleet-wide', answer: 'Review first', why: 'New monitoring of people.' },
-          { text: 'Replacing a broken yard camera with the same model', answer: 'Routine', why: 'Existing control.' },
-          { text: 'Starting fingerprint access to the parts room', answer: 'Review first', why: 'Biometric rules.' },
-          { text: 'Quarterly access review of the TMS', answer: 'Routine', why: 'Normal control.' }
+          { text: 'Replacing a broken yard camera with the same model', answer: 'Routine', why: 'It restores an existing control.' },
+          { text: 'Starting fingerprint access to the parts room', answer: 'Review first', why: 'Biometric data has legal rules, so review first.' },
+          { text: 'Quarterly access review of the TMS', answer: 'Routine', why: 'A normal control needs no extra review.' }
         ] } },
         check: [
           { t: 'mc', q: 'What does the FCRA require before a third-party background check?', o: ['Nothing beyond a job application', 'Written disclosure and the person\'s consent', 'A manager\'s approval, in writing', 'A report from the local police'], a: 1, e: 'Disclosure and consent, plus steps before adverse action.' },
@@ -286,7 +286,7 @@ SECURITY_EXP.modules.push(
         practical: { title: 'Expected loss', exercise: { type: 'choose', prompt: '4 fuel theft events a year, averaging $6,500 each. Locking fuel caps for the fleet cost $9,000 a year and are expected to prevent 3 of the 4. Net yearly benefit?', options: [
           { text: '$10,500', correct: true, why: '3 × 6,500 = 19,500 saved − 9,000 = 10,500.' },
           { text: '$26,000', correct: false, why: 'That\'s the total current loss.' },
-          { text: '−$2,500', correct: false, why: 'Calculation error.' }
+          { text: '−$2,500', correct: false, why: 'That subtracts the cap cost from one event; 3 × $6,500 − $9,000 = $10,500.' }
         ] } },
         check: [
           { t: 'mc', q: 'How is expected annual loss estimated?', o: ['Cost of the control × 2', 'Events per year × average loss per event', 'Number of employees × average wage', 'Annual revenue ÷ number of trucks'], a: 1, e: 'Frequency times impact.' },

@@ -76,7 +76,7 @@ const SAFETY_ADV = {
           practical: { title: 'Test or not?', blocks: [
             { exercise: { type: 'classify', prompt: 'Is a post-accident test required?', categories: ['Test', 'No test'], items: [
               { text: 'A pedestrian died; our driver wasn\'t cited', answer: 'Test', why: 'A fatality always requires a test.' },
-              { text: 'Car towed; our driver cited for following too closely', answer: 'Test', why: 'Tow plus citation.' },
+              { text: 'Car towed; our driver cited for following too closely', answer: 'Test', why: 'A tow for disabling damage plus a citation to our driver requires a test.' },
               { text: 'Car driver treated at hospital; the other driver was cited', answer: 'No test', why: 'Injury, but no citation to our driver.' },
               { text: 'Our truck towed after hitting ice; no citation', answer: 'No test', why: 'Tow without a citation.' }
             ] } }
@@ -106,7 +106,7 @@ const SAFETY_ADV = {
           practical: { title: 'Crash file checklist', blocks: [
             { exercise: { type: 'multi', prompt: 'Which belong in the crash file?', options: [
               { text: 'Dash camera clip saved the same day', correct: true, why: 'Key evidence; save before it overwrites.' },
-              { text: 'Driver statement written the same day', correct: true, why: 'Memory fades fast.' },
+              { text: 'Driver statement written the same day', correct: true, why: 'Details fade within hours, so write it down the same day.' },
               { text: 'The driver\'s post-accident test results in the general crash folder', correct: false, why: 'Results are kept confidentially, separate from the general file.' },
               { text: 'Maintenance records for the truck', correct: true, why: 'Shows the unit\'s condition.' }
             ] } }
@@ -197,10 +197,10 @@ const SAFETY_ADV = {
           example: { title: 'The supervisor\'s notes', text: 'At 06:40 a trained terminal supervisor saw driver 233 stumbling, smelling of alcohol and slurring. She wrote it down with the times, called safety, and drove him to the clinic. The breath test confirmed it. Her notes, signed at 07:30, held up when the driver disputed the test.' },
           practical: { title: 'Enough for a test?', blocks: [
             { exercise: { type: 'classify', prompt: 'Reasonable suspicion or not?', categories: ['Reasonable suspicion', 'Not enough'], items: [
-              { text: 'A trained supervisor sees slurred speech and smells alcohol', answer: 'Reasonable suspicion', why: 'Specific, observed signs.' },
+              { text: 'A trained supervisor sees slurred speech and smells alcohol', answer: 'Reasonable suspicion', why: 'A trained supervisor\'s specific, current observations support a test.' },
               { text: 'An anonymous caller says the driver drinks', answer: 'Not enough', why: 'Not a trained supervisor\'s observation.' },
               { text: 'The driver had a crash last month', answer: 'Not enough', why: 'History isn\'t a present observation.' },
-              { text: 'A trained supervisor sees dilated pupils and erratic behavior', answer: 'Reasonable suspicion', why: 'Specific, observed signs.' }
+              { text: 'A trained supervisor sees dilated pupils and erratic behavior', answer: 'Reasonable suspicion', why: 'A trained supervisor\'s specific, current observations support a test.' }
             ] } }
           ] },
           check: [
@@ -267,10 +267,10 @@ const SAFETY_ADV = {
           example: { title: 'Lights, not brakes', text: 'A carrier\'s Vehicle Maintenance measure kept rising. Sorting the violations showed 60% were lighting, mostly trailer lamps. A pre-trip lighting check and spare bulbs in every cab cut lighting violations by more than half in a year.' },
           practical: { title: 'Which BASIC?', blocks: [
             { exercise: { type: 'classify', prompt: 'Which BASIC does the violation feed?', categories: ['Unsafe Driving', 'HOS Compliance', 'Vehicle Maintenance', 'Driver Fitness'], items: [
-              { text: 'Speeding 15 mph over the limit', answer: 'Unsafe Driving', why: 'A driving behavior.' },
-              { text: 'Driving past the 14-hour window', answer: 'HOS Compliance', why: 'An hours violation.' },
-              { text: 'Brake out of adjustment', answer: 'Vehicle Maintenance', why: 'A vehicle defect.' },
-              { text: 'Expired medical certificate', answer: 'Driver Fitness', why: 'A qualification problem.' }
+              { text: 'Speeding 15 mph over the limit', answer: 'Unsafe Driving', why: 'Speeding is a driving behavior, so it feeds Unsafe Driving.' },
+              { text: 'Driving past the 14-hour window', answer: 'HOS Compliance', why: 'Hours violations feed HOS Compliance.' },
+              { text: 'Brake out of adjustment', answer: 'Vehicle Maintenance', why: 'A vehicle defect feeds Vehicle Maintenance.' },
+              { text: 'Expired medical certificate', answer: 'Driver Fitness', why: 'A qualification problem feeds Driver Fitness.' }
             ] } }
           ] },
           check: [
@@ -300,7 +300,7 @@ const SAFETY_ADV = {
             { exercise: { type: 'classify', prompt: 'DataQs request or fix it internally?', categories: ['DataQs request', 'Fix internally'], items: [
               { text: 'A speeding citation dismissed in court', answer: 'DataQs request', why: 'Upload the court disposition.' },
               { text: 'Five real lighting violations this month', answer: 'Fix internally', why: 'Real violations need a real fix.' },
-              { text: 'An inspection listing a VIN not in your fleet', answer: 'DataQs request', why: 'Wrong carrier assignment.' },
+              { text: 'An inspection listing a VIN not in your fleet', answer: 'DataQs request', why: 'A unit that isn\'t yours was assigned to you: request a correction.' },
               { text: 'A real HOS violation the driver disputes without evidence', answer: 'Fix internally', why: 'Coach and audit; there is nothing to correct.' }
             ] } }
           ] },
@@ -335,7 +335,7 @@ const SAFETY_ADV = {
               { text: 'No drug and alcohol testing program', answer: 'Acute', why: 'One instance is enough.' },
               { text: 'A pattern of false logs', answer: 'Critical', why: 'Shows a breakdown in controls when found in a pattern.' },
               { text: 'A driver used with no valid CDL', answer: 'Acute', why: 'One instance is enough.' },
-              { text: 'A pattern of missing annual inspections', answer: 'Critical', why: 'Pattern-based.' }
+              { text: 'A pattern of missing annual inspections', answer: 'Critical', why: 'Missing inspections count as critical when they form a pattern.' }
             ] } }
           ] },
           check: [
@@ -369,9 +369,9 @@ const SAFETY_ADV = {
           practical: { title: 'Audit binder', blocks: [
             { exercise: { type: 'multi', prompt: 'Which belong in the audit binder?', options: [
               { text: 'Random selection lists and results summary', correct: true, why: 'Shows the program works.' },
-              { text: 'Accident register', correct: true, why: 'Always requested.' },
+              { text: 'Accident register', correct: true, why: 'Auditors almost always ask for the accident register.' },
               { text: 'Driver payroll records', correct: false, why: 'Unless asked for HOS supporting documents, payroll isn\'t requested.' },
-              { text: 'Annual inspection reports', correct: true, why: 'Part 396 compliance.' }
+              { text: 'Annual inspection reports', correct: true, why: 'They show Part 396 inspection compliance.' }
             ] } }
           ] },
           check: [
@@ -405,10 +405,10 @@ const SAFETY_ADV = {
           example: { title: 'Shredding day', text: 'Each January a carrier reviews the map, pulls records past their time, checks them against open claims and holds, and shreds the rest with a signed log. Nothing on hold is touched.' },
           practical: { title: 'How long?', blocks: [
             { exercise: { type: 'classify', prompt: 'How long is it kept?', categories: ['3 months', '6 months', '14 months', '3 years'], items: [
-              { text: 'A DVIR with a repair certification', answer: '3 months', why: '396.11.' },
-              { text: 'Logs and fuel receipts', answer: '6 months', why: '395.8(k).' },
-              { text: 'Annual inspection report', answer: '14 months', why: '396.21.' },
-              { text: 'Accident register', answer: '3 years', why: '390.15.' }
+              { text: 'A DVIR with a repair certification', answer: '3 months', why: '49 CFR 396.11 keeps DVIRs for 3 months.' },
+              { text: 'Logs and fuel receipts', answer: '6 months', why: '395.8(k) keeps hours records and receipts for 6 months.' },
+              { text: 'Annual inspection report', answer: '14 months', why: '49 CFR 396.21 keeps the annual report for 14 months.' },
+              { text: 'Accident register', answer: '3 years', why: 'Auditors almost always ask for the accident register.' }
             ] } }
           ] },
           check: [
@@ -468,7 +468,7 @@ const SAFETY_ADV = {
           practical: { title: 'Ready to roll?', blocks: [
             { exercise: { type: 'multi', prompt: 'A placarded load is about to leave. What must be true?', options: [
               { text: 'The driver has a hazmat endorsement', correct: true, why: 'Required for placarded loads.' },
-              { text: 'Shipping papers have an emergency response number', correct: true, why: '172.604.' },
+              { text: 'Shipping papers have an emergency response number', correct: true, why: '172.604 requires an emergency response number on the papers.' },
               { text: 'The dispatcher has hazmat training if they handle the papers', correct: true, why: 'Handling hazmat paperwork makes them a hazmat employee.' },
               { text: 'The load is cheaper than $10,000', correct: false, why: 'Value has nothing to do with it.' }
             ] } }

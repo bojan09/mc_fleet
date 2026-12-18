@@ -233,7 +233,7 @@ const MSAH = {
           practical: { title: 'Use the words', blocks: [
             { h: '1. Sort the words' },
             { exercise: { type: 'classify', prompt: 'Is each word about the truck, the place, or the driver and the rules?', categories: ['The truck', 'The place', 'The driver and the rules'], items: [
-              { text: 'Reefer', answer: 'The truck', why: 'A refrigerated trailer.' },
+              { text: 'Reefer', answer: 'The truck', why: 'A reefer is a refrigerated trailer.' },
               { text: 'Hours of Service', answer: 'The driver and the rules', why: 'Limits on driving and work time.' },
               { text: 'Mile marker', answer: 'The place', why: 'The numbered highway signs that pinpoint a truck.' },
               { text: 'Unit number', answer: 'The truck', why: 'The company\'s number for each tractor or trailer.' },
@@ -801,7 +801,7 @@ const MSAH = {
             { h: '1. Which system?' },
             { exercise: { type: 'classify', prompt: 'Which kind of system would you open first for each question?', categories: ['Fleet or maintenance system', 'ELD/GPS portal', 'Vendor list'], items: [
               { text: 'Was this truck repaired for the same problem last month?', answer: 'Fleet or maintenance system', why: 'Repair history lives there.' },
-              { text: 'Where is the truck right now?', answer: 'ELD/GPS portal', why: 'Live location.' },
+              { text: 'Where is the truck right now?', answer: 'ELD/GPS portal', why: 'The ELD/GPS portal shows live location.' },
               { text: 'Which approved road service covers this area?', answer: 'Vendor list', why: 'Approved vendors by area.' },
               { text: 'How many driving hours does the driver have left?', answer: 'ELD/GPS portal', why: 'Hours come from the ELD, if your role may see them.' },
               { text: 'Is there already an open work order for this trailer?', answer: 'Fleet or maintenance system', why: 'Open repairs are kept with the unit.' },
@@ -1125,7 +1125,7 @@ const MSAH = {
             { exercise: { type: 'order', prompt: 'Put the steps of your first month in order.', items: ['Shadow calls and learn the systems', 'Take simple calls with a coach listening', 'Take most calls while the coach checks your notes', 'Work a shift with the coach on call', 'Be signed off to work alone'] } },
             { h: '2. Which week?' },
             { exercise: { type: 'classify', prompt: 'In which week of the plan does each activity belong?', categories: ['Week 1', 'Week 2', 'Week 3', 'Week 4'], items: [
-              { text: 'Listening in while an experienced coordinator takes calls', answer: 'Week 1', why: 'Shadowing comes first.' },
+              { text: 'Listening in while an experienced coordinator takes calls', answer: 'Week 1', why: 'Shadowing comes first, in week 1.' },
               { text: 'Taking warning-light and tire calls with a coach listening', answer: 'Week 2', why: 'Simple calls, with support.' },
               { text: 'Taking most calls while your coach reads your notes', answer: 'Week 3', why: 'More calls, and feedback on records.' },
               { text: 'Working a shift alone with your coach reachable by phone', answer: 'Week 4', why: 'The last step before sign-off.' },

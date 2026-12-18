@@ -356,7 +356,7 @@ const ADVANCED = {
             options: [
               { text: '13:30', correct: false, why: 'Ignores repair and road test time.' },
               { text: '16:30', correct: true, why: 'Work starts when the part arrives at 13:00 (approval is done by then): 13:00 + 3 h + 0.5 h = 16:30.' },
-              { text: '14:00', correct: false, why: 'Too optimistic.' }
+              { text: '14:00', correct: false, why: 'It leaves out most of the 3-hour repair and the road test.' }
             ]
           } },
           check: [
@@ -391,7 +391,7 @@ const ADVANCED = {
             type: 'multi', prompt: 'A loaded truck will be down 8 hours. Which pieces of information help dispatch plan? (Select all that apply)',
             options: [
               { text: 'ETR and confidence level', correct: true, why: 'Timing is the core planning input.' },
-              { text: 'Unit location and whether the trailer can be picked up by another tractor', correct: true, why: 'Enables recovery options.' },
+              { text: 'Unit location and whether the trailer can be picked up by another tractor', correct: true, why: 'It shows whether another tractor can take the load.' },
               { text: 'The shop\'s labor rate', correct: false, why: 'Cost matters to maintenance, not dispatch\'s load plan.' },
               { text: 'Whether the driver can wait in the shop lounge or needs a hotel', correct: true, why: 'Affects driver care and HOS planning.' }
             ]
@@ -457,7 +457,7 @@ const ADVANCED = {
           practical: { title: 'Spot the warning sign', exercise: {
             type: 'multi', prompt: 'Which of these deserve follow-up? (Select all that apply)',
             options: [
-              { text: 'T-120: DPF-related repairs on 04/02, 04/28, 05/30', correct: true, why: 'Repeat failure pattern.' },
+              { text: 'T-120: DPF-related repairs on 04/02, 04/28, 05/30', correct: true, why: 'Three DPF repairs in two months is a repeat failure worth a root-cause review.' },
               { text: 'T-131: One tire replaced after road debris', correct: false, why: 'A one-off event with a clear external cause.' },
               { text: 'Vendor X: 4 of last 10 repairs returned within 30 days', correct: true, why: 'Quality concern with the vendor.' },
               { text: 'PM compliance fell from 94% to 81% this month', correct: true, why: 'Significant decline — find the cause.' }
