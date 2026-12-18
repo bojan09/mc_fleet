@@ -1,7 +1,8 @@
-// Daily drill: 10 questions, up to 4 due from the review list, the rest from
-// started levels plus the first level of the department, no repeats; one
-// record per day keeps the better score; the streak counts days in a row;
-// syncing two devices keeps the better score per day.
+// Daily drill: mistakes that are due come first; the rest are questions not
+// answered yet, only from finished lessons; module-quiz questions are left to
+// the quiz; a question answered right never comes back. One record per day
+// keeps the better score; the streak counts days in a row; syncing two
+// devices keeps the better score per day and every answered-question bit.
 // Usage: node tools/drill-test.mjs
 import { loadAcademy } from './load.mjs';
 
@@ -10,31 +11,53 @@ let now = new Date(2026, 9, 8, 15, 0).getTime(); // 8 Oct 2026, 15:00 local
 Date.now = () => now;
 const RealDate = Date;
 globalThis.Date = class extends RealDate { constructor(...a) { super(...(a.length ? a : [now])); } static now() { return now; } };
-const A = loadAcademy(['drillItems', 'drillTracks', 'drillStreak', 'recordDrill', 'qBank', 'noteAnswer', 'mergeProgress', 'DRILL_SIZE', 'deptOf', 'focusDept']);
+const A = loadAcademy(['drillItems', 'drillStreak', 'recordDrill', 'qBank', 'noteAnswer', 'mergeProgress', 'DRILL_SIZE', 'answeredRight', 'wasAnswered']);
 const fail = [];
 const check = (ok, label) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${label}`); if (!ok) fail.push(label); };
 const st = A.getState();
 const day = 864e5;
 
-const first = A.TRACKS.find((t) => A.deptOf(t) === A.focusDept());
 let items = A.drillItems();
-check(items.length === A.DRILL_SIZE, `fresh learner: ${A.DRILL_SIZE} questions`);
-check(items.every((x) => x.b.t === first), 'fresh learner: all from the first level of their department');
-check(new Set(items.map((x) => x.id)).size === items.length, 'no repeats');
+check(items.length === 0, 'fresh learner: nothing to drill (no lessons finished)');
 
-// Six questions due on the review list.
-const bank = [...A.qBank().values()].filter((b) => b.t === first);
-bank.slice(0, 6).forEach((b) => A.noteAnswer(b.q, false));
+// Finish one lesson without doing its knowledge check: its questions are new.
+const x = A.LESSONS.find((l) => (l.l.check || []).length >= 4);
+st.completed[x.key] = now;
 items = A.drillItems();
-const fromList = items.filter((x) => st.missed[x.id]).length;
-check(items.length === A.DRILL_SIZE && fromList === 4, `4 of ${A.DRILL_SIZE} from the review list (got ${fromList})`);
-check(new Set(items.map((x) => x.id)).size === items.length, 'still no repeats');
+const n = x.l.check.length;
+check(items.length === Math.min(n, A.DRILL_SIZE), `one finished lesson: its ${n} unanswered questions (got ${items.length})`);
+check(items.every((i) => i.id.startsWith(x.key + '#')), 'only from the finished lesson');
+check(!items.some((i) => i.id.startsWith('qz.')), 'no module-quiz questions');
+check(new Set(items.map((i) => i.id)).size === items.length, 'no repeats');
 
-// Starting another level adds it to the mix.
-const other = A.TRACKS.find((t) => t !== first);
-const lessonKey = A.LESSONS.find((x) => x.t === other).key;
-st.completed[lessonKey] = now;
-check(A.drillTracks().includes(other) && A.drillTracks().includes(first), 'a started level joins the drill');
+// Answer them: two right, one wrong.
+A.noteAnswer(x.l.check[0], true); A.noteAnswer(x.l.check[1], true); A.noteAnswer(x.l.check[2], false);
+check(A.answeredRight(`${x.key}#0`) && !A.answeredRight(`${x.key}#2`) && A.wasAnswered(`${x.key}#2`), 'answers are recorded per question');
+items = A.drillItems();
+check(!items.some((i) => i.id === `${x.key}#0` || i.id === `${x.key}#1`), 'questions answered right never come back');
+check(items.some((i) => i.id === `${x.key}#2`), 'the mistake comes back');
+check(items.length === n - 2, `the rest: the mistake plus ${n - 3} unanswered (got ${items.length})`);
+
+// Right on review: it moves to a later day and leaves today's drill.
+A.noteAnswer(x.l.check[2], true);
+items = A.drillItems();
+check(!items.some((i) => i.id === `${x.key}#2`), 'a reviewed mistake waits for its next review day');
+now += day + 1;
+check(A.drillItems().some((i) => i.id === `${x.key}#2`), 'and is back when it is due');
+now -= day + 1;
+
+// A finished knowledge check (saved before the bits existed) counts as answered.
+const y = A.LESSONS.find((l) => l !== x && (l.l.check || []).length);
+st.completed[y.key] = now; st.checks[y.key] = { score: 3, total: y.l.check.length };
+check(!A.drillItems().some((i) => i.id.startsWith(y.key + '#')), 'a lesson whose check was finished earlier adds nothing new');
+
+// Lessons not finished never feed the drill.
+const z = A.LESSONS.find((l) => l !== x && l !== y && l.t === x.t && (l.l.check || []).length);
+check(!A.drillItems().some((i) => i.id.startsWith(z.key + '#')), 'unfinished lessons add nothing');
+
+// Sync ORs the answered bits.
+const mm = A.mergeProgress({ seen: { a: 1 }, right: { a: 1 } }, { seen: { a: 2, b: 4 }, right: { b: 4 } });
+check(mm.seen.a === 3 && mm.seen.b === 4 && mm.right.a === 1 && mm.right.b === 4, 'sync keeps every answered question from both devices');
 
 // Records and streak.
 check(A.drillStreak() === 0, 'no drills yet: streak 0');

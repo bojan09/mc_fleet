@@ -2715,6 +2715,8 @@ function mergeProgress(a, b) {
   out.exercises = Object.assign({}, b.exercises, a.exercises); Object.keys(b.exercises || {}).forEach((k) => { out.exercises[k] = Math.max(a.exercises[k] || 0, b.exercises[k] || 0); });
   ['scen', 'trees', 'glossaryViewed', 'calcUsed', 'achievements', 'certIds'].forEach((k) => { out[k] = union(a[k], b[k]); });
   out.missed = keyed(a.missed, b.missed, 'mq:');
+  // Answered / answered-right question bits per lesson or quiz: only ever added, so OR them.
+  ['seen', 'right'].forEach((f) => { const x = a[f] || {}, y = b[f] || {}; out[f] = {}; new Set([...Object.keys(x), ...Object.keys(y)]).forEach((k) => { out[f][k] = (x[k] | 0) | (y[k] | 0); }); });
   out.qmoves = Math.max(a.qmoves || 0, b.qmoves || 0); // both sides were migrated (migrateKeys) before merging
   out.flash = { known: keyed((a.flash || {}).known, (b.flash || {}).known, 'fk:') };
   const bm = keyed(asSet(a.bookmarks), asSet(b.bookmarks), 'bm:');
@@ -3484,6 +3486,7 @@ const dayStart = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return 
    before spaced review existed have no box/due: they count as due now. */
 function noteAnswer(q, ok) {
   const b = qBank().get(q); if (!b || b.id.startsWith('pp.')) return;
+  markAnswered(b.id, ok);
   const cur = state.missed[b.id];
   if (ok) {
     if (!cur || (cur.due || 0) > Date.now()) return; // not on the list, or not due yet
@@ -3494,6 +3497,30 @@ function noteAnswer(q, ok) {
   touch('mq:' + b.id);
   save();
   updateMissedBadge();
+}
+/* Which questions this learner has answered (state.seen) and answered right
+   at least once (state.right): one bit per question index, keyed by lesson
+   ("track.m1.l2") or module quiz ("qz.track.m1"). Practice uses them so a
+   question already answered right never comes back; only mistakes repeat.
+   A finished knowledge check counts as answered, for progress saved before
+   these bits existed. */
+const qSplit = (id) => { const k = id.lastIndexOf('#'); return [id.slice(0, k), +id.slice(k + 1)]; };
+function markAnswered(id, ok) {
+  const [g, i] = qSplit(id); if (!(i >= 0 && i < 31)) return;
+  state.seen[g] = (state.seen[g] | 0) | (1 << i);
+  if (ok) state.right[g] = (state.right[g] | 0) | (1 << i);
+}
+const answeredRight = (id) => { const [g, i] = qSplit(id); return !!((state.right[g] | 0) & (1 << i)); };
+function wasAnswered(id) {
+  const [g, i] = qSplit(id);
+  return !!((state.seen[g] | 0) & (1 << i)) || (LESSON_MAP.has(g) && !!state.checks[g]);
+}
+/* Only questions on material the learner has covered: a lesson question once
+   that lesson is done, a module-quiz question once every lesson in the module is. */
+function questionCovered(b) {
+  if (!b.t || !b.m) return false;
+  if (b.id.startsWith('qz.')) return moduleStats(b.t, b.m).complete;
+  return isDone(qSplit(b.id)[0]);
 }
 function updateMissedBadge() { const n = missedCount(); const el = $('#navMissed'); if (el) { el.textContent = n || ''; el.hidden = !n; } }
 const missedList = () => Object.keys(state.missed).map((id) => ({ id, ...state.missed[id], b: qById(id) })).filter((x) => x.b);
@@ -3672,26 +3699,22 @@ const QUESTION_MOVES = {
 };
 /* ===========================================================================
    DAILY DRILL
-   Ten quick questions a day. Up to four come from the review list (questions
-   due again after a wrong answer); the rest are picked at random from the
-   lesson checks and module quiz banks of the levels you have started, plus
-   the first level of your department. Answers go through gradeQuestion(),
-   so a wrong one joins the spaced review like any other question.
-   state.drill keeps one record per day { ok, n } (best score that day).
+   Up to ten quick questions. Mistakes come first: every question on the
+   review list that is due again. The rest are questions the learner has NOT
+   answered yet, and only from what they have covered: the knowledge checks
+   of lessons they finished and, once a module's lessons are all done and its
+   quiz has been taken, nothing else from it (the quiz used those questions).
+   A question answered right is never asked again here; a wrong one joins
+   the spaced review list. state.drill keeps one record per day { ok, n }.
    =========================================================================== */
 const DRILL_SIZE = 10;
-const DRILL_FROM_REVIEW = 4;
-function drillTracks() {
-  const d = focusDept();
-  const started = TRACKS.filter((t) => { const s = trackStats(t); return s.done > 0 || s.quizzes > 0; });
-  const first = TRACKS.find((t) => deptOf(t) === d);
-  return [...new Set([...started, first].filter(Boolean))];
-}
 function drillItems() {
-  const due = shuffle(missedList().filter(isDue)).slice(0, DRILL_FROM_REVIEW);
-  const tids = new Set(drillTracks().map((t) => t.id));
+  const due = shuffle(missedList().filter(isDue)).slice(0, DRILL_SIZE);
   const pool = [];
-  qBank().forEach((b) => { if (b.t && tids.has(b.t.id) && !state.missed[b.id]) pool.push({ id: b.id, b }); });
+  qBank().forEach((b) => {
+    if (!b.t || b.id.startsWith('qz.') || state.missed[b.id] || wasAnswered(b.id) || !questionCovered(b)) return;
+    pool.push({ id: b.id, b });
+  });
   return [...due, ...shuffle(pool).slice(0, DRILL_SIZE - due.length)];
 }
 function drillStreak() {
@@ -3713,7 +3736,7 @@ function viewDrill() {
   const fromReview = items.filter((x) => state.missed[x.id]).length;
   const streak = drillStreak();
   const html = `<div class="page page--narrow rv">
-    ${pageHead({ eyebrow: `${icon('flask', 'icon--sm')} Practice Lab`, title: 'Daily drill', text: `${DRILL_SIZE} quick questions, about 5 minutes. Up to ${DRILL_FROM_REVIEW} come from your review list; the rest are mixed from the levels you have started. A wrong answer joins your review list, so it comes back until it sticks.` })}
+    ${pageHead({ eyebrow: `${icon('flask', 'icon--sm')} Practice Lab`, title: 'Daily drill', text: `Up to ${DRILL_SIZE} quick questions. Mistakes that are due come first; the rest are questions you haven't answered yet, only from lessons you've finished. A question you get right doesn't come back. A wrong one joins your review list until it sticks.` })}
     ${items.length ? `
       <div class="card card--pad rv-start">
         <div><strong class="rv-start__n num">${items.length}</strong><span>question${items.length === 1 ? '' : 's'}${fromReview ? ` · ${fromReview} from your review list` : ''}</span>
@@ -3721,7 +3744,7 @@ function viewDrill() {
         <button type="button" class="btn btn--primary btn--lg" data-drill-start>${icon('play')} ${today ? 'Drill again' : 'Start drill'}</button>
       </div>
       <div id="drillRoot"></div>`
-      : stateBlock({ ic: 'book', title: 'Nothing to drill yet', text: 'Open your first lesson and the drill fills with questions from it.', action: '<a class="btn btn--primary" href="#/curriculum">Go to the curriculum</a>' })}
+      : stateBlock({ ic: 'book', title: completedCount() ? 'Nothing new to drill' : 'Nothing to drill yet', text: completedCount() ? `You've answered every question from the lessons you've finished${missedList().length ? ', and no mistakes are due today' : ''}. Finish another lesson for new questions.` : 'Finish your first lesson and the drill fills with questions from it.', action: `<a class="btn btn--primary" href="${(recommended() || {}).href || '#/curriculum'}">Continue learning</a>` })}
   </div>`;
   return {
     html, title: 'Daily drill', nav: 'practice', bottom: 'practice', crumbs: [['Practice Lab', '#/practice'], ['Daily drill']],
@@ -10561,6 +10584,7 @@ const WELCOME_CALL = [
    landing page always promotes it. Each entry links to the real thing; an
    entry whose target is missing is dropped rather than shown broken. */
 const WELCOME_NEW = [
+  { icon: 'rotate', kind: 'Practice', title: 'Only your mistakes come back', text: 'The daily drill and module quizzes no longer repeat questions you answered right. Mistakes return on a 1, 3 and 7-day schedule until they stick. New questions come only from lessons you have finished, and a module quiz opens once its lessons are done. Its questions are all new cases, and a retake asks only what you missed.', stat: 'No repeats', cta: 'Try the daily drill', href: '#/drill', ok: () => true },
   { icon: 'users', kind: 'Lessons', title: 'Hiring drivers: recruit to road', text: 'New Safety modules on the hiring process safety owns: the application and driver rights, MVR and PSP, previous employers and the Clearinghouse, the pre-employment test, road test and release, disqualifications and the yearly checks. Advanced adds hiring decisions, red flags and file audits. Four exercises in each.', stat: '9 new lessons', cta: 'Start reading', href: '#/lesson/safety/m6/l1', ok: () => LESSON_MAP.has('safety.m6.l1') },
   { icon: 'wrench', kind: 'Lessons', title: 'Maintenance Advanced and Expert, rebuilt', text: 'Every second- and third-level maintenance lesson now has worked numbers and real cases: whichever-comes-first PMs, SPN/FMI codes, estimate maths, total-cost vendor choices, ETRs from stages, reorder points, KPIs, root-cause reviews, SBAR escalations and disruption triage. Four exercises in each.', stat: '35 lessons deepened', cta: 'Start reading', href: '#/lesson/advanced/m1/l1', ok: () => LESSON_MAP.has('advanced.m1.l1') },
   { icon: 'moon', kind: 'Lessons', title: 'After-Hours Beginner and Expert, rebuilt', text: 'Night-desk lessons now work through real calls: first questions, case notes that stand on their own, hours after a late repair, repair-or-tow-or-wait decisions, payment-code controls, blameless reviews and desk measures. Four exercises in each.', stat: '12 lessons deepened', cta: 'Start reading', href: '#/lesson/afterhours/m1/l1', ok: () => LESSON_MAP.has('afterhours.m1.l1') },
@@ -11059,7 +11083,7 @@ const lessonHref = (x) => `#/lesson/${x.t.id}/${x.m.id}/${x.l.id}`;
 
 /* ---------- State (localStorage) ---------- */
 const STORE_KEY = 'mca.v1';
-const DEFAULT_STATE = { completed: {}, checks: {}, quizzes: {}, finals: {}, bookmarks: [], last: null, flash: { known: {} }, scen: {}, trees: {}, glossaryViewed: {}, exercises: {}, calcUsed: {}, achievements: {}, theme: null, name: '', days: [], missed: {}, certIds: {}, edits: {}, resetAt: 0, profile: { role: '', company: '', city: '' }, avatar: { src: '', url: '', color: '' }, goal: 1, motion: null, accent: null, bg: null, prepost: {}, drill: {}, qmoves: 0 };
+const DEFAULT_STATE = { completed: {}, checks: {}, quizzes: {}, finals: {}, bookmarks: [], last: null, flash: { known: {} }, scen: {}, trees: {}, glossaryViewed: {}, exercises: {}, calcUsed: {}, achievements: {}, theme: null, name: '', days: [], missed: {}, certIds: {}, edits: {}, resetAt: 0, profile: { role: '', company: '', city: '' }, avatar: { src: '', url: '', color: '' }, goal: 1, motion: null, accent: null, bg: null, prepost: {}, drill: {}, qmoves: 0, seen: {}, right: {} };
 /* Who the learner is and how they like the app: kept when progress is reset. */
 const PROFILE_KEYS = ['name', 'profile', 'avatar', 'goal', 'theme', 'motion', 'accent', 'bg'];
 let storageOk = true;
@@ -11076,7 +11100,7 @@ function migrateKeys(st) {
   const move = moveKey;
   let changed = false;
   const remap = (obj) => Object.fromEntries(Object.entries(obj || {}).map(([k, v]) => { const n = move(k); if (n !== k) changed = true; return [n, v]; }));
-  ['completed', 'checks', 'quizzes', 'exercises'].forEach((f) => { st[f] = remap(st[f]); });
+  ['completed', 'checks', 'quizzes', 'exercises', 'seen', 'right'].forEach((f) => { st[f] = remap(st[f]); });
   st.bookmarks = (st.bookmarks || []).map((k) => { const n = move(k); if (n !== k) changed = true; return n; });
   if (st.last) { const n = move(st.last); if (n !== st.last) { changed = true; st.last = n; } }
   // Removed or reordered lesson questions: re-point review entries once (QUESTION_MOVES).
@@ -11938,9 +11962,9 @@ function viewDashboard() {
           <ol class="week" aria-label="Days studied this week">${week.map((w) => `<li class="week__day is-${w.st}${w.key === today ? ' is-now' : ''}"><span class="week__mark" aria-hidden="true">${w.st === 'studied' ? icon('check', 'icon--sm') : ''}</span><span class="week__label" aria-hidden="true">${w.label}</span><span class="sr-only">${w.full}${w.key === today ? ' (today)' : ''}: ${dayState[w.st]}</span></li>`).join('')}</ol>
           <p class="dash-week__foot">${weekDays} of 7 days studied this week</p>
         </section>
-        <section class="card dash-drill" aria-labelledby="drillTitle">${(() => { const t = (state.drill || {})[todayStr()]; const s = drillStreak(); const due = Math.min(missed, DRILL_FROM_REVIEW); return `
+        <section class="card dash-drill" aria-labelledby="drillTitle">${(() => { const t = (state.drill || {})[todayStr()]; const s = drillStreak(); const due = Math.min(missed, DRILL_SIZE); return `
           <div class="dash-drill__body"><span class="dash-drill__ic${t ? ' is-done' : ''}">${icon(t ? 'check' : 'zap')}</span>
-            <div class="grow"><h2 id="drillTitle">Daily drill</h2><p class="small muted">${t ? `Done today · ${t.ok}/${t.n} right` : `${DRILL_SIZE} questions · about 5 min${due ? ` · ${due} from your mistakes` : ''}`}${s > 1 ? ` · ${s}-day streak` : ''}</p></div>
+            <div class="grow"><h2 id="drillTitle">Daily drill</h2><p class="small muted">${t ? `Done today · ${t.ok}/${t.n} right` : `${due ? `${due} mistake${due === 1 ? '' : 's'} due · ` : ''}new questions only from lessons you've finished`}${s > 1 ? ` · ${s}-day streak` : ''}</p></div>
             <a class="btn btn--${t ? 'ghost' : 'primary'} btn--sm" href="#/drill">${t ? 'Again' : 'Start'}</a></div>`; })()}
         </section>
         <div class="dash-kpis">
@@ -12281,22 +12305,38 @@ function viewLesson(tid, mid, lid) {
 }
 
 /* ---------- Module quiz ---------- */
+/* Module quiz: the module's own bank of on-the-job cases, none of them
+   repeated from the lessons. It opens once every lesson in the module is
+   done. A retake asks only the questions not yet answered right, and the
+   score counts each question's best answer across attempts (state.right),
+   so nothing already answered right is asked again. */
+const quizId = (t, m, i) => `qz.${t.id}.${m.id}#${i}`;
 function viewQuiz(tid, mid) {
   const t = TRACK_BY_ID[tid]; const m = t && t.modules.find((mm) => mm.id === mid);
   if (!m) return viewNotFound();
-  const lessonQs = [];
-  m.lessons.forEach((l) => (l.check || []).forEach((q) => lessonQs.push(q)));
+  const ms = moduleStats(t, m);
+  const crumbs = [['Curriculum', '#/curriculum'], [t.level, `#/track/${t.id}`], ['Module quiz']];
+  const head = (text) => pageHead({ eyebrow: `<span class="badge badge--track" style="--c:${t.color}">${t.level}</span> Module ${m.num} quiz`, title: esc(m.title), text });
+  if (!ms.complete) {
+    const left = m.lessons.filter((l) => !isDone(`${t.id}.${m.id}.${l.id}`));
+    const html = `<div class="page page--narrow">${head('The quiz asks about everything in this module, so it opens once you have finished its lessons.')}
+      ${stateBlock({ ic: 'lock', title: `Finish ${left.length} more lesson${left.length === 1 ? '' : 's'} first`, text: left.map((l) => l.title).join(' · '), action: `<a class="btn btn--primary" href="${lessonHref(LESSON_MAP.get(`${t.id}.${m.id}.${left[0].id}`))}">${icon('book')} Open the next lesson</a>` })}</div>`;
+    return { html, title: `Quiz · ${m.title}`, nav: `track-${t.id}`, bottom: 'curriculum', crumbs };
+  }
   const bank = m.quiz || [];
-  // With a bank: every applied question plus a fresh random half of the lesson questions each attempt.
-  const pool = bank.length ? bank.concat(shuffle(lessonQs).slice(0, Math.ceil(lessonQs.length / 2))) : lessonQs;
+  const items = bank.map((q, i) => ({ q, id: quizId(t, m, i) })).filter((x) => !answeredRight(x.id));
+  const prev = state.quizzes[quizKey(t, m)];
+  if (!items.length) {
+    const html = `<div class="page page--narrow">${head(`You have answered all ${bank.length} questions in this quiz correctly.`)}
+      ${stateBlock({ ic: 'check-circle', title: `Module passed · best ${pct((prev || {}).best || 1)}%`, text: 'Questions you got right don\'t come back. Anything you missed along the way is on your review list.', action: `<a class="btn btn--primary" href="#/review">${icon('rotate')} Review my mistakes</a> <a class="btn" href="#/track/${t.id}">${icon('layers')} Back to track</a>` })}</div>`;
+    return { html, title: `Quiz · ${m.title}`, nav: `track-${t.id}`, bottom: 'curriculum', crumbs };
+  }
+  const retake = items.length < bank.length;
   const html = `<div class="page page--narrow">
-    ${pageHead({ eyebrow: `<span class="badge badge--track" style="--c:${t.color}">${t.level}</span> Module ${m.num} quiz`, title: esc(m.title), text: bank.length ? `${pool.length} questions in random order: ${bank.length} new on-the-job cases you haven't seen in the lessons, plus ${pool.length - bank.length} picked from the lessons. Score 80% or higher to pass the module.` : `${pool.length} questions drawn from this module's lessons, in random order. Score 80% or higher to pass the module.` })}
+    ${head(retake ? `${items.length} question${items.length === 1 ? '' : 's'} you haven't answered right yet. The ${bank.length - items.length} you got right count toward your score and aren't asked again. 80% across all ${bank.length} passes the module.` : `${bank.length} new on-the-job cases you haven't seen in the lessons, in random order. Score 80% or higher to pass the module.`)}
     <div id="quizRoot"></div>
   </div>`;
-  return {
-    html, title: `Quiz · ${m.title}`, nav: `track-${t.id}`, bottom: 'curriculum', crumbs: [['Curriculum', '#/curriculum'], [t.level, `#/track/${t.id}`], ['Module quiz']],
-    after: (v) => runQuiz($('#quizRoot', v), t, m, pool)
-  };
+  return { html, title: `Quiz · ${m.title}`, nav: `track-${t.id}`, bottom: 'curriculum', crumbs, after: (v) => runQuiz($('#quizRoot', v), t, m, items.map((x) => x.q)) };
 }
 function runQuiz(root, t, m, pool) {
   const qs = shuffle(pool).map((q) => ({ q, order: shuffle(qOptions(q).map((_, i) => i)) }));
@@ -12320,22 +12360,24 @@ function runQuiz(root, t, m, pool) {
     });
   };
   const result = () => {
-    const score = res.filter(Boolean).length / qs.length;
+    // Score across all attempts: each bank question counts once, at its best answer.
+    const bank = m.quiz || [];
+    const score = bank.length ? bank.filter((_, n) => answeredRight(quizId(t, m, n))).length / bank.length : res.filter(Boolean).length / qs.length;
     const k = quizKey(t, m); const prev = state.quizzes[k] || { best: 0, attempts: 0 };
     state.quizzes[k] = { best: Math.max(prev.best, score), last: score, attempts: prev.attempts + 1, at: Date.now() };
     markActiveDay(); save(); checkAchievements(); refreshChrome();
     const passed = score >= 0.8;
     const nextMod = t.modules[t.modules.indexOf(m) + 1];
     root.innerHTML = `<div class="card result anim-scale-in">
-      ${ring(score, { size: 150, stroke: 12, color: passed ? 'var(--success)' : 'var(--warning-strong)', sub: `${res.filter(Boolean).length}/${qs.length}`, fs: 30 })}
+      ${ring(score, { size: 150, stroke: 12, color: passed ? 'var(--success)' : 'var(--warning-strong)', sub: `${Math.round(score * (bank.length || qs.length))}/${bank.length || qs.length}`, fs: 30 })}
       <h2>${passed ? (score === 1 ? 'Perfect score' : 'Module passed') : 'Not quite there'}</h2>
-      <p>${passed ? 'You\'ve demonstrated a solid grasp of this module.' : 'Review the lessons and try again — you need 80% to pass.'} Best score: ${pct(state.quizzes[k].best)}%.</p>
+      <p>${res.filter(Boolean).length} of ${qs.length} right this time. ${passed ? 'You\'ve demonstrated a solid grasp of this module.' : 'Review the lessons and try again — you need 80% to pass.'} Best score: ${pct(state.quizzes[k].best)}%.</p>
       <div class="result__actions">
-        <button class="btn" data-retake>${icon('rotate')} Retake quiz</button>
+        ${score < 1 ? `<button class="btn" data-retake>${icon('rotate')} Retry the ${Math.round((1 - score) * (bank.length || qs.length))} you missed</button>` : ''}
         <a class="btn" href="#/track/${t.id}">${icon('layers')} Back to track</a>
         ${passed ? (nextMod ? `<a class="btn btn--primary" href="${lessonHref(LESSON_MAP.get(`${t.id}.${nextMod.id}.${nextMod.lessons[0].id}`))}">Next module ${icon('arrow-r', 'icon--nudge')}</a>` : `<a class="btn btn--primary" href="#/final/${t.id}">Final assessment ${icon('arrow-r', 'icon--nudge')}</a>`) : `<a class="btn btn--primary" href="${lessonHref(LESSON_MAP.get(`${t.id}.${m.id}.${m.lessons[0].id}`))}">Review lessons</a>`}
       </div></div>`;
-    $('[data-retake]', root).addEventListener('click', () => runQuiz(root, t, m, pool));
+    const rt = $('[data-retake]', root); if (rt) rt.addEventListener('click', () => router());
     if (passed) toast({ kind: 'success', title: 'Module quiz passed', text: `${m.title} — ${pct(score)}%` });
   };
   draw();
@@ -12571,7 +12613,7 @@ function showCertificate(t) {
 /* ---------- Practice hub ---------- */
 function viewPractice() {
   const tools = [
-    ['drill', 'zap', 'Daily drill', `${DRILL_SIZE} quick mixed questions a day from the levels you have started, plus anything due on your review list.`, (state.drill || {})[todayStr()] ? `Done today · ${(state.drill || {})[todayStr()].ok}/${(state.drill || {})[todayStr()].n}` : 'Not done today'],
+    ['drill', 'zap', 'Daily drill', `Up to ${DRILL_SIZE} quick questions: your mistakes that are due, then questions you haven't answered yet from lessons you've finished.`, (state.drill || {})[todayStr()] ? `Done today · ${(state.drill || {})[todayStr()].ok}/${(state.drill || {})[todayStr()].n}` : 'Not done today'],
     ['review', 'rotate', 'Review my mistakes', 'Retry questions you answered wrong, spaced out over 1, 3 and 7 days until they stick.', `${missedCount()} due now`],
     ['simulations', 'activity', 'Simulations', 'Do real tasks on simplified training screens: work orders, alerts, DVIRs, parts, warranty and dispatch, with more added for each department.', `${SIM_LIST.filter(([id]) => state.exercises[id]).length}/${SIM_LIST.length} completed`],
     ['calldesk', 'phone', 'Call Desk', 'Take real-sounding calls from stressed drivers and vendors: listen, calm the caller, write the report, handle the updates. AI-generated voices.', `${CALLDESK.filter((x) => state.exercises[`calldesk:${x.id}`]).length}/${CALLDESK.length} calls taken`],

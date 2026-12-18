@@ -1,25 +1,21 @@
 /* ===========================================================================
    DAILY DRILL
-   Ten quick questions a day. Up to four come from the review list (questions
-   due again after a wrong answer); the rest are picked at random from the
-   lesson checks and module quiz banks of the levels you have started, plus
-   the first level of your department. Answers go through gradeQuestion(),
-   so a wrong one joins the spaced review like any other question.
-   state.drill keeps one record per day { ok, n } (best score that day).
+   Up to ten quick questions. Mistakes come first: every question on the
+   review list that is due again. The rest are questions the learner has NOT
+   answered yet, and only from what they have covered: the knowledge checks
+   of lessons they finished and, once a module's lessons are all done and its
+   quiz has been taken, nothing else from it (the quiz used those questions).
+   A question answered right is never asked again here; a wrong one joins
+   the spaced review list. state.drill keeps one record per day { ok, n }.
    =========================================================================== */
 const DRILL_SIZE = 10;
-const DRILL_FROM_REVIEW = 4;
-function drillTracks() {
-  const d = focusDept();
-  const started = TRACKS.filter((t) => { const s = trackStats(t); return s.done > 0 || s.quizzes > 0; });
-  const first = TRACKS.find((t) => deptOf(t) === d);
-  return [...new Set([...started, first].filter(Boolean))];
-}
 function drillItems() {
-  const due = shuffle(missedList().filter(isDue)).slice(0, DRILL_FROM_REVIEW);
-  const tids = new Set(drillTracks().map((t) => t.id));
+  const due = shuffle(missedList().filter(isDue)).slice(0, DRILL_SIZE);
   const pool = [];
-  qBank().forEach((b) => { if (b.t && tids.has(b.t.id) && !state.missed[b.id]) pool.push({ id: b.id, b }); });
+  qBank().forEach((b) => {
+    if (!b.t || b.id.startsWith('qz.') || state.missed[b.id] || wasAnswered(b.id) || !questionCovered(b)) return;
+    pool.push({ id: b.id, b });
+  });
   return [...due, ...shuffle(pool).slice(0, DRILL_SIZE - due.length)];
 }
 function drillStreak() {
@@ -41,7 +37,7 @@ function viewDrill() {
   const fromReview = items.filter((x) => state.missed[x.id]).length;
   const streak = drillStreak();
   const html = `<div class="page page--narrow rv">
-    ${pageHead({ eyebrow: `${icon('flask', 'icon--sm')} Practice Lab`, title: 'Daily drill', text: `${DRILL_SIZE} quick questions, about 5 minutes. Up to ${DRILL_FROM_REVIEW} come from your review list; the rest are mixed from the levels you have started. A wrong answer joins your review list, so it comes back until it sticks.` })}
+    ${pageHead({ eyebrow: `${icon('flask', 'icon--sm')} Practice Lab`, title: 'Daily drill', text: `Up to ${DRILL_SIZE} quick questions. Mistakes that are due come first; the rest are questions you haven't answered yet, only from lessons you've finished. A question you get right doesn't come back. A wrong one joins your review list until it sticks.` })}
     ${items.length ? `
       <div class="card card--pad rv-start">
         <div><strong class="rv-start__n num">${items.length}</strong><span>question${items.length === 1 ? '' : 's'}${fromReview ? ` · ${fromReview} from your review list` : ''}</span>
@@ -49,7 +45,7 @@ function viewDrill() {
         <button type="button" class="btn btn--primary btn--lg" data-drill-start>${icon('play')} ${today ? 'Drill again' : 'Start drill'}</button>
       </div>
       <div id="drillRoot"></div>`
-      : stateBlock({ ic: 'book', title: 'Nothing to drill yet', text: 'Open your first lesson and the drill fills with questions from it.', action: '<a class="btn btn--primary" href="#/curriculum">Go to the curriculum</a>' })}
+      : stateBlock({ ic: 'book', title: completedCount() ? 'Nothing new to drill' : 'Nothing to drill yet', text: completedCount() ? `You've answered every question from the lessons you've finished${missedList().length ? ', and no mistakes are due today' : ''}. Finish another lesson for new questions.` : 'Finish your first lesson and the drill fills with questions from it.', action: `<a class="btn btn--primary" href="${(recommended() || {}).href || '#/curriculum'}">Continue learning</a>` })}
   </div>`;
   return {
     html, title: 'Daily drill', nav: 'practice', bottom: 'practice', crumbs: [['Practice Lab', '#/practice'], ['Daily drill']],
