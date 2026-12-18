@@ -105,9 +105,9 @@ addModule('beginner', {
       practical: { title: 'Match the inspection level', exercise: {
         type: 'classify', prompt: 'Which CVSA level is described?', categories: ['Level I', 'Level II', 'Level III'],
         items: [
-          { text: 'Inspector checks the driver\'s documents and walks around the truck without going underneath', answer: 'Level II', why: 'Walk-Around inspection.' },
+          { text: 'Inspector checks the driver\'s documents and walks around the truck without going underneath', answer: 'Level II', why: 'A walk-around with no check underneath is Level II.' },
           { text: 'Full vehicle inspection including under the vehicle, plus driver documents', answer: 'Level I', why: 'North American Standard Inspection.' },
-          { text: 'Only the driver\'s license, medical card and hours of service are checked', answer: 'Level III', why: 'Driver-Only inspection.' }
+          { text: 'Only the driver\'s license, medical card and hours of service are checked', answer: 'Level III', why: 'Driver documents only is Level III.' }
         ] } },
       check: [
         { t: 'mc', q: 'Which CSA category do vehicle defect violations mainly affect?', o: ['Unsafe Driving', 'Vehicle Maintenance', 'Driver Fitness', 'Crash Indicator'], a: 1, e: 'Vehicle defects count toward the Vehicle Maintenance BASIC.' },
@@ -219,7 +219,7 @@ addModule('expert', {
           { text: 'Low oil pressure warning, active, truck at highway speed', answer: 'Act now', why: 'Engine damage risk — contact driver immediately.' },
           { text: 'DPF soot load high, regen requested, no derate yet', answer: 'Act today', why: 'Derate risk if not addressed.' },
           { text: 'Inactive cab HVAC code, occurred once', answer: 'Plan it', why: 'Combine with next shop visit.' },
-          { text: 'Air pressure dropping with low-air warning', answer: 'Act now', why: 'Brake-system — safety-critical.' }
+          { text: 'Air pressure dropping with low-air warning', answer: 'Act now', why: 'Falling air means brake loss risk: act now.' }
         ] } },
       check: [
         { t: 'mc', q: 'What is "alert fatigue"?', o: ['Drivers getting tired from too many hours behind the wheel', 'So many low-value alerts that important ones get missed', 'A battery that drains because the telematics device stays on', 'A telematics outage that stops alerts from arriving at all'], a: 1, e: 'Tiering prevents critical alerts from drowning in noise.' },
@@ -253,10 +253,10 @@ addModule('expert', {
       practical: { title: 'Leading or lagging?', exercise: {
         type: 'classify', prompt: 'Classify each metric.', categories: ['Leading', 'Lagging'],
         items: [
-          { text: 'Units with PM overdue this week', answer: 'Leading', why: 'Predicts future failures.' },
+          { text: 'Units with PM overdue this week', answer: 'Leading', why: 'Overdue PMs predict breakdowns ahead: leading.' },
           { text: 'Last month\'s road calls', answer: 'Lagging', why: 'Reports what already happened.' },
-          { text: 'Open safety defects from DVIRs', answer: 'Leading', why: 'Unresolved risks.' },
-          { text: 'Quarterly maintenance cost per mile', answer: 'Lagging', why: 'Outcome measure.' }
+          { text: 'Open safety defects from DVIRs', answer: 'Leading', why: 'Unrepaired defects are risks still waiting: leading.' },
+          { text: 'Quarterly maintenance cost per mile', answer: 'Lagging', why: 'It reports spend after the fact: lagging.' }
         ] } },
       check: [
         { t: 'mc', q: 'Why require standard system codes on work orders?', o: ['To slow technicians down so they write more carefully', 'To make trend analysis by system possible', 'Because tax rules require codes on every repair', 'Because drivers ask to see them on their records'], a: 1, e: 'Consistent codes turn records into usable data.' },

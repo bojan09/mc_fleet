@@ -406,7 +406,7 @@ const SAFETY_ADV = {
             { exercise: { type: 'classify', prompt: 'How long is it kept?', categories: ['3 months', '6 months', '14 months', '3 years'], items: [
               { text: 'A DVIR with a repair certification', answer: '3 months', why: '396.11.' },
               { text: 'Logs and fuel receipts', answer: '6 months', why: '395.8(k).' },
-              { text: 'Annual inspection report', answer: '14 months', why: '396.21.' },
+              { text: 'Annual inspection report', answer: '14 months', why: '49 CFR 396.21 keeps the annual report for 14 months.' },
               { text: 'Accident register', answer: '3 years', why: '390.15.' }
             ] } }
           ] },
