@@ -108,7 +108,8 @@ SECURITY_EXP.modules.push(
           { text: 'Tow company with a shared login to the telematics map', correct: true, why: 'Shared and probably broader than needed.' },
           { text: 'Former IT provider\'s remote tool still installed', correct: true, why: 'Remove access when work ends.' },
           { text: 'Current repair vendor with a named yard badge valid during contracted hours', correct: false, why: 'The access is appropriate, so no action is needed.' },
-          { text: 'Factoring company contract without a breach-notice clause', correct: true, why: 'Add security terms so they must tell you about breaches.' }
+          { text: 'Factoring company contract without a breach-notice clause', correct: true, why: 'Add security terms so they must tell you about breaches.' },
+          { text: 'Payroll access removed the day an employee left', correct: false, why: 'Access was removed on time, so no action is needed.' }
         ] } },
         check: [
           { t: 'mc', q: 'What should vendor access be based on?', o: ['Whatever the vendor asks for', 'The minimum needed, for the time needed', 'Full admin rights for simplicity', 'The vendor\'s size'], a: 1, e: 'Least privilege applies to vendors too.' },

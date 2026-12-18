@@ -167,7 +167,8 @@ SECURITY.modules.push(
           { text: '260 gallons on a truck with 200-gallon tanks', correct: true, why: 'More than the tanks hold.' },
           { text: '140 gallons at the usual stop on the route', correct: false, why: 'It fits the tanks, the route and the usual stop, so nothing points to misuse.' },
           { text: 'Gasoline purchase on a diesel tractor\'s card', correct: true, why: 'A diesel tractor doesn\'t use gasoline, so flag it.' },
-          { text: 'Purchase 200 miles from where the truck\'s GPS shows it', correct: true, why: 'Card used away from the truck.' }
+          { text: 'Purchase 200 miles from where the truck\'s GPS shows it', correct: true, why: 'Card used away from the truck.' },
+          { text: 'DEF purchase at the fuel stop on the route', correct: false, why: 'Diesel trucks use DEF, so a normal purchase isn\'t suspicious.' }
         ] } },
         check: [
           { t: 'mc', q: 'What is a skimmer?', o: ['A fuel additive sold at truck stops', 'A hidden device that copies card data at the pump', 'A type of fuel discount for fleet cards', 'A sensor that reports the tank\'s fuel level'], a: 1, e: 'Skimmers copy card details for later fraud.' },
@@ -262,7 +263,8 @@ SECURITY.modules.push(
           { text: 'Time of the call and the caller\'s number', correct: true, why: 'Time and number are the key facts.' },
           { text: 'What they asked for, in their words', correct: true, why: 'Shows what they were after.' },
           { text: 'Your guess about which colleague leaked the information', correct: false, why: 'Report facts, not accusations.' },
-          { text: 'What you did in response', correct: true, why: 'Security needs to know.' }
+          { text: 'What you did in response', correct: true, why: 'Security needs to know.' },
+          { text: 'The caller\'s likely motive, as you imagine it', correct: false, why: 'Speculation isn\'t a fact; report what was said and done.' }
         ] } },
         check: [
           { t: 'mc', q: 'Which concern is worth reporting?', o: ['Thefts that have already been completed', 'Small odd events, such as unusual calls', 'Events you can prove with documents', 'Whatever a manager asks you to look into'], a: 1, e: 'Small events, combined, often reveal a plan.' },

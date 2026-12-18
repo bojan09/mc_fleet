@@ -448,7 +448,8 @@ const OPS_EXP = {
               { text: 'Bring forward PMs and planned repairs into September and October', correct: true, why: 'Keeps trucks available during peak.' },
               { text: 'Agree driver time-off plans now', correct: true, why: 'Peak coverage is known early.' },
               { text: 'Line up partner carriers for overflow', correct: true, why: 'Capacity is hard to find once peak starts.' },
-              { text: 'Wait to see how busy November gets', correct: false, why: 'Too late to add capacity or move maintenance.' }
+              { text: 'Wait to see how busy November gets', correct: false, why: 'Too late to add capacity or move maintenance.' },
+              { text: 'Sell spare trailers in September to cut costs', correct: false, why: 'Peak needs more capacity, not less.' }
             ] } }
           ] },
           check: [
@@ -593,7 +594,8 @@ const OPS_EXP = {
               { text: 'Different unit numbers for the same truck in TMS and maintenance', correct: true, why: 'Systems can\'t match availability to planning.' },
               { text: 'Stop times missing on a third of loads', correct: true, why: 'Detention and on-time KPIs become unreliable.' },
               { text: 'Accessorials entered after invoices are sent', correct: true, why: 'Revenue is lost or invoices are rejected.' },
-              { text: 'Geofence arrival times captured automatically', correct: false, why: 'That improves data quality.' }
+              { text: 'Geofence arrival times captured automatically', correct: false, why: 'That improves data quality.' },
+              { text: 'Loads entered with the correct reference numbers', correct: false, why: 'Correct references help decisions; they don\'t cause bad ones.' }
             ] } }
           ] },
           check: [

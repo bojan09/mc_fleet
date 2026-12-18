@@ -92,7 +92,8 @@ SECURITY_ADV.modules.push(
           { text: 'Carrier email uses a free email domain unlike its official records', correct: true, why: 'A contact mismatch can mean identity theft.' },
           { text: 'Truck at pickup shows a different company name', correct: true, why: 'Someone else is hauling.' },
           { text: 'Carrier shares live tracking as agreed', correct: false, why: 'Sharing tracking as agreed is normal.' },
-          { text: 'Payment request to an unexpected company', correct: true, why: 'Paying an unexpected company can divert money.' }
+          { text: 'Payment request to an unexpected company', correct: true, why: 'Paying an unexpected company can divert money.' },
+          { text: 'Carrier\'s MC number matches FMCSA and insurance is confirmed', correct: false, why: 'Matching records and confirmed insurance are normal checks passing.' }
         ] } },
         check: [
           { t: 'mc', q: 'What is double brokering?', o: ['A broker using two dispatchers on one load', 'A carrier re-brokering a load without permission', 'A load with two pickup stops', 'A shipper booking two trucks for one load'], a: 1, e: 'Unauthorized re-brokering.' },

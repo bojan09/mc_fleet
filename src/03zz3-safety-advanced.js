@@ -107,7 +107,8 @@ const SAFETY_ADV = {
               { text: 'Dash camera clip saved the same day', correct: true, why: 'Key evidence; save before it overwrites.' },
               { text: 'Driver statement written the same day', correct: true, why: 'Details fade within hours, so write it down the same day.' },
               { text: 'The driver\'s post-accident test results in the general crash folder', correct: false, why: 'Results are kept confidentially, separate from the general file.' },
-              { text: 'Maintenance records for the truck', correct: true, why: 'Shows the unit\'s condition.' }
+              { text: 'Maintenance records for the truck', correct: true, why: 'Shows the unit\'s condition.' },
+              { text: 'The dispatcher\'s opinion of who was at fault', correct: false, why: 'An opinion isn\'t evidence of how the crash happened.' }
             ] } }
           ] },
           check: [
@@ -370,7 +371,8 @@ const SAFETY_ADV = {
               { text: 'Random selection lists and results summary', correct: true, why: 'Shows the program works.' },
               { text: 'Accident register', correct: true, why: 'Auditors almost always ask for the accident register.' },
               { text: 'Driver payroll records', correct: false, why: 'Unless asked for HOS supporting documents, payroll isn\'t requested.' },
-              { text: 'Annual inspection reports', correct: true, why: 'They show Part 396 inspection compliance.' }
+              { text: 'Annual inspection reports', correct: true, why: 'They show Part 396 inspection compliance.' },
+              { text: 'Marketing brochures', correct: false, why: 'Marketing material isn\'t a safety record.' }
             ] } }
           ] },
           check: [
@@ -469,7 +471,8 @@ const SAFETY_ADV = {
               { text: 'The driver has a hazmat endorsement', correct: true, why: 'Required for placarded loads.' },
               { text: 'Shipping papers have an emergency response number', correct: true, why: '172.604 requires an emergency response number on the papers.' },
               { text: 'The dispatcher has hazmat training if they handle the papers', correct: true, why: 'Handling hazmat paperwork makes them a hazmat employee.' },
-              { text: 'The load is cheaper than $10,000', correct: false, why: 'Value has nothing to do with it.' }
+              { text: 'The load is cheaper than $10,000', correct: false, why: 'Value has nothing to do with it.' },
+              { text: 'The trailer is under five years old', correct: false, why: 'Trailer age isn\'t a hazmat requirement.' }
             ] } }
           ] },
           check: [

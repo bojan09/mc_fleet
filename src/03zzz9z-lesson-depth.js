@@ -124,7 +124,8 @@ deepen('opsadvanced.m2.l2', {
       { text: 'The count: 18 of 20 cartons received', correct: true, why: 'Facts, exactly as counted.' },
       { text: 'That it is noted on the BOL, with photos attached', correct: true, why: 'Proof for the claim.' },
       { text: 'A question: how do they want the shortage handled?', correct: true, why: 'The broker or shipper decides disposition.' },
-      { text: 'Your guess that the shipper miscounted', correct: false, why: 'A guess in writing can be used against you. State facts.' }
+      { text: 'Your guess that the shipper miscounted', correct: false, why: 'A guess in writing can be used against you. State facts.' },
+      { text: 'A demand that the broker pay for the shortage today', correct: false, why: 'Disposition comes first; demands harm the claim and the relationship.' }
     ] } },
     { h: '3. Put the call in order' },
     { exercise: { type: 'order', prompt: 'You must call a broker about a missed appointment. Put the call in order.', items: ['Give the load number and what happened in one sentence', 'Give the new ETA', 'Offer options: new slot, recovery truck', 'Agree the next update time', 'Send a written summary of the call'] } },
@@ -193,7 +194,8 @@ deepen('opsadvanced.m1.l2', {
       { text: 'Your written notice to the broker before free time ended', correct: true, why: 'Many rate cons require it.' },
       { text: 'The rate con terms: free time, rate and increments', correct: true, why: 'So the amount matches what was agreed.' },
       { text: 'The driver\'s opinion of the receiver', correct: false, why: 'Not proof of anything.' },
-      { text: 'Telematics arrival and departure times, as backup', correct: true, why: 'Supports the claim if the broker accepts it.' }
+      { text: 'Telematics arrival and departure times, as backup', correct: true, why: 'Supports the claim if the broker accepts it.' },
+      { text: 'The receiver\'s verbal promise to sign later', correct: false, why: 'A promise isn\'t proof until the times are signed.' }
     ] } },
     { h: '4. Fix the timing' },
     { exercise: { type: 'order', prompt: 'Put detention handling in order.', items: ['Read free time and notice terms on the rate con', 'Record check-in time when the driver arrives', 'Notify the broker in writing before free time ends', 'Get out-time signed when the driver leaves', 'Bill detention with the invoice'] } }
@@ -310,7 +312,8 @@ deepen('afhexpert.m2.l1', {
       { text: 'Wednesday night has no backup agent', correct: true, why: 'Every closed hour needs a named backup.' },
       { text: 'The maintenance on-call is on leave Thursday and Friday', correct: true, why: 'Find a replacement and update the chain.' },
       { text: 'The safety on-call number has not been tested since August', correct: true, why: 'Test it before the weekend.' },
-      { text: 'J. Park and A. Ruiz both work in the same week', correct: false, why: 'Not a gap, as long as shifts allow rest.' }
+      { text: 'J. Park and A. Ruiz both work in the same week', correct: false, why: 'Not a gap, as long as shifts allow rest.' },
+      { text: 'Thursday night has a named backup agent', correct: false, why: 'A. Ruiz backs up Thursday, so that night is covered.' }
     ] } },
     { h: '3. Order the Friday check' },
     { exercise: { type: 'order', prompt: 'Put the pre-weekend check in order.', items: ['Compare the on-call roster with the leave calendar', 'Fill any gap with a named replacement or backup', 'Call each on-call number and confirm who answers', 'Test the desk phone forwarding', 'Update and share the escalation chain with the agents'] } },
@@ -370,7 +373,8 @@ deepen('afterhours.m5.l2', {
       { text: 'Vendor name and the estimate or amount', correct: true, why: 'Needed to match the invoice and for approval.' },
       { text: 'Any deadline, such as the delivery time', correct: true, why: 'Tells them how fast to act.' },
       { text: 'The driver\'s home address', correct: false, why: 'Private and not needed.' },
-      { text: 'Who approved the repair overnight', correct: true, why: 'So the invoice can be checked against the approval.' }
+      { text: 'Who approved the repair overnight', correct: true, why: 'So the invoice can be checked against the approval.' },
+      { text: 'Every message with the driver, word for word', correct: false, why: 'A full transcript buries the key points; summarise.' }
     ] } },
     { h: '3. Write "who" the right way' },
     { exercise: { type: 'classify', prompt: 'Is each "who picks it up" line good or weak?', categories: ['Good', 'Weak'], items: [
@@ -433,7 +437,8 @@ deepen('afhadvanced.m3.l2', {
       { text: 'How are you feeling?', correct: true, why: 'Illness may need medical help.' },
       { text: 'Do you have water, food, medication and phone battery?', correct: true, why: 'Basic needs for the night.' },
       { text: 'How many hours do you have left?', correct: true, why: 'Hours decide tomorrow\'s plan.' },
-      { text: 'Why didn\'t you check the heater before leaving?', correct: false, why: 'Blame doesn\'t help tonight.' }
+      { text: 'Why didn\'t you check the heater before leaving?', correct: false, why: 'Blame doesn\'t help tonight.' },
+      { text: 'What load are you taking next week?', correct: false, why: 'Next week can wait; tonight\'s safety comes first.' }
     ] } },
     { h: '3. Pick the request' },
     { exercise: { type: 'choose', prompt: 'Which message to your team leader is ready for a decision?', options: [
@@ -499,7 +504,8 @@ deepen('afhadvanced.m1.l2', {
       { text: 'Tire size and position', correct: true, why: 'So they bring the right tire.' },
       { text: 'Whether the trailer is loaded', correct: true, why: 'Affects the equipment they need.' },
       { text: 'Your desk number for updates', correct: true, why: 'Not the driver\'s personal phone.' },
-      { text: 'What the load is worth', correct: false, why: 'Not needed, and risky to share.' }
+      { text: 'What the load is worth', correct: false, why: 'Not needed, and risky to share.' },
+      { text: 'The customer\'s name and delivery address', correct: false, why: 'The vendor needs the truck\'s location, not the customer\'s.' }
     ] } },
     { h: '4. Suspicious or fine?' },
     { exercise: { type: 'classify', prompt: 'Is each situation fine or a warning sign?', categories: ['Fine', 'Warning sign'], items: [
@@ -573,7 +579,8 @@ deepen('expert.m5.l1', {
       { text: 'The number of jobs beside each rate', correct: true, why: 'A rate from three jobs can mislead; show the count.' },
       { text: 'Comparing similar types of work', correct: true, why: 'Tire jobs and engine jobs differ.' },
       { text: 'Weights chosen after you see which vendor you like', correct: false, why: 'Weights come from priorities, agreed first.' },
-      { text: 'Checking that each comeback was really the vendor\'s', correct: true, why: 'Read the history before counting it.' }
+      { text: 'Checking that each comeback was really the vendor\'s', correct: true, why: 'Read the history before counting it.' },
+      { text: 'Counting only each vendor\'s slowest jobs', correct: false, why: 'Picking only the worst jobs makes the comparison unfair.' }
     ] } },
     { h: '4. Use the scorecard' },
     { exercise: { type: 'choose', prompt: 'Vendor B is cheapest but has a 13% comeback rate on 38 jobs. What do you do?', options: [
@@ -644,7 +651,8 @@ deepen('expert.m4.l2', {
       { text: 'Repair ETR and how confident you are', correct: true, why: 'Low confidence changes their plan.' },
       { text: 'Recovery options with times', correct: true, why: 'So they can choose.' },
       { text: 'The full diagnostic codes list', correct: false, why: 'Useful to maintenance, not to dispatch.' },
-      { text: 'When you will update next', correct: true, why: 'So they don\'t have to chase you.' }
+      { text: 'When you will update next', correct: true, why: 'So they don\'t have to chase you.' },
+      { text: 'The shop\'s hourly labor rate', correct: false, why: 'Cost is maintenance\'s concern; dispatch needs timing and options.' }
     ] } }
   ],
   checks: [
@@ -698,7 +706,8 @@ deepen('advanced.m7.l2', {
       { text: 'Book TR-415\'s overdue PM', correct: true, why: 'Overdue with no case open.' },
       { text: 'Open a root-cause review on T-120', correct: true, why: 'Four repeats of the same system.' },
       { text: 'Pull T-133 off the road', correct: false, why: 'It is already down with an ETR today.' },
-      { text: 'Plan T-140\'s PM around its loads', correct: true, why: 'Due soon; book it now.' }
+      { text: 'Plan T-140\'s PM around its loads', correct: true, why: 'Due soon; book it now.' },
+      { text: 'Open a root-cause review on T-133', correct: false, why: 'T-133 has no repeats, so there is no pattern to review.' }
     ] } },
     { h: '4. Try it' },
     `Go back to the fleet board in this lesson. Filter PM status to **Overdue**, then sort by **repeat failures**. Write down one action for each unit you find.`
@@ -948,7 +957,8 @@ deepen('opsadvanced.m1.l3', {
       { text: 'Tarp required?', correct: true, why: 'Needs tarps on the truck.' },
       { text: 'Dimensions: any width or height over legal limits?', correct: true, why: 'Oversize loads need permits before they move.' },
       { text: 'The driver\'s favorite route', correct: false, why: 'Not a booking question.' },
-      { text: 'Loading by crane or forklift, and at what times', correct: true, why: 'Affects timing and trailer type.' }
+      { text: 'Loading by crane or forklift, and at what times', correct: true, why: 'Affects timing and trailer type.' },
+      { text: 'The broker\'s office location', correct: false, why: 'Where the broker sits doesn\'t change securement or equipment.' }
     ] } },
     { h: '4. The mode change' },
     { exercise: { type: 'choose', prompt: 'A driver wants to switch a "continuous" produce load to cycle mode to save fuel. You:', options: [
@@ -998,7 +1008,8 @@ deepen('afhadvanced.m2.l2', {
       { text: 'Exact position: shoulder, lane, ditch, rollover', correct: true, why: 'Equipment and traffic control.' },
       { text: 'Whether the truck rolls', correct: true, why: 'Lift, dolly or drive-shaft removal.' },
       { text: 'Any spill or hazmat', correct: true, why: 'Spills change the cleanup and permits needed.' },
-      { text: 'The driver\'s pay rate', correct: false, why: 'Pay has nothing to do with the tow.' }
+      { text: 'The driver\'s pay rate', correct: false, why: 'Pay has nothing to do with the tow.' },
+      { text: 'The load\'s destination customer', correct: false, why: 'The tow company needs scene facts, not the customer.' }
     ] } },
     { h: '2. Tow or repair on site?' },
     { exercise: { type: 'classify', prompt: 'What does each situation most likely need?', categories: ['Road service on site', 'Tow'], items: [
@@ -1068,7 +1079,8 @@ deepen('expert.m6.l2', {
       { text: 'The original repair order', correct: true, why: 'Shows the earlier repair.' },
       { text: 'Technician diagnosis and fault codes', correct: true, why: 'What failed and why.' },
       { text: 'The failed part, if requested', correct: true, why: 'Many claims need it.' },
-      { text: 'The driver\'s opinion of the shop', correct: false, why: 'Opinions aren\'t evidence for a claim.' }
+      { text: 'The driver\'s opinion of the shop', correct: false, why: 'Opinions aren\'t evidence for a claim.' },
+      { text: 'The shop\'s rate card for other jobs', correct: false, why: 'Other jobs don\'t support a claim about this failure.' }
     ] } },
     { h: '3. Work out the gap' },
     { exercise: { type: 'extract', sourceLabel: 'Repair history', source: 'Original repair: RO 5521, 03/02, 211,500 mi, water pump. Failure now: 08/02, 236,300 mi.', fields: [
@@ -1127,7 +1139,8 @@ deepen('secadvanced.m2.l1', {
       { text: 'Glad-hand lock', correct: true, why: 'Brakes can\'t be released.' },
       { text: 'Doors backed against a wall or another trailer', correct: true, why: 'Doors that can\'t open protect the load.' },
       { text: 'A note on the windshield saying it\'s locked', correct: false, why: 'A note gives no protection.' },
-      { text: 'Recorded seal number checked on Monday', correct: true, why: 'Checking the seal shows any tampering.' }
+      { text: 'Recorded seal number checked on Monday', correct: true, why: 'Checking the seal shows any tampering.' },
+      { text: 'Parked under a light with the doors facing the road', correct: false, why: 'Doors facing out are easier to open; back them against something.' }
     ] } },
     { h: '3. Release steps' },
     { exercise: { type: 'order', prompt: 'A shop says a driver is there to collect your truck. Put your steps in order.', items: ['Ask the shop to hold the truck and keys', 'Get the name, company and vehicle of the person there', 'Compare with the release you sent, using your own records', 'Confirm or refuse the release to the shop', 'Record the result in the case'] } },
@@ -1182,7 +1195,8 @@ deepen('secadvanced.m2.l2', {
       { text: 'Last known location and time', correct: true, why: 'Where to start looking.' },
       { text: 'Cargo, quantity, value, seal and BOL', correct: true, why: 'Insurers and police need them.' },
       { text: 'Who last had it and when', correct: true, why: 'It builds the timeline for police.' },
-      { text: 'The driver\'s guess about who took it', correct: false, why: 'Guesses are speculation, not evidence.' }
+      { text: 'The driver\'s guess about who took it', correct: false, why: 'Guesses are speculation, not evidence.' },
+      { text: 'The driver\'s salary', correct: false, why: 'Pay has nothing to do with finding the trailer.' }
     ] } },
     { h: '3. Where does each detail come from?' },
     { exercise: { type: 'classify', prompt: 'Where do you find each detail?', categories: ['Asset record', 'Telematics', 'Dispatch and shipping papers'], items: [
@@ -1312,7 +1326,8 @@ deepen('secexpert.m1.l3', {
       { text: 'The business is real: looked up independently', correct: true, why: 'Not from their own message.' },
       { text: 'Secure parking: fenced, lit, cameras', correct: true, why: 'Your freight sits there.' },
       { text: 'How they release units to drivers', correct: true, why: 'A common theft route.' },
-      { text: 'How many social media followers they have', correct: false, why: 'Says nothing about security.' }
+      { text: 'How many social media followers they have', correct: false, why: 'Says nothing about security.' },
+      { text: 'Their lowest hourly labor rate', correct: false, why: 'Price says nothing about how safe your freight is there.' }
     ] } }
   ],
   checks: [
@@ -1365,7 +1380,8 @@ deepen('expert.m5.l2', {
       { text: 'Quick decisions on estimates', correct: true, why: 'Slow approvals look like slow repairs.' },
       { text: 'Payment on agreed terms', correct: true, why: 'Late payment damages priority.' },
       { text: 'Clear approval rules', correct: true, why: 'Clear rules mean no surprise work and no disputes later.' },
-      { text: 'Unlimited approval for any repair', correct: false, why: 'Approvals stay controlled even for trusted vendors.' }
+      { text: 'Unlimited approval for any repair', correct: false, why: 'Approvals stay controlled even for trusted vendors.' },
+      { text: 'Every job sent to them without checking prices', correct: false, why: 'Even good vendors should stay competitive, so keep comparing.' }
     ] } },
     { h: '4. The review' },
     { exercise: { type: 'order', prompt: 'Put the quarterly vendor review in order.', items: ['Pull the scorecard data', 'Send it to the vendor before the meeting', 'Meet: strengths first, then concerns with cases', 'Agree actions and a review date', 'Record the outcome'] } }
@@ -1430,7 +1446,8 @@ deepen('afterhours.m2.l2', {
       { text: 'Is the reefer running?', correct: true, why: 'Shut down is worse.' },
       { text: 'Delivery appointment', correct: true, why: 'The appointment sets how urgent the repair is.' },
       { text: 'Driver\'s home address', correct: false, why: 'Private and not needed.' },
-      { text: 'Driver\'s hours left', correct: true, why: 'Hours decide whether the driver can continue.' }
+      { text: 'Driver\'s hours left', correct: true, why: 'Hours decide whether the driver can continue.' },
+      { text: 'The customer\'s annual shipping volume', correct: false, why: 'It doesn\'t change tonight\'s decision about the reefer.' }
     ] } },
     { h: '4. Read it back' },
     { exercise: { type: 'choose', prompt: 'When do you read the details back?', options: [
@@ -1490,7 +1507,8 @@ deepen('security.m2.l1', {
       { text: 'Driver leaves with full fuel and enough hours', correct: true, why: 'No forced stop in the red zone.' },
       { text: 'First stop at a secure, lit lot well past the red zone', correct: true, why: 'Thieves target the first 200 miles, so stop later in a secure lot.' },
       { text: 'Check-in calls at set points', correct: true, why: 'Problems are noticed early.' },
-      { text: 'Share the route on social media for transparency', correct: false, why: 'Never share load or route details.' }
+      { text: 'Share the route on social media for transparency', correct: false, why: 'Never share load or route details.' },
+      { text: 'A stop at a busy truck stop within the first hour', correct: false, why: 'Early stops in the red zone are when loads get stolen.' }
     ] } },
     { h: '4. The surprise truck' },
     { exercise: { type: 'choose', prompt: 'A shipper calls: a driver from "your company" is there for a load you never dispatched. You:', options: [
@@ -1618,7 +1636,8 @@ deepen('safexpert.m3.l2', {
       { text: 'The change is in place', correct: true, why: 'First, the change must actually be done.' },
       { text: 'A check confirmed it works as intended', correct: true, why: 'A check verifies it works as intended.' },
       { text: 'The measure it targeted has moved', correct: true, why: 'The target measure moving shows it was effective.' },
-      { text: 'An email announced it', correct: false, why: 'Announcing a change isn\'t doing it.' }
+      { text: 'An email announced it', correct: false, why: 'Announcing a change isn\'t doing it.' },
+      { text: 'The owner says it\'s done', correct: false, why: 'A claim without a check doesn\'t prove the fix works.' }
     ] } }
   ],
   checks: [
@@ -1671,7 +1690,8 @@ deepen('safexpert.m2.l1', {
       { text: 'An owner', correct: true, why: 'Someone acts on it.' },
       { text: 'A response when it moves', correct: true, why: 'Without a planned response, nothing changes when it moves.' },
       { text: 'Normalized by miles or inspections where it makes sense', correct: true, why: 'Per-mile or per-inspection rates allow fair comparison.' },
-      { text: 'As many measures as the system can produce', correct: false, why: 'Fewer, owned measures get acted on; too many get ignored.' }
+      { text: 'As many measures as the system can produce', correct: false, why: 'Fewer, owned measures get acted on; too many get ignored.' },
+      { text: 'A target set once and never reviewed', correct: false, why: 'Targets need review as the fleet changes.' }
     ] } },
     { h: '4. Read the mix' },
     { exercise: { type: 'choose', prompt: 'Crashes fell this quarter, but speeding events rose and coaching fell behind. What do you tell leadership?', options: [
@@ -1719,7 +1739,8 @@ deepen('safexpert.m3.l1', {
       { text: 'Police report and photos', correct: true, why: 'They give independent facts about the crash.' },
       { text: 'Video and ELD or telematics data', correct: true, why: 'They show speed, time and braking.' },
       { text: 'The driver\'s account', correct: true, why: 'Hearing the driver gives fairness and context.' },
-      { text: 'The driver\'s manager\'s opinion of their attitude', correct: false, why: 'Opinion, not evidence of the crash.' }
+      { text: 'The driver\'s manager\'s opinion of their attitude', correct: false, why: 'Opinion, not evidence of the crash.' },
+      { text: 'The insurer\'s reserve amount', correct: false, why: 'Claim cost doesn\'t show how the crash happened.' }
     ] } },
     { h: '2. Order the meeting' },
     { exercise: { type: 'order', prompt: 'Put the board steps in order.', items: ['State the written standard', 'Review the facts and video', 'Hear the driver\'s account', 'Decide the outcome by the standard', 'Record coaching and system fixes with a follow-up date'] } },
@@ -1805,7 +1826,8 @@ deepen('safexpert.m5.l1', {
       { text: 'Signed sign-in records with dates', correct: true, why: 'They show who attended and when.' },
       { text: 'The content version used', correct: true, why: 'Shows what was taught.' },
       { text: 'Results of a practical check', correct: true, why: 'Shows it was learned.' },
-      { text: 'A manager\'s statement that it was done', correct: false, why: 'A statement isn\'t a training record.' }
+      { text: 'A manager\'s statement that it was done', correct: false, why: 'A statement isn\'t a training record.' },
+      { text: 'The email invite to the session', correct: false, why: 'An invite doesn\'t show anyone attended.' }
     ] } }
   ],
   checks: [
@@ -1902,7 +1924,8 @@ deepen('dispatch.m3.l2', {
       { text: 'Appointment times for both stops', correct: true, why: 'The driver needs times.' },
       { text: 'Pickup number and references', correct: true, why: 'Needed at the shipper.' },
       { text: 'Delivery business name and contact', correct: true, why: 'Who to ask for.' },
-      { text: 'The rate paid to the carrier', correct: false, why: 'Not needed by the driver, and may be private.' }
+      { text: 'The rate paid to the carrier', correct: false, why: 'Not needed by the driver, and may be private.' },
+      { text: 'The driver\'s home address', correct: false, why: 'The driver doesn\'t need their own address on a load sheet.' }
     ] } },
     { h: '2. Order the message' },
     { exercise: { type: 'order', prompt: 'Put the parts of a dispatch message in the usual order.', items: ['Load and reference numbers', 'Stops in order with times and contacts', 'Equipment and loading', 'Special instructions', 'Paperwork and check-in'] } },
@@ -2037,7 +2060,8 @@ deepen('afhadvanced.m3.l1', {
       { text: 'Unit and exact location', correct: true, why: 'Where the truck is.' },
       { text: 'Reason: weather and any closure', correct: true, why: 'Dispatch needs the reason to update the customer.' },
       { text: 'Expected restart or next check time', correct: true, why: 'So appointments can move.' },
-      { text: 'Your opinion of the driver\'s skill in snow', correct: false, why: 'Opinions aren\'t relevant to the plan.' }
+      { text: 'Your opinion of the driver\'s skill in snow', correct: false, why: 'Opinions aren\'t relevant to the plan.' },
+      { text: 'A full weather forecast for the whole state', correct: false, why: 'Give the closure and restart time; dispatch can check the rest.' }
     ] } },
     { h: '4. Chains' },
     { exercise: { type: 'choose', prompt: 'A driver asks if chains are required on the pass ahead. You:', options: [
@@ -2093,7 +2117,8 @@ deepen('afhadvanced.m4.l1', {
       { text: '"My phone died, I\'m on a friend\'s phone"', correct: true, why: 'It\'s a common impersonation opener, so verify.' },
       { text: 'Pushback against a callback', correct: true, why: 'A real caller can wait.' },
       { text: 'Strong urgency', correct: true, why: 'Used to rush you.' },
-      { text: 'Caller gives a unit number that matches the file', correct: false, why: 'Not a warning by itself, but not proof either.' }
+      { text: 'Caller gives a unit number that matches the file', correct: false, why: 'Not a warning by itself, but not proof either.' },
+      { text: 'Caller asks you to call back on the number in the file', correct: false, why: 'Offering a callback on a known number is a good sign.' }
     ] } },
     { h: '3. Report it' },
     { exercise: { type: 'extract', sourceLabel: 'Call', source: 'At 01:12 a caller from 555-0147 asked where trailer 6612 was parked and refused a callback.', fields: [
@@ -2154,7 +2179,8 @@ deepen('afhadvanced.m4.l2', {
       { text: 'Have a nearby driver follow the trailer', correct: true, why: 'Never chase; it puts people in danger.' },
       { text: 'Block the thieves at the gate', correct: true, why: 'Never confront thieves; call police.' },
       { text: 'Post about the theft in a drivers\' group chat', correct: true, why: 'Don\'t share outside the response.' },
-      { text: 'Give police the live location through security', correct: false, why: 'That is the right move.' }
+      { text: 'Give police the live location through security', correct: false, why: 'That is the right move.' },
+      { text: 'Tell security the trailer number and last seal', correct: false, why: 'That helps the response, so it\'s the right thing to do.' }
     ] } },
     { h: '4. Duress' },
     { exercise: { type: 'choose', prompt: 'A driver sounds oddly formal and gives a wrong unit number. You:', options: [
@@ -2209,7 +2235,8 @@ deepen('afhadvanced.m1.l1', {
       { text: 'Priority', correct: true, why: 'So you know the order.' },
       { text: 'What you are waiting for', correct: true, why: 'Name the vendor, police or driver you\'re waiting on.' },
       { text: 'Next check time', correct: true, why: 'So nothing is forgotten.' },
-      { text: 'The driver\'s home phone and address', correct: false, why: 'Private and not needed.' }
+      { text: 'The driver\'s home phone and address', correct: false, why: 'Private and not needed.' },
+      { text: 'The full text of every call', correct: false, why: 'The board is one line per case; details go in the note.' }
     ] } },
     { h: '4. When to call for help' },
     { exercise: { type: 'choose', prompt: 'You have three priority 1–3 cases and a fourth arrives. You:', options: [
@@ -2326,7 +2353,8 @@ deepen('safety.m1.l1', {
       { text: 'Follow the rules for its own work', correct: true, why: 'Every department follows the rules for its own work.' },
       { text: 'Pass safety facts on quickly and accurately', correct: true, why: 'Safety acts on them.' },
       { text: 'Stop work that looks unsafe and ask', correct: true, why: 'Anyone can stop and ask when work looks unsafe.' },
-      { text: 'Decide whether a driver is qualified', correct: false, why: 'Only safety decides qualification.' }
+      { text: 'Decide whether a driver is qualified', correct: false, why: 'Only safety decides qualification.' },
+      { text: 'Set the company\'s safety policy', correct: false, why: 'Safety and leadership set policy; other departments follow it.' }
     ] } },
     { h: '4. Quick fact' },
     { exercise: { type: 'choose', prompt: 'A dispatcher hears a driver\'s license was suspended. What first?', options: [
@@ -2614,7 +2642,8 @@ deepen('safety.m3.l2', {
       { text: 'Fuel receipts', correct: true, why: 'Receipts show time and place to check against the log.' },
       { text: 'Bills of lading', correct: true, why: 'Pickup and delivery times.' },
       { text: 'Toll records', correct: true, why: 'Toll records show time and place to check against the log.' },
-      { text: 'The driver\'s pay rate', correct: false, why: 'Not evidence of duty status.' }
+      { text: 'The driver\'s pay rate', correct: false, why: 'Not evidence of duty status.' },
+      { text: 'The driver\'s annual MVR', correct: false, why: 'A driving record doesn\'t show duty-status times.' }
     ] } }
   ],
   checks: [
@@ -2789,7 +2818,7 @@ deepen('safety.m5.l1', {
   ],
   checks: [
     { t: 'scenario', q: 'A towed-vehicle crash goes in the accident register. How long is the register kept?', o: ['3 years', '1 year', '6 months', '5 years'], a: 0, e: '390.15: 3 years.' },
-    { t: 'wwyd', q: 'Safety on-call doesn\'t answer after a crash with a tow at 23:00. You:', o: ['Call the backup and log every attempt', 'Leave a voicemail and wait until morning', 'Email safety for the morning', 'Decide on testing yourself'], a: 0, e: 'Testing time limits are short. Use the backup on the call list and keep trying.' },
+    { t: 'wwyd', q: 'You have called the safety on-call twice and reached voicemail both times. What next?', o: ['Call the backup and log every attempt', 'Leave a voicemail and wait until morning', 'Email safety for the morning', 'Decide on testing yourself'], a: 0, e: 'Testing time limits are short. Use the backup on the call list and keep trying.' },
     { t: 'scenario', q: 'When do post-accident alcohol test attempts stop?', o: ['8 hours after the crash', '2 hours after the crash', '32 hours after the crash', '24 hours after the crash'], a: 0, e: 'Alcohol tests should be done within 2 hours; attempts stop at 8 hours (382.303).' }
   ],
   takeaways: ['People first, then scene, record, safety.', 'Accident = fatality, injury treated away, or tow for disabling damage.', 'Alcohol test by 8 hours, drug by 32: safety hears at once.'],
@@ -2842,7 +2871,8 @@ deepen('safety.m5.l2', {
       { text: 'Reporting a safety violation to the safety manager', correct: true, why: 'STAA protects reporting safety violations.' },
       { text: 'Refusing to drive in violation of safety rules', correct: true, why: 'STAA protects refusing to break safety rules.' },
       { text: 'A good-faith safety stop', correct: true, why: 'Nobody is punished for it.' },
-      { text: 'Skipping a load because it is inconvenient', correct: false, why: 'Not a safety reason.' }
+      { text: 'Skipping a load because it is inconvenient', correct: false, why: 'Not a safety reason.' },
+      { text: 'Refusing a legal load because the driver dislikes the customer', correct: false, why: 'Disliking a customer isn\'t a safety reason.' }
     ] } }
   ],
   checks: [
@@ -2891,7 +2921,8 @@ deepen('safadvanced.m1.l1', {
       { text: 'What was known when you decided', correct: true, why: 'It shows the decision fit the facts available at the time.' },
       { text: 'Who decided and when', correct: true, why: 'Names the person accountable for the testing decision.' },
       { text: 'Why a test was late or not done', correct: true, why: 'The rules require a written reason when a test is late or not done.' },
-      { text: 'Your guess at who caused the crash', correct: false, why: 'Not part of the decision.' }
+      { text: 'Your guess at who caused the crash', correct: false, why: 'Not part of the decision.' },
+      { text: 'The driver\'s work history before hiring', correct: false, why: 'It isn\'t part of the post-accident testing decision.' }
     ] } },
     { h: '4. Police tests' },
     { exercise: { type: 'choose', prompt: 'Police did a breath test at the scene. What do you do?', options: [
@@ -2945,7 +2976,8 @@ deepen('safadvanced.m1.l2', {
       { text: 'Save the camera clip', correct: true, why: 'Systems overwrite after days.' },
       { text: 'Driver statement in their own words', correct: true, why: 'Memory fades fast, so capture it the same day.' },
       { text: 'Download ELD data', correct: true, why: 'ELD data can be overwritten; download it the same day.' },
-      { text: 'Decide who pays for the damage', correct: false, why: 'Liability is settled later, not on the day of the crash.' }
+      { text: 'Decide who pays for the damage', correct: false, why: 'Liability is settled later, not on the day of the crash.' },
+      { text: 'Settle the claim with the other driver', correct: false, why: 'Liability and settlement come later, through insurance.' }
     ] } },
     { h: '3. Legal hold' },
     { exercise: { type: 'choose', prompt: 'A lawsuit is likely. Maintenance wants to scrap the damaged bumper. You:', options: [
@@ -2998,7 +3030,8 @@ deepen('safadvanced.m1.l3', {
       { text: 'Police report', correct: true, why: 'An independent account of how the crash happened.' },
       { text: 'Video', correct: true, why: 'Video shows exactly what happened.' },
       { text: 'Photos', correct: true, why: 'Photos show the damage and scene layout.' },
-      { text: 'A letter about the driver\'s years of service', correct: false, why: 'Not evidence of this crash.' }
+      { text: 'A letter about the driver\'s years of service', correct: false, why: 'Not evidence of this crash.' },
+      { text: 'Your internal preventability score', correct: false, why: 'CPDP looks at documents showing what happened, not your own rating.' }
     ] } },
     { h: '3. Order it' },
     { exercise: { type: 'order', prompt: 'Put the CPDP steps in order.', items: ['Check the crash type is eligible', 'Gather police report, photos and video', 'File in DataQs', 'Track the decision on the record'] } },
@@ -3060,7 +3093,8 @@ deepen('safadvanced.m2.l1', {
       { text: 'Selections spread through the year', correct: true, why: 'Spread selections keep tests unpredictable.' },
       { text: 'Equal chance each selection', correct: true, why: 'Even if tested before.' },
       { text: 'Straight to the site once notified', correct: true, why: 'Going straight away keeps the test unannounced.' },
-      { text: 'Supervisor picks who to test', correct: false, why: 'Must be scientifically valid.' }
+      { text: 'Supervisor picks who to test', correct: false, why: 'Must be scientifically valid.' },
+      { text: 'Testing the same drivers each quarter to be sure', correct: false, why: 'Selection must be random, giving every driver an equal chance.' }
     ] } },
     { h: '4. Records' },
     { exercise: { type: 'multi', prompt: 'What records prove the program? Select all that apply.', options: [
@@ -3068,7 +3102,8 @@ deepen('safadvanced.m2.l1', {
       { text: 'Selection lists', correct: true, why: 'They show who was picked and when.' },
       { text: 'Reasons any selected driver wasn\'t tested', correct: true, why: 'Documented reasons show each skip was valid.' },
       { text: 'The rate calculation', correct: true, why: 'Shows the rate was met.' },
-      { text: 'Driver home addresses', correct: false, why: 'Addresses don\'t prove anything about the program.' }
+      { text: 'Driver home addresses', correct: false, why: 'Addresses don\'t prove anything about the program.' },
+      { text: 'Drivers\' pay stubs', correct: false, why: 'Pay stubs don\'t show anything about the testing program.' }
     ] } }
   ],
   checks: [
@@ -3176,7 +3211,8 @@ deepen('safadvanced.m3.l1', {
       { text: 'Clean inspections', correct: true, why: 'They count in the calculation.' },
       { text: 'Old violations aging out', correct: true, why: 'Violations leave the measure after 24 months.' },
       { text: 'Fixing the cause of repeated violations', correct: true, why: 'Fewer new violations lowers the measure over time.' },
-      { text: 'Telling drivers to avoid scales', correct: false, why: 'Unsafe and illegal where required.' }
+      { text: 'Telling drivers to avoid scales', correct: false, why: 'Unsafe and illegal where required.' },
+      { text: 'Paying citations quickly', correct: false, why: 'Paying a citation doesn\'t remove the inspection violation from SMS.' }
     ] } },
     { h: '4. Check the status' },
     { exercise: { type: 'choose', prompt: 'A vendor says the new SMS replaced the BASICs in 2026. You:', options: [
@@ -3294,7 +3330,7 @@ deepen('safadvanced.m3.l3', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'A hazmat carrier gets a proposed Unsatisfactory. When is it prohibited if it doesn\'t improve?', o: ['From day 46', 'From day 61', 'From day 90', 'From day 30'], a: 0, e: 'Hazmat and passenger carriers: from day 46. Others: from day 61.' },
+    { t: 'scenario', q: 'A carrier hauling placarded hazmat is told its rating will be Unsatisfactory. From which day must it stop running if nothing changes?', o: ['From day 46', 'From day 61', 'From day 90', 'From day 30'], a: 0, e: 'Hazmat and passenger carriers: from day 46. Others: from day 61.' },
     { t: 'wwyd', q: 'You believe FMCSA made a factual error in your rating. You:', o: ['Ask for administrative review within 90 days', 'Wait and raise it at the next investigation', 'File a DataQs request to correct the rating', 'Ask for an upgrade, since nothing needs fixing'], a: 0, e: '385.15: administrative review within 90 days.' },
     { t: 'scenario', q: 'What can cause FMCSA to go straight to an onsite investigation?', o: ['Serious problems, such as a serious crash', 'A single clean roadside inspection report', 'Filing a routine MCS-150 update on time', 'Changing to a new insurance company'], a: 0, e: 'Serious problems or complaints can lead straight to an onsite investigation.' }
   ],
@@ -3329,7 +3365,8 @@ deepen('safadvanced.m4.l1', {
       { text: 'Drug and alcohol program records', correct: true, why: 'They show the testing program is working.' },
       { text: 'HOS records and supporting documents', correct: true, why: 'Logs and receipts show hours compliance.' },
       { text: 'The accident register', correct: true, why: 'It lists recordable crashes for the review.' },
-      { text: 'Customer rate sheets', correct: false, why: 'Not a safety record.' }
+      { text: 'Customer rate sheets', correct: false, why: 'Not a safety record.' },
+      { text: 'Sales forecasts', correct: false, why: 'Sales plans aren\'t a safety record.' }
     ] } },
     { h: '2. Automatic fail?' },
     { exercise: { type: 'classify', prompt: 'Would each cause a new entrant to fail automatically?', categories: ['Automatic fail', 'Not automatic'], items: [
@@ -3452,7 +3489,8 @@ deepen('safadvanced.m5.l2', {
       { text: 'No emergency response number on the papers', correct: true, why: '172.604 requires it before the load moves.' },
       { text: 'Placards don\'t match the papers', correct: true, why: 'Mismatched placards must be fixed by the shipper first.' },
       { text: 'Driver has no hazmat endorsement', correct: true, why: 'Placarded loads need a driver with a hazmat endorsement.' },
-      { text: 'Driver prefers a different route', correct: false, why: 'Plan it per Part 397.' }
+      { text: 'Driver prefers a different route', correct: false, why: 'Plan it per Part 397.' },
+      { text: 'Driver has 6 hours of driving left for a 4-hour trip', correct: false, why: 'Enough hours for the trip, so it\'s no reason to wait.' }
     ] } },
     { h: '4. Who classifies?' },
     { exercise: { type: 'choose', prompt: 'Who classifies the hazardous material?', options: [
@@ -3513,7 +3551,8 @@ deepen('safadvanced.m5.l3', {
       { text: 'Fewer miles', correct: true, why: 'Cutting miles after a report is worse treatment.' },
       { text: 'Worse loads', correct: true, why: 'Giving worse loads after a report is worse treatment.' },
       { text: 'Schedule changed for the worse', correct: true, why: 'A worse schedule after a report is worse treatment.' },
-      { text: 'Same loads and miles as before', correct: false, why: 'Nothing changed, so there is no sign of retaliation.' }
+      { text: 'Same loads and miles as before', correct: false, why: 'Nothing changed, so there is no sign of retaliation.' },
+      { text: 'Coaching for a speeding event from before the report, done as for others', correct: false, why: 'The same response others get is consistent, not retaliation.' }
     ] } }
   ],
   checks: [
@@ -3568,7 +3607,8 @@ deepen('safexpert.m1.l1', {
       { text: 'Policies: what the hiring standard says', correct: true, why: 'Is there a standard?' },
       { text: 'Qualification: how records are checked', correct: true, why: 'A standard only works if the record checks apply it.' },
       { text: 'Roles: who approves exceptions', correct: true, why: 'Who lets them through?' },
-      { text: 'The drivers\' home terminals', correct: false, why: 'Not a cycle process.' }
+      { text: 'The drivers\' home terminals', correct: false, why: 'Not a cycle process.' },
+      { text: 'The brand of trucks new hires will drive', correct: false, why: 'Truck brand isn\'t part of the hiring process.' }
     ] } }
   ],
   checks: [
@@ -3672,7 +3712,8 @@ deepen('safexpert.m4.l1', {
       { text: 'What is recorded', correct: true, why: 'Drivers need to know what the camera records.' },
       { text: 'Who may view it and why', correct: true, why: 'Limiting viewers protects driver privacy.' },
       { text: 'How long it is kept', correct: true, why: 'A retention period tells everyone when footage is deleted.' },
-      { text: 'Permission for any manager to browse clips', correct: false, why: 'Named, trained roles only.' }
+      { text: 'Permission for any manager to browse clips', correct: false, why: 'Named, trained roles only.' },
+      { text: 'Using clips in public marketing without consent', correct: false, why: 'It isn\'t a policy safeguard, and it breaks drivers\' trust.' }
     ] } }
   ],
   checks: [
@@ -3730,7 +3771,8 @@ deepen('safexpert.m4.l2', {
       { text: 'Fair, predictable responses', correct: true, why: 'Predictable responses build trust to report.' },
       { text: 'Recognition for good catches', correct: true, why: 'Recognition makes reporting positive.' },
       { text: 'Fixing the system causes they report', correct: true, why: 'Fixing what they report shows it matters.' },
-      { text: 'Punishing every reported mistake', correct: false, why: 'Punishment teaches people to stop reporting.' }
+      { text: 'Punishing every reported mistake', correct: false, why: 'Punishment teaches people to stop reporting.' },
+      { text: 'Reporting only through the driver\'s own manager', correct: false, why: 'A single channel through the boss discourages reports.' }
     ] } }
   ],
   checks: [
@@ -3823,7 +3865,8 @@ deepen('safexpert.m5.l3', {
       { text: 'Clusters by type, terminal or season', correct: true, why: 'Clusters show patterns to target.' },
       { text: 'A few large claims vs many small ones', correct: true, why: 'The size mix shows whether frequency or severity drives cost.' },
       { text: 'Old open claims with growing reserves', correct: true, why: 'Growing reserves show rising cost risk.' },
-      { text: 'The insurer\'s office address', correct: false, why: 'The address doesn\'t tell you anything about losses.' }
+      { text: 'The insurer\'s office address', correct: false, why: 'The address doesn\'t tell you anything about losses.' },
+      { text: 'The total premium paid', correct: false, why: 'Premium doesn\'t show where the losses come from.' }
     ] } },
     { h: '3. One-page report' },
     { exercise: { type: 'classify', prompt: 'Does each belong in a one-page report to leadership?', categories: ['Belongs', 'Leave out'], items: [
@@ -3998,7 +4041,8 @@ deepen('beginner.m2.l1', {
       { text: 'Overnight telematics fault alerts', correct: true, why: 'Alerts arrive any time.' },
       { text: 'DVIRs from yesterday\'s post-trips', correct: true, why: 'Drivers write up defects after their shift; each one needs a case.' },
       { text: 'Open cases with no update', correct: true, why: 'Need a next step.' },
-      { text: 'The weather forecast for next month', correct: false, why: 'A forecast isn\'t a defect or a repair, so it isn\'t a case.' }
+      { text: 'The weather forecast for next month', correct: false, why: 'A forecast isn\'t a defect or a repair, so it isn\'t a case.' },
+      { text: 'Trucks that finished a PM yesterday with no findings', correct: false, why: 'A clean PM has nothing left to fix, so it doesn\'t open a case.' }
     ] } },
     { h: '2. Order the morning' },
     { exercise: { type: 'order', prompt: 'Put the 07:00 review in a sensible order.', items: ['Units that are down', 'Overnight fault alerts', 'New DVIR defects', 'PMs due this week'] } },
@@ -4068,7 +4112,8 @@ deepen('beginner.m2.l2', {
       { text: 'The repair is complete', correct: true, why: 'A case can\'t close while work is still open.' },
       { text: 'The driver has the unit', correct: true, why: 'The truck is only back in service once the driver has it.' },
       { text: 'The complaint is resolved', correct: true, why: 'Fixed what was reported.' },
-      { text: 'The invoice is paid', correct: false, why: 'Billing can follow separately.' }
+      { text: 'The invoice is paid', correct: false, why: 'Billing can follow separately.' },
+      { text: 'The shop has sent its estimate', correct: false, why: 'An estimate comes before the repair; it doesn\'t show the work is done.' }
     ] } },
     { h: '4. The shop\'s question' },
     { exercise: { type: 'choose', prompt: 'Shop: "Driver says it\'s the turbo. Want us to just replace it?" You:', options: [
@@ -4131,7 +4176,8 @@ deepen('beginner.m3.l1', {
       { text: 'What is the DEF level?', correct: true, why: 'Low DEF causes derates.' },
       { text: 'What exactly does the message say?', correct: true, why: 'The exact wording helps the technician find the fault.' },
       { text: 'Any other warning lights?', correct: true, why: 'Other lamps give more clues to the cause.' },
-      { text: 'What did you have for lunch?', correct: false, why: 'It has nothing to do with the fault.' }
+      { text: 'What did you have for lunch?', correct: false, why: 'It has nothing to do with the fault.' },
+      { text: 'Can you clear it by turning the key off and on?', correct: false, why: 'Clearing the message hides the fault; the derate comes back if the cause stays.' }
     ] } },
     { h: '4. Safe first' },
     { exercise: { type: 'choose', prompt: 'Driver: "Steam from the hood and the temperature is in the red." First?', options: [
@@ -4298,7 +4344,8 @@ deepen('beginner.m3.l3', {
       { text: 'Is the reading steady, climbing or falling?', correct: true, why: 'A falling or climbing reading is more urgent than a steady one.' },
       { text: 'Did anything else change: power, noise, smoke?', correct: true, why: 'Other changes help the technician narrow down the cause.' },
       { text: 'Has it happened before?', correct: true, why: 'A repeat problem means the last repair may have missed the cause.' },
-      { text: 'Can you cover it with tape?', correct: false, why: 'Hiding a warning hides the fault; it doesn\'t fix it.' }
+      { text: 'Can you cover it with tape?', correct: false, why: 'Hiding a warning hides the fault; it doesn\'t fix it.' },
+      { text: 'Which shop would you like to use?', correct: false, why: 'Shop choice comes later; first describe the warning itself.' }
     ] } },
     { h: '3. Two gauges' },
     { exercise: { type: 'choose', prompt: '"One air gauge reads normal, the other keeps dropping." What does it tell you?', options: [
@@ -4554,7 +4601,8 @@ deepen('beginner.m4.l2', {
       { text: 'Short questions, one at a time', correct: true, why: 'A stressed driver can answer one simple question at a time.' },
       { text: 'Writing while you listen', correct: true, why: 'Notes taken live keep details from getting lost.' },
       { text: 'Reading back the key facts', correct: true, why: 'The driver can correct a wrong unit or location straight away.' },
-      { text: 'Talking over a stressed driver', correct: false, why: 'It adds stress and you miss what they say.' }
+      { text: 'Talking over a stressed driver', correct: false, why: 'It adds stress and you miss what they say.' },
+      { text: 'Asking every question on the form, even ones already answered', correct: false, why: 'Repeating answered questions frustrates the driver and wastes time.' }
     ] } }
   ],
   checks: [
@@ -4605,7 +4653,8 @@ deepen('beginner.m5.l1', {
       { text: 'Headlight out', correct: true, why: 'Required lighting must work before the truck runs.' },
       { text: 'Bulge on a tire sidewall', correct: true, why: 'A bulge means the tire can fail at any time.' },
       { text: 'Fifth wheel jaw not locking', correct: true, why: 'The trailer could separate from the tractor.' },
-      { text: 'Radio not working', correct: false, why: 'A radio isn\'t safety equipment, so it can wait.' }
+      { text: 'Radio not working', correct: false, why: 'A radio isn\'t safety equipment, so it can wait.' },
+      { text: 'Torn driver seat cover', correct: false, why: 'A torn cover is a comfort issue, so the truck can run until the next visit.' }
     ] } },
     { h: '4. Pressure' },
     { exercise: { type: 'choose', prompt: 'Dispatch wants a truck with a brake warning light to finish a run. You:', options: [
@@ -4767,7 +4816,8 @@ deepen('beginner.m6.l1', {
       { text: 'The cause', correct: true, why: 'The cause goes in the record and shows if it\'s a repeat.' },
       { text: 'The estimate', correct: true, why: 'To approve or send up.' },
       { text: 'The ETR (estimated time of repair)', correct: true, why: 'Dispatch plans loads around when the truck will be ready.' },
-      { text: 'The technician\'s home address', correct: false, why: 'Personal details have nothing to do with the repair.' }
+      { text: 'The technician\'s home address', correct: false, why: 'Personal details have nothing to do with the repair.' },
+      { text: 'The shop\'s full schedule for the week', correct: false, why: 'You need this unit\'s ETR, not the shop\'s whole week.' }
     ] } },
     { h: '3. What goes wrong?' },
     { exercise: { type: 'classify', prompt: 'Which skipped step causes each problem?', categories: ['Set urgency', 'Confirm repair', 'Record'], items: [
@@ -4874,7 +4924,8 @@ deepen('beginner.m7.l1', {
       { text: 'Status and short cause', correct: true, why: 'What is happening and why, in a few words.' },
       { text: 'ETR', correct: true, why: 'When the truck will be ready is what dispatch plans around.' },
       { text: 'Impact on the load', correct: true, why: 'Dispatch must know if the delivery is at risk.' },
-      { text: 'The technician\'s life story', correct: false, why: 'Extra detail buries the facts dispatch needs.' }
+      { text: 'The technician\'s life story', correct: false, why: 'Extra detail buries the facts dispatch needs.' },
+      { text: 'The full list of fault codes', correct: false, why: 'Codes stay with maintenance; dispatch needs status, ETR and impact.' }
     ] } },
     { h: '3. Unknown ETR' },
     { exercise: { type: 'choose', prompt: 'The pressure test is due 11:30. Dispatch needs an answer for a 16:00 load. You send:', options: [
@@ -4929,7 +4980,8 @@ deepen('beginner.m7.l2', {
       { text: 'Core charge', correct: true, why: 'Added cost unless the old part is returned.' },
       { text: 'Availability and lead time', correct: true, why: 'A part that isn\'t in stock pushes back the ETR.' },
       { text: 'Does it match the VIN?', correct: true, why: 'Checking the VIN avoids ordering the wrong part.' },
-      { text: 'Their favorite sports team', correct: false, why: 'Small talk doesn\'t affect the order.' }
+      { text: 'Their favorite sports team', correct: false, why: 'Small talk doesn\'t affect the order.' },
+      { text: 'How many they sold last month', correct: false, why: 'Sales volume doesn\'t tell you if the part fits or when it arrives.' }
     ] } },
     { h: '3. Authorization line' },
     { exercise: { type: 'choose', prompt: 'Which authorization line belongs in a repair request?', options: [
@@ -4992,7 +5044,8 @@ deepen('beginner.m8.l1', {
       { text: 'Each open case and its next step', correct: true, why: 'The next shift can carry on without starting over.' },
       { text: 'Times and who to call', correct: true, why: 'Contacts and times let them act without calling you.' },
       { text: 'Anything waiting on parts or drivers', correct: true, why: 'Pending items need someone to follow up.' },
-      { text: 'Closed cases from last month', correct: false, why: 'Closed cases need no action from the next shift.' }
+      { text: 'Closed cases from last month', correct: false, why: 'Closed cases need no action from the next shift.' },
+      { text: 'Your full call log in time order', correct: false, why: 'A raw log buries the open cases; give each case and its next step.' }
     ] } },
     { h: '4. Missing C' },
     { exercise: { type: 'choose', prompt: 'An RO reads: "Complaint: coolant leak. Correction: replaced water pump." What is missing?', options: [
@@ -5096,7 +5149,8 @@ deepen('beginner.m9.l1', {
       { text: 'Lighting and reflectors', correct: true, why: 'Lamps and reflectors are on the driver inspection list.' },
       { text: 'Tires, wheels and rims', correct: true, why: 'Tires, wheels and rims are on the driver inspection list.' },
       { text: 'Coupling devices', correct: true, why: 'The fifth wheel and coupling are on the driver inspection list.' },
-      { text: 'The radio presets', correct: false, why: 'Not a safety item.' }
+      { text: 'The radio presets', correct: false, why: 'Not a safety item.' },
+      { text: 'Engine oil analysis results', correct: false, why: 'Oil analysis is a lab test, not part of the driver inspection.' }
     ] } },
     { h: '3. Hold or schedule?' },
     { exercise: { type: 'classify', prompt: 'Before dispatch, hold the unit or schedule?', categories: ['Hold until repaired', 'Schedule'], items: [
@@ -5262,7 +5316,8 @@ deepen('afterhours.m1.l2', {
       { text: 'The problem', correct: true, why: 'Say what happened in one line.' },
       { text: 'The decision you need', correct: true, why: 'State the ask so they can act fast.' },
       { text: 'Your callback number', correct: true, why: 'How to reach you.' },
-      { text: 'A complaint about the shift', correct: false, why: 'It isn\'t relevant to the case.' }
+      { text: 'A complaint about the shift', correct: false, why: 'It isn\'t relevant to the case.' },
+      { text: 'The full call history from tonight', correct: false, why: 'A voicemail needs the one-line problem; the history goes in the note.' }
     ] } },
     { h: '3. Order the chain' },
     { exercise: { type: 'order', prompt: 'Nobody answers. Put your steps in order.', items: ['Call the first person', 'Leave a short voicemail', 'Send the written summary', 'Wait the time your procedure allows', 'Go to the next person in the chain'] } },
@@ -5319,7 +5374,8 @@ deepen('afterhours.m2.l1', {
       { text: 'Someone is hurt', correct: true, why: 'An injury is a 911 call.' },
       { text: 'Fire or smoke', correct: true, why: 'Fire or smoke is a 911 call.' },
       { text: 'Truck blocking a travel lane and can\'t move', correct: true, why: 'A stuck truck in a lane is a traffic danger.' },
-      { text: 'Amber lamp at a truck stop', correct: false, why: 'An amber lamp at a safe stop isn\'t an emergency.' }
+      { text: 'Amber lamp at a truck stop', correct: false, why: 'An amber lamp at a safe stop isn\'t an emergency.' },
+      { text: 'Driver is out of hours at a rest area', correct: false, why: 'Being out of hours is a planning issue, not an emergency.' }
     ] } },
     { h: '4. Record it' },
     { exercise: { type: 'choose', prompt: 'What do you write about the scene?', options: [
@@ -5365,7 +5421,8 @@ deepen('afterhours.m3.l1', {
       { text: 'Red stop-engine lamp', correct: true, why: 'Red stop-engine means the engine is at risk.' },
       { text: 'Low-air warning', correct: true, why: 'Low air affects the brakes, so the truck must stop safely.' },
       { text: 'High coolant temperature', correct: true, why: 'Driving on can cause engine damage.' },
-      { text: 'Green cruise control lamp', correct: false, why: 'Green lamps are information, not warnings.' }
+      { text: 'Green cruise control lamp', correct: false, why: 'Green lamps are information, not warnings.' },
+      { text: 'Amber maintenance reminder lamp', correct: false, why: 'A service reminder means book it soon, not stop now.' }
     ] } },
     { h: '3. Write the reason' },
     { exercise: { type: 'choose', prompt: 'Which note explains a "wait" decision best?', options: [
@@ -5417,7 +5474,8 @@ deepen('afterhours.m3.l2', {
       { text: 'Why it can\'t wait', correct: true, why: 'The reason is what the team leader weighs.' },
       { text: 'Vendor, service, estimate and ETA', correct: true, why: 'With these, the team leader can decide on the call.' },
       { text: 'Other options and the load impact', correct: true, why: 'Options let the team leader choose.' },
-      { text: 'An EFS code already issued', correct: false, why: 'The team leader decides.' }
+      { text: 'An EFS code already issued', correct: false, why: 'The team leader decides.' },
+      { text: 'The vendor\'s full company history', correct: false, why: 'The team leader needs facts for this decision, not the vendor\'s history.' }
     ] } },
     { h: '2. Order it' },
     { exercise: { type: 'order', prompt: 'Put the road service steps in order.', items: ['Facts from the intake call', 'Vendor: availability, ETA, estimate', 'Decision-ready request to the team leader', 'Team leader decides', 'Record who approved, when, how much'] } },
@@ -5532,7 +5590,8 @@ deepen('afterhours.m5.l1', {
       { text: 'Passwords', correct: true, why: 'Passwords in notes are a security risk.' },
       { text: 'Driver\'s home address or license number', correct: true, why: 'Private data doesn\'t belong in a case note.' },
       { text: 'Opinions about people', correct: true, why: 'Opinions are unfair and aren\'t facts.' },
-      { text: 'Vendor name and ETA', correct: false, why: 'Belongs in the note.' }
+      { text: 'Vendor name and ETA', correct: false, why: 'Belongs in the note.' },
+      { text: 'Time of each call and who you spoke to', correct: false, why: 'Times and contacts belong in the note.' }
     ] } },
     { h: '3. Fact or guess?' },
     { exercise: { type: 'classify', prompt: 'Sort each line.', categories: ['Fact', 'Guess'], items: [
@@ -5597,7 +5656,8 @@ deepen('afhexpert.m1.l1', {
       { text: 'The numbers you used', correct: true, why: 'Estimate, load value, penalty.' },
       { text: 'The time of the decision', correct: true, why: 'The time lets reviewers rebuild the night.' },
       { text: 'The decision itself', correct: true, why: 'Record what was chosen.' },
-      { text: 'The EFS code you issued', correct: false, why: 'Codes never go in notes.' }
+      { text: 'The EFS code you issued', correct: false, why: 'Codes never go in notes.' },
+      { text: 'Your opinion of the vendor\'s staff', correct: false, why: 'Opinions aren\'t part of the decision.' }
     ] } },
     { h: '3. Where safety sits' },
     { exercise: { type: 'choose', prompt: 'A driver is stopped on a narrow shoulder at night. The tow costs more than waiting. You:', options: [
@@ -5653,7 +5713,8 @@ deepen('afhexpert.m1.l2', {
       { text: 'Who issued it', correct: true, why: 'Naming the issuer makes the code traceable.' },
       { text: 'When', correct: true, why: 'The time makes the code traceable.' },
       { text: 'For whom and how much', correct: true, why: 'Matches the invoice later.' },
-      { text: 'The code itself', correct: false, why: 'Codes can be reused or stolen.' }
+      { text: 'The code itself', correct: false, why: 'Codes can be reused or stolen.' },
+      { text: 'The card PIN', correct: false, why: 'A PIN never goes in a note; it works like a password.' }
     ] } },
     { h: '3. Something went wrong' },
     { exercise: { type: 'choose', prompt: 'You realise a code was posted in a group chat. First step?', options: [
@@ -5779,7 +5840,8 @@ deepen('afhexpert.m3.l1', {
       { text: 'Incidents that went wrong', correct: true, why: 'Reviews help stop repeats.' },
       { text: 'Near misses', correct: true, why: 'Easier to talk about.' },
       { text: 'Good calls', correct: true, why: 'Good calls show what works.' },
-      { text: 'Rumours about who was to blame', correct: false, why: 'Rumours aren\'t facts, so they don\'t help the review.' }
+      { text: 'Rumours about who was to blame', correct: false, why: 'Rumours aren\'t facts, so they don\'t help the review.' },
+      { text: 'Who was on shift, to rank the agents', correct: false, why: 'Reviews look at the system, not at ranking people.' }
     ] } }
   ],
   checks: [
@@ -5955,7 +6017,8 @@ deepen('advanced.m1.l2', {
       { text: 'What is coming due', correct: true, why: 'Past services show when the next ones fall due.' },
       { text: 'What keeps failing', correct: true, why: 'The same repair showing up again points to a root cause.' },
       { text: 'What might be under warranty', correct: true, why: 'Recently replaced parts may still be covered.' },
-      { text: 'Which driver caused a failure', correct: false, why: 'Not what history shows.' }
+      { text: 'Which driver caused a failure', correct: false, why: 'Not what history shows.' },
+      { text: 'Which vendor will quote lowest next time', correct: false, why: 'History shows past repairs and costs, not future quotes.' }
     ] } }
   ],
   checks: [
@@ -6007,7 +6070,8 @@ deepen('advanced.m2.l1', {
       { text: 'Active or inactive', correct: true, why: 'Active means it\'s happening now; inactive is history.' },
       { text: 'Derate or speed limit', correct: true, why: 'A derate changes whether and how far the truck can run.' },
       { text: 'When it started and what the driver was doing', correct: true, why: 'Conditions at the time help the technician reproduce the fault.' },
-      { text: 'The driver\'s guess at the part to replace', correct: false, why: 'Write it down as an opinion; only testing confirms the part.' }
+      { text: 'The driver\'s guess at the part to replace', correct: false, why: 'Write it down as an opinion; only testing confirms the part.' },
+      { text: 'The code\'s text description instead of the numbers', correct: false, why: 'Descriptions vary by make; SPN and FMI identify the fault exactly.' }
     ] } },
     { h: '3. Read the code' },
     { exercise: { type: 'extract', prompt: 'Read the telematics line.', sourceLabel: 'Telematics alert', source: 'T-120 · SPN 3251 · FMI 0 · ACTIVE · amber lamp · no derate', fields: [
@@ -6024,7 +6088,7 @@ deepen('advanced.m2.l1', {
     ] } }
   ],
   checks: [
-    { t: 'scenario', q: 'What does the SPN part of a J1939 code tell you?', o: ['What is affected', 'How it is out of range', 'How urgent the lamp is', 'Which shop must repair it'], a: 0, e: 'SPN: what. FMI: how.' },
+    { t: 'scenario', q: 'In a fault code reading, which question does the SPN number answer?', o: ['What is affected', 'How it is out of range', 'How urgent the lamp is', 'Which shop must repair it'], a: 0, e: 'The SPN names what is affected; the FMI says how it is out of range.' },
     { t: 'scenario', q: 'An inactive code means:', o: ['It was stored earlier, not happening now', 'The engine control module itself has failed', 'The truck must stop immediately', 'The repair was already completed'], a: 0, e: 'Inactive codes are historical.' },
     { t: 'wwyd', q: 'A red STOP ENGINE lamp comes on. You tell the driver:', o: ['Stop safely as soon as possible', 'Drive to the next shop on the list', 'Read the code and keep driving', 'Wait for the lamp to turn amber'], a: 0, e: 'Red is serious.' }
   ],
@@ -6135,7 +6199,8 @@ deepen('advanced.m2.l3', {
       { text: 'An injector', correct: true, why: 'A leaking injector makes extra soot that loads the DPF.' },
       { text: 'An EGR problem', correct: true, why: 'EGR faults raise soot going into the exhaust.' },
       { text: 'The duty cycle', correct: true, why: 'Idling and short hauls keep the exhaust too cool to burn soot.' },
-      { text: 'The colour of the DEF cap', correct: false, why: 'Cap colour has nothing to do with soot loading.' }
+      { text: 'The colour of the DEF cap', correct: false, why: 'Cap colour has nothing to do with soot loading.' },
+      { text: 'Low trailer tire pressure', correct: false, why: 'Tire pressure doesn\'t change how much soot the engine makes.' }
     ] } },
     { h: '4. Driver wants to skip' },
     { exercise: { type: 'choose', prompt: 'The driver wants to skip a requested parked regen. You say:', options: [
@@ -6196,7 +6261,8 @@ deepen('advanced.m3.l1', {
       { text: 'New, remanufactured or used?', correct: true, why: 'Affects price and life.' },
       { text: 'What warranty comes with it?', correct: true, why: 'The warranty decides who pays if the part fails early.' },
       { text: 'Is the price close to typical?', correct: true, why: 'Comparing with typical prices catches overcharges.' },
-      { text: 'Which technician will fit it?', correct: false, why: 'Staffing is the shop\'s decision, not a parts question.' }
+      { text: 'Which technician will fit it?', correct: false, why: 'Staffing is the shop\'s decision, not a parts question.' },
+      { text: 'Which brand the driver prefers', correct: false, why: 'Driver preference doesn\'t decide fit, price or warranty.' }
     ] } },
     { h: '4. Repeated diagnostics' },
     { exercise: { type: 'choose', prompt: 'Shop B bills 2.0 h of diagnostics on a truck Shop A already diagnosed. You:', options: [
@@ -6250,14 +6316,16 @@ deepen('advanced.m3.l2', {
       { text: 'Who approved', correct: true, why: 'Names the person accountable for the spend.' },
       { text: 'When', correct: true, why: 'The time shows the approval came before the work.' },
       { text: 'How much', correct: true, why: 'The approved amount is checked against the invoice.' },
-      { text: 'The shop\'s opinion of the driver', correct: false, why: 'It has nothing to do with the approval.' }
+      { text: 'The shop\'s opinion of the driver', correct: false, why: 'It has nothing to do with the approval.' },
+      { text: 'The driver\'s signature', correct: false, why: 'Drivers don\'t approve spending, so their signature isn\'t the approval.' }
     ] } },
     { h: '3. Check warranty' },
     { exercise: { type: 'multi', prompt: 'Before approving, what do you check for warranty? Select all that apply.', options: [
       { text: 'Vehicle age and mileage', correct: true, why: 'Age and mileage decide if base warranty still applies.' },
       { text: 'Component warranty terms', correct: true, why: 'Engines and other components can have longer coverage.' },
       { text: 'Whether the part was replaced recently', correct: true, why: 'A recently fitted part may have its own parts warranty.' },
-      { text: 'The shop\'s hourly rate', correct: false, why: 'The rate matters for cost, not for warranty coverage.' }
+      { text: 'The shop\'s hourly rate', correct: false, why: 'The rate matters for cost, not for warranty coverage.' },
+      { text: 'How long the driver has worked for you', correct: false, why: 'Warranty follows the vehicle and the part, not the driver.' }
     ] } },
     { h: '4. Over the limit' },
     { exercise: { type: 'choose', prompt: 'A repair is over your approval limit. You:', options: [
@@ -6388,7 +6456,8 @@ deepen('advanced.m4.l2', {
       { text: 'Hours', correct: true, why: 'Opening hours matter most for night and weekend calls.' },
       { text: 'Capabilities', correct: true, why: 'Capabilities show which vendor can do which job.' },
       { text: 'Contacts', correct: true, why: 'Names and numbers save time when a truck is down.' },
-      { text: 'Drivers\' home addresses', correct: false, why: 'Private; not vendor data.' }
+      { text: 'Drivers\' home addresses', correct: false, why: 'Private; not vendor data.' },
+      { text: 'Each vendor\'s annual revenue', correct: false, why: 'Company size doesn\'t tell you hours, capabilities or who to call.' }
     ] } }
   ],
   checks: [
@@ -6669,7 +6738,8 @@ deepen('advanced.m6.l2', {
       { text: 'Where the swap happens', correct: true, why: 'Both drivers need a safe, agreed meeting point.' },
       { text: 'Keys and paperwork', correct: true, why: 'The new driver needs keys, permits and load papers.' },
       { text: 'The broken unit\'s path to repair', correct: true, why: 'The broken tractor still needs a repair plan.' },
-      { text: 'The new load\'s rate with the customer', correct: false, why: 'Rates are dispatch\'s and sales\' work.' }
+      { text: 'The new load\'s rate with the customer', correct: false, why: 'Rates are dispatch\'s and sales\' work.' },
+      { text: 'The broken tractor\'s next PM date', correct: false, why: 'The PM can be planned later; the swap needs a place, keys and papers.' }
     ] } },
     { h: '4. Facts for dispatch' },
     { exercise: { type: 'multi', prompt: 'What facts do you give dispatch? Select all that apply.', options: [
@@ -6677,7 +6747,8 @@ deepen('advanced.m6.l2', {
       { text: 'Confidence', correct: true, why: 'How firm the ETR is tells dispatch how much to rely on it.' },
       { text: 'Location', correct: true, why: 'Location decides if a swap or pickup is possible.' },
       { text: 'Whether the trailer is mobile', correct: true, why: 'A mobile trailer can leave with another tractor.' },
-      { text: 'Your guess at the customer\'s reaction', correct: false, why: 'Dispatch handles the customer; give facts instead.' }
+      { text: 'Your guess at the customer\'s reaction', correct: false, why: 'Dispatch handles the customer; give facts instead.' },
+      { text: 'The parts\' list price', correct: false, why: 'Cost is maintenance\'s concern; dispatch plans on timing and location.' }
     ] } }
   ],
   checks: [
@@ -6783,7 +6854,8 @@ deepen('advanced.m8.l1', {
       { text: 'Roadside premium', correct: true, why: 'Roadside service charges extra because it is unplanned.' },
       { text: 'Downtime and recovery', correct: true, why: 'The truck stops earning and the load must be recovered.' },
       { text: 'Possible secondary damage', correct: true, why: 'A broken belt can cause overheating and more damage.' },
-      { text: 'A lower parts price', correct: false, why: 'A failure doesn\'t make the part cheaper.' }
+      { text: 'A lower parts price', correct: false, why: 'A failure doesn\'t make the part cheaper.' },
+      { text: 'A higher annual inspection fee', correct: false, why: 'The annual inspection costs the same whether or not a belt failed.' }
     ] } },
     { h: '4. Use CPM' },
     { exercise: { type: 'choose', prompt: 'What does CPM do for you?', options: [
@@ -6840,7 +6912,8 @@ deepen('advanced.m8.l2', {
     { exercise: { type: 'multi', prompt: 'How do you reduce comeback cost? Select all that apply.', options: [
       { text: 'Ask for parts and labor warranties', correct: true, why: 'Warranties make the shop pay if the repair fails again.' },
       { text: 'Track comebacks by vendor', correct: true, why: 'Comeback rates show which vendors do lasting repairs.' },
-      { text: 'Pick the lowest rate every time', correct: false, why: 'Cheap repairs that come back cost more overall.' }
+      { text: 'Pick the lowest rate every time', correct: false, why: 'Cheap repairs that come back cost more overall.' },
+      { text: 'Skip test drives to save labor time', correct: false, why: 'Test drives catch repairs that didn\'t work before the truck leaves.' }
     ] } },
     { h: '4. Higher rate, faster' },
     { exercise: { type: 'choose', prompt: 'Shop A $165/h, 3 days. Shop B $195/h, today, fewer comebacks. You:', options: [
@@ -6893,7 +6966,8 @@ deepen('advanced.m9.l1', {
       { text: 'Part name or number', correct: true, why: 'It says exactly what to supply.' },
       { text: 'Engine serial when needed', correct: true, why: 'Many engine parts depend on the engine serial, not just the VIN.' },
       { text: 'Quantity, needed by, deliver to', correct: true, why: 'How many, when and where, so it arrives in time.' },
-      { text: 'The driver\'s phone number', correct: false, why: 'The parts supplier doesn\'t need it.' }
+      { text: 'The driver\'s phone number', correct: false, why: 'The parts supplier doesn\'t need it.' },
+      { text: 'The shop\'s labor rate', correct: false, why: 'The parts supplier doesn\'t need the labor rate to supply the part.' }
     ] } },
     { h: '3. Common reman parts' },
     { exercise: { type: 'multi', prompt: 'Which parts are commonly remanufactured? Select all that apply.', options: [
@@ -6901,7 +6975,8 @@ deepen('advanced.m9.l1', {
       { text: 'Alternators', correct: true, why: 'Alternators are often rebuilt and sold as reman.' },
       { text: 'Turbos', correct: true, why: 'Turbos are often remanufactured, with a core charge.' },
       { text: 'Injectors and ECMs', correct: true, why: 'Injectors and ECMs are often remanufactured.' },
-      { text: 'Wiper blades', correct: false, why: 'Cheap wear items are replaced new, not rebuilt.' }
+      { text: 'Wiper blades', correct: false, why: 'Cheap wear items are replaced new, not rebuilt.' },
+      { text: 'Air filters', correct: false, why: 'Filters are cheap wear items, so they are replaced new.' }
     ] } },
     { h: '4. Warranty unit' },
     { exercise: { type: 'choose', prompt: 'The unit is under engine warranty and OEM is 2 days away. First question:', options: [
@@ -6958,7 +7033,8 @@ deepen('advanced.m9.l2', {
       { text: 'PM kits', correct: true, why: 'PM kits are used on a schedule, so use is predictable.' },
       { text: 'Glad-hand seals and lamps', correct: true, why: 'They fail often, so having them on hand saves downtime.' },
       { text: 'Batteries before winter', correct: true, why: 'Cold weather raises battery failures, so stock up first.' },
-      { text: 'Parts for a model you sold off', correct: false, why: 'No trucks left to use them, so they are dead stock.' }
+      { text: 'Parts for a model you sold off', correct: false, why: 'No trucks left to use them, so they are dead stock.' },
+      { text: 'A spare transmission for a failure seen once in five years', correct: false, why: 'Expensive, rarely used stock ties up cash on the shelf.' }
     ] } }
   ],
   checks: [
@@ -7059,7 +7135,8 @@ deepen('expert.m1.l2', {
       { text: 'CPM trend', correct: true, why: 'A rising cost per mile shows the unit getting more expensive to run.' },
       { text: 'Downtime per unit', correct: true, why: 'Downtime shows how much work the unit loses.' },
       { text: 'Major repairs, past and upcoming', correct: true, why: 'Big repairs ahead can tip the decision to replace.' },
-      { text: 'The final decision', correct: false, why: 'Leadership and finance decide.' }
+      { text: 'The final decision', correct: false, why: 'Leadership and finance decide.' },
+      { text: 'Only this month\'s repair bill', correct: false, why: 'One month doesn\'t show the trend over the unit\'s life.' }
     ] } },
     { h: '3. Read the gap' },
     { exercise: { type: 'extract', prompt: 'Compare T-101 to newer units.', sourceLabel: 'Annual review', source: 'T-101: $31,000 maintenance, 41 days down.\nNewer units average: $11,000, 6 days down.', fields: [
@@ -7125,7 +7202,8 @@ deepen('expert.m1.l3', {
       { text: 'The specific events that caused it', correct: true, why: 'Named events show exactly where the money went.' },
       { text: 'Any recoveries in progress, like warranty', correct: true, why: 'Expected recoveries show part of the overrun may come back.' },
       { text: 'The underlying trend without one-offs', correct: true, why: 'Removing one-offs shows whether spending is really rising.' },
-      { text: 'A general apology for the overrun', correct: false, why: 'An apology explains nothing about the numbers.' }
+      { text: 'A general apology for the overrun', correct: false, why: 'An apology explains nothing about the numbers.' },
+      { text: 'A promise that it won\'t happen again', correct: false, why: 'A promise without causes or a plan explains nothing.' }
     ] } }
   ],
   checks: [
@@ -7179,7 +7257,8 @@ deepen('expert.m2.l1', {
       { text: 'Whether downtime includes PMs', correct: true, why: 'Counting PMs or not changes the number; define it first.' },
       { text: 'The repeat window', correct: true, why: 'A fixed window, e.g. 30 days, decides what counts as a repeat.' },
       { text: 'What "on time" means for a PM', correct: true, why: 'Without a set tolerance, compliance means different things.' },
-      { text: 'The colour of the dashboard', correct: false, why: 'Display choices don\'t change what is measured.' }
+      { text: 'The colour of the dashboard', correct: false, why: 'Display choices don\'t change what is measured.' },
+      { text: 'Which vendor to blame for downtime', correct: false, why: 'Blame isn\'t a definition; agree what counts before measuring.' }
     ] } }
   ],
   checks: [
@@ -7235,7 +7314,8 @@ deepen('expert.m2.l2', {
       { text: 'Cost vs estimate', correct: true, why: 'Shows whether invoices match what was approved.' },
       { text: 'Comeback rate', correct: true, why: 'Repairs that fail again show the vendor\'s quality.' },
       { text: 'Communication', correct: true, why: 'Timely updates let you plan around the repair.' },
-      { text: 'Owner\'s favourite truck brand', correct: false, why: 'Personal taste says nothing about vendor performance.' }
+      { text: 'Owner\'s favourite truck brand', correct: false, why: 'Personal taste says nothing about vendor performance.' },
+      { text: 'Number of bays the shop has', correct: false, why: 'Capacity alone doesn\'t show how well or how fast they repair.' }
     ] } }
   ],
   checks: [
@@ -7280,7 +7360,8 @@ deepen('expert.m3.l1', {
       { text: 'Driver reports and DVIRs', correct: true, why: 'Drivers\' observations show when and how it started.' },
       { text: 'Returned parts', correct: true, why: 'The failed part itself shows how it failed.' },
       { text: 'Fault code history', correct: true, why: 'Telematics codes show what happened before the failure.' },
-      { text: 'A supervisor\'s hunch', correct: false, why: 'A hunch is an assumption, not evidence.' }
+      { text: 'A supervisor\'s hunch', correct: false, why: 'A hunch is an assumption, not evidence.' },
+      { text: 'What another fleet said on a forum', correct: false, why: 'Hearsay about other trucks isn\'t evidence about your unit.' }
     ] } },
     { h: '4. Keep it honest' },
     { exercise: { type: 'choose', prompt: 'Someone says "the driver must have abused it." You:', options: [
@@ -7394,7 +7475,8 @@ deepen('expert.m4.l1', {
       { text: 'What is the next decision?', correct: true, why: 'Naming the next decision keeps the incident moving in order.' },
       { text: 'Who makes it?', correct: true, why: 'Every decision needs a named owner.' },
       { text: 'What information do they need?', correct: true, why: 'Then you know what to gather for them.' },
-      { text: 'Who caused the breakdown?', correct: false, why: 'Blame can wait for the review; act on the incident now.' }
+      { text: 'Who caused the breakdown?', correct: false, why: 'Blame can wait for the review; act on the incident now.' },
+      { text: 'How will this look in the monthly report?', correct: false, why: 'Reporting comes later; keep the incident moving now.' }
     ] } },
     { h: '4. Too many calls' },
     { exercise: { type: 'choose', prompt: 'Dispatch, the customer\'s contact and your manager each call every ten minutes. Best fix?', options: [
@@ -7562,14 +7644,16 @@ deepen('expert.m7.l2', {
       { text: 'The numbers and trend', correct: true, why: 'Data shows the cost rise is real.' },
       { text: 'Options with costs', correct: true, why: 'Options let the manager choose.' },
       { text: 'Your recommendation', correct: true, why: 'Lead with what you think should happen.' },
-      { text: 'A complaint about the shop', correct: false, why: 'Complaints alone don\'t help the decision.' }
+      { text: 'A complaint about the shop', correct: false, why: 'Complaints alone don\'t help the decision.' },
+      { text: 'Every invoice from the past three years, unsorted', correct: false, why: 'Raw paperwork hides the trend; bring a summary.' }
     ] } },
     { h: '4. Self-check' },
     { exercise: { type: 'multi', prompt: 'Which belong on your self-check? Select all that apply.', options: [
       { text: 'Do I lead escalations with the ask?', correct: true, why: 'Starting with the ask gets faster decisions.' },
       { text: 'Do I present options, not just problems?', correct: true, why: 'Options make you useful, not just a messenger.' },
       { text: 'Do I follow up on commitments?', correct: true, why: 'Following up is what builds trust.' },
-      { text: 'Do I avoid escalating to look capable?', correct: false, why: 'Escalating when needed is part of doing the job well.' }
+      { text: 'Do I avoid escalating to look capable?', correct: false, why: 'Escalating when needed is part of doing the job well.' },
+      { text: 'Do I wait to be asked before giving updates?', correct: false, why: 'Updating before people ask is what builds trust.' }
     ] } }
   ],
   checks: [
@@ -7614,7 +7698,8 @@ deepen('expert.m8.l1', {
       { text: 'Bays to highest combined impact', correct: true, why: 'Give bays to the jobs with the most safety and cost impact.' },
       { text: 'Mobile service for jobs that need no bay', correct: true, why: 'Small jobs done outside free bays for heavy work.' },
       { text: 'Overflow vendor when downtime cost justifies it', correct: true, why: 'Higher rate can pay.' },
-      { text: 'First come, first served', correct: false, why: 'Order of calls ignores which jobs matter most.' }
+      { text: 'First come, first served', correct: false, why: 'Order of calls ignores which jobs matter most.' },
+      { text: 'Unlimited overtime every night', correct: false, why: 'Tired technicians make mistakes, and costs climb.' }
     ] } },
     { h: '4. Drivers' },
     { exercise: { type: 'choose', prompt: 'In a disruption, drivers may run out of hours or need lodging. You:', options: [
@@ -7728,7 +7813,8 @@ deepen('expert.m8.l3', {
     { exercise: { type: 'multi', prompt: 'What belongs under "worked well"? Select all that apply.', options: [
       { text: 'Triage by life safety', correct: true, why: 'It protected drivers first, so keep doing it.' },
       { text: 'Hourly leadership updates', correct: true, why: 'Regular updates stopped status calls, so keep them.' },
-      { text: 'Gelled-fuel no-starts', correct: false, why: 'That was a problem, not something that worked well.' }
+      { text: 'Gelled-fuel no-starts', correct: false, why: 'That was a problem, not something that worked well.' },
+      { text: 'The tow that took four hours', correct: false, why: 'The slow tow was a problem to fix, not something that worked.' }
     ] } }
   ],
   checks: [
@@ -7834,7 +7920,8 @@ deepen('expert.m9.l2', {
       { text: 'DVIRs', correct: true, why: 'Drivers report defects the system must track.' },
       { text: 'Work orders and invoices', correct: true, why: 'Repairs and costs build the unit\'s history.' },
       { text: 'Inspections', correct: true, why: 'Annual and roadside results show condition and compliance.' },
-      { text: 'Drivers\' personal messages', correct: false, why: 'Private messages don\'t belong in the maintenance system.' }
+      { text: 'Drivers\' personal messages', correct: false, why: 'Private messages don\'t belong in the maintenance system.' },
+      { text: 'Driver payroll', correct: false, why: 'Pay records aren\'t maintenance data.' }
     ] } }
   ],
   checks: [

@@ -11,36 +11,36 @@
    - Visual Library thumbnails: precached; full photos cached once viewed (stale-while-revalidate).
    VERSION is stamped by tools/build.mjs; a new release gets a new cache and
    the old one is cleared on activate. */
-const VERSION = 'mca-7d1c339576';
+const VERSION = 'mca-c078d93784';
 const APP_CACHE = `${VERSION}-app`;
 const APP_SHELL = [
   './',
   'index.html',
   'styles.css?v=8e3e5da94d',
-  'script.js?v=a1336cdd42',
+  'script.js?v=fbd1c8327c',
   'manifest.webmanifest',
   'theme.js',
   // Lesson text per track (tools/build.mjs fills this list).
   // content:start
-  'content/beginner.json?v=7266d1ce10',
-  'content/advanced.json?v=a3b164d65d',
-  'content/expert.json?v=fdfded5a82',
-  'content/operations.json?v=2926f5ce36',
-  'content/opsadvanced.json?v=0d77895243',
-  'content/opsexpert.json?v=032d64628e',
-  'content/security.json?v=f38de13b0c',
-  'content/secadvanced.json?v=d63b9b5792',
-  'content/secexpert.json?v=082de3c9c7',
-  'content/afterhours.json?v=684a3dc789',
-  'content/afhadvanced.json?v=d9d1bb4824',
-  'content/afhexpert.json?v=32e131c367',
-  'content/dispatch.json?v=62f1572168',
+  'content/beginner.json?v=f2dc9244ed',
+  'content/advanced.json?v=9b5b462431',
+  'content/expert.json?v=2442f1f78f',
+  'content/operations.json?v=2284030187',
+  'content/opsadvanced.json?v=bf4bc323b4',
+  'content/opsexpert.json?v=39d18ced84',
+  'content/security.json?v=d2b69654ba',
+  'content/secadvanced.json?v=811b7a7a3f',
+  'content/secexpert.json?v=6e2c209d61',
+  'content/afterhours.json?v=9cd1664462',
+  'content/afhadvanced.json?v=c43011bd02',
+  'content/afhexpert.json?v=fc96c0e65a',
+  'content/dispatch.json?v=13cf3a6b57',
   'content/dspexpert.json?v=b8152c7c76',
-  'content/safety.json?v=bfa4037138',
-  'content/safadvanced.json?v=2862c24239',
-  'content/safexpert.json?v=4826d1ff59',
-  'content/msah.json?v=9a7d0fcd50',
-  'content/msahadvanced.json?v=9e8d966004',
+  'content/safety.json?v=ad6fc82364',
+  'content/safadvanced.json?v=ef25489676',
+  'content/safexpert.json?v=c8b242ef16',
+  'content/msah.json?v=9790092b74',
+  'content/msahadvanced.json?v=04ee4dbbc5',
   'content/software.json?v=0d40c85e71',
   'content/finals.json?v=6af9961a22',
   // content:end

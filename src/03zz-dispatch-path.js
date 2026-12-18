@@ -184,7 +184,8 @@ OPERATIONS.modules.push(
             { text: 'The delivery PO number from the tender is missing in the TMS', correct: true, why: 'The invoice may be rejected without it.' },
             { text: 'The rate in the TMS is $1,950; the rate confirmation says $2,150', correct: true, why: 'Rates must match the signed terms.' },
             { text: 'The reefer set-point is written as "-18" with no unit', correct: true, why: 'Fahrenheit or Celsius makes a huge difference.' },
-            { text: 'The customer\'s contact name is in the notes', correct: false, why: 'That is fine, and useful.' }
+            { text: 'The customer\'s contact name is in the notes', correct: false, why: 'That is fine, and useful.' },
+            { text: 'The shipper\'s dock hours are in the load notes', correct: false, why: 'That is correct and useful, so nothing needs fixing.' }
           ] } }
         ] },
         check: [

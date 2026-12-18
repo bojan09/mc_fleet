@@ -287,7 +287,8 @@ const ADVANCED = {
               { text: 'The driver\'s home address', correct: false, why: 'Not relevant — and personal information should not be shared unnecessarily.' },
               { text: 'Destination shop', correct: true, why: 'Needed to quote and plan.' },
               { text: 'Nature of the problem (e.g., brakes won\'t release)', correct: true, why: 'Affects how the unit can be towed.' },
-              { text: 'Billing / PO information', correct: true, why: 'Prevents delays and payment disputes.' }
+              { text: 'Billing / PO information', correct: true, why: 'Prevents delays and payment disputes.' },
+              { text: 'What the load is worth', correct: false, why: 'The tow company doesn\'t need it, and sharing load value is a theft risk.' }
             ]
           } },
           check: [
@@ -326,7 +327,8 @@ const ADVANCED = {
               { text: '11 h waiting for approval', correct: true, why: 'Routing approvals and after-hours coverage are process issues.' },
               { text: '4 h repair time', correct: false, why: 'Actual repair time depends on the job.' },
               { text: '2 h waiting for a driver after release', correct: true, why: 'Coordinating pickup with dispatch before release eliminates this.' },
-              { text: '9 h waiting for shop to start', correct: true, why: 'Choosing a shop with capacity is a coordinator decision.' }
+              { text: '9 h waiting for shop to start', correct: true, why: 'Choosing a shop with capacity is a coordinator decision.' },
+              { text: '2 h diagnosis', correct: false, why: 'Diagnosis is technician work that has to happen on any repair.' }
             ]
           } },
           check: [
@@ -393,7 +395,8 @@ const ADVANCED = {
               { text: 'ETR and confidence level', correct: true, why: 'Timing is the core planning input.' },
               { text: 'Unit location and whether the trailer can be picked up by another tractor', correct: true, why: 'It shows whether another tractor can take the load.' },
               { text: 'The shop\'s labor rate', correct: false, why: 'Cost matters to maintenance, not dispatch\'s load plan.' },
-              { text: 'Whether the driver can wait in the shop lounge or needs a hotel', correct: true, why: 'Affects driver care and HOS planning.' }
+              { text: 'Whether the driver can wait in the shop lounge or needs a hotel', correct: true, why: 'Affects driver care and HOS planning.' },
+              { text: 'The part number being replaced', correct: false, why: 'Part numbers matter to maintenance; dispatch plans on time and location.' }
             ]
           } },
           check: [
@@ -460,7 +463,8 @@ const ADVANCED = {
               { text: 'T-120: DPF-related repairs on 04/02, 04/28, 05/30', correct: true, why: 'Three DPF repairs in two months is a repeat failure worth a root-cause review.' },
               { text: 'T-131: One tire replaced after road debris', correct: false, why: 'A one-off event with a clear external cause.' },
               { text: 'Vendor X: 4 of last 10 repairs returned within 30 days', correct: true, why: 'Quality concern with the vendor.' },
-              { text: 'PM compliance fell from 94% to 81% this month', correct: true, why: 'Significant decline — find the cause.' }
+              { text: 'PM compliance fell from 94% to 81% this month', correct: true, why: 'Significant decline — find the cause.' },
+              { text: 'T-145: one headlamp replaced at its PM', correct: false, why: 'A routine one-off replacement isn\'t a pattern worth chasing.' }
             ]
           } },
           check: [
