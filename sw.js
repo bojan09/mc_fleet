@@ -11,13 +11,13 @@
    - Visual Library thumbnails: precached; full photos cached once viewed (stale-while-revalidate).
    VERSION is stamped by tools/build.mjs; a new release gets a new cache and
    the old one is cleared on activate. */
-const VERSION = 'mca-edf7f96c06';
+const VERSION = 'mca-c6e97b64f6';
 const APP_CACHE = `${VERSION}-app`;
 const APP_SHELL = [
   './',
   'index.html',
   'styles.css?v=45db66cfa1',
-  'script.js?v=4eb41f6378',
+  'script.js?v=eef340cdd0',
   'manifest.webmanifest',
   'theme.js',
   // Lesson text per track (tools/build.mjs fills this list).
@@ -25,22 +25,22 @@ const APP_SHELL = [
   'content/beginner.json?v=7266d1ce10',
   'content/advanced.json?v=a3b164d65d',
   'content/expert.json?v=fdfded5a82',
-  'content/operations.json?v=aa6ee96c08',
-  'content/opsadvanced.json?v=c4a73e4662',
-  'content/opsexpert.json?v=b8f2bb399d',
-  'content/security.json?v=3ea6e9c98b',
-  'content/secadvanced.json?v=d89ec338ab',
-  'content/secexpert.json?v=52e19edf30',
-  'content/afterhours.json?v=662903278d',
-  'content/afhadvanced.json?v=bf61446cd0',
-  'content/afhexpert.json?v=a85ccf1e69',
-  'content/dispatch.json?v=cb7c4be1fb',
-  'content/dspexpert.json?v=4f43489fe0',
+  'content/operations.json?v=2926f5ce36',
+  'content/opsadvanced.json?v=0d77895243',
+  'content/opsexpert.json?v=032d64628e',
+  'content/security.json?v=f38de13b0c',
+  'content/secadvanced.json?v=d63b9b5792',
+  'content/secexpert.json?v=082de3c9c7',
+  'content/afterhours.json?v=684a3dc789',
+  'content/afhadvanced.json?v=d9d1bb4824',
+  'content/afhexpert.json?v=32e131c367',
+  'content/dispatch.json?v=62f1572168',
+  'content/dspexpert.json?v=b8152c7c76',
   'content/safety.json?v=bfa4037138',
   'content/safadvanced.json?v=2862c24239',
   'content/safexpert.json?v=4826d1ff59',
-  'content/msah.json?v=0199fb0d00',
-  'content/msahadvanced.json?v=ff2879c260',
+  'content/msah.json?v=9a7d0fcd50',
+  'content/msahadvanced.json?v=9e8d966004',
   'content/software.json?v=0d40c85e71',
   'content/finals.json?v=6af9961a22',
   // content:end

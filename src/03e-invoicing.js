@@ -251,7 +251,7 @@ addModule('beginner', {
           { text: 'Load number is transposed (…231 instead of …213)', correct: true, why: 'The reference must match the rate con exactly.' },
           { text: 'Linehaul should be $1,900, not $2,100', correct: true, why: 'Rate con says $1,900.' },
           { text: 'Detention should be 2.5 billable hours ($125)', correct: true, why: 'Free time wasn\'t deducted.' },
-          { text: 'Lumper receipt is missing', correct: true, why: 'Supporting document required.' },
+          { text: 'Lumper receipt is missing', correct: true, why: 'A lumper charge needs its receipt as support.' },
           { text: 'Fuel surcharge is wrong', correct: false, why: '$250 flat matches the rate con.' },
           { text: 'Bill-to is wrong', correct: false, why: 'Northgate is the broker/customer — correct.' }
         ] }, key: 'inv-errors' },
@@ -264,10 +264,10 @@ addModule('beginner', {
         type: 'classify', prompt: 'Match each rejection message to its reason.', categories: ['Missing / unsupported documents', 'Amount does not match', 'Reference / identity error', 'Duplicate'],
         items: [
           { text: '"No signed POD attached."', answer: 'Missing / unsupported documents', why: 'Proof of delivery is required.' },
-          { text: '"Linehaul exceeds the rate confirmation."', answer: 'Amount does not match', why: 'Rate mismatch.' },
+          { text: '"Linehaul exceeds the rate confirmation."', answer: 'Amount does not match', why: 'The billed amount doesn\'t match the agreed rate.' },
           { text: '"Load # not found in our system."', answer: 'Reference / identity error', why: 'Load number is wrong or mistyped.' },
           { text: '"This load has already been invoiced under #CFL-1045."', answer: 'Duplicate', why: 'Same load billed twice.' },
-          { text: '"Lumper charge — no receipt."', answer: 'Missing / unsupported documents', why: 'Accessorial without support.' }
+          { text: '"Lumper charge — no receipt."', answer: 'Missing / unsupported documents', why: 'An accessorial without its receipt is unsupported.' }
         ] } },
       check: [
         { t: 'mc', q: 'An invoice is rejected for a mismatched load number. Best fix?', o: ['Resubmit it unchanged; the broker will match it by amount', 'Correct the load number exactly as on the rate con and resubmit with a note', 'Create a new load with the broker\'s number and invoice that', 'Call the shipper and ask them to approve the invoice'], a: 1, e: 'Fix the reference and explain the correction.' },

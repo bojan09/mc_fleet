@@ -414,7 +414,7 @@ OPS_ADV.modules.push({
       example: { title: 'The buried message', text: 'At 14:10 a driver messages "dock says no appointment, they won\'t unload". It sits under twelve routine check-ins. At 15:30 the dispatcher sees it; the dock has closed. After that, the dispatcher sets the messaging tool to flag words like "refused", "won\'t", "accident" and "broke down", and scans for flags first.' },
       practical: { title: 'Sort the inbox', blocks: [
         { exercise: { type: 'classify', prompt: 'How fast does each message need you?', categories: ['At once', 'Within minutes', 'Acknowledge and update', 'Batch later'], items: [
-          { text: '"Tire blew, I\'m on the shoulder"', answer: 'At once', why: 'Safety first.' },
+          { text: '"Tire blew, I\'m on the shoulder"', answer: 'At once', why: 'A driver on the shoulder is a safety issue: answer at once.' },
           { text: '"Receiver says we\'re not on the schedule"', answer: 'Within minutes', why: 'Time-critical: the dock may close.' },
           { text: '"Loaded, leaving shipper now"', answer: 'Acknowledge and update', why: 'Routine; update the board.' },
           { text: '"Question about last week\'s pay"', answer: 'Batch later', why: 'Route to payroll or handle at a set time.' }
@@ -504,10 +504,10 @@ const DISPATCH_EXP = {
           example: { title: 'The rate nobody owned', text: 'Dispatchers kept booking loads below cost on a weak lane because "nobody said not to". The lead writes a one-page decision list: rates below the lane minimum go to the lead with a reason. Within a month, below-minimum loads drop and the ones still booked have a written reason.' },
           practical: { title: 'Who decides?', blocks: [
             { exercise: { type: 'classify', prompt: 'Who owns each decision?', categories: ['Dispatcher', 'Lead or pricing', 'The driver', 'Safety or maintenance'], items: [
-              { text: 'Which of two on-plan loads a truck takes', answer: 'Dispatcher', why: 'Inside the plan.' },
+              { text: 'Which of two on-plan loads a truck takes', answer: 'Dispatcher', why: 'Choosing within the plan is the dispatcher\'s call.' },
               { text: 'A rate below the lane minimum', answer: 'Lead or pricing', why: 'Above the dispatcher\'s authority.' },
               { text: 'Stopping because of black ice', answer: 'The driver', why: 'The driver\'s safety decision.' },
-              { text: 'Approving a $1,200 repair', answer: 'Safety or maintenance', why: 'Maintenance owns repairs.' }
+              { text: 'Approving a $1,200 repair', answer: 'Safety or maintenance', why: 'Maintenance owns repair approvals.' }
             ] } }
           ] },
           check: [
@@ -608,8 +608,8 @@ const DISPATCH_EXP = {
             { exercise: { type: 'classify', prompt: 'Is each action a strong or weak fix?', categories: ['Strong (system)', 'Weak (person)'], items: [
               { text: 'Add check-in instructions to the dispatch template', answer: 'Strong (system)', why: 'Every dispatcher gets the help.' },
               { text: 'Tell the dispatcher to read emails more carefully', answer: 'Weak (person)', why: 'Doesn\'t change what the next person faces.' },
-              { text: 'Store receiver rules in the customer record', answer: 'Strong (system)', why: 'Findable by everyone.' },
-              { text: 'Send a reminder to the team', answer: 'Weak (person)', why: 'Reminders fade.' }
+              { text: 'Store receiver rules in the customer record', answer: 'Strong (system)', why: 'Rules in the record are findable by everyone.' },
+              { text: 'Send a reminder to the team', answer: 'Weak (person)', why: 'Reminders fade and change nothing in the system.' }
             ] } }
           ] },
           check: [

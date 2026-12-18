@@ -32,7 +32,7 @@ SECURITY.modules.push(
           { text: '"Your fuel card is suspended. Log in here within 1 hour." from an unknown address', answer: 'Likely phishing', why: 'Urgency, login request, unknown sender.' },
           { text: 'A rate con you asked for, from the broker\'s usual address, as a PDF', answer: 'Likely fine', why: 'Expected, known sender, normal format.' },
           { text: 'An invoice ZIP from a vendor you never use', answer: 'Likely phishing', why: 'Unexpected attachment, unknown relationship.' },
-          { text: 'A text asking you to buy gift cards for "the CEO"', answer: 'Likely phishing', why: 'Classic gift-card scam.' }
+          { text: 'A text asking you to buy gift cards for "the CEO"', answer: 'Likely phishing', why: 'Urgent gift-card requests are a classic scam.' }
         ] } },
         check: [
           { t: 'mc', q: 'Which is a common sign of phishing?', o: ['A message you were expecting', 'Urgency plus a request to log in or pay', 'A sender you speak to every week', 'A plain-text message with no links'], a: 1, e: 'Pressure plus a login or payment request is the classic pattern.' },
@@ -126,7 +126,7 @@ SECURITY.modules.push(
         practical: { title: 'Share or not?', exercise: { type: 'classify', prompt: 'Should you share it?', categories: ['Share (minimum, verified)', 'Don\'t share; escalate'], items: [
           { text: 'A driver\'s phone number to the shop fixing his truck, via a three-way call', answer: 'Share (minimum, verified)', why: 'The job needs contact.' },
           { text: 'A driver\'s home address to a caller claiming to be a lawyer', answer: 'Don\'t share; escalate', why: 'Unverified, outside the company.' },
-          { text: 'A driver\'s pay rate to another driver', answer: 'Don\'t share; escalate', why: 'Payroll data.' },
+          { text: 'A driver\'s pay rate to another driver', answer: 'Don\'t share; escalate', why: 'Pay rates are private payroll data.' },
           { text: 'A truck\'s location to the verified tow company you dispatched', answer: 'Share (minimum, verified)', why: 'Needed for the job.' }
         ] } },
         check: [
@@ -166,7 +166,7 @@ SECURITY.modules.push(
         practical: { title: 'Flag it?', exercise: { type: 'multi', prompt: 'Which transactions should you flag? Select all that apply.', options: [
           { text: '260 gallons on a truck with 200-gallon tanks', correct: true, why: 'More than the tanks hold.' },
           { text: '140 gallons at the usual stop on the route', correct: false, why: 'It fits the tanks, the route and the usual stop, so nothing points to misuse.' },
-          { text: 'Gasoline purchase on a diesel tractor\'s card', correct: true, why: 'Wrong product.' },
+          { text: 'Gasoline purchase on a diesel tractor\'s card', correct: true, why: 'A diesel tractor doesn\'t use gasoline, so flag it.' },
           { text: 'Purchase 200 miles from where the truck\'s GPS shows it', correct: true, why: 'Card used away from the truck.' }
         ] } },
         check: [
@@ -193,9 +193,9 @@ SECURITY.modules.push(
         example: { title: 'The "new mechanic"', text: 'A man in a work shirt follows a technician through the shop door and starts looking at a tractor. The shop lead asks who he\'s with. He says he\'s the new mechanic from the agency. The lead checks the agency schedule (no one booked) and asks him to wait at the front desk. He leaves. That night, the fleet moves the key board out of the shop and into a locked cabinet.' },
         practical: { title: 'Secure or not?', exercise: { type: 'classify', prompt: 'Sort each situation.', categories: ['Secure', 'Fix or report'], items: [
           { text: 'Shop side door propped open with a cone', answer: 'Fix or report', why: 'Anyone can walk in.' },
-          { text: 'Tractor keys in a locked box with a sign-out log', answer: 'Secure', why: 'Controlled and tracked.' },
+          { text: 'Tractor keys in a locked box with a sign-out log', answer: 'Secure', why: 'Keys are controlled and every use is tracked.' },
           { text: 'Bills of lading for tonight\'s loads on a desk by the lobby window', answer: 'Fix or report', why: 'Load details in view.' },
-          { text: 'Vendor technician signed in with a work order and badge', answer: 'Secure', why: 'Checked and identified.' }
+          { text: 'Vendor technician signed in with a work order and badge', answer: 'Secure', why: 'The visitor is checked and identified.' }
         ] } },
         check: [
           { t: 'mc', q: 'What is tailgating?', o: ['Driving too close behind another truck on the road', 'Following someone through a secure door without checking in', 'Parking a trailer at the dock with its doors open', 'Leaving the terminal early before the shift ends'], a: 1, e: 'Tailgating bypasses access control.' },
@@ -259,9 +259,9 @@ SECURITY.modules.push(
         ],
         example: { title: 'The third odd call', text: 'Three dispatchers each got one odd call that week asking about Friday\'s loads. Nobody reported it because each seemed harmless. When the fourth call came, a new dispatcher reported it. Security connected all four and put extra controls on Friday\'s high-value loads. An attempted pickup with fake paperwork failed at the gate.' },
         practical: { title: 'Build the report', exercise: { type: 'multi', prompt: 'Which belong in your report about a suspicious caller? Select all that apply.', options: [
-          { text: 'Time of the call and the caller\'s number', correct: true, why: 'Key facts.' },
+          { text: 'Time of the call and the caller\'s number', correct: true, why: 'Time and number are the key facts.' },
           { text: 'What they asked for, in their words', correct: true, why: 'Shows what they were after.' },
-          { text: 'Your guess about which colleague leaked the information', correct: false, why: 'Facts, not accusations.' },
+          { text: 'Your guess about which colleague leaked the information', correct: false, why: 'Report facts, not accusations.' },
           { text: 'What you did in response', correct: true, why: 'Security needs to know.' }
         ] } },
         check: [

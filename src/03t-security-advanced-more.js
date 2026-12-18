@@ -59,9 +59,9 @@ SECURITY_ADV.modules.push(
         ],
         example: { title: 'The new driver email', text: 'Two hours before pickup, an email "from the carrier" says a different driver and truck will come. The dispatcher calls the carrier on the number in its file: they sent no such email. The shipper is told to release only to the original driver. The imposter truck arrives, is refused, and leaves before police arrive. The intercepted email is handed to security.' },
         practical: { title: 'Release or hold?', exercise: { type: 'classify', prompt: 'The shipper calls you about each driver. Release or hold?', categories: ['Release', 'Hold and verify'], items: [
-          { text: 'Driver, truck and pickup number all match the booking', answer: 'Release', why: 'Everything matches.' },
-          { text: 'Pickup number matches, but the truck shows a different company name', answer: 'Hold and verify', why: 'Mismatch.' },
-          { text: 'Driver says "dispatch changed the truck" and shows an email you didn\'t send', answer: 'Hold and verify', why: 'Classic interception.' },
+          { text: 'Driver, truck and pickup number all match the booking', answer: 'Release', why: 'Everything matches, so release.' },
+          { text: 'Pickup number matches, but the truck shows a different company name', answer: 'Hold and verify', why: 'A company mismatch needs checking before release.' },
+          { text: 'Driver says "dispatch changed the truck" and shows an email you didn\'t send', answer: 'Hold and verify', why: 'A fake change email is classic load interception.' },
           { text: 'Driver arrives early with matching details', answer: 'Release', why: 'Early isn\'t a red flag by itself.' }
         ] } },
         check: [
@@ -89,10 +89,10 @@ SECURITY_ADV.modules.push(
         ],
         example: { title: 'The wrong name on the door', text: 'A broker books "Ridgeline Freight" for a load. The truck that arrives says "TNM Haulers". The driver says Ridgeline gave him the load. The shipper calls the broker before releasing; the broker calls Ridgeline on the number from its official record, and Ridgeline has never heard of the load. Its identity was stolen. The load is held, and both brokers file reports.' },
         practical: { title: 'Red flags', exercise: { type: 'multi', prompt: 'Which are warning signs of double brokering or identity theft? Select all that apply.', options: [
-          { text: 'Carrier email uses a free email domain unlike its official records', correct: true, why: 'Contact mismatch.' },
+          { text: 'Carrier email uses a free email domain unlike its official records', correct: true, why: 'A contact mismatch can mean identity theft.' },
           { text: 'Truck at pickup shows a different company name', correct: true, why: 'Someone else is hauling.' },
-          { text: 'Carrier shares live tracking as agreed', correct: false, why: 'That\'s normal.' },
-          { text: 'Payment request to an unexpected company', correct: true, why: 'Money diversion.' }
+          { text: 'Carrier shares live tracking as agreed', correct: false, why: 'Sharing tracking as agreed is normal.' },
+          { text: 'Payment request to an unexpected company', correct: true, why: 'Paying an unexpected company can divert money.' }
         ] } },
         check: [
           { t: 'mc', q: 'What is double brokering?', o: ['A broker using two dispatchers on one load', 'A carrier re-brokering a load without permission', 'A load with two pickup stops', 'A shipper booking two trucks for one load'], a: 1, e: 'Unauthorized re-brokering.' },
@@ -125,7 +125,7 @@ SECURITY_ADV.modules.push(
         example: { title: 'Three devices, one minute', text: 'At 02:14, a loaded trailer\'s tracker, the tractor\'s gateway and the ELD all stop reporting within the same minute, in an industrial area 40 miles from the shipper. The driver doesn\'t answer. The overnight dispatcher calls security at 02:20 with the last location and speed. Police find the tractor and trailer at a nearby warehouse with a jammer plugged into the cab.' },
         practical: { title: 'Dead zone or danger?', exercise: { type: 'classify', prompt: 'How do you treat each gap?', categories: ['Monitor', 'Escalate now'], items: [
           { text: 'Empty truck goes dark in a known mountain dead zone, reappears 20 minutes later on route', answer: 'Monitor', why: 'Known dead zone, expected path.' },
-          { text: 'Loaded electronics trailer and tractor go dark together at night, driver not answering', answer: 'Escalate now', why: 'Classic jamming pattern.' },
+          { text: 'Loaded electronics trailer and tractor go dark together at night, driver not answering', answer: 'Escalate now', why: 'Both units going dark together is a classic jamming pattern.' },
           { text: 'Trailer tracker reports "power disconnected" at a drop yard after hours', answer: 'Escalate now', why: 'Tamper signal at a high-risk time.' },
           { text: 'One trailer tracker has had weak signal for a week and the trailer is parked at the terminal', answer: 'Monitor', why: 'Likely a device fault; book a repair.' }
         ] } },
@@ -167,7 +167,7 @@ SECURITY_ADV.modules.push(
         example: { title: '"My dispatcher will call you"', text: 'At 22:00, a driver arrives to take a loaded trailer from the yard. He has no release and says his dispatcher will call. The guard records his details, refuses exit and calls the on-call manager. No such dispatch exists. The driver leaves before police arrive, but the trailer stays.' },
         practical: { title: 'Gate decision', exercise: { type: 'choose', prompt: 'Driver, truck and trailer match the release, but the seal number on the trailer is different from the release. You:', options: [
           { text: 'Let it go; everything else matches', correct: false, why: 'A seal mismatch can mean tampering.' },
-          { text: 'Hold the trailer, record both numbers and photos, and call the supervisor and security', correct: true, why: 'Investigate before release.' },
+          { text: 'Hold the trailer, record both numbers and photos, and call the supervisor and security', correct: true, why: 'A seal mismatch must be investigated before release.' },
           { text: 'Put a new seal on and let it go', correct: false, why: 'That hides the evidence.' }
         ] } },
         check: [
@@ -200,9 +200,9 @@ SECURITY_ADV.modules.push(
         ],
         example: { title: 'The Monday batteries', text: 'Three Mondays in a row, trucks parked along the back fence won\'t start: batteries stolen over the weekend. The fleet installs battery box locks, adds lighting and a camera on that fence, and parks trucks with battery boxes facing each other. The thefts stop.' },
         practical: { title: 'Match the control', exercise: { type: 'classify', prompt: 'Which control fits each problem?', categories: ['Physical lock', 'Records and counts'], items: [
-          { text: 'Batteries stolen from parked trucks', answer: 'Physical lock', why: 'Battery box locks.' },
-          { text: 'Brake parts used don\'t match work orders', answer: 'Records and counts', why: 'Inventory and sign-out.' },
-          { text: 'Fuel siphoned overnight', answer: 'Physical lock', why: 'Locking caps.' },
+          { text: 'Batteries stolen from parked trucks', answer: 'Physical lock', why: 'Battery box locks physically stop the theft.' },
+          { text: 'Brake parts used don\'t match work orders', answer: 'Records and counts', why: 'Inventory counts and sign-out catch the gap.' },
+          { text: 'Fuel siphoned overnight', answer: 'Physical lock', why: 'Locking fuel caps physically stop siphoning.' },
           { text: 'New tires swapped for worn ones', answer: 'Records and counts', why: 'Tire records by position and serial number.' }
         ] } },
         check: [

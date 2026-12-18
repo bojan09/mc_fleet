@@ -49,7 +49,7 @@ const AFTERHOURS_EXP = {
             { exercise: { type: 'choose', prompt: 'Empty dry van, tractor won\'t start at a secure truck stop at 23:00 Saturday. Driver fine, next load Monday 08:00. Mobile mechanic quotes $780 tonight; the regular shop opens Monday 07:00.', options: [
               { text: 'Approve the mobile repair tonight', correct: false, why: 'Nothing is lost by waiting: no cargo, no delivery until Monday.' },
               { text: 'Wait: handoff for working hours, driver rests safely', correct: true, why: 'Safe, empty and time to spare: waiting gives a better price and diagnosis.' },
-              { text: 'Tow to the shop tonight', correct: false, why: 'Expensive and unnecessary.' },
+              { text: 'Tow to the shop tonight', correct: false, why: 'A tow costs more and gains nothing, since the next load is Monday.' },
               { text: 'Send a relay driver with another tractor', correct: false, why: 'No load needs to move.' }
             ] } }
           ] },
@@ -85,7 +85,7 @@ const AFTERHOURS_EXP = {
             { exercise: { type: 'classify', prompt: 'Good control, or a problem?', categories: ['Good control', 'Problem'], items: [
               { text: 'Case note: "Code issued 02:12 by AH team leader to reefer vendor, $380"', answer: 'Good control', why: 'Traceable without exposing the code.' },
               { text: 'Code posted in the night team group chat so everyone can see it', answer: 'Problem', why: 'Codes in chats can be reused or stolen.' },
-              { text: 'Morning check: invoice $380 matches estimate and code', answer: 'Good control', why: 'Reconciliation catches errors.' },
+              { text: 'Morning check: invoice $380 matches estimate and code', answer: 'Good control', why: 'Reconciliation catches errors and misuse.' },
               { text: 'Amount raised after a text from an unknown number', answer: 'Problem', why: 'Verify by a number you looked up, and get a written estimate.' }
             ] } }
           ] },
@@ -155,7 +155,7 @@ const AFTERHOURS_EXP = {
               { text: 'What the agent may do and what goes to the team leader', correct: true, why: 'Authority must be explicit.' },
               { text: 'The history of the company\'s vendor contracts', correct: false, why: 'Not needed at 03:00.' },
               { text: 'The escalation chain and how long to wait before moving on', correct: true, why: 'Removes guesswork when nobody answers.' },
-              { text: 'The record or template to write', correct: true, why: 'Makes notes consistent.' }
+              { text: 'The record or template to write', correct: true, why: 'A template makes notes consistent.' }
             ] } }
           ] },
           check: [
@@ -198,7 +198,7 @@ const AFTERHOURS_EXP = {
               { text: 'Tell the agent to pay more attention', answer: 'Weak (person-level)', why: 'Doesn\'t change what the next agent faces.' },
               { text: 'Add loaded reefers to the "can\'t wait" decision guide', answer: 'Strong (system-level)', why: 'Every agent gets the same help.' },
               { text: 'Test the backup chain before each weekend', answer: 'Strong (system-level)', why: 'Prevents the gap from recurring.' },
-              { text: 'Send a reminder email to everyone', answer: 'Weak (person-level)', why: 'Reminders fade quickly.' }
+              { text: 'Send a reminder email to everyone', answer: 'Weak (person-level)', why: 'Reminders fade quickly and change nothing in the system.' }
             ] } }
           ] },
           check: [

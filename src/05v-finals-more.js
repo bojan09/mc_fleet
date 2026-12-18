@@ -22,7 +22,7 @@ EXAMS.opsadvanced.steps.push(
   { label: 'Hazmat', title: 'A placarded load',
     exercise: { type: 'multi', prompt: 'A placarded hazmat load is tendered. What must be in place before dispatch? Select all that apply.', options: [
       { text: 'A driver with a hazmat endorsement', correct: true, why: 'Required when placards are required.' },
-      { text: 'Shipping papers within the driver\'s reach', correct: true, why: '49 CFR 177.817.' },
+      { text: 'Shipping papers within the driver\'s reach', correct: true, why: '49 CFR 177.817 requires the papers within reach.' },
       { text: 'A route checked for hazmat restrictions', correct: true, why: 'Tunnels and some areas restrict hazmat.' },
       { text: 'Dispatch decides the hazard class', correct: false, why: 'The shipper classifies the material.' }
     ] } },
