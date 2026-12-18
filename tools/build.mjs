@@ -31,6 +31,7 @@ const CONTENT = ['01-beginner.js', '02-advanced.js', '03-expert.js', '03b-enrich
 CONTENT.push(...files.filter((f) => /^03zz9[a-z]+-bank-.*\.js$/.test(f)));
 CONTENT.push('03zzz9-lesson-visuals.js'); // infographics for lessons that had none
 CONTENT.push('03zzz9z-lesson-depth.js'); // deeper versions of the thinnest lessons (tools/depth-audit.mjs)
+CONTENT.push('03zzz9z2-depth-ops.js'); // Operations Advanced and Expert depth
 const LIGHT = ['id', 'title', 'minutes']; // lesson fields kept in script.js
 const missing = CONTENT.filter((f) => !files.includes(f));
 if (missing.length) throw new Error(`content modules not found: ${missing.join(', ')}`);
