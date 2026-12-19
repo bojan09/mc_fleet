@@ -11,13 +11,13 @@
    - Visual Library thumbnails: precached; full photos cached once viewed (stale-while-revalidate).
    VERSION is stamped by tools/build.mjs; a new release gets a new cache and
    the old one is cleared on activate. */
-const VERSION = 'mca-84fabc736d';
+const VERSION = 'mca-dda2073e3a';
 const APP_CACHE = `${VERSION}-app`;
 const APP_SHELL = [
   './',
   'index.html',
   'styles.css?v=8e3e5da94d',
-  'script.js?v=b501abe75d',
+  'script.js?v=253929e36c',
   'manifest.webmanifest',
   'theme.js',
   // Lesson text per track (tools/build.mjs fills this list).
@@ -36,13 +36,13 @@ const APP_SHELL = [
   'content/afhexpert.json?v=fc96c0e65a',
   'content/dispatch.json?v=bc76796f8f',
   'content/dspexpert.json?v=eaa0b57962',
-  'content/safety.json?v=ad6fc82364',
-  'content/safadvanced.json?v=ef25489676',
+  'content/safety.json?v=b8344f05bf',
+  'content/safadvanced.json?v=37a62e9dd5',
   'content/safexpert.json?v=c8b242ef16',
-  'content/msah.json?v=9790092b74',
+  'content/msah.json?v=8b9ce788ca',
   'content/msahadvanced.json?v=04ee4dbbc5',
-  'content/tracking.json?v=bb6e059885',
-  'content/ttadvanced.json?v=1bea241714',
+  'content/tracking.json?v=86ddc0ace3',
+  'content/ttadvanced.json?v=212cba3050',
   'content/software.json?v=0d40c85e71',
   'content/finals.json?v=1dede807d9',
   // content:end
