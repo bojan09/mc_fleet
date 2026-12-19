@@ -6984,6 +6984,71 @@ function prePostCardHTML(t) {
       <p class="small mt-2">Take it before you start and again when you finish, to see what you learned${gain != null ? `: <strong>${gain >= 0 ? '+' : ''}${gain}</strong> so far` : ''}.</p></div>
     <div class="pp-card__cells">${cell('pre', 'Before')}${cell('post', 'After')}</div></section>`;
 }
+/* ===========================================================================
+   BEFORE / AFTER CHECKS for the other departments' first levels:
+   Operations, Security, After-Hours, Safety and M&S After-Hours.
+   Same rules as 05q-prepost.js: eight new questions per track, one or more per
+   track outcome, not used anywhere else, written to the question standard
+   (situations, real mistakes as wrong options, options close in length).
+   Facts stay within what each track teaches (49 CFR 391.11, 392.22, 392.80,
+   395.3, 382.303, 390.6 and 396.11 as cited in those lessons).
+   All companies, people, units and loads are fictional.
+   =========================================================================== */
+const PREPOST_SINCE_2 = '2026-12-19T15:00:00Z';
+const PREPOST_DEPTS = {
+  operations: [
+    { t: 'mc', q: 'Northgate Brokerage books Crestline\'s truck to move Harbor Foods\' freight. Who pays Crestline?', o: ['Northgate, the broker', 'Harbor Foods, the shipper', 'The receiver at delivery', 'The driver\'s own company card'], a: 0, e: 'On a brokered load the carrier\'s customer is the broker, who pays the carrier.' },
+    { t: 'mc', q: 'A driver came on duty at 06:00 and the receiver is 5 hours away. It is 15:30. Can they deliver today?', o: ['No: the 14-hour window ends at 20:00', 'Yes: they still have 11 driving hours', 'Yes, if they skip the 30-minute break', 'No: drivers can\'t drive after 18:00'], a: 0, e: 'No driving after the 14th hour on duty: 06:00 + 14 h = 20:00, and 15:30 + 5 h = 20:30.' },
+    { t: 'mc', q: 'An invoice includes a $175 lumper charge. What must go with it?', o: ['The lumper receipt', 'A photo of the dock', 'The driver\'s logbook', 'A note from dispatch'], a: 0, e: 'Every charge needs a document behind it; for a lumper, the receipt.' },
+    { t: 'mc', q: 'A tender says "deliver Thursday" with no time. What do you enter in the TMS?', o: ['Nothing yet: ask the customer for the time', 'Thursday 08:00, the usual opening time', 'Thursday, and let dispatch pick a time later', 'Friday 08:00, to leave a safe margin'], a: 0, e: 'Guessed times become missed appointments; ask.' },
+    { t: 'mc', q: 'Which customer update is best when a load will be late?', o: ['What happened, new ETA, plan, next update time', '"Running late, sorry, will update when we can."', 'Who caused the delay and why it wasn\'t us', 'The new ETA only, once the truck is moving'], a: 0, e: 'Facts, impact, plan and the next update let the customer plan.' },
+    { t: 'mc', q: 'A driver reports a brake warning lamp. Which team owns the problem?', o: ['Maintenance', 'Billing', 'Customer service', 'The broker'], a: 0, e: 'Repairs and inspections belong to maintenance; dispatch replans the load.' },
+    { t: 'mc', q: 'Load delivered at 09:10 with a signed POD. What happens before the carrier is paid?', o: ['An invoice with the documents is sent', 'The driver calls the broker to confirm', 'The receiver pays the carrier directly', 'Nothing: the POD triggers payment'], a: 0, e: 'No invoice, no payment: rate con, BOL and POD go with it.' },
+    { t: 'mc', q: 'Billing thought dispatch sent the POD; dispatch thought billing had it. What kind of failure is this?', o: ['A handoff with no clear owner', 'A driver training problem', 'A slow TMS that needs replacing', 'A customer who paid late'], a: 0, e: 'Problems happen when everyone thought someone else had it.' }
+  ],
+  security: [
+    { t: 'mc', q: 'A caller says they are a new manager and asks for the driver phone list. You don\'t know them. You:', o: ['Verify them through your lead first', 'Send it, since managers may see it', 'Send the names but not the numbers', 'Ask them to email from any address'], a: 0, e: 'Verify identity before sharing sensitive information.' },
+    { t: 'mc', q: 'A text says it is from the fuel card company and asks for the driver\'s PIN to "unlock" the card. This is:', o: ['A likely scam: never share the PIN', 'Normal: card companies need the PIN', 'Fine if the driver confirms the card', 'Safe if the text has the right logo'], a: 0, e: 'Real card companies don\'t ask for PINs by text.' },
+    { t: 'mc', q: 'The seal on a trailer doesn\'t match the BOL. What should the driver do first?', o: ['Leave it shut, photograph it and call', 'Open it to check the load is all there', 'Fit a new seal and write the number', 'Cut it and continue to the receiver'], a: 0, e: 'Opening or replacing the seal destroys evidence.' },
+    { t: 'mc', q: 'A driver uses the agreed duress word on a call. What comes first?', o: ['Stay calm, then escalate for help at once', 'Ask loudly if they are in danger right now', 'Repeat the word back so they know you heard', 'Finish the call, then decide later'], a: 0, e: 'Life safety first, without alerting anyone listening.' },
+    { t: 'mc', q: 'An email from "a customer" has a link to "view your invoice". The domain has one letter swapped. You:', o: ['Don\'t click; report it to IT or security', 'Click it, but don\'t enter a password there', 'Forward it to the team to warn them', 'Reply asking if it is really them'], a: 0, e: 'A swapped letter is a classic phishing sign; report it.' },
+    { t: 'mc', q: 'Someone stole Lane\'s password, but the account has sign-in codes turned on. Why is it still safe?', o: ['The attacker also needs your phone', 'It makes the password longer', 'It hides your email address', 'It changes your password weekly'], a: 0, e: 'A second factor blocks a stolen password on its own.' },
+    { t: 'mc', q: 'A card shows two fuel buys 300 miles apart, 20 minutes apart. Most likely:', o: ['The card details were copied', 'The driver drove very fast', 'The pump clock was wrong', 'The truck has two tanks'], a: 0, e: 'Impossible travel points to a skimmed card.' },
+    { t: 'mc', q: 'Where is it safest to park a loaded high-value trailer overnight?', o: ['A secure, lit, busy lot', 'An empty lot near the shipper', 'A highway ramp shoulder', 'A quiet side street'], a: 0, e: 'Lit, watched, secure places deter thieves.' }
+  ],
+  afterhours: [
+    { t: 'mc', q: 'A vendor quotes $420 for a tire at 02:00. Who approves it?', o: ['The after-hours team leader', 'The agent taking the call', 'The driver who needs it', 'The vendor, if it is urgent'], a: 0, e: 'Agents gather information; leaders approve spending.' },
+    { t: 'mc', q: 'A driver calls about a loud bang and a pull to the right. What do you ask first?', o: ['Is anyone hurt, and where exactly is the truck?', 'Which tire it is and what size the vendor needs', 'Whether the tire was checked at the pre-trip', 'When the truck last had a service'], a: 0, e: 'Safety and location come before the details.' },
+    { t: 'mc', q: 'A truck is stopped on the shoulder. When must warning devices be out?', o: ['Within 10 minutes', 'Within 30 minutes', 'Only after dark', 'When police arrive'], a: 0, e: 'Hazard flashers at once; warning devices within 10 minutes (392.22).' },
+    { t: 'mc', q: 'An empty reefer trailer shows a fault code at 03:00 and is parked at the yard. Can it wait?', o: ['Usually yes: put it in the handoff', 'No: call a reefer tech out at once', 'No: the driver must come and fix it now', 'Only if the code is a red one'], a: 0, e: 'An empty reefer with a fault can usually wait for working hours.' },
+    { t: 'mc', q: 'You need your team leader to approve a tow. How should the call open?', o: ['Unit, problem and the decision you need', 'The full story, starting from the first call', 'The vendor\'s name and phone number', 'An apology for waking them'], a: 0, e: 'Lead with what you need so they can decide fast.' },
+    { t: 'mc', q: 'Which line belongs in a case note?', o: ['"02:20 road service called, ETA 03:40, $350"', '"Driver sounded drunk, probably lying about it"', '"EFS code 4471-22 issued to vendor"', '"Fixed it, all good now"'], a: 0, e: 'Facts with times; never opinions or payment codes.' },
+    { t: 'mc', q: 'What goes first in the morning handoff?', o: ['Cases with deadlines before 10:00', 'Cases closed overnight', 'Cases in order of the first call', 'Cases for your favorite vendor'], a: 0, e: 'Most urgent first; closed cases go at the end.' },
+    { t: 'mc', q: 'An unknown caller asks where trailer TR-815 is parked tonight. You:', o: ['Verify by calling back on the file number', 'Give it, since they know the trailer number', 'Give the area but not the address', 'Ask them to text a photo of their ID'], a: 0, e: 'Locations go only to verified people; call back on the file number.' }
+  ],
+  safety: [
+    { t: 'mc', q: 'A 20-year-old applicant wants to drive interstate. What is the issue?', o: ['Interstate drivers must be at least 21', 'They need 2 years of experience first', 'They must hold two commercial licenses', 'Nothing, if they pass the road test'], a: 0, e: '391.11 sets 21 as the minimum age for interstate driving.' },
+    { t: 'mc', q: 'A question about tire tread depth. Which part of the FMCSRs covers it?', o: ['Part 393, parts and accessories', 'Part 395, hours of service', 'Part 382, drug and alcohol testing', 'Part 391, driver qualification'], a: 0, e: 'Part 393 covers equipment such as tires.' },
+    { t: 'mc', q: 'A new driver\'s drug test sample was collected today. When may they drive?', o: ['After a verified negative result', 'Now, since the sample was given', 'After the clinic says it looks fine', 'After their first week of orientation'], a: 0, e: 'No safety-sensitive work before a verified negative result.' },
+    { t: 'mc', q: 'Dispatch asks a driver to "log the wait as off duty" so the hours work. What is this?', o: ['Falsifying logs; route it to safety', 'Normal planning for a late load', 'Fine, as long as the driver agrees to it', 'A billing question, not safety'], a: 0, e: 'Logs must be true; pressure to break rules is prohibited (390.6).' },
+    { t: 'mc', q: 'After a crash, a driver is cited and the other driver is taken to hospital. When does safety hear?', o: ['At once', 'In the weekly report', 'When the police report arrives', 'After the truck is repaired'], a: 0, e: 'Post-accident tests have strict time limits; safety decides what applies.' },
+    { t: 'mc', q: 'A driver refuses a load they think is unsafe and is told they\'ll lose shifts. What applies?', o: ['Retaliation for a safety refusal is not allowed', 'Dispatch may cut shifts for drivers who refuse', 'It is allowed if the load was urgent', 'Only drivers in a union are protected from it'], a: 0, e: 'Drivers may raise safety concerns without retaliation.' },
+    { t: 'mc', q: 'A DVIR lists a cracked mirror. What must happen before the truck is dispatched again?', o: ['Repaired, or certified as not needing repair', 'Noted on the next load for the driver', 'Checked by the next driver at the pre-trip', 'Booked in for the next PM service visit'], a: 0, e: '396.11: defects are repaired and certified before driving again.' },
+    { t: 'mc', q: 'Recruiting says a new driver is "ready". Safety hasn\'t signed off. Dispatch should:', o: ['Wait for safety\'s sign-off', 'Assign a short local load first', 'Assign a load if the driver has a CDL', 'Ask recruiting to sign off instead'], a: 0, e: 'Only safety\'s sign-off releases a driver to the board.' }
+  ],
+  msah: [
+    { t: 'mc', q: 'A driver calls at night. What three questions sit behind every call?', o: ['Danger, truck, timing', 'Cost, vendor, invoice', 'Load, customer, rate', 'Name, age, address'], a: 0, e: 'Is anyone in danger, what is wrong with the truck, and how soon must it be dealt with.' },
+    { t: 'mc', q: 'What does "ETR" mean on a call with a shop?', o: ['Estimated time of repair', 'Engine temperature reading', 'Emergency tow request', 'Extra trailer rental'], a: 0, e: 'ETR is the shop\'s estimate of when the repair is done.' },
+    { t: 'mc', q: 'Who decides whether to spend money on a repair at night?', o: ['The person your procedure names', 'You, if the driver is waiting', 'The vendor doing the repair', 'The driver who reported it'], a: 0, e: 'You gather and pass on; the named person decides.' },
+    { t: 'mc', q: 'A driver says "the truck\'s making a noise, it\'s probably nothing." What do you write?', o: ['The driver\'s words and what you asked', '"Probably nothing", as they said', '"Engine failing", just to be on the safe side', 'Nothing until it gets worse'], a: 0, e: 'Facts and quotes, not guesses.' },
+    { t: 'mc', q: 'Your shift starts. What do you read first?', o: ['The handover from the last shift', 'Last month\'s invoices and receipts', 'The vendor price list', 'The training manual'], a: 0, e: 'The handover tells you what is open and what is due.' },
+    { t: 'mc', q: 'Your login lets you see a field you were never trained to change. What do you do?', o: ['Leave it and ask your lead', 'Change it carefully yourself', 'Ask a driver how it works', 'Change it and undo if wrong'], a: 0, e: 'Use systems within your permissions and training.' },
+    { t: 'mc', q: 'A red stop-engine lamp comes on while the truck is moving. What should the driver do?', o: ['Stop safely and not keep driving', 'Keep going to the next shop', 'Turn the radio down and watch it', 'Drive slower until it goes off'], a: 0, e: 'Red stop-now warnings mean stop safely.' },
+    { t: 'mc', q: 'What should your first 30 days focus on?', o: ['Learning the procedures and who decides what', 'Approving repairs as fast as possible', 'Changing how the desk works to suit you', 'Memorizing every vendor\'s prices and phone numbers'], a: 0, e: 'Know the procedures and the people before anything else.' }
+  ]
+};
+Object.values(PREPOST_DEPTS).forEach((qs) => qs.forEach((q) => { q.since = PREPOST_SINCE_2; }));
+Object.assign(PREPOST, PREPOST_DEPTS);
 /* Security Operations Academy: final exam, scenarios and glossary terms.
    All companies, people, units and numbers are fictional. */
 EXAMS.secadvanced = {
