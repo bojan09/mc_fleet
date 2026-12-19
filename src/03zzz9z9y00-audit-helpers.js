@@ -1,6 +1,6 @@
 /* ===========================================================================
    AUDIT HELPERS (December 2026 beginner-clarity and accuracy pass)
-   Shared by the src/03zzz9z<n>-*.js modules that run after the lesson depth
+   Shared by the src/03zzz9z9y<nn>-audit-*.js modules that run after the lesson depth
    module. Three tools, each of which stops the build when what it expects
    to find has changed, so a repair never lands on the wrong item:
 

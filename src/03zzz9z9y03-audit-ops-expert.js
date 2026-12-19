@@ -2,7 +2,7 @@
    AUDIT: OPERATIONS EXPERT AND DISPATCH EXPERT (December 2026)
    Beginner-clarity, accuracy and depth pass over the Operations Management
    (opsexpert) and Leading the Dispatch Floor (dspexpert) tracks. Runs after
-   the lesson depth module and uses the helpers in 03zzz9z0-audit-helpers.js:
+   the lesson depth module and uses the helpers in 03zzz9z9y00-audit-helpers.js:
    - deepen2: why it matters, a worked example with real numbers, a weak vs
      good conversation, a common confusion, new practice and two new
      scenario checks per lesson (opsexpert.m1.l3 was deepened earlier, so it

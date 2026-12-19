@@ -2,7 +2,7 @@
    AUDIT: SECURITY BEGINNER (Security Fundamentals), December 2026
    Beginner-clarity, accuracy and depth pass over the fourteen Security
    Fundamentals lessons. Runs after the lesson depth module and uses the
-   audit helpers (src/03zzz9z0-audit-helpers.js):
+   audit helpers (src/03zzz9z9y00-audit-helpers.js):
    - repairExercise: fuller "why" feedback on every short explanation,
      a third real category on two-way sorts, more plausible wrong options
      on multi-selects;

@@ -1,7 +1,7 @@
 /* ===========================================================================
    AUDIT — SAFETY BEGINNER ("The Safety Desk"), December 2026
    Accuracy and beginner-clarity pass over every lesson of the track, using
-   the helpers in 03zzz9z0-audit-helpers.js. Runs after the lesson depth
+   the helpers in 03zzz9z9y00-audit-helpers.js. Runs after the lesson depth
    module, so it can repair exercises and checks that module added.
    - Facts re-checked against the current 49 CFR text (eCFR / LII mirror),
      FMCSA, DOT ODAPC and CVSA. Changed here: roadside inspection reports
