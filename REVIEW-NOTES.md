@@ -84,19 +84,17 @@ What changed:
   review stages, CPDP crash types, drug and alcohol roles (DER, MRO), steer
   tire limits, recall coverage, TAPA levels and several wrong answer keys.
 - **Depth:** Operations, Dispatch and Security lessons were about half as deep
-  as Maintenance and Safety (median depth score about 28 against about 70).
-  Every one was rewritten with plain explanations, a worked example and a
-  practical step. They now score 62 to 75.
+  as Maintenance and Safety. Master's depth modules (03zzz9z2 to 03zzz9z7)
+  now deepen them; this audit's own rewrites of the same lessons were
+  dropped to avoid doubling them (kept in git history, commit 93d8cd4).
 - **Exercises:** 680 weak exercises fixed (one-word "why" feedback, only one
   wrong option, two-bucket sorts). 12 sorting exercises stay two-bucket on
   purpose. Knowledge checks grew from 1,766 to 1,960; old ones keep their
   place so saved progress still lines up.
 - **Plain words:** every level now links the first use of each abbreviation
-  to the glossary (196 links before, 537 now). 51 new glossary terms.
+  to the glossary. 50 new glossary terms.
 - **Fictional data:** real truck-stop chains, a real-looking MC number and
   personal email domains in examples were replaced with fictional ones.
   Software & Platforms pages and the industry profile still name real
   companies on purpose.
 
-Still thin: Safety m6 (safety.m6.l1, m6.l2, safadvanced.m6.l1, m6.l3) and
-After-Hours msah m6 score 50 to 58, lower than the rest.
