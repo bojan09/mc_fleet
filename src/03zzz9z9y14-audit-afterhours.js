@@ -9,7 +9,7 @@
      explanations that say why (8-25 words), multi-selects get realistic
      wrong options, and two-way sorts get a real third category.
    Runs after the lesson depth module (03zzz9z) and the audit helpers
-   (03zzz9z0), before the final plain-language pass (03zzz9zz).
+   (03zzz9z9y00), before the final plain-language pass (03zzz9zz).
    Companies, people, units and numbers are invented for training.
    =========================================================================== */
 

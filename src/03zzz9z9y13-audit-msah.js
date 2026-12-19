@@ -1,7 +1,7 @@
 /* ===========================================================================
    AUDIT: MAINTENANCE & SAFETY AFTER-HOURS (msah, msahadvanced)
    December 2026 beginner-clarity and accuracy pass. Runs after the lesson
-   depth module and uses the helpers in 03zzz9z0-audit-helpers.js.
+   depth module and uses the helpers in 03zzz9z9y00-audit-helpers.js.
    What it does:
    - Exercise repairs from the quality worklist: explanations under four
      words rewritten, multi-selects given two or more plausible wrong
