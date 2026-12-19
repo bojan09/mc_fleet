@@ -38,6 +38,8 @@ CONTENT.push('03zzz9z4-depth-dispatch.js'); // Dispatch Beginner and Expert dept
 CONTENT.push('03zzz9z5-depth-beginner.js'); // Security and Operations Beginner depth
 CONTENT.push('03zzz9z6-depth-hiring.js'); // Safety hiring Beginner and Advanced depth
 CONTENT.push('03zzz9z7-depth-tracking.js'); // Track & Trace Beginner and Advanced depth
+CONTENT.push('03zzz9z8-depth-expert.js'); // the 25 lessons under 60 on the depth audit
+CONTENT.push('03zzz9z9-explanations-2.js'); // last explanations under six words, after all checks are in place
 // December 2026 audit, after the depth modules above so their checks keep their positions: helpers,
 // deeper lessons, exercise and fact repairs, and last the plain-language pass for every level.
 CONTENT.push(...files.filter((f) => /^03zzz9z[0-9z]/.test(f) && !CONTENT.includes(f)));
