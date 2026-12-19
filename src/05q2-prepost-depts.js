@@ -1,6 +1,7 @@
 /* ===========================================================================
    BEFORE / AFTER CHECKS for the other departments' first levels:
-   Operations, Security, After-Hours, Safety and M&S After-Hours.
+   Operations, Security, After-Hours, Safety and M&S After-Hours, plus the
+   first levels of the Dispatch and Track & Trace paths.
    Same rules as 05q-prepost.js: eight new questions per track, one or more per
    track outcome, not used anywhere else, written to the question standard
    (situations, real mistakes as wrong options, options close in length).
@@ -61,5 +62,25 @@ const PREPOST_DEPTS = {
     { t: 'mc', q: 'What should your first 30 days focus on?', o: ['Learning the procedures and who decides what', 'Approving repairs as fast as possible', 'Changing how the desk works to suit you', 'Memorizing every vendor\'s prices and phone numbers'], a: 0, e: 'Know the procedures and the people before anything else.' }
   ]
 };
+PREPOST_DEPTS.dispatch = [
+  { t: 'mc', q: 'The rate confirmation says $2,050 line haul and "detention $50/hr after 2 hours". The driver waits 5 hours. What do you bill for detention?', o: ['$150', '$250', '$100', '$50'], a: 0, e: 'Two free hours, then 3 billable hours × $50 = $150.' },
+  { t: 'mc', q: 'A driver has driven 8 hours since their last break of 30 minutes or more. What must happen before they drive again?', o: ['A break of at least 30 minutes', 'A full 10 hours off duty', 'A call to the safety department', 'Nothing until the 11th hour'], a: 0, e: '395.3 requires a 30-minute break after 8 cumulative hours of driving.' },
+  { t: 'mc', q: 'A loaded truck scales at 82,400 lb gross on an interstate with no permit. What is the problem?', o: ['It is over the 80,000 lb federal limit', 'It is under the minimum weight to drive', 'Nothing, if the axles are balanced', 'Only the trailer needs a new seal'], a: 0, e: 'The federal gross limit on the interstate is 80,000 lb without a permit.' },
+  { t: 'mc', q: 'A driver says they\'re too tired to make a 06:00 delivery. What does dispatch do?', o: ['Support the rest and move the appointment', 'Ask them to push on and rest afterwards', 'Offer a bonus if they make it on time', 'Log the delay as the driver\'s refusal'], a: 0, e: 'Pressuring a driver to break the rules is coercion (390.6).' },
+  { t: 'mc', q: 'Which dispatch instruction is complete?', o: ['Load, stops with times and zones, references, rate, special rules', '"Pick up at Harbor Foods tomorrow, call me when loaded"', 'The broker\'s phone number so the driver can sort the details', 'The rate and the delivery city, since the driver knows the rest'], a: 0, e: 'A driver needs everything to run the load without calling back.' },
+  { t: 'mc', q: 'A driver has 9 hours left on their 70-hour week and home time is due Friday. Which load fits?', o: ['A 7-hour run that ends near home', 'A 12-hour run that pays more', 'Two 6-hour runs back to back', 'Any load, then a restart on the road'], a: 0, e: 'The load must fit the weekly hours and keep the home-time promise.' },
+  { t: 'mc', q: 'Ice is forecast on the driver\'s route tonight. Who decides whether they stop?', o: ['The driver', 'The customer', 'The broker', 'The dispatcher'], a: 0, e: 'Drivers decide to stop in hazardous conditions; dispatch plans around it.' },
+  { t: 'mc', q: 'A load pays well but the pickup is 340 miles away and the driver has 4 hours of driving left. What do you check first?', o: ['Whether the pickup time fits the hours', 'Whether the broker pays within 30 days', 'Whether the receiver has a lumper', 'Whether the load is a reefer'], a: 0, e: 'A load that doesn\'t fit the hours can\'t be run legally, whatever it pays.' }
+];
+PREPOST_DEPTS.tracking = [
+  { t: 'mc', q: 'Which milestone note is complete?', o: ['"10:42 at pickup, per driver call"', '"At pickup"', '"Driver should be there by now"', '"Loaded, all good"'], a: 0, e: 'Every milestone has a time and a source.' },
+  { t: 'mc', q: 'You need a check call. The truck shows moving at 62 mph. What do you do?', o: ['Wait or send a note to call when parked', 'Call now: it is a short question', 'Text the driver and ask for a reply', 'Call the driver\'s personal phone instead'], a: 0, e: 'Drivers may not text or use a hand-held phone while driving (392.80, 392.82).' },
+  { t: 'mc', q: 'The map shows the truck at the receiver, but the last ping is 3 hours old. What can you say?', o: ['Where it was 3 hours ago, not where it is', 'It has arrived and is unloading at the dock now', 'It is on time for the delivery appointment', 'The tracking device is broken'], a: 0, e: 'The age of the last ping tells you whether a position is live.' },
+  { t: 'mc', q: 'A driver is 500 miles from the receiver with 6 hours of driving left today. What is a realistic ETA?', o: ['Tomorrow, after a 10-hour break', 'Tonight, about 8 hours from now', 'In 6 hours, at the end of the shift', 'Tonight, if traffic is light'], a: 0, e: '500 miles is more than 6 hours of driving; the ETA must include the rest.' },
+  { t: 'mc', q: 'The receiver agrees by phone to move the appointment to 16:00. What else do you need?', o: ['The change in writing, with the new time', 'Nothing: a phone call is enough', 'The driver\'s agreement to the new time', 'A new rate confirmation from the customer'], a: 0, e: 'Appointment changes are confirmed in writing to avoid disputes.' },
+  { t: 'mc', q: 'At 09:00 you learn a load will miss its 14:00 appointment. When do you tell the customer?', o: ['Now, with the new ETA and a plan', 'At 13:30, in case it catches up', 'After delivery, with the reason', 'Only if the customer asks for an update'], a: 0, e: 'Bad news early, with a plan, gives the customer time to react.' },
+  { t: 'mc', q: 'A POD photo arrives. What do you check before closing the load?', o: ['Signature, date, piece count and any exceptions', 'That the photo is in color and easy to read', 'That the driver signed it at least twice', 'That the customer\'s logo is visible on it'], a: 0, e: 'A complete POD shows who received what, when, and any shortage or damage.' },
+  { t: 'mc', q: 'A geofence alert says "arrived", but the driver says they are still 2 miles out. What do you record?', o: ['The driver\'s report, noting the early alert', 'Arrived, since the system recorded it first', 'Nothing until the two sources agree', 'Arrived, and ask the driver to hurry up'], a: 0, e: 'Geofences can fire early or late. Record the most reliable source and note the difference.' }
+];
 Object.values(PREPOST_DEPTS).forEach((qs) => qs.forEach((q) => { q.since = PREPOST_SINCE_2; }));
 Object.assign(PREPOST, PREPOST_DEPTS);

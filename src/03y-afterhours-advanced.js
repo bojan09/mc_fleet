@@ -54,7 +54,7 @@ const AFTERHOURS_ADV = {
           ] },
           check: [
             { t: 'mc', q: 'Three incidents are open. Which do you work first?', o: ['The one that called first, to be fair', 'The one where people or safety are at risk', 'The one with the most valuable load', 'The one that is quickest to close'], a: 1, e: 'Work what gets worse fastest, starting with life and safety.' },
-            { t: 'mc', q: 'What does a running board add?', o: ['A record of the calls taken, for payroll and shift reports', 'One line per case with the next check time, so nothing is forgotten', 'A list of the delays, written for the customer in the morning', 'A shared place to keep vendors\' payment codes for the night'], a: 1, e: 'It keeps every case moving and visible.' },
+            { t: 'mc', q: 'What does a running board add?', o: ['A full record of every call taken, kept for payroll and the shift reports', 'One line per case with the next check time, so nothing is forgotten', 'A list of the delays, written for the customer in the morning', 'A shared place to keep vendors\' payment codes for the night'], a: 1, e: 'It keeps every case moving and visible.' },
             { t: 'tf', q: 'Calling your team leader for help on a busy night is a sign you can\'t do the job.', a: false, e: 'Asking early prevents missed cases.' }
           ],
           takeaways: ['Work what gets worse fastest: people, vehicle, cargo, service, then what can wait.', 'Keep a running board with check times.', 'Short holds with honest callback times.', 'Ask for help before the desk is overloaded.'],
@@ -124,7 +124,7 @@ const AFTERHOURS_ADV = {
           ] },
           check: [
             { t: 'mc', q: 'When should safety hear about a crash with an injury?', o: ['In the morning handoff, with the full report', 'Right away, after 911 and the driver\'s safety', 'Only if police issue a citation', 'Once the tow is arranged'], a: 1, e: 'Reports and testing can have strict time limits.' },
-            { t: 'mc', q: 'What should the driver avoid at the scene?', o: ['Cooperating with police', 'Admitting fault or arguing about blame', 'Taking photos when it is safe', 'Calling the desk back with changes'], a: 1, e: 'Facts to police; fault is decided later.' },
+            { t: 'mc', q: 'What should the driver avoid at the scene?', o: ['Cooperating with police', 'Admitting fault or arguing about blame', 'Taking photos when it is safe', 'Calling the desk back with every change as it happens'], a: 1, e: 'Facts to police; fault is decided later.' },
             { t: 'tf', q: 'The agent decides whether a post-accident test is required.', a: false, e: 'Safety decides; the agent makes sure they know at once.' }
           ],
           takeaways: ['People, scene, notify, facts, evidence: in that order.', 'Tell your team leader and safety immediately.', 'Driver: safe, cooperative, no admissions of fault.', 'Collect police agency and report number.'],
@@ -198,7 +198,7 @@ const AFTERHOURS_ADV = {
           ] },
           check: [
             { t: 'mc', q: 'Who decides to stop driving because of hazardous conditions?', o: ['The night desk agent', 'The driver', 'The customer', 'Dispatch, based on the appointment'], a: 1, e: 'FMCSA guidance places it with the driver (49 CFR 392.14).' },
-            { t: 'mc', q: 'Where do you check for road closures?', o: ['A driver group chat', 'State 511 services and DOT road maps', 'The customer\'s website', 'Last week\'s weather report'], a: 1, e: 'Use official, current sources.' },
+            { t: 'mc', q: 'Where do you check for road closures?', o: ['Posts in a driver group chat from earlier today', 'State 511 services and DOT road maps', 'The customer\'s website', 'Last week\'s weather report'], a: 1, e: 'Use official, current sources.' },
             { t: 'tf', q: 'If a delivery is important, the agent may ask a driver to keep going in dangerous fog.', a: false, e: 'Never pressure a driver to continue; the driver decides.' }
           ],
           takeaways: ['Extreme caution, slower speed, and stop if dangerous: the driver decides.', 'Use official sources: 511, DOT maps, Weather Service.', 'Chain rules vary by state: check, don\'t guess.', 'Tell dispatch as soon as weather moves a delivery.'],
@@ -228,7 +228,7 @@ const AFTERHOURS_ADV = {
             { msg: { kind: 'good', title: 'To the after-hours team leader', text: 'Driver 31, T-150 at closed shop lot, cab heater failed, −15°F. Driver OK, cold. Options: hotel 3 mi ($119), hotel 5 mi ($95), ride service available. Loaded trailer would stay at the lot, kingpin lock on. Need approval for hotel and ride.' } }
           ] },
           check: [
-            { t: 'mc', q: 'What makes a stranded driver a priority case?', o: ['The driver is in a bad mood', 'No safe place to rest, or extreme heat or cold in the cab', 'The truck is in the shop for routine service', 'The driver asks for an earlier load'], a: 1, e: 'Safety and health come first.' },
+            { t: 'mc', q: 'What makes a stranded driver a priority case?', o: ['The driver is in a bad mood', 'No safe place to rest, or extreme heat or cold in the cab', 'The truck is in the shop for routine service', 'The driver asks for an earlier load and a different route home'], a: 1, e: 'Safety and health come first.' },
             { t: 'mc', q: 'What do you bring your team leader?', o: ['The problem, so they can find a solution', 'Options with prices and distances', 'A booking already paid for', 'The driver\'s card details'], a: 1, e: 'Decision-ready options; the leader approves.' },
             { t: 'tf', q: 'If the choice is the driver\'s safety or staying with the truck, the truck comes first.', a: false, e: 'Driver first; secure the truck and tell security.' }
           ],

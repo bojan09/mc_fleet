@@ -11,38 +11,38 @@
    - Visual Library thumbnails: precached; full photos cached once viewed (stale-while-revalidate).
    VERSION is stamped by tools/build.mjs; a new release gets a new cache and
    the old one is cleared on activate. */
-const VERSION = 'mca-26e8253042';
+const VERSION = 'mca-a17692a981';
 const APP_CACHE = `${VERSION}-app`;
 const APP_SHELL = [
   './',
   'index.html',
   'styles.css?v=8e3e5da94d',
-  'script.js?v=a3042884c6',
+  'script.js?v=b8ca9bcd6f',
   'manifest.webmanifest',
   'theme.js',
   // Lesson text per track (tools/build.mjs fills this list).
   // content:start
-  'content/beginner.json?v=f2dc9244ed',
-  'content/advanced.json?v=9b5b462431',
-  'content/expert.json?v=2442f1f78f',
-  'content/operations.json?v=d24b1f0fca',
-  'content/opsadvanced.json?v=719af418d0',
-  'content/opsexpert.json?v=0ef972d952',
-  'content/security.json?v=95c62a4bd3',
+  'content/beginner.json?v=b7d6d8bf6c',
+  'content/advanced.json?v=dc1658a8cc',
+  'content/expert.json?v=c11ef60044',
+  'content/operations.json?v=fd04b9b41e',
+  'content/opsadvanced.json?v=a2c39a06c0',
+  'content/opsexpert.json?v=f6a70270e1',
+  'content/security.json?v=7800ad06bc',
   'content/secadvanced.json?v=01b18fede0',
   'content/secexpert.json?v=47c8c6cd62',
-  'content/afterhours.json?v=f066ea4554',
-  'content/afhadvanced.json?v=7bd8ed1cec',
-  'content/afhexpert.json?v=400b5ad127',
-  'content/dispatch.json?v=2566eb646f',
-  'content/dspexpert.json?v=87f406590c',
-  'content/safety.json?v=b8344f05bf',
+  'content/afterhours.json?v=a0a3f5a2fb',
+  'content/afhadvanced.json?v=1955582a50',
+  'content/afhexpert.json?v=fab14bcb01',
+  'content/dispatch.json?v=1982ff8e24',
+  'content/dspexpert.json?v=b3b6fb48bf',
+  'content/safety.json?v=cbffd95372',
   'content/safadvanced.json?v=37a62e9dd5',
-  'content/safexpert.json?v=c8b242ef16',
+  'content/safexpert.json?v=a7fee20f90',
   'content/msah.json?v=8b9ce788ca',
   'content/msahadvanced.json?v=04ee4dbbc5',
   'content/tracking.json?v=64c51a74fe',
-  'content/ttadvanced.json?v=25a6ac8b4e',
+  'content/ttadvanced.json?v=65d142f582',
   'content/software.json?v=0d40c85e71',
   'content/finals.json?v=1dede807d9',
   // content:end

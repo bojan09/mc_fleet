@@ -39,6 +39,7 @@ CONTENT.push('03zzz9z5-depth-beginner.js'); // Security and Operations Beginner 
 CONTENT.push('03zzz9z6-depth-hiring.js'); // Safety hiring Beginner and Advanced depth
 CONTENT.push('03zzz9z7-depth-tracking.js'); // Track & Trace Beginner and Advanced depth
 CONTENT.push('03zzz9z8-depth-expert.js'); // the 25 lessons under 60 on the depth audit
+CONTENT.push('03zzz9z9-explanations-2.js'); // last explanations under six words, after all checks are in place
 const LIGHT = ['id', 'title', 'minutes']; // lesson fields kept in script.js
 const missing = CONTENT.filter((f) => !files.includes(f));
 if (missing.length) throw new Error(`content modules not found: ${missing.join(', ')}`);
