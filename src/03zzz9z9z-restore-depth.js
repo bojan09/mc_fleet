@@ -8,7 +8,7 @@
 
    For each listed lesson it takes out what master's depth modules added to
    the body, practice, takeaways, tips and mistakes (recorded by
-   03zzz9z-depth-tracker.js), keeps master's knowledge checks where they are,
+   03zzz9z1-depth-tracker.js), keeps master's knowledge checks where they are,
    and appends the audit's content and checks after them. Saved progress
    stays valid: no check moves, master's checks keep their ids, and the
    audit's checks get new positions after them. The lesson's main practice
