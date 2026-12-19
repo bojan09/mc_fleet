@@ -399,7 +399,7 @@ enrich('safety.m3.l2', { add: [
 enrich('safety.m4.l2', { add: [
   { ig: 'ladder', icon: 'clipboard', title: 'Roadside inspection levels', levels: [
     { t: 'Level V', d: 'Vehicle only, no driver' }, { t: 'Level III', d: 'Driver and paperwork' }, { t: 'Level II', d: 'Walk-around' }, { t: 'Level I', d: 'Full inspection' }
-  ], note: 'Out of service: no movement until fixed. Certify corrections and return the report within 15 days. Dispute real errors through DataQs.' }
+  ], note: 'Out of service: no movement until fixed. Certify corrections within 15 days; return the report only if the state asks. Dispute real errors through DataQs.' }
 ] });
 enrich('safety.m5.l2', { add: [
   { ig: 'process', icon: 'shield', title: 'Speaking up', items: [

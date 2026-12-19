@@ -77,12 +77,12 @@ lessonAt('advanced.m1.l1').check.push(
 /* ---- Advanced 4.3: tire leaks and under-inflation ---- */
 enrich('advanced.m4.l3', { add: [
   { h: 'Leaks and low pressure: the most common out-of-service tire call' },
-  `Tread depth gets the attention, but a leaking or under-inflated tire is the single most common vehicle out-of-service violation in recent FMCSA data. A tire run low builds heat, damages its casing and can fail at speed, often taking its dual partner with it.`,
+  `Tread depth gets the attention, but a leaking or under-inflated tire is one of the most common reasons a truck is put out of service at roadside: in CVSA\'s International Roadcheck results, tires rank second only to brakes. A tire run low builds heat, damages its casing and can fail at speed, often taking its dual partner with it.`,
   { table: { head: ['What the driver reports', 'What it means', 'What you do'], rows: [
     ['Flat, or a hiss you can hear', 'Out of service (49 CFR 393.75(a)(3))', 'Unit stays parked. Send mobile tire service with axle, side and position.'],
-    ['Gauge reading under half of the pressure on the sidewall', 'Recorded as out of service at roadside', 'Same as a flat: send service to the unit.'],
+    ['Gauge reading at half or less of the maximum pressure molded on the sidewall', 'Recorded as out of service at roadside', 'Same as a flat: send service to the unit.'],
     ['A few psi low, no hiss', 'Too low for the load is still a violation (49 CFR 393.75(i)(1))', 'Have it aired up and checked for a slow leak at the next safe stop or shop.'],
-    ['TPMS alert, one position', 'A real leak until proven otherwise', 'Ask for a gauge reading on that tire and its dual partner.']
+    ['TPMS (tire pressure monitor) alert, one position', 'A real leak until proven otherwise', 'Ask for a gauge reading on that tire and its dual partner.']
   ] } },
   { callout: { kind: 'tip', title: 'Ask for the number', text: 'Ask the driver for the pressure reading and the pressure molded on the sidewall. "It looks a little low" is not enough to decide whether the truck can move.' } }
 ] });
@@ -173,7 +173,7 @@ lessonAt('expert.m6.l1').check.push(
 enrich('beginner.m8.l1', { add: [
   { h: 'The end-of-shift handover' },
   `Breakdowns do not stop at shift change. The next coordinator needs one short note that says what is open, what is waiting, and when to call you. Write it before you leave, every shift.`,
-  { msg: { kind: 'note', title: 'Handover · Tue 18:00 → night (R. Diaz)', text: 'OPEN\n• T-133: trailer brake out of service at the I-20 scale. Mobile tech on site, ETR 19:30. Roadside report to certify by 11/20.\n• T-126: water pump leak. Delta Diesel warranty diagnosis tomorrow 08:00.\n\nWAITING\n• T-101: clutch $4,820. Fleet manager approval asked 16:10.\n• T-118: reman alternator core return pending ($90 credit).\n\nDUE SOON\n• TR-540: annual inspection 11/09.\n• T-122: PM-B in 1,200 mi.\n\nCALL ME IF\n• T-133 ETR slips past 21:00 (load due 07:00).' } },
+  { msg: { kind: 'note', title: 'Handover · Tue 18:00 → night (R. Diaz)', text: 'OPEN\n• TR-518 (with T-133): trailer brake out of service at the I-20 scale. Mobile tech on site, ETR 19:30. Roadside report to certify by 11/20.\n• T-126: water pump leak. Delta Diesel warranty diagnosis tomorrow 08:00.\n\nWAITING\n• T-101: clutch $4,820. Fleet manager approval asked 16:10.\n• T-118: remanufactured alternator, old part (core) return pending ($90 credit).\n\nDUE SOON\n• TR-540: annual inspection 11/09.\n• T-122: PM due in 1,200 mi.\n\nCALL ME IF\n• TR-518 ETR slips past 21:00 (load due 07:00).' } },
   { callout: { kind: 'tip', title: 'Four headings', text: 'Open, waiting, due soon, call me if. If a case is not in the note, the next shift does not know it exists.' } }
 ] });
 lessonAt('beginner.m8.l1').check.push(

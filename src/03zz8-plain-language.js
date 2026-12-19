@@ -15,7 +15,11 @@ const PLAIN_TERMS = {
   MC: 'MC number', OOS: 'OOS', PHMSA: 'PHMSA', PO: 'PO', POD: 'POD', RODS: 'RODS', SAFER: 'SAFER', SAP: 'SAP', SCR: 'SCR',
   TMS: 'TMS', TONU: 'TONU', USDOT: 'USDOT number', VIN: 'VIN'
 };
-(() => {
+// The pass is a function so it can run again at the end of the build
+// (03zzz9zz-plain-language-all.js) over text added later and over the
+// Advanced and Expert levels too. Running it twice changes nothing twice:
+// an abbreviation already linked or spelled out in a lesson is left alone.
+function plainLanguagePass(tierOk) {
   const acr = Object.keys(PLAIN_TERMS).sort((a, b) => b.length - a.length).join('|');
   // An abbreviation on its own (optionally plural "DVIRs"), not part of a unit or load number such as "DC-4" or "MC-1234".
   const RE = new RegExp(`(^|[^\\w\\[|\\-/#])(${acr})(s?)(?![\\w\\-/])`, 'g');
@@ -32,7 +36,7 @@ const PLAIN_TERMS = {
     }).join('');
   };
   const textOf = (l) => JSON.stringify([l.body, l.example, l.practical, l.takeaways, l.tips, l.mistakes, l.check]);
-  TRACKS.filter((t) => t.tier === 'Beginner').forEach((t) => t.modules.forEach((m) => m.lessons.forEach((l) => {
+  TRACKS.filter((t) => tierOk(t.tier)).forEach((t) => t.modules.forEach((m) => m.lessons.forEach((l) => {
     const all = textOf(l);
     const done = new Set();
     Object.keys(PLAIN_TERMS).forEach((a) => {
@@ -55,4 +59,5 @@ const PLAIN_TERMS = {
     // Question wording is shown with the same markup, so an abbreviation first met in a question gets its link too.
     (l.check || []).forEach((q) => { q.q = fix(q.q); });
   })));
-})();
+}
+plainLanguagePass((tier) => tier === 'Beginner');

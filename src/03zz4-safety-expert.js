@@ -13,8 +13,14 @@
      driver's sight lines; amended 2022).
    - 49 CFR 380 subpart F (entry-level driver training from a provider on
      FMCSA's Training Provider Registry, since February 7, 2022).
-   - 49 CFR 385.17 (rating upgrade requests), Part 385 Appendix B (acute and
-     critical violations), 390.6 (coercion).
+   - 49 CFR 385.17 (rating upgrade requests; 385.17(e): for a proposed or
+     final Unsatisfactory rating FMCSA reviews within 45 days, 30 days for
+     passenger and placardable hazmat carriers), Part 385 Appendix B (acute and
+     critical violations; a pattern is more than one violation and at least
+     10% of records examined), 390.6 (coercion).
+   - FMCSA CPDP: requests filed in DataQs; 21 eligible crash types for crashes
+     on or after Dec 1, 2024, including any crash where video shows the
+     sequence of events (checked December 2026).
    Industry practice (crash review boards, leading/lagging indicators, loss
    runs, coaching programs) is described generically; no vendor, insurer or
    benchmark figures are given because they vary by carrier.
@@ -96,7 +102,7 @@ const SAFETY_EXP = {
               ['Exception to a safety policy', 'Named senior manager, in writing', 'Safety lead']
             ] } },
             `Your carrier sets the real owners and limits. Write them down so a night-shift coordinator knows who to call.`,
-            { callout: { kind: 'warning', title: 'Stop-work authority', text: 'Anyone should be able to stop a load for a safety reason without fear. Pressure to run anyway can be coercion under 49 CFR 390.6. Leaders protect the person who stopped it, then review the facts.' } }
+            { callout: { kind: 'warning', title: 'Stop-work authority', text: 'Anyone should be able to stop a load for a safety reason without fear. Pressuring a driver to run anyway can be [[Coercion|coercion]] under 49 CFR 390.6. Leaders protect the person who stopped it, then review the facts.' } }
           ],
           example: { title: 'The exception nobody approved', text: 'A driver manager let a driver with an expired medical card run "just one more load" because the exam was booked. No policy said who could approve exceptions, so he assumed he could. The lead wrote a one-page rule: qualification has no exceptions; other policy exceptions need a named senior manager, in writing, logged by safety.' },
           practical: { title: 'Rewrite the policy', blocks: [
@@ -126,7 +132,7 @@ const SAFETY_EXP = {
           id: 'l1', title: 'Leading and Lagging Indicators', minutes: 12,
           objectives: ['Tell leading from lagging indicators', 'Normalize measures so fleets and months compare fairly', 'Pick a small set of measures that drive action'],
           body: [
-            `**Lagging indicators** count harm after it happens. **Leading indicators** show the behaviors and checks that come before harm.`,
+            `**[[Lagging indicator|Lagging indicators]]** count harm after it happens. **[[Leading indicator|Leading indicators]]** show the behaviors and checks that come before harm.`,
             { table: { head: ['Lagging (results)', 'Leading (activity and behavior)'], rows: [
               ['Recordable crashes', 'Coaching sessions done on time'],
               ['Injuries and claims', 'Speeding and hard-braking events per 1,000 miles'],
@@ -204,11 +210,12 @@ const SAFETY_EXP = {
           id: 'l1', title: 'Running a Crash Review Board', minutes: 13,
           objectives: ['Set up a fair, consistent crash review', 'Separate the internal review from FMCSA\'s CPDP', 'Decide outcomes from facts and a written standard'],
           body: [
-            `A **crash review board** decides, for internal purposes, whether our driver could reasonably have prevented a crash, and what we change. It is separate from FMCSA\'s Crash Preventability Determination Program (CPDP).`,
+            `A **[[Crash review board|crash review board]]** decides, for internal purposes, whether our driver could reasonably have prevented a crash, and what we change. It is separate from FMCSA\'s Crash Preventability Determination Program (CPDP).`,
             { table: { head: ['', 'Internal review board', 'FMCSA CPDP'], rows: [
               ['Purpose', 'Coaching, policy and equipment changes', 'How a crash shows in FMCSA data'],
               ['Decided by', 'Carrier\'s board, per its standard', 'FMCSA reviewers'],
-              ['Covers', 'Any crash or incident the carrier chooses', 'Eligible crash types only']
+              ['How it starts', 'The carrier calls a board meeting', 'A request filed in [[DataQs|DataQs]], with the police report (and video or photos if you have them)'],
+              ['Covers', 'Any crash or incident the carrier chooses', 'Eligible crash types only: 21 types for crashes since Dec 1, 2024, including any crash where video shows how it happened']
             ] } },
             { h: 'How a good board works' },
             { ol: ['Same written standard every time (for example: did our driver do everything reasonable to avoid it?)', 'Facts first: police report, video, ELD data, photos, statements', 'Board members not directly involved with the driver', 'The driver can give their account', 'Outcome, coaching and system fixes recorded', 'Follow-up date set'] },
@@ -289,7 +296,7 @@ const SAFETY_EXP = {
             ] },
             { h: 'Rules for footage' },
             { ul: ['Written policy: what is recorded, who may view it, why, how long it is kept', 'Viewing limited to trained, named roles', 'Inward-facing cameras and audio: check state privacy and consent laws and the carrier\'s legal advice', 'Positive events (good catches) are recognized too'] },
-            { callout: { kind: 'info', title: 'Mounting', text: '49 CFR 393.60(e) allows safety devices on the windshield up to 8.5 inches below the top of the wiper sweep or 7 inches above the bottom, outside the driver\'s sight lines to the road and signs.' } },
+            { callout: { kind: 'info', title: 'Mounting', text: '49 CFR 393.60(e) allows vehicle safety technology, such as a road-facing camera or a collision-warning sensor, on the windshield up to 8.5 inches below the top of the wiper sweep or up to 7 inches above the bottom of it, outside the driver\'s sight lines to the road and signs. Other devices, like antennas and toll transponders, must sit within 6 inches of the top of the windshield and outside the wiper sweep.' } },
             `Data vendors change features often. Use your system\'s own help for menu names; this lesson covers the program, not the software.`
           ],
           example: { title: 'Coaching that worked', text: 'A driver had eight following-distance events in two weeks. The coach watched three clips with him, asked what was happening (late on every leg), agreed a target, and checked again in two weeks: one event. The coach also passed the scheduling issue to operations.' },
@@ -357,7 +364,7 @@ const SAFETY_EXP = {
           body: [
             `Some training is required by rule; most of a good program is the carrier\'s own choice, aimed at its own risks.`,
             { table: { head: ['Training', 'Required?', 'Source'], rows: [
-              ['Entry-level driver training before a first Class A/B CDL (and some endorsements)', 'Yes, from a provider on FMCSA\'s Training Provider Registry', '49 CFR 380 subpart F (since Feb 7, 2022)'],
+              ['Entry-level driver training (ELDT) before a first Class A or B CDL, an upgrade from B to A, or a first passenger, school bus or hazmat endorsement', 'Yes, from a provider on FMCSA\'s Training Provider Registry', '49 CFR 380 subpart F (since Feb 7, 2022)'],
               ['Hazmat employee training', 'Yes, at least every 3 years', '49 CFR 172.704'],
               ['Reasonable suspicion training for supervisors', 'Yes, 60 min drugs + 60 min alcohol', '49 CFR 382.603'],
               ['Company onboarding, defensive driving, securement refreshers', 'Company choice', 'Your risk data']
@@ -388,16 +395,16 @@ const SAFETY_EXP = {
           id: 'l2', title: 'Mock Audits and Rating Upgrades', minutes: 13,
           objectives: ['Run a mock audit that finds problems first', 'Prioritize acute and critical gaps', 'Build an upgrade request with evidence'],
           body: [
-            `A **mock audit** is your own investigation, run before FMCSA\'s. It uses the same records and the same idea of acute and critical violations (Part 385, Appendix B).`,
+            `A **mock audit** is your own investigation, run before FMCSA\'s. It uses the same records and the same idea of acute and critical violations (Part 385, Appendix B). An **acute** violation is so serious that even one case must be fixed at once, for example letting a driver with no valid CDL drive. A **critical** violation shows a breakdown in how the carrier manages safety, for example false logs or trucks never given their annual inspection; it counts when there is a pattern: more than one violation, and at least 10% of the records checked.`,
             { ig: 'process', icon: 'clipboard', title: 'Mock audit steps', items: [
               { icon: 'search', t: 'Sample', d: 'Pick drivers and units at random, plus known problem areas' },
-              { icon: 'file', t: 'Check', d: 'DQ files, D&A program, HOS, maintenance, crash register, hazmat' },
+              { icon: 'file', t: 'Check', d: 'DQ files, drug and alcohol (D&A) testing program, HOS, maintenance, crash register, hazmat' },
               { icon: 'alert', t: 'Grade', d: 'Mark acute and critical gaps first' },
               { icon: 'wrench', t: 'Fix', d: 'Corrective action plan: owner, date, proof' },
               { icon: 'check-circle', t: 'Recheck', d: 'Sample again after the fixes' }
             ] },
             { h: 'After a poor rating' },
-            `A carrier rated Conditional or Unsatisfactory can ask FMCSA for an upgrade under 49 CFR 385.17 once it has fixed the problems. The request needs **evidence**: the corrective action plan and proof each action is in place.`,
+            `FMCSA gives carriers one of three [[Safety rating|safety ratings]] after an investigation: Satisfactory, Conditional or Unsatisfactory. A carrier rated Conditional or Unsatisfactory (proposed or final) can ask FMCSA for an upgrade under 49 CFR 385.17 once it has fixed the problems. The request needs **evidence**: the corrective action plan and proof each action is in place.`,
             { table: { head: ['Finding', 'Weak response', 'Strong response'], rows: [
               ['False logs', '"Drivers were told"', 'New log audit process, monthly results, discipline records'],
               ['No annual inspections on 6 trailers', '"Inspections done"', 'Reports for every unit, plus an expiry tracker and owner'],
@@ -405,7 +412,7 @@ const SAFETY_EXP = {
             ] } },
             { callout: { kind: 'warning', title: 'Honesty', text: 'Never create or back-date records to pass an audit. Corrections are dated today and explained.' } }
           ],
-          example: { title: 'Upgrade in 45 days', text: 'A carrier got a Conditional rating for HOS and maintenance findings. The lead submitted a corrective action plan with 3 months of log audit results, annual inspection reports for every unit and a new expiry tracker. FMCSA reviewed the request and upgraded the rating to Satisfactory.' },
+          example: { title: 'Upgrade in 45 days', text: 'A dry-van carrier (no hazmat, no passengers) got a proposed Unsatisfactory rating for HOS and maintenance findings. The lead submitted a corrective action plan with 2 months of log audit results, annual inspection reports for every unit and a new expiry tracker. For an Unsatisfactory rating, FMCSA must review the request within 45 days for a carrier like this (30 days for passenger and placardable hazmat carriers). It reviewed the evidence and upgraded the rating.' },
           practical: { title: 'Mock audit order', blocks: [
             { exercise: { type: 'order', prompt: 'Order the mock audit steps.', items: ['Pick a sample of drivers and units', 'Check records against the rules', 'Grade acute and critical gaps first', 'Write the corrective action plan', 'Re-sample after the fixes'] } }
           ] },
@@ -422,7 +429,7 @@ const SAFETY_EXP = {
           id: 'l3', title: 'Losses, Insurance and Reporting Up', minutes: 12,
           objectives: ['Read a loss run for patterns', 'Explain how safety results connect to insurance', 'Report risk to leadership with a clear ask'],
           body: [
-            `Insurers look at a carrier\'s **loss runs** (its history of claims) and its safety data when they set terms. A safety lead should read the loss run as carefully as the CSA profile.`,
+            `Insurers look at a carrier\'s **[[Loss run|loss runs]]** (its history of claims) and its safety data when they set terms. A safety lead should read the loss run as carefully as the CSA profile. Each claim shows what has been **paid** and what is **reserved**: the money the insurer sets aside for what an open claim is still expected to cost.`,
             { table: { head: ['Loss run field', 'What to look for'], rows: [
               ['Date and type of loss', 'Clusters by type, terminal, season or driver tenure'],
               ['Paid and reserved amounts', 'A few large claims vs many small ones'],

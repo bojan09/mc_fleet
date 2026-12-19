@@ -152,7 +152,7 @@ const AFTERHOURS = {
           check: [
             { t: 'mc', q: 'What do you ask first on a breakdown call?', o: ['The unit number', 'Whether anyone is hurt', 'What the load is', 'Whether the driver has photos'], a: 1, e: 'Safety comes before details.' },
             { t: 'mc', q: 'Within how long must warning devices be placed for a truck stopped on the shoulder?', o: ['Within 10 minutes', 'Within 30 minutes', 'Within 1 hour', 'Only if it stays overnight'], a: 0, e: 'Under 49 CFR 392.22, hazard flashers go on at once and warning devices (triangles) must be placed within 10 minutes. Waiting 30 minutes or longer leaves the truck unprotected on the shoulder when crashes are most likely.' },
-            { t: 'tf', q: 'After an injury crash, safety should hear about it in the morning handoff.', a: false, e: 'False. Tell safety right away. Post-accident drug and alcohol tests have strict time limits (alcohol within 8 hours, drugs within 32), and some reports are due quickly. Morning is too late for tests that had to start overnight.' }
+            { t: 'tf', q: 'After an injury crash, safety should hear about it in the morning handoff.', a: false, e: 'False. Tell safety right away. Post-accident drug and alcohol tests have strict time limits (an alcohol test is due within 2 hours and can\'t be done after 8; a drug test within 32 hours), and some reports are due quickly. Morning is too late for tests that had to start overnight.' }
           ],
           takeaways: ['First: is anyone hurt, and is the truck in a safe place?', 'Lane or shoulder: flashers at once, warning devices within 10 minutes.', 'Injury, fire, in a lane, hazmat leak: 911 first.', 'Tell your team leader and safety at once about injuries and crashes.'],
           tips: ['Keep your voice slow and plain; a calm agent calms the driver.', 'Write the time of each instruction you gave.'],
@@ -175,7 +175,7 @@ const AFTERHOURS = {
               ['Photos', 'Damage, dash lamps, tire, estimate', 'Shows what words miss']
             ] } },
             { h: 'A location someone else can find' },
-            `"Near Dallas" isn't a location. Ask for the highway, the direction of travel and the nearest mile marker or exit. Off the highway, get a full street address or the business name. If your telematics shows the truck, compare: a mismatch is worth a question.`,
+            `"Near Dallas" isn't a location. Ask for the highway, the direction of travel and the nearest mile marker or exit. Off the highway, get a full street address or the business name. If your [[Telematics|telematics]] (the GPS tracking on the truck) shows where the truck is, compare: a mismatch is worth a question.`,
             { h: 'Read it back' },
             `Read back numbers: unit, trailer, mile marker, callback number. Say letters with the phonetic alphabet ("T as in Tango"). Most wrong addresses and unit numbers are caught in this ten-second step.`,
             { callout: { kind: 'tip', title: 'Use the tool', text: 'The Call intake tool in Desk Tools lists what is still missing and builds the case note as you type. The Spell it helper reads numbers back in the phonetic alphabet.' } },
@@ -288,7 +288,7 @@ const AFTERHOURS = {
             { h: 'The reefer facts' },
             { table: { head: ['Ask', 'Why'], rows: [
               ['Set point (what the reefer should hold)', 'The target for this load'],
-              ['Actual box or return-air temperature', 'How far off it is, and in which direction'],
+              ['Actual box temperature (or [[Return air|return-air]] temperature: the air coming back from the cargo)', 'How far off it is, and in which direction'],
               ['Is the unit running? Any alarm code or message?', 'Shut down is worse than a warning'],
               ['Fuel level on the reefer tank', 'An empty tank is a common, easy cause'],
               ['What the load is, and the delivery time', 'Frozen, fresh or pharma tolerate different drifts'],
@@ -299,7 +299,7 @@ const AFTERHOURS = {
             { callout: { kind: 'tip', title: 'Simple checks first', text: 'Ask the driver to check the reefer fuel level and whether the unit is switched on and in the right mode. Some faults are a full tank away from fixed. Don\'t ask the driver to open the doors on a sealed load; that is the customer\'s and your team leader\'s decision.' } },
             { callout: { kind: 'warning', title: 'Units matter', text: 'Most US reefers show °F. If you need °C, use the Unit converter in Desk Tools and write both in the note.' } }
           ],
-          example: { title: 'The empty tank', text: 'At 04:10 a driver reports the reefer stopped, set 34°F, box 39°F, loaded with produce. The agent asks about the reefer fuel: the gauge is near empty. The driver is 6 miles from a truck stop with diesel. The agent tells the team leader, who agrees the driver fuels and restarts. By 04:50 the unit is running and pulling down. All of it goes in the note with the temperatures and times.' },
+          example: { title: 'The empty tank', text: 'At 04:10 a driver reports the reefer stopped, set 34°F, box 39°F, loaded with produce. The agent asks about the reefer fuel: the gauge is near empty. The driver is 6 miles from a truck stop with diesel. The agent checks the driver has driving hours left and tells the team leader, who agrees the driver fuels and restarts. By 04:50 the unit is running and pulling down. All of it goes in the note with the temperatures and times.' },
           practical: { title: 'Reefer note', blocks: [
             { msg: { kind: 'good', title: 'Escalation summary', text: 'TR-702 loaded frozen, set 0°F, box 18°F at 23:40, was 9°F at 23:10. Unit shut down, alarm on display. Fuel 3/4. Delivery 07:00. Reefer vendor available, ETA 80 min, estimate $380. Need decision: service tonight or swap trailer at 05:00.' } }
           ] },
@@ -324,12 +324,13 @@ const AFTERHOURS = {
               ['30-minute break after 8 hours of driving', 'Plan it into the route after the repair'],
               ['Adverse driving conditions can extend the limits by up to 2 hours', 'Only for conditions not known at the start; the driver and safety decide']
             ] } },
+            `**On duty** means working: driving, but also fueling, inspecting the truck or staying with a broken-down truck for road service. **Off duty** means free of all work. The 14-hour window starts when the driver first comes on duty and keeps running through waits and breaks; only 10 hours off duty in a row starts a new one (split sleeper-berth rest is a special case for safety to judge).`,
             `The driver and their electronic logging device (ELD) show the exact hours left. Ask for them; don't guess. Log questions and edits belong to safety or compliance, not to the night desk.`,
             { callout: { kind: 'safety', title: 'No pressure to break the rules', text: 'Federal rules prohibit coercing a driver to operate in violation of the safety regulations, including Hours of Service (49 CFR 390.6). Never suggest a driver "push through" on hours or drive a truck they say is unsafe. If a plan only works by breaking a rule, the plan is wrong: escalate.' } },
             { h: 'Welfare' },
             { ul: ['Is the driver somewhere safe, with food, water and a restroom?', 'Do they sound unwell, confused or very tired? Ask directly and kindly.', 'In extreme heat or cold with a dead truck, a hotel or a ride may be needed: your team leader decides on the cost.', 'If the driver may be in danger, call 911 first.'] }
           ],
-          example: { title: 'The repair that didn\'t fit', text: 'A shop can finish a repair at 04:30. The driver came on duty at 15:00, so their 14-hour window ends at 05:00: they could drive only 30 minutes after the repair. The agent tells the team leader and dispatch: the driver rests after the repair and dispatch moves the delivery, or a relay driver is found. Nobody suggests pushing on.' },
+          example: { title: 'The repair that didn\'t fit', text: 'A shop can finish a repair at 04:30. The driver came on duty at 15:00, so their 14-hour window ends at 05:00: they could drive only 30 minutes after the repair. The agent tells the team leader and dispatch: the driver rests after the repair and dispatch moves the delivery, or a [[Relay|relay]] driver (a fresh driver who takes the truck on) is found. Nobody suggests pushing on.' },
           practical: { title: 'What would you say?', blocks: [
             { dialog: [
               ['Driver', 'I\'m beat, but if you need me to I\'ll keep going after they fix it.'],

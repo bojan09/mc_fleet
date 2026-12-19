@@ -20,7 +20,8 @@
      395.34 (ELD malfunction), 390.6 (coercion).
    - 49 CFR 392.7, 396.11 (DVIR; kept 3 months), 396.17 and 396.21 (annual
      inspection every 12 months; report kept 14 months), 396.9 (roadside
-     report certified and returned within 15 days).
+     report: corrections certified within 15 days, the form returned only if
+     the issuing state asks since July 22, 2026, a copy kept 12 months).
    - CVSA North American Standard Out-of-Service Criteria, 2026 edition in
      effect April 1, 2026 (adds ELD tampering; English language proficiency
      out-of-service since June 25, 2025).
@@ -87,7 +88,7 @@ const SAFETY = {
             { t: 'scenario', q: 'An inspector puts a truck out of service using a set list of conditions. Who writes that list?', o: ['CVSA', 'The carrier', 'The broker', 'The state DMV'], a: 0, e: 'CVSA sets the North American Standard Out-of-Service Criteria.' },
             { t: 'wwyd', q: 'A dispatcher hears that a driver\'s license was suspended last week. You:', o: ['Tell safety now; they decide if he may drive', 'Let the driver finish the week, then tell safety about it', 'Ask the driver if it\'s true and decide yourself', 'Move the driver to local loads in the meantime'], a: 0, e: 'Whether a driver may drive is safety\'s decision.' }
           ],
-          takeaways: ['Safety owns qualification, testing, hours, inspections, crashes and records.', 'FMCSA writes the rules; states and CVSA enforce them on the road.', 'Every department follows the rules for its own work.', 'Driver eligibility, crashes, OOS and audits go to safety.'],
+          takeaways: ['Safety owns qualification, testing, hours, inspections, crashes and records.', 'FMCSA writes the rules; state officers enforce them on the road, using CVSA\'s out-of-service criteria.', 'Every department follows the rules for its own work.', 'Driver eligibility, crashes, OOS and audits go to safety.'],
           tips: ['Keep the safety contact list where you can see it.', 'Pass facts, not guesses.'],
           mistakes: ['Deciding a driver may drive "just this once".', 'Sitting on a roadside report until the week ends.']
         },
@@ -142,7 +143,7 @@ const SAFETY = {
           body: [
             `Before a driver can drive for a carrier, and for as long as they do, the carrier must be able to show the driver is **qualified**. The proof lives in the **driver qualification (DQ) file** (49 CFR 391.51).`,
             { h: 'What goes in it' },
-            { ul: ['**Employment application** (391.21)', '**Driving record (MVR) inquiry** to each state where the driver held a license in the past 3 years, at hire (391.23)', '**Safety performance history** from DOT-regulated employers in the past 3 years (391.23)', '**Road test** certificate, or an accepted equivalent such as a valid CDL (391.31, 391.33)', '**Medical** proof: the examiner\'s certificate or, for CDL drivers, the state record (391.43, 391.51)', '**Annual review**: a new driving record every 12 months and a review of it (391.25)'] },
+            { ul: ['**Employment application** (391.21)', '**Driving record (MVR) inquiry** to each state where the driver held a license in the past 3 years, at hire (391.23)', '**Safety performance history** from DOT-regulated employers in the past 3 years (391.23). The replies are kept next to the DQ file, in a separate, locked **driver investigation history file** (391.53)', '**Road test** certificate, or an accepted equivalent such as a valid CDL (391.31, 391.33)', '**Medical** proof: the examiner\'s certificate or, for CDL drivers, the state record (391.43, 391.51)', '**Annual review**: a new driving record every 12 months and a review of it (391.25)'] },
             { ig: 'process', icon: 'user', title: 'Hire to annual review', items: [
               { icon: 'file', t: 'Apply', d: 'Application, 3-year history' },
               { icon: 'search', t: 'Check', d: 'MVRs, past employers, Clearinghouse' },
@@ -178,7 +179,7 @@ const SAFETY = {
           body: [
             `A commercial driver must be physically qualified. A medical examiner listed on FMCSA's **National Registry** examines the driver and decides. The certificate is valid for **up to 24 months**; the examiner may set a shorter period to monitor a condition such as high blood pressure.`,
             { h: 'National Registry II' },
-            `Since **June 23, 2025**, examiners send results for CDL and CLP holders electronically to FMCSA, which passes them to the driver's state. The medical status then appears on the **state driving record**, which the carrier checks. Drivers no longer hand paper certificates to the state, but a driver with a **medical variance** (such as a vision or diabetes exemption) must still carry it.`,
+            `Since **June 23, 2025**, examiners send results for CDL and CLP holders electronically to FMCSA, which passes them to the driver's state. The medical status then appears on the **state driving record**, which the carrier checks. Drivers no longer hand paper certificates to the state, but a driver with a **medical variance** (an FMCSA exemption letter, or a Skill Performance Evaluation certificate for a driver who has lost a limb) must still carry it while on duty, because the variance isn\'t on the state record.`,
             { callout: { kind: 'warning', title: 'Expired means not qualified', text: 'When a medical certificate expires, the driver is not medically qualified and must not drive a CMV until a new exam is done. Safety removes them from the board; dispatch replans.' } },
             { h: 'Who does what' },
             { compare: {
@@ -217,7 +218,7 @@ const SAFETY = {
             { h: 'Your part' },
             `If you are told a driver has been selected for a random test, get them there **promptly**: once notified, they go straight to the collection site. Never warn a driver in advance, and report any sign of impairment to a trained supervisor or safety at once.`
           ],
-          example: { title: 'Straight to the clinic', text: 'Safety notifies dispatch at 10:00 that driver 309 was selected. Dispatch reroutes the driver, who is 20 minutes away, straight to the clinic and replans the afternoon load. Nobody tells the driver why the route changed until safety does.' },
+          example: { title: 'Straight to the clinic', text: 'Safety notifies dispatch at 10:00 that driver 309 was selected. Dispatch tells the driver, who is 40 minutes away, that he is needed for a test and must go straight to the clinic, with no other detail, and replans the afternoon load. Nobody tells dispatch the result; the DER only says when the driver is available again.' },
           practical: { title: 'Which test?', blocks: [
             { exercise: { type: 'classify', prompt: 'Which test applies?', categories: ['Pre-employment', 'Random', 'Reasonable suspicion', 'Return-to-duty'], items: [
               { text: 'A new hire before their first load', answer: 'Pre-employment', why: 'Negative result needed before safety-sensitive work.' },
@@ -253,7 +254,7 @@ const SAFETY = {
               ['60/70 hours', 'On duty in 7/8 days; a 34-hour restart resets it']
             ] } },
             { h: 'Violations safety looks for' },
-            { ul: ['Driving past 11 or past the 14-hour window', 'Missing 30-minute break', 'Over 60/70 hours', 'Driving time logged as on duty or off duty', '**Unassigned driving** nobody claims', 'Personal conveyance used to move a load'] },
+            { ul: ['Driving past 11 or past the 14-hour window', 'Missing 30-minute break', 'Over 60/70 hours', 'Driving time logged as on duty or off duty', '**Unassigned driving** nobody claims', '[[Personal conveyance]] (driving off duty for a personal errand) used to move a load closer to delivery'] },
             { callout: { kind: 'safety', title: 'Doubt goes to safety, not around it', text: 'If a plan only works when the driver runs over their hours, stop. The driver decides on fatigue; dispatch replans; safety answers rule questions.' } }
           ],
           example: { title: 'Fourteen is a clock', text: 'A driver came on duty at 05:00, waited three hours at a shipper and wanted to drive until 21:00. Safety explained that the 14-hour window ended at 19:00 regardless of the wait. Dispatch moved the delivery to the next morning.' },
@@ -354,19 +355,19 @@ const SAFETY = {
             { h: 'Out of service' },
             `If the inspector finds a condition on CVSA's **out-of-service (OOS) criteria**, the driver or vehicle is placed **out of service**: it may not move until the condition is fixed (or, for some driver OOS, until enough off-duty time passes). The criteria are updated every **April 1**. The 2026 edition added ELD tampering; English language proficiency became an OOS condition in June 2025.`,
             { h: 'After the inspection' },
-            { ol: ['Driver sends the report to the carrier the same day.', 'Maintenance repairs vehicle violations; safety handles driver violations.', 'The carrier certifies corrections and returns the report as the form directs within **15 days** (396.9).', 'Safety checks the record on FMCSA\'s systems and challenges real errors through **DataQs**.'] },
+            { ol: ['Driver sends the report to the carrier the same day.', 'Maintenance repairs vehicle violations; safety handles driver violations.', 'Within **15 days** the carrier certifies on the report that every violation was fixed, sends the report back only if the issuing state asks for it, and keeps a copy for 12 months (396.9).', 'Safety checks the record on FMCSA\'s systems and challenges real errors through **[[DataQs]]**, FMCSA\'s online system for asking for a record to be reviewed.'] },
             { callout: { kind: 'warning', title: 'OOS means stop', text: 'Moving a vehicle or driver that is out of service, before the condition is fixed, is a serious violation. Nobody "just drives it to the shop" unless the inspector allows it.' } }
           ],
           example: { title: 'Clean inspections count too', text: 'A Level I inspection with no violations still goes on the record and helps the carrier\'s scores. Safety asks drivers to send every report, clean or not, so the files match FMCSA\'s data.' },
           practical: { title: 'After a roadside', blocks: [
-            { exercise: { type: 'order', prompt: 'A truck gets a brake violation at a roadside inspection. Order the steps.', items: ['Driver sends the report the same day', 'Maintenance repairs the brake', 'Carrier certifies the correction', 'Report returned within 15 days'] } }
+            { exercise: { type: 'order', prompt: 'A truck gets a brake violation at a roadside inspection. Order the steps.', items: ['Driver sends the report the same day', 'Maintenance repairs the brake', 'Carrier certifies the correction on the report', 'Copy filed; report returned if the state asks'] } }
           ] },
           check: [
             { t: 'scenario', q: 'An inspector checks a driver\'s license, medical and hours, and skips the truck. Which level is it?', o: ['Level III', 'Level I', 'Level II', 'Level V'], a: 0, e: 'Level III is driver-only.' },
             { t: 'wwyd', q: 'A truck is placed out of service for brakes 5 miles from your shop. Dispatch wants it driven there. You:', o: ['No: repair on site or tow', 'Yes, slowly, with hazards on the whole way', 'Yes, if the driver agrees', 'Yes, using back roads'], a: 0, e: 'An OOS vehicle may not move until the condition is fixed.' },
             { t: 'scenario', q: 'An inspection report lists a violation for a part your truck doesn\'t have. What can safety do?', o: ['Challenge it in DataQs with evidence', 'Ask the driver to call the inspector', 'Wait for the violation to drop off the record', 'Delete it from the company file'], a: 0, e: 'DataQs is the route for disputing data on FMCSA systems.' }
           ],
-          takeaways: ['Level I full, II walk-around, III driver, V vehicle-only.', 'OOS: no movement until fixed.', 'Certify corrections and return within 15 days.', 'Dispute real errors through DataQs.'],
+          takeaways: ['Level I full, II walk-around, III driver, V vehicle-only.', 'OOS: no movement until fixed.', 'Certify corrections within 15 days; return the report if the state asks.', 'Dispute real errors through DataQs.'],
           tips: ['Collect every inspection report, clean ones too.'],
           mistakes: ['Driving an OOS truck "just to the shop".']
         }
@@ -388,12 +389,12 @@ const SAFETY = {
               { icon: 'phone', t: 'Safety', d: 'At once: time limits apply' }
             ] },
             { h: 'What makes a crash recordable' },
-            `Under 49 CFR 390.5, a crash involving a CMV on a public road is an **accident** when it results in a **fatality**, an **injury treated away from the scene**, or **disabling damage that needs a tow**. These go in the carrier's **accident register**, kept for 3 years (390.15).`,
+            `Under 49 CFR 390.5, a crash involving a CMV on a public road is an **accident** when it results in a **fatality**, an **injury treated away from the scene**, or **disabling damage that needs a tow**. These go in the carrier's **[[Accident register|accident register]]**, kept for 3 years (390.15). The definition leaves out an injury that happens only while someone gets on or off a parked vehicle, or only while cargo is loaded or unloaded.`,
             { h: 'Why safety must hear now' },
-            `Some crashes require **post-accident drug and alcohol tests**. Alcohol tests should be done within 2 hours, and attempts stop at **8 hours**; drug tests stop at **32 hours** (382.303). Safety decides whether a test is required, so a crash call that waits until morning can make a required test impossible.`,
+            `Some crashes require **post-accident drug and alcohol tests**: always after a death, and after an injury treated away from the scene or a tow when the police cite our driver (382.303). Alcohol tests should be done within 2 hours, and attempts stop at **8 hours**; drug tests stop at **32 hours**. Safety decides whether a test is required, so a crash call that waits until morning can make a required test impossible.`,
             { callout: { kind: 'warning', title: 'Facts, not fault', text: 'Drivers shouldn\'t argue fault at the scene. Staff shouldn\'t either: record what happened, in the driver\'s words, and leave fault to safety, insurers and investigators.' } }
           ],
-          example: { title: 'The call at 02:40', text: 'A driver reports a car hit his trailer at a light; the car was towed and its driver taken to hospital. The after-hours agent confirms nobody else is hurt, gets the police report number and photos, and calls the safety on-call at 02:50. Safety arranges a post-accident test at 04:10, well inside the limits.' },
+          example: { title: 'The call at 02:40', text: 'A driver reports his trailer hit a car while he changed lanes; the car was towed, its driver was taken to hospital, and the officer cited our driver. The after-hours agent confirms nobody else is hurt, gets the police report number and photos, and calls the safety on-call at 02:50. Safety confirms that a tow plus a citation requires a post-accident test and arranges it at 04:10, well inside the limits.' },
           practical: { title: 'Recordable?', blocks: [
             { exercise: { type: 'classify', prompt: 'Is it a DOT-recordable accident?', categories: ['Recordable', 'Not recordable'], items: [
               { text: 'Car towed from the scene after hitting the truck', answer: 'Recordable', why: 'Disabling damage needing a tow.' },

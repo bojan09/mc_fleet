@@ -12,7 +12,7 @@ SECURITY.modules.push(
         id: 'l1', title: 'Spotting Phishing', minutes: 13,
         objectives: ['Recognize the signs of a phishing email, text or message', 'Check a link or attachment safely before acting', 'Report phishing, including when you already clicked'],
         body: [
-          `**Phishing** is a fake message that tries to get you to click a link, open a file, enter a password or send money. In trucking it often looks like a load tender, a rate con, an invoice, a fuel card alert or a message from the ELD or telematics provider.`,
+          `**Phishing** is a fake message that tries to get you to click a link, open a file, enter a password or send money. In trucking it often looks like a load tender (an offer of a load), a [[Rate confirmation|rate con]] (the written deal for one load), an invoice, a fuel card alert or a message from the ELD or telematics provider.`,
           { tiles: [
             { icon: 'clock', title: 'Urgency', text: '"Your account will be locked in 1 hour." "Pay today or the load is cancelled."' },
             { icon: 'users', title: 'Familiar name, wrong address', text: 'The name says a known broker; the email address is slightly different.' },
@@ -60,7 +60,7 @@ SECURITY.modules.push(
             no: { title: 'Escalate, don\'t decide', items: ['Resetting someone else\'s account (IT)', 'Sharing an account for a shift (not allowed; ask IT)', 'A suspected takeover (IT, security, immediately)'] }
           } }
         ],
-        example: { title: 'Ten approvals at midnight', text: 'A coordinator\'s phone buzzes with sign-in approval requests at midnight, again and again. Half-asleep, he almost taps "Approve" to make it stop. Instead he denies, and reports it in the morning. IT finds his password in a leak from an old shopping site where he had reused it. They reset it and his second step held.' },
+        example: { title: 'Ten approvals at midnight', text: 'A coordinator\'s phone buzzes with sign-in approval requests at midnight, again and again. Half-asleep, he almost taps "Approve" to make it stop. Instead he denies every one and calls the IT on-call line right away. IT finds his password in a leak from an old shopping site where he had reused it. They reset it that night: the second step (his approval) was the only thing that had kept the attacker out.' },
         practical: { title: 'Good practice?', exercise: { type: 'classify', prompt: 'Good practice or risk?', categories: ['Good practice', 'Risk'], items: [
           { text: 'A different passphrase for email and the TMS, stored in the company password manager', answer: 'Good practice', why: 'Unique and stored safely.' },
           { text: 'Approving a sign-in prompt you didn\'t start, to make it stop', answer: 'Risk', why: 'That lets the attacker in.' },
@@ -124,7 +124,7 @@ SECURITY.modules.push(
         ],
         example: { title: 'The group chat', text: 'To speed things up, a dispatcher posts a spreadsheet with all drivers\' phone numbers and home addresses in a chat group that includes two outside vendors. A driver later complains that a vendor showed up at his house about a bill. The fleet removes the file, reports the incident to its privacy lead, and limits who can export driver data.' },
         practical: { title: 'Share or not?', exercise: { type: 'classify', prompt: 'Should you share it?', categories: ['Share (minimum, verified)', 'Don\'t share; escalate'], items: [
-          { text: 'A driver\'s phone number to the shop fixing his truck, via a three-way call', answer: 'Share (minimum, verified)', why: 'The job needs contact.' },
+          { text: 'Connecting the shop fixing T-122 with its driver on a three-way call', answer: 'Share (minimum, verified)', why: 'The job needs contact.' },
           { text: 'A driver\'s home address to a caller claiming to be a lawyer', answer: 'Don\'t share; escalate', why: 'Unverified, outside the company.' },
           { text: 'A driver\'s pay rate to another driver', answer: 'Don\'t share; escalate', why: 'Pay rates are private payroll data.' },
           { text: 'A truck\'s location to the verified tow company you dispatched', answer: 'Share (minimum, verified)', why: 'Needed for the job.' }
@@ -151,9 +151,9 @@ SECURITY.modules.push(
           { table: { head: ['Pattern', 'What it looks like'], rows: [
             ['Skimming', 'A hidden device in the pump reader copies the card; fraudulent purchases follow elsewhere'],
             ['Phishing', 'A fake "card suspended" call or text asks the driver for the card number and PIN'],
-            ['Over-tank fill', 'More gallons than the truck\'s tanks can hold'],
-            ['Odd time or place', 'Fuel far from the truck\'s location, or two fills close together'],
-            ['Wrong product', 'Gasoline on a diesel truck, or many small purchases']
+            ['Over-tank fill', 'More gallons than the truck\'s tanks can hold (a separate reefer fuel line on the receipt is normal)'],
+            ['Odd time or place', 'Fuel far from the truck\'s location, two fills close together, or many small purchases at odd hours'],
+            ['Wrong product', 'Gasoline on a diesel truck, or items the card policy doesn\'t allow']
           ] } },
           { h: 'Help drivers protect cards' },
           { ul: ['Use pumps closer to the building or pay inside when something looks wrong.', 'Check the reader: loose parts, tape, or a reader that sticks out.', 'Never give the card number or PIN by phone or text, even if the caller says they are the card company.', 'Report a lost card at once.'] },

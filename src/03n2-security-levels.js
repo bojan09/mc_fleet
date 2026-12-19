@@ -71,14 +71,14 @@ const SECURITY_EXP = {
               ['Lane', 'Passes through regions with many reported thefts; long stretches without secure parking'],
               ['Timing', 'Weekends, holidays, overnight sitting time'],
               ['Locations', 'Drop yards and lots without fences, lighting, gates or cameras'],
-              ['Process', 'Load details widely shared; pickups not verified; drop-and-hook with long unattended time'],
+              ['Process', 'Load details widely shared; pickups not verified; [[Drop and hook|drop-and-hook]] with long unattended time'],
               ['People', 'New drivers, carriers or vendors not yet vetted']
             ] } },
             { h: 'Match controls to risk' },
             { table: { head: ['Risk level', 'Typical controls'], rows: [
               ['Low', 'Standard procedures: verification, seals, normal check calls'],
-              ['Medium', 'Plus: red-zone rule, approved parking list, geofence alerts, more frequent check calls'],
-              ['High', 'Plus: high-value load protocol, vetted or team drivers, covert tracker, no unattended trailers'],
+              ['Medium', 'Plus: [[Red zone|red-zone rule]] (no stops in the first 200 miles or so after pickup), approved parking list, [[Geofence|geofence]] alerts, more frequent [[Check call|check calls]]'],
+              ['High', 'Plus: high-value load protocol, vetted or team drivers, [[Covert tracker|covert tracker]] hidden in the freight, no unattended trailers'],
               ['Critical', 'Plus: security approval before dispatch; consider escort, route changes, or declining the load']
             ] } },
             { callout: { kind: 'info', title: 'Write it down', text: 'Keep the assessment short: the lane or site, the risk rating, why, and the controls required. Review it when incidents, commodities, lanes or locations change, and at least once a year.' } }
@@ -114,8 +114,8 @@ const SECURITY_EXP = {
               { icon: 'route', title: 'Planned route and stops', text: 'Red-zone rule, approved secure parking only, no unplanned stops.' },
               { icon: 'activity', title: 'Tracking', text: 'Tractor and trailer tracking, door sensors where available, covert tracker in the load for the highest values.' },
               { icon: 'pin', title: 'Geofences and alerts', text: 'Alerts for route deviation, unplanned stops and trailer separation, watched by a named person.' },
-              { icon: 'phone', title: 'Check calls', text: 'Set times, with a duress word, and a time limit before escalation.' },
-              { icon: 'lock', title: 'Physical security', text: 'High-security seals, door locks, kingpin or glad-hand locks when parked.' }
+              { icon: 'phone', title: 'Check calls', text: 'Set times, with a [[Duress code|duress word]] (a code phrase a driver forced to call can say while sounding normal), and a time limit before escalation.' },
+              { icon: 'lock', title: 'Physical security', text: '[[High-security seal|High-security seals]], door locks, and [[Kingpin|kingpin]] or [[Glad hands|glad-hand]] locks when parked, so a thief can\'t hook up and drive off with the trailer.' }
             ] },
             { h: 'Need to know' },
             `Fewer people knowing the load means fewer leaks. Limit who sees the commodity and value: don't put them on the general dispatch board or in group chats, and use neutral descriptions where your systems allow.`,
@@ -234,7 +234,7 @@ const SECURITY_EXP = {
               ['Local police where the theft happened', 'Criminal report; stolen vehicle entry in national databases', 'VIN, plates, description, last known location and time, cargo, tracking data'],
               ['Cargo and equipment insurers', 'Claims; policies set notice deadlines and conditions', 'Police report number, BOL, seal records, value, timeline, controls in place'],
               ['Shipper and broker', 'Their freight; contract obligations', 'Facts and timeline, through the agreed contact'],
-              ['Reporting networks (for example CargoNet, NICB)', 'Theft alerts, recovery help, pattern data', 'Load and equipment details, location, time'],
+              ['Reporting networks (for example CargoNet, a cargo-theft reporting and recovery network, and NICB, the National Insurance Crime Bureau)', 'Theft alerts, recovery help, pattern data', 'Load and equipment details, location, time'],
               ['Federal law enforcement, where relevant', 'Theft from an interstate shipment is a federal crime (18 U.S.C. § 659)', 'Usually coordinated through local police or the insurer']
             ] } },
             { h: 'Make the first hours count' },

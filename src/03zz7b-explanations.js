@@ -471,7 +471,7 @@ const EXPLANATIONS = {
   },
   /* ---------- Operations Expert ---------- */
   'opsexpert.m1.l1': {
-    2: ["Costs were $20,500 for 10,000 total miles", "Cost per mile = total costs ÷ total miles, empty miles included: $20,500 ÷ 10,000 = $2.05. $2.41 divides by loaded miles only, $1.74 multiplies instead, and the cost isn't spread over loaded miles."]
+    2: ["Costs were $20,500 for 10,000 total miles", "Cost per mile = total costs ÷ total miles, empty miles included: $20,500 ÷ 10,000 = $2.05. $2.41 divides by the 8,500 loaded miles only, $1.74 multiplies $2.05 by the 85% loaded share (not a cost method at all), and $2.05 is the cost per total mile, not per loaded mile."]
   },
   'opsexpert.m1.l2': {
     0: ["A customer asks how your fuel surcharge", "Fuel surcharge programs commonly follow the EIA (U.S. Energy Information Administration) weekly on-highway diesel price, a public index both sides can check. Your own pump prices, broker rates or crude oil prices aren't what the program is tied to."],

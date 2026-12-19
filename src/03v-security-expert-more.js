@@ -17,8 +17,8 @@ SECURITY_EXP.modules.push(
           `Customers, especially shippers of high-value or imported goods, increasingly ask carriers to meet recognized security standards. Two common ones:`,
           { table: { head: ['', 'TAPA', 'CTPAT'], rows: [
             ['Who', 'Transported Asset Protection Association, an industry body', 'U.S. Customs and Border Protection (CBP), a voluntary government program'],
-            ['Focus', 'Protecting high-value goods in facilities (FSR) and trucking (TSR)', 'Supply chain security for goods entering the U.S.'],
-            ['Levels', 'FSR A, B, C; TSR 1, 2, 3 (higher = stricter)', 'Minimum security criteria by business type'],
+            ['Focus', 'Protecting high-value goods in facilities (FSR, Facility Security Requirements) and trucking (TSR, Trucking Security Requirements)', 'Supply chain security for goods entering the U.S.'],
+            ['Levels', 'FSR A, B, C and TSR 1, 2, 3; A and 1 are the strictest, C and 3 the entry levels (C and 3 can be self-certified)', 'Minimum security criteria by business type'],
             ['Proof', 'Audits and certification', 'Application, security profile, validation by CBP'],
             ['Benefit', 'Access to customers who require it', 'Fewer inspections, faster border processing for members']
           ] } },
@@ -60,7 +60,7 @@ SECURITY_EXP.modules.push(
             ['Telematics misuse', 'Unauthorized access to vehicle locations']
           ] } },
           { h: 'A framework helps' },
-          `The NIST Cybersecurity Framework groups controls into six functions: **Govern, Identify, Protect, Detect, Respond, Recover**. Use it to see what you have and what's missing, with IT.`,
+          `The NIST Cybersecurity Framework (CSF 2.0, published in 2024 by the U.S. National Institute of Standards and Technology) groups controls into six functions: **Govern, Identify, Protect, Detect, Respond, Recover**. Use it to see what you have and what's missing, with IT.`,
           { h: 'Basics that matter most' },
           { ul: ['Two-step sign-in on email, TMS, banking and remote access', 'Regular backups, with at least one copy offline, tested by restoring', 'Prompt updates and removing old accounts', 'Least privilege access', 'An incident response plan, including manual dispatch and billing workarounds'] },
           { compare: {

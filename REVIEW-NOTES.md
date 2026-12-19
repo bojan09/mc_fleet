@@ -68,3 +68,33 @@ Also new:
 Things worth a reviewer's eye: the Loads board rules (fixed rules on
 fictional data, not company policy) and the role names on the Alerts board
 (each company sets its own owners in the Escalation Matrix).
+
+# Full lesson audit (December 2026)
+
+All 262 lessons in all 19 tracks were read for accuracy and for whether a
+beginner can follow them. Details, sources and open questions are in
+docs/audit-2026-12.md.
+
+What changed:
+
+- **Facts:** more than 80 corrections, each checked against the rule or an
+  official page. The biggest: the 396.9 inspection report change (effective
+  July 22, 2026), post-accident test limits, 385.17 upgrade deadlines (45 days
+  only for Unsatisfactory, 30 for passenger and hazmat), the 2026 DataQs
+  review stages, CPDP crash types, drug and alcohol roles (DER, MRO), steer
+  tire limits, recall coverage, TAPA levels and several wrong answer keys.
+- **Depth:** Operations, Dispatch and Security lessons were about half as deep
+  as Maintenance and Safety. Master's depth modules (03zzz9z2 to 03zzz9z7)
+  now deepen them; this audit's own rewrites of the same lessons were
+  dropped to avoid doubling them (kept in git history, commit 93d8cd4).
+- **Exercises:** 680 weak exercises fixed (one-word "why" feedback, only one
+  wrong option, two-bucket sorts). 12 sorting exercises stay two-bucket on
+  purpose. Knowledge checks grew from 1,766 to 1,960; old ones keep their
+  place so saved progress still lines up.
+- **Plain words:** every level now links the first use of each abbreviation
+  to the glossary. 50 new glossary terms.
+- **Fictional data:** real truck-stop chains, a real-looking MC number and
+  personal email domains in examples were replaced with fictional ones.
+  Software & Platforms pages and the industry profile still name real
+  companies on purpose.
+

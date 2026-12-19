@@ -22,7 +22,7 @@ const EXPERT = {
           body: [
             `At the expert level, the question shifts from "how do I fix this truck?" to "how do I keep the fleet available at the right cost?"`,
             { tiles: [
-              { icon: 'shield', title: 'Reliability', text: 'How rarely equipment fails in service. Measured with metrics like breakdown frequency and MTBF.' },
+              { icon: 'shield', title: 'Reliability', text: 'How rarely equipment fails in service. Measured with metrics like breakdown frequency and mean time between failures ([[MTBF]]).' },
               { icon: 'activity', title: 'Availability', text: 'Share of time equipment is ready to work. Reduced by every hour of downtime — planned or not.' },
               { icon: 'dollar', title: 'Cost', text: 'Total maintenance spend and cost per mile, including the hidden costs of failures.' }
             ] },
@@ -35,7 +35,7 @@ const EXPERT = {
             ] } },
             { callout: { kind: 'info', title: 'A plan is a set of choices', text: 'Strong fleets mix strategies. They use fixed intervals for fluids and inspections, measurements for brakes and tires, and fault data to predict aftertreatment and engine problems. Safety systems are never run until they fail.' } }
           ],
-          example: { title: 'Brake measurements instead of fixed intervals', text: `A fleet used to replace brake linings on a fixed schedule, worn or not. Then it started measuring lining thickness and pushrod stroke at every PM. Now it replaces only worn parts and spots fast-wearing units early. Costs went down, and so did brake out-of-service events.` },
+          example: { title: 'Brake measurements instead of fixed intervals', text: `A fleet used to replace brake linings on a fixed schedule, worn or not. Then it started measuring lining thickness and pushrod stroke at every PM (how far the brake pushrod travels when the brakes are applied; too much travel means the brake is out of adjustment). Now it replaces only worn parts and spots fast-wearing units early. Costs went down, and so did brake out-of-service events.` },
           practical: { title: 'Match the strategy', exercise: {
             type: 'classify', prompt: 'Choose the most suitable strategy for each item.', categories: ['Interval-based', 'Condition-based', 'Predictive'],
             items: [
@@ -88,6 +88,7 @@ const EXPERT = {
           id: 'l1', title: 'Cost, Downtime and Compliance KPIs', minutes: 18,
           objectives: ['Calculate core maintenance KPIs', 'Interpret what each KPI tells you', 'Avoid common measurement mistakes'],
           body: [
+            `A **KPI** (key performance indicator) is a number a fleet tracks on purpose, the same way every month, to see whether maintenance is getting better or worse. Each KPI below answers one question: how much we spend, how long trucks sit, whether PMs happen on time, whether repairs hold, and how often trucks fail on the road.`,
             { table: { head: ['KPI', 'Formula', 'What it tells you'], rows: [
               ['Cost per mile', 'Maintenance cost ÷ miles', 'Efficiency of spend, comparable across units'],
               ['Cost per vehicle', 'Maintenance cost ÷ number of vehicles', 'Average spend per unit over a period'],
@@ -424,7 +425,7 @@ const EXPERT = {
             ] } },
             { msg: { kind: 'message', title: 'Escalation to fleet manager', text: 'S: T-120 down again — third aftertreatment derate in 60 days.\nB: Prior repairs 04/02, 04/28, 05/30 at three vendors. Dealer found failed sensor 05/30.\nA: Likely unresolved root cause plus heavy idling. Warranty may cover the 05/30 work.\nR: Approve dealer diagnosis today ($450) with full history; I\'ll open a warranty claim and propose an idle-reduction plan with ops. Need approval by 11:00 to hold the dealer slot.' } },
             { h: 'Difficult conversations' },
-            `Stay factual, acknowledge the other person\'s pressure, state what you can and cannot do, and offer options. Customers are normally handled by operations or customer service — coordinate through them unless your company assigns you that role.`
+            `Acknowledge the other person\'s pressure first, then give the facts, state what you can and cannot do, and offer options. Customers are normally handled by operations or customer service — coordinate through them unless your company assigns you that role.`
           ],
           example: { title: 'Saying no to a VP', text: `A senior manager asked to release a truck with an unrepaired brake defect for a key customer. The coordinator acknowledged the customer importance, explained the defect was safety-critical, and presented two alternatives: a recovery tractor in 90 minutes or a mobile brake repair in 2 hours. The manager chose the recovery tractor.` },
           practical: { title: 'Structure it', exercise: {
@@ -440,7 +441,7 @@ const EXPERT = {
             { t: 'mc', q: 'What does the "R" in SBAR ask for?', o: ['The repair history of the unit', 'Your recommendation and what you need', 'Road and weather conditions at the scene', 'The rates the vendor charges for the work'], a: 1, e: 'End with a clear recommendation and request.' },
             { t: 'tf', q: 'A senior manager\'s request overrides a safety-critical defect.', a: false, e: 'Safety is non-negotiable regardless of seniority — offer safe alternatives.' }
           ],
-          takeaways: ['Escalate safety, authority, customer, vendor and policy issues.', 'Use SBAR for clear escalation.', 'In difficult conversations: facts, empathy, limits, options.', 'Safety is never negotiable — at any level.']
+          takeaways: ['Escalate safety, authority, customer, vendor and policy issues.', 'Use SBAR for clear escalation.', 'In difficult conversations: acknowledge the pressure, then facts, limits, options.', 'Safety is never negotiable — at any level.']
         },
         {
           id: 'l2', title: 'Leadership Scenarios', minutes: 16,

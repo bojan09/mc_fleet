@@ -164,7 +164,7 @@ OPS_EXP.modules.push(
         id: 'l1', title: 'CSA, Safety Ratings and Operations', minutes: 15,
         objectives: ['Explain the CSA BASICs and where the data comes from', 'Connect operations decisions to safety scores', 'Challenge incorrect records through DataQs'],
         body: [
-          `FMCSA's **Compliance, Safety, Accountability (CSA)** program uses roadside inspections, crash reports and investigation results to measure carriers. Customers, brokers and insurers look at these measures when choosing carriers.`,
+          `FMCSA's **Compliance, Safety, Accountability (CSA)** program uses roadside inspections, crash reports and investigation results to measure carriers in seven **BASICs** (Behavior Analysis and Safety Improvement Categories). Customers, brokers and insurers look at these measures when choosing carriers.`,
           { table: { head: ['BASIC', 'Operations link'], rows: [
             ['Unsafe Driving', 'Speeding, tight schedules, phone use'],
             ['Crash Indicator', 'Crash history'],

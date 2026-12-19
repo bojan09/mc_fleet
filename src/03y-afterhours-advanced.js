@@ -137,7 +137,7 @@ const AFTERHOURS_ADV = {
           body: [
             `A tow of a loaded tractor-trailer is one of the most expensive things that happens at night. It needs the right truck, the right destination and your team leader's approval.`,
             { table: { head: ['Tow company needs', 'Why'], rows: [
-              ['Tractor and trailer type, loaded or empty, approximate weight', 'Heavy-duty wrecker or a rotator'],
+              ['Tractor and trailer type, loaded or empty, approximate weight', 'Heavy-duty wrecker, or a rotator (a crane-type wrecker that can lift a truck on its side)'],
               ['Exact location and position: lane, shoulder, ditch, rollover', 'Equipment and traffic control'],
               ['What is damaged and whether the truck rolls', 'Lift, dolly or drive-shaft removal'],
               ['Load type, any spill or hazmat', 'Cleanup and permits'],
@@ -223,7 +223,7 @@ const AFTERHOURS_ADV = {
             { h: 'Stay in touch' },
             `Agree on a check-in time and keep it. If the driver doesn't answer a check-in, try again, then follow your procedure for an unanswered driver; your team leader decides on next steps.`
           ],
-          example: { title: 'Minus 15', text: 'At 01:00 a truck loses its heater at −15°F at a closed shop lot. The agent finds two hotels within 5 miles and a ride service, and calls the after-hours team leader with prices. The leader approves a hotel; the agent tells security that a loaded trailer stays at the shop lot overnight with the kingpin lock on, and sets a 07:00 check-in.' },
+          example: { title: 'Minus 15', text: 'At 01:00 a truck loses its heater at −15°F at a closed shop lot. The agent finds two hotels within 5 miles and a ride service, and calls the after-hours team leader with prices. The leader approves a hotel; the agent tells security that a loaded trailer stays at the shop lot overnight with the kingpin lock on (a lock over the trailer\'s [[Kingpin|kingpin]], so no tractor can hook it up), and sets a 07:00 check-in.' },
           practical: { title: 'Options, not just problems', blocks: [
             { msg: { kind: 'good', title: 'To the after-hours team leader', text: 'Driver 31, T-150 at closed shop lot, cab heater failed, −15°F. Driver OK, cold. Options: hotel 3 mi ($119), hotel 5 mi ($95), ride service available. Loaded trailer would stay at the lot, kingpin lock on. Need approval for hotel and ride.' } }
           ] },
@@ -284,7 +284,7 @@ const AFTERHOURS_ADV = {
           body: [
             `Telematics may show a loaded trailer moving with no tractor assigned, a truck stopped off route in an industrial area, or a tracker going dark. At night you may be the first to see it.`,
             { table: { head: ['Sign', 'Why it matters'], rows: [
-              ['Movement with no assigned tractor or driver', 'Possible hook-and-go theft'],
+              ['Movement with no assigned tractor or driver', 'Possible hook-and-go theft: someone hooks a tractor to a dropped trailer and drives off'],
               ['Stop off route soon after pickup', 'Thieves often strike at the first stop'],
               ['Tracker or ELD suddenly stops reporting', 'Devices can be unplugged or jammed'],
               ['Driver sounds different or uses wrong details', 'Possible duress'],
