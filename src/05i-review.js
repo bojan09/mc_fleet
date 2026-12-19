@@ -30,6 +30,7 @@ const dayStart = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return 
    before spaced review existed have no box/due: they count as due now. */
 function noteAnswer(q, ok) {
   const b = qBank().get(q); if (!b || b.id.startsWith('pp.')) return;
+  markAnswered(b.id, ok);
   const cur = state.missed[b.id];
   if (ok) {
     if (!cur || (cur.due || 0) > Date.now()) return; // not on the list, or not due yet
@@ -40,6 +41,30 @@ function noteAnswer(q, ok) {
   touch('mq:' + b.id);
   save();
   updateMissedBadge();
+}
+/* Which questions this learner has answered (state.seen) and answered right
+   at least once (state.right): one bit per question index, keyed by lesson
+   ("track.m1.l2") or module quiz ("qz.track.m1"). Practice uses them so a
+   question already answered right never comes back; only mistakes repeat.
+   A finished knowledge check counts as answered, for progress saved before
+   these bits existed. */
+const qSplit = (id) => { const k = id.lastIndexOf('#'); return [id.slice(0, k), +id.slice(k + 1)]; };
+function markAnswered(id, ok) {
+  const [g, i] = qSplit(id); if (!(i >= 0 && i < 31)) return;
+  state.seen[g] = (state.seen[g] | 0) | (1 << i);
+  if (ok) state.right[g] = (state.right[g] | 0) | (1 << i);
+}
+const answeredRight = (id) => { const [g, i] = qSplit(id); return !!((state.right[g] | 0) & (1 << i)); };
+function wasAnswered(id) {
+  const [g, i] = qSplit(id);
+  return !!((state.seen[g] | 0) & (1 << i)) || (LESSON_MAP.has(g) && !!state.checks[g]);
+}
+/* Only questions on material the learner has covered: a lesson question once
+   that lesson is done, a module-quiz question once every lesson in the module is. */
+function questionCovered(b) {
+  if (!b.t || !b.m) return false;
+  if (b.id.startsWith('qz.')) return moduleStats(b.t, b.m).complete;
+  return isDone(qSplit(b.id)[0]);
 }
 function updateMissedBadge() { const n = missedCount(); const el = $('#navMissed'); if (el) { el.textContent = n || ''; el.hidden = !n; } }
 const missedList = () => Object.keys(state.missed).map((id) => ({ id, ...state.missed[id], b: qById(id) })).filter((x) => x.b);
@@ -126,7 +151,7 @@ function moduleTerms(m) {
 function cheatSheetHTML(t, m) {
   const terms = moduleTerms(m);
   return `<article class="cs">
-    <header class="cs__head"><span class="cs__brand">T Academy · ${esc(t.level)} · Module ${m.num}</span><h1>${esc(m.title)}</h1><p>${esc(m.summary)}</p></header>
+    <header class="cs__head"><span class="cs__brand">Trucking Academy · ${esc(t.level)} · Module ${m.num}</span><h1>${esc(m.title)}</h1><p>${esc(m.summary)}</p></header>
     <div class="cs__lessons">${m.lessons.map((l) => `<section class="cs__lesson"><h2>${esc(l.title)}</h2>
       <ul class="cs__keys">${(l.takeaways || []).map((k) => `<li>${inline(k)}</li>`).join('')}</ul>
       ${(l.mistakes || []).length ? `<p class="cs__watch"><strong>Avoid:</strong> ${l.mistakes.slice(0, 2).map((x) => inline(x)).join(' ')}</p>` : ''}</section>`).join('')}</div>

@@ -26,13 +26,21 @@ const read = (f) => readFileSync(join(src, f), 'utf8');
 const files = readdirSync(src).filter((f) => /^\d.*\.js$/.test(f)).sort();
 
 // Modules that build TRACKS (and REF, RATECON, LESSON_MOVES used by the views).
-const CONTENT = ['01-beginner.js', '02-advanced.js', '03-expert.js', '03b-enrich.js', '03c-deep.js', '03d-industry.js', '03e-invoicing.js', '03f-equipment.js', '03g-operations.js', '03h-operations-track.js', '03h2-operations-levels.js', '03k-process-visuals.js', '03k2-job-realism.js', '03l-software.js', '03l2-software-more.js', '03m-objective-checks.js', '03n-security-track.js', '03n2-security-levels.js', '03q-ops-beginner-more.js', '03r-security-beginner-more.js', '03s-ops-advanced-more.js', '03t-security-advanced-more.js', '03u-ops-expert-more.js', '03v-security-expert-more.js', '03w-question-rewrites.js', '03w2-question-rewrites-adv.js', '03x-afterhours-beginner.js', '03y-afterhours-advanced.js', '03z-afterhours-expert.js', '03zz-dispatch-path.js', '03zz2-safety-beginner.js', '03zz3-safety-advanced.js', '03zz4-safety-expert.js', '03zz4b-safety-hiring.js', '03zz5-msah-beginner.js', '03zz6-msah-advanced.js', '03zz7-lesson-coverage.js', '03zz7b-explanations.js', '03zz8-plain-language.js', '03zz9-quiz-bank.js'];
+const CONTENT = ['01-beginner.js', '02-advanced.js', '03-expert.js', '03b-enrich.js', '03c-deep.js', '03d-industry.js', '03e-invoicing.js', '03f-equipment.js', '03g-operations.js', '03h-operations-track.js', '03h2-operations-levels.js', '03k-process-visuals.js', '03k2-job-realism.js', '03l-software.js', '03l2-software-more.js', '03m-objective-checks.js', '03n-security-track.js', '03n2-security-levels.js', '03q-ops-beginner-more.js', '03r-security-beginner-more.js', '03s-ops-advanced-more.js', '03t-security-advanced-more.js', '03u-ops-expert-more.js', '03v-security-expert-more.js', '03w-question-rewrites.js', '03w2-question-rewrites-adv.js', '03x-afterhours-beginner.js', '03y-afterhours-advanced.js', '03z-afterhours-expert.js', '03zz-dispatch-path.js', '03zz2-safety-beginner.js', '03zz3-safety-advanced.js', '03zz4-safety-expert.js', '03zz4b-safety-hiring.js', '03zz5-msah-beginner.js', '03zz6-msah-advanced.js', '03zz7-lesson-coverage.js', '03zz7b-explanations.js', '03zz7t-tracking-beginner.js', '03zz7u-tracking-advanced.js', '03zz8-plain-language.js', '03zz9-quiz-bank.js'];
 // Module quiz banks (src/03zz9<x>-bank-*.js) run with the lesson modules, after 03zz9-quiz-bank.js defines addQuizBank.
 CONTENT.push(...files.filter((f) => /^03zz9[a-z]+-bank-.*\.js$/.test(f)));
 CONTENT.push('03zzz9-lesson-visuals.js'); // infographics for lessons that had none
+CONTENT.push('03zzz9y-tf-rewrites.js'); // last true/false checks rewritten, before depth checks are appended
 CONTENT.push('03zzz9z-lesson-depth.js'); // deeper versions of the thinnest lessons (tools/depth-audit.mjs)
-// December 2026 audit: helpers, then deeper Operations/Dispatch/Security lessons, exercise and fact repairs, and last the plain-language pass for every level.
-CONTENT.push(...files.filter((f) => /^03zzz9z[0-9z]/.test(f)));
+CONTENT.push('03zzz9z2-depth-ops.js'); // Operations Advanced and Expert depth
+CONTENT.push('03zzz9z3-depth-sec.js'); // Security Advanced and Expert depth
+CONTENT.push('03zzz9z4-depth-dispatch.js'); // Dispatch Beginner and Expert depth
+CONTENT.push('03zzz9z5-depth-beginner.js'); // Security and Operations Beginner depth
+CONTENT.push('03zzz9z6-depth-hiring.js'); // Safety hiring Beginner and Advanced depth
+CONTENT.push('03zzz9z7-depth-tracking.js'); // Track & Trace Beginner and Advanced depth
+// December 2026 audit, after the depth modules above so their checks keep their positions: helpers,
+// deeper lessons, exercise and fact repairs, and last the plain-language pass for every level.
+CONTENT.push(...files.filter((f) => /^03zzz9z[0-9z]/.test(f) && !CONTENT.includes(f)));
 const LIGHT = ['id', 'title', 'minutes']; // lesson fields kept in script.js
 const missing = CONTENT.filter((f) => !files.includes(f));
 if (missing.length) throw new Error(`content modules not found: ${missing.join(', ')}`);

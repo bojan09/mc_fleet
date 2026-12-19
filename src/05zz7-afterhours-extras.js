@@ -107,7 +107,16 @@ FLASHCARDS.push(...[
   ['Safety at night', 'Stopped on lane or shoulder', 'Hazard flashers at once, warning devices within 10 minutes (49 CFR 392.22).'],
   ['Safety at night', 'Stop-now warnings', 'Red stop-engine, low air, high coolant temperature: stop safely, don\'t keep driving.'],
   ['Safety at night', 'Hours of Service basics', '11 h driving after 10 h off; no driving after the 14th hour on duty; 30-min break after 8 h driving.'],
-  ['Records', 'Morning handoff block', 'Unit, location, status; what happened; waits for; EFS approval needed; who picks it up; deadlines.']
+  ['Records', 'Morning handoff block', 'Unit, location, status; what happened; waits for; EFS approval needed; who picks it up; deadlines.'],
+  ['Records', 'A good case note answers', 'What happened, what was done, what was decided and by whom, what is still open, when the next step is due.'],
+  ['Records', 'Facts, not guesses', 'Write the driver\'s words in quotes and readings with times. Label any judgment: "Agent\'s note: …"'],
+  ['Records', 'Never in a note', 'EFS or payment codes, passwords, a driver\'s personal phone, home address or license number.'],
+  ['Records', 'Handoff order', 'Most urgent first: deadlines before 10:00, loads at risk, stranded drivers. Close with cases closed overnight.'],
+  ['Safety at night', 'Crash call order', 'Anyone hurt and 911 called? Flashers and warning devices? Then team leader and safety at once, not in the handoff.'],
+  ['Safety at night', 'Loaded reefer at night', 'Shut down, off set point or drifting toward the BOL limit: usually can\'t wait. Ask fuel level and mode first; doors stay shut.'],
+  ['The night desk', 'Callback rule', 'Call back on the number in the driver or vendor file, never on a number the caller gives.'],
+  ['The night desk', 'Never at night', 'Changes to a phone number, email or payment details: escalate to the owner in working hours.'],
+  ['The night desk', 'Tow requests', 'Agents don\'t authorize tows. Give the team leader why, company, estimate, destination and the plan for the load.']
 ].map(([deck, front, back]) => ({ deck, front, back, dept: 'afterhours' })));
 
 /* ---------- After-Hours Advanced final: The Storm Night ---------- */

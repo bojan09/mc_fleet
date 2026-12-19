@@ -83,13 +83,6 @@ repairExercise('advanced.m2.l1', 'The vendor wants to fit a new sensor', { why: 
   'Clear the code': 'Clearing the code hides the problem without testing or fixing anything.',
   'Order two sensors': 'That buys parts before anyone has tested whether the sensor is at fault.'
 } });
-fixCheck('advanced.m2.l1', 3, 'What does the SPN part of a J1939 code tell you?', {
-  t: 'scenario',
-  q: 'T-412\'s fault list at 06:40: SPN 100 FMI 1, oil pressure low, red STOP lamp, active; SPN 3251 FMI 0, DPF pressure high, amber, active 4 times; a battery-voltage code, inactive, from 12 days ago. What do you act on first?',
-  o: ['The oil pressure code: active with a red lamp, so the truck stops safely now', 'The DPF code: it has come back four times, so it is the bigger problem', 'The battery code: low voltage can set false codes on the other sensors', 'None yet: ask the driver to clear the codes and see which return'],
-  a: 0,
-  e: 'Lamp and status come first: an active code with a red STOP lamp for low oil pressure can wreck the engine in minutes, so the driver stops safely and you arrange service. The repeating DPF code needs booking soon, but it is amber. The inactive battery code is history for the next PM, and clearing codes destroys what the technician needs.'
-});
 
 /* ---------- 2.2 Symptoms, Root Causes and Diagnostic Reports ---------- */
 repairExercise('advanced.m2.l2', 'Classify each statement.', {

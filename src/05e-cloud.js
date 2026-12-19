@@ -63,6 +63,8 @@ function mergeProgress(a, b) {
   out.exercises = Object.assign({}, b.exercises, a.exercises); Object.keys(b.exercises || {}).forEach((k) => { out.exercises[k] = Math.max(a.exercises[k] || 0, b.exercises[k] || 0); });
   ['scen', 'trees', 'glossaryViewed', 'calcUsed', 'achievements', 'certIds'].forEach((k) => { out[k] = union(a[k], b[k]); });
   out.missed = keyed(a.missed, b.missed, 'mq:');
+  // Answered / answered-right question bits per lesson or quiz: only ever added, so OR them.
+  ['seen', 'right'].forEach((f) => { const x = a[f] || {}, y = b[f] || {}; out[f] = {}; new Set([...Object.keys(x), ...Object.keys(y)]).forEach((k) => { out[f][k] = (x[k] | 0) | (y[k] | 0); }); });
   out.qmoves = Math.max(a.qmoves || 0, b.qmoves || 0); // both sides were migrated (migrateKeys) before merging
   out.flash = { known: keyed((a.flash || {}).known, (b.flash || {}).known, 'fk:') };
   const bm = keyed(asSet(a.bookmarks), asSet(b.bookmarks), 'bm:');

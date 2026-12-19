@@ -106,7 +106,8 @@ OPS_EXP.modules.push(
           { text: 'BOL with exceptions noted and signed', correct: true, why: 'Shows condition at pickup.' },
           { text: 'Seal numbers recorded at pickup and delivery', correct: true, why: 'Shows the trailer wasn\'t opened.' },
           { text: 'Reefer temperature records', correct: true, why: 'Shows the cold chain held.' },
-          { text: 'The driver\'s fuel receipts', correct: false, why: 'Not relevant to cargo condition.' }
+          { text: 'The driver\'s fuel receipts', correct: false, why: 'Not relevant to cargo condition.' },
+          { text: 'The driver\'s annual MVR', correct: false, why: 'A driving record doesn\'t show the cargo\'s condition.' }
         ] } },
         check: [
           { t: 'mc', q: 'Which coverage pays for injury and damage to others?', o: ['Cargo insurance', 'Auto liability', 'Physical damage', 'Workers\' compensation'], a: 1, e: 'Auto liability covers third parties.' },
@@ -252,7 +253,8 @@ OPS_EXP.modules.push(
           { text: 'On-time pickup and delivery', correct: true, why: 'On-time performance measures service.' },
           { text: 'Driver home time kept as promised', correct: true, why: 'Keeping home-time promises helps retain drivers.' },
           { text: 'Hours violations on their board', correct: true, why: 'It measures safety and compliance on their board.' },
-          { text: 'Number of phone calls made', correct: false, why: 'Calls are activity, not an outcome.' }
+          { text: 'Number of phone calls made', correct: false, why: 'Calls are activity, not an outcome.' },
+          { text: 'Total miles driven by the whole fleet', correct: false, why: 'Fleet totals aren\'t under one dispatcher\'s control.' }
         ] } },
         check: [
           { t: 'mc', q: 'Which freight usually needs fewer trucks per dispatcher?', o: ['Long-haul one-way', 'Regional with many stops', 'Dedicated single-stop', 'Drop-and-hook'], a: 1, e: 'More stops mean more decisions per truck.' },

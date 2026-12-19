@@ -160,7 +160,8 @@ const SAFETY = {
               { text: 'Signed employment application', correct: true, why: '391.21 requires it at hire.' },
               { text: 'MVRs from the states licensed in the 3 years before hire', correct: true, why: '391.23 requires them at hire.' },
               { text: 'An annual MVR and review from the last 12 months', correct: true, why: 'The first annual review was due at 12 months.' },
-              { text: 'The driver\'s bank details for pay', correct: false, why: 'Payroll records don\'t belong in the DQ file.' }
+              { text: 'The driver\'s bank details for pay', correct: false, why: 'Payroll records don\'t belong in the DQ file.' },
+              { text: 'Drug test results', correct: false, why: 'Drug and alcohol records are kept separately under Part 382.' }
             ] } }
           ] },
           check: [

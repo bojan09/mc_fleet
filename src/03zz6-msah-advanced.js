@@ -98,7 +98,8 @@ const MSAH_ADV = {
               { text: 'Does it pull to one side, and only when braking?', correct: true, why: 'Pull under braking points to a brake problem on one side.' },
               { text: 'Any warning lights or low-air warnings?', correct: true, why: 'A low-air warning makes it an air brake problem.' },
               { text: 'Can you smell anything hot, or see smoke at a wheel?', correct: true, why: 'Heat at one wheel points to a dragging brake or bearing.' },
-              { text: 'Do you think you can make it to the yard?', correct: false, why: 'This asks the driver to decide. The question is what the defect is.' }
+              { text: 'Do you think you can make it to the yard?', correct: false, why: 'This asks the driver to decide. The question is what the defect is.' },
+              { text: 'Which shop do you want to use?', correct: false, why: 'Shop choice comes after you know what the defect is.' }
             ] } },
             { h: '3. The escalation call' },
             { exercise: { type: 'choose', prompt: 'You are calling the on-call manager about a trailer with two missing lug nuts, parked at a rest area. Which opening is best?', options: [
@@ -262,7 +263,8 @@ const MSAH_ADV = {
               { text: 'Is confused about which way the route goes', correct: true, why: 'Confusion about a familiar route is a warning sign.' },
               { text: 'Has been awake since the previous morning', correct: true, why: 'Nearly 24 hours awake impairs driving badly.' },
               { text: 'Is annoyed that the repair took so long', correct: false, why: 'Annoyance is normal; it isn\'t a sign of fatigue on its own.' },
-              { text: 'Long pauses before answering simple questions', correct: true, why: 'Slow responses are a sign of reduced alertness.' }
+              { text: 'Long pauses before answering simple questions', correct: true, why: 'Slow responses are a sign of reduced alertness.' },
+              { text: 'Wants to get moving soon', correct: false, why: 'Wanting to leave is normal; it isn\'t a sign of fatigue.' }
             ] } },
             { h: '3. Plan around the hours' },
             { exercise: { type: 'extract', sourceLabel: 'What the driver said', source: 'I came on at 17:00, drove till about 23:30 when the light came on. So, six and a half hours driving, give or take. The shop says the part will be done by 03:00. The delivery\'s at 06:00 and it\'s two hours from here.', fields: [

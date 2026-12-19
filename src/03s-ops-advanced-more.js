@@ -106,7 +106,8 @@ OPS_ADV.modules.push(
           { text: 'Driver with a hazmat endorsement', correct: true, why: 'Required for placarded loads.' },
           { text: 'Shipping papers within the driver\'s reach', correct: true, why: '49 CFR 177.817 requires the papers within reach.' },
           { text: 'A route checked for hazmat restrictions', correct: true, why: 'Tunnels and some areas restrict hazmat.' },
-          { text: 'A driver with at least 10 years of experience', correct: false, why: 'Not a regulatory requirement, though some shippers ask for it.' }
+          { text: 'A driver with at least 10 years of experience', correct: false, why: 'Not a regulatory requirement, though some shippers ask for it.' },
+          { text: 'A trailer less than two years old', correct: false, why: 'Trailer age isn\'t a hazmat requirement.' }
         ] } },
         check: [
           { t: 'mc', q: 'Who classifies a product as hazardous material?', o: ['The dispatcher booking the load', 'The shipper', 'The driver at pickup', 'The receiver'], a: 1, e: 'The shipper classifies and describes it on the shipping papers.' },

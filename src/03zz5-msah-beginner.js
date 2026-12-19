@@ -138,7 +138,8 @@ const MSAH = {
               { text: 'The yard bump at the customer: photos taken, flagged for safety review', correct: true, why: 'A decision waiting for the day team, with the evidence ready.' },
               { text: 'The tire on I-80: fixed at 01:30, truck rolling, $640 approved by the on-call manager', correct: true, why: 'Closed cases still go in, briefly, with who approved what money.' },
               { text: 'That the night was tiring and the coffee machine is broken', correct: false, why: 'Useful in a chat, not in a handover. Keep it to cases, decisions and actions.' },
-              { text: 'The driver who wanted to drive past the hours limit, and that dispatch took the decision', correct: true, why: 'Hours issues go to the day team so safety can follow up.' }
+              { text: 'The driver who wanted to drive past the hours limit, and that dispatch took the decision', correct: true, why: 'Hours issues go to the day team so safety can follow up.' },
+              { text: 'Drivers who called with quick questions already answered', correct: false, why: 'Answered questions aren\'t cases; the day team has nothing to do.' }
             ] } }
           ] },
           check: [
@@ -370,7 +371,8 @@ const MSAH = {
               { text: 'The truck has now lost power and won\'t go over 40', correct: true, why: 'A power loss changes the truck question too: most procedures keep it parked until a tech diagnoses it.' },
               { text: 'The trailer is a reefer and its fuel is low', correct: true, why: 'If the reefer runs out of fuel the load warms up. It can\'t wait.' },
               { text: 'The driver would prefer a different shop in the morning', correct: false, why: 'Worth recording, but it doesn\'t make tonight urgent.' },
-              { text: 'It is -20°F and the truck won\'t restart', correct: true, why: 'Now it is a danger question: a driver without heat in extreme cold.' }
+              { text: 'It is -20°F and the truck won\'t restart', correct: true, why: 'Now it is a danger question: a driver without heat in extreme cold.' },
+              { text: 'The driver would like a hotel instead of the sleeper', correct: false, why: 'Worth arranging, but it doesn\'t make the repair urgent.' }
             ] } },
             { h: '4. The repair or the report?' },
             { exercise: { type: 'choose', prompt: 'At 01:30 a driver backs into a customer\'s gate post. Nobody hurt, the truck drives fine, a dented bumper. What happens tonight?', options: [
@@ -473,7 +475,8 @@ const MSAH = {
               { text: 'A shop you don\'t recognise asking for payment to start work', correct: true, why: 'Call the shop back on the vendor-list number, and check there is an open case.' },
               { text: 'Someone saying they are police, asking where a load is right now', correct: true, why: 'Real police can be called back through their station\'s public number. Load locations are what thieves want.' },
               { text: 'A driver calling from the in-cab device of their own truck about a warning light', correct: false, why: 'Nothing sensitive is being asked for. Take the call, and follow your procedure if the driver later asks for codes or load changes.' },
-              { text: 'A caller asking you to send a load to a different address "because the customer moved"', correct: true, why: 'Load changes are a classic theft trick. Dispatch confirms with the customer through known contacts.' }
+              { text: 'A caller asking you to send a load to a different address "because the customer moved"', correct: true, why: 'Load changes are a classic theft trick. Dispatch confirms with the customer through known contacts.' },
+              { text: 'The on-call manager you called on the directory number', correct: false, why: 'You placed the call to a known number, so they\'re verified.' }
             ] } }
           ] },
           check: [
@@ -897,7 +900,8 @@ const MSAH = {
               { text: 'It is the middle of the night', correct: true, why: 'Fraudsters call when fewer people can check.' },
               { text: 'They ask you to call them back on the directory number', correct: false, why: 'That is what a real colleague does. It is a good sign, not a warning.' },
               { text: 'They say the customer will cancel if it isn\'t done now', correct: true, why: 'Urgency is used to make you skip the check.' },
-              { text: 'You can\'t find them in the company directory', correct: true, why: 'Check with your on-call manager before acting.' }
+              { text: 'You can\'t find them in the company directory', correct: true, why: 'Check with your on-call manager before acting.' },
+              { text: 'They give the right load number', correct: false, why: 'Not a warning sign, though load numbers can be stolen too.' }
             ] } },
             { h: '3. What do you say?' },
             { exercise: { type: 'choose', prompt: 'A caller says they are state police and asks where truck T-2210 is right now. What do you say?', options: [

@@ -1,4 +1,4 @@
--- T Academy — let signed-in users delete their own account (and, through
+-- Trucking Academy — let signed-in users delete their own account (and, through
 -- ON DELETE CASCADE, their public.progress row). Run after 01-progress.sql.
 create or replace function public.delete_my_account()
 returns void

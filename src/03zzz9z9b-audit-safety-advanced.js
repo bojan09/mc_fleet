@@ -61,12 +61,6 @@
     'FMCSA\'s April 2026 rules require three stages: an initial review, a reconsideration by independent experts, and a final review by a senior official or panel. States are phasing them in as a condition of their safety grants.');
   setRow('m3.l3', 'Ask for an upgrade', ['Ask for an upgrade', 'Any time; FMCSA decides within 45 days', 'Any time; FMCSA decides within 30 days']);
   setRow('m3.l3', 'Ask for administrative review (error)', ['Ask for administrative review (error)', 'Within 90 days; within 15 days to be decided before day 61', 'Within 90 days; within 15 days to be decided before day 46']);
-  fixCheck(k('m3.l3'), 3, 'A hazmat carrier gets a proposed Unsatisfactory', {
-    q: 'A hazmat carrier gets a proposed Unsatisfactory rating and believes FMCSA counted one violation twice. When should it ask for administrative review?',
-    o: ['Within 15 days, so FMCSA can decide in time', 'By day 90, since that is the outer limit', 'Only after the rating becomes final', 'After an upgrade request is turned down'],
-    a: 0,
-    e: 'Administrative review is for an error in the rating, and the rule allows 90 days (385.15). After a proposed Unsatisfactory, ask within 15 days so FMCSA can decide before the ban starts on day 46 for a hazmat carrier. Waiting for the final rating or for an upgrade refusal loses that time.'
-  });
   fixText(k('m4.l1'), 'A new property carrier got its USDOT number in March 2026. It last updated its MCS-150 in March 2026.',
     'A new property carrier got a USDOT number ending in 43 and began operating in March 2026, filing its first MCS-150 that month.');
   fixText(k('m4.l1'), 'Update every 24 months and whenever key information, such as power units, changes.',

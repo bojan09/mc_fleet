@@ -349,13 +349,6 @@ repairExercise('safety.m5.l1', 'How do you record what happened?', { why: {
   'In a group chat': 'A chat is not the record; use the case note or crash report.'
 } });
 // Check 5 asked the same as check 3 (safety on-call after a night crash).
-fixCheck('safety.m5.l1', 4, 'Safety on-call doesn\'t answer after a crash', {
-  t: 'scenario',
-  q: 'At 23:10 a driver calls: "A car cut in and hit my trailer. Totally his fault." The car was towed. What goes in your case note?',
-  o: ['His words, the times, the tow and the police report number', '"Other driver at fault", so the insurer sees it straight away', 'Nothing yet; wait for the police report to say who caused it', 'Your own view of the cause, after a few questions to the driver'],
-  a: 0,
-  e: 'Record facts: the driver\'s account in his own words, the times, the tow and the police report number. Writing "other driver at fault" or your own view decides fault, which belongs to safety, insurers and investigators. Waiting for the police report loses details you can only get now.'
-});
 
 /* ---------- M5 L2: Decide, Escalate, Speak Up ---------- */
 repairExercise('safety.m5.l2', 'You are a dispatcher. Decide or bring to safety?', {

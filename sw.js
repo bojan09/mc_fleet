@@ -1,4 +1,4 @@
-/* T Academy — service worker
+/* Trucking Academy — service worker
    - App shell precached so the academy works offline.
    - Page navigations: network-first (fresh HTML when online), cached copy offline.
    - script.js, styles.css and content/<track>.json (lesson text) are
@@ -11,38 +11,40 @@
    - Visual Library thumbnails: precached; full photos cached once viewed (stale-while-revalidate).
    VERSION is stamped by tools/build.mjs; a new release gets a new cache and
    the old one is cleared on activate. */
-const VERSION = 'mca-803389b027';
+const VERSION = 'mca-43a700ade2';
 const APP_CACHE = `${VERSION}-app`;
 const APP_SHELL = [
   './',
   'index.html',
-  'styles.css?v=45db66cfa1',
-  'script.js?v=c3b79c1c10',
+  'styles.css?v=8e3e5da94d',
+  'script.js?v=1ae0567226',
   'manifest.webmanifest',
   'theme.js',
   // Lesson text per track (tools/build.mjs fills this list).
   // content:start
-  'content/beginner.json?v=7790375b4a',
-  'content/advanced.json?v=5c52047ec1',
-  'content/expert.json?v=7b34664009',
-  'content/operations.json?v=b78682ca49',
-  'content/opsadvanced.json?v=c16cc1821b',
-  'content/opsexpert.json?v=eab5242e46',
-  'content/security.json?v=a030fe620f',
-  'content/secadvanced.json?v=589ca8562a',
-  'content/secexpert.json?v=2667ca2354',
-  'content/afterhours.json?v=ea05b5d4e9',
-  'content/afhadvanced.json?v=1538419243',
-  'content/afhexpert.json?v=e65eda7e6c',
-  'content/dispatch.json?v=7184618fd1',
-  'content/dspexpert.json?v=f490fea70b',
-  'content/safety.json?v=1450ad2514',
-  'content/safadvanced.json?v=dc7ab97f05',
-  'content/safexpert.json?v=5909fd451f',
-  'content/msah.json?v=1ada74f945',
-  'content/msahadvanced.json?v=30d01f60c1',
+  'content/beginner.json?v=0fcf713daa',
+  'content/advanced.json?v=9fc4a0743b',
+  'content/expert.json?v=b86feeb809',
+  'content/operations.json?v=75e5127650',
+  'content/opsadvanced.json?v=66277d2d31',
+  'content/opsexpert.json?v=5683c22642',
+  'content/security.json?v=5c339c2e25',
+  'content/secadvanced.json?v=f8db3ed6ad',
+  'content/secexpert.json?v=df8efd61eb',
+  'content/afterhours.json?v=5e9e446b8d',
+  'content/afhadvanced.json?v=b793e9a8e3',
+  'content/afhexpert.json?v=8d67ddc9e8',
+  'content/dispatch.json?v=174cc6f512',
+  'content/dspexpert.json?v=d980cf325a',
+  'content/safety.json?v=16e2ca73cc',
+  'content/safadvanced.json?v=1a8ffa508f',
+  'content/safexpert.json?v=568db4553b',
+  'content/msah.json?v=48778b1847',
+  'content/msahadvanced.json?v=e4290cfbb4',
+  'content/tracking.json?v=ffb426e052',
+  'content/ttadvanced.json?v=8a9c27fcb3',
   'content/software.json?v=0d40c85e71',
-  'content/finals.json?v=60631af1ef',
+  'content/finals.json?v=27177be3fe',
   // content:end
   'fonts/plex-sans-latin.woff2',
   'fonts/plex-sans-cyrillic.woff2',

@@ -40,7 +40,13 @@ function auditExercises(l) {
 }
 function repairExercise(key, promptStart, { why = {}, addOptions = [], categories, answers = {}, addItems = [] } = {}) {
   const l = lessonAt(key);
-  const hits = auditExercises(l).filter((x) => String(x.prompt || '').startsWith(promptStart));
+  let hits = auditExercises(l).filter((x) => String(x.prompt || '').startsWith(promptStart));
+  // A later depth module may add a second exercise with the same prompt: pick the one whose items the repair names, else the original.
+  if (hits.length > 1) {
+    const keys = [...Object.keys(why), ...Object.keys(answers)];
+    if (keys.length) hits = hits.filter((x) => keys.every((k) => (x.options || x.items || []).filter((p) => String(p.text).startsWith(k)).length === 1));
+    if (hits.length > 1) hits = [hits[0]]; // the later copy extends the original: repair the original, which this pass audited
+  }
   if (hits.length !== 1) throw new Error(`repairExercise ${key}: ${hits.length} exercises start "${promptStart}"`);
   const ex = hits[0];
   const parts = ex.options || ex.items || [];

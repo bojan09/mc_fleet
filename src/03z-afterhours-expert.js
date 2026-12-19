@@ -155,7 +155,8 @@ const AFTERHOURS_EXP = {
               { text: 'What the agent may do and what goes to the team leader', correct: true, why: 'Authority must be explicit.' },
               { text: 'The history of the company\'s vendor contracts', correct: false, why: 'Not needed at 03:00.' },
               { text: 'The escalation chain and how long to wait before moving on', correct: true, why: 'Removes guesswork when nobody answers.' },
-              { text: 'The record or template to write', correct: true, why: 'A template makes notes consistent.' }
+              { text: 'The record or template to write', correct: true, why: 'A template makes notes consistent.' },
+              { text: 'Every vendor\'s full rate card', correct: false, why: 'Rate cards don\'t fit on one page; link to them instead.' }
             ] } }
           ] },
           check: [
