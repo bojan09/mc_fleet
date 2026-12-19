@@ -32,6 +32,7 @@ CONTENT.push(...files.filter((f) => /^03zz9[a-z]+-bank-.*\.js$/.test(f)));
 CONTENT.push('03zzz9-lesson-visuals.js'); // infographics for lessons that had none
 CONTENT.push('03zzz9y-tf-rewrites.js'); // last true/false checks rewritten, before depth checks are appended
 CONTENT.push('03zzz9z-lesson-depth.js'); // deeper versions of the thinnest lessons (tools/depth-audit.mjs)
+CONTENT.push('03zzz9z-depth-tracker.js'); // records what the depth modules below add, for 03zzz9z9z-restore-depth.js
 CONTENT.push('03zzz9z2-depth-ops.js'); // Operations Advanced and Expert depth
 CONTENT.push('03zzz9z3-depth-sec.js'); // Security Advanced and Expert depth
 CONTENT.push('03zzz9z4-depth-dispatch.js'); // Dispatch Beginner and Expert depth
